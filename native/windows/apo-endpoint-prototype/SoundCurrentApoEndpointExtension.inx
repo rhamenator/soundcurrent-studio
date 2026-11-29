@@ -1,0 +1,57 @@
+; SPDX-License-Identifier: GPL-3.0-only
+; Test-only extension for the SoundCurrent virtual render endpoint.
+; Keep separate from production driver packages until VM install/audio tests pass.
+[Version]
+Signature   = "$WINDOWS NT$"
+Class       = Extension
+ClassGuid   = {e2f84ce7-8efa-411c-aa69-97454ca4cb57}
+Provider    = %ProviderName%
+ExtensionId = {3542DCC8-55AD-4CF6-A830-8838DFB122A1}
+DriverVer   = 11/29/2026,0.1.0.1
+CatalogFile = SoundCurrentApoEndpointExtension.cat
+PnpLockDown = 1
+
+[Manufacturer]
+%MfgName% = SoundCurrentExtensions,NT$ARCH$.10.0...22000
+
+[SoundCurrentExtensions.NT$ARCH$.10.0...22000]
+%ExtensionDesc% = SoundCurrentApoEndpointExtension_Install,Root\SOUNDCURRENTVAD
+
+[SoundCurrentApoEndpointExtension_Install]
+
+[SoundCurrentApoEndpointExtension_Install.Components]
+AddComponent = SoundCurrentApo,,SoundCurrentApo_AddComponent
+
+[SoundCurrentApo_AddComponent]
+ComponentIDs = VEN_RHAMENATOR&CID_SOUNDCURRENT_APO
+Description = %ApoComponentDesc%
+
+; Reopen only the render interfaces defined by soundcurrentvad.inx. The base
+; driver's microphone interfaces are deliberately not included here.
+[SoundCurrentApoEndpointExtension_Install.Interfaces]
+; The endpoint effects store belongs to the topology interface. Register its
+; AddReg section under both categories as Microsoft's componentized sample does.
+AddInterface = %KSCATEGORY_AUDIO%,    TopologySoundCurrent, SoundCurrentApo.I.Association0
+AddInterface = %KSCATEGORY_TOPOLOGY%,TopologySoundCurrent, SoundCurrentApo.I.Association0
+
+[SoundCurrentApo.I.Association0]
+AddReg = SoundCurrentApo.I.Association0.AddReg
+
+[SoundCurrentApo.I.Association0.AddReg]
+; Register the stream effect and bind CAPX settings to the APO context.
+HKR,FX\0,%PKEY_FX_StreamEffectClsid%,,%SOUNDCURRENT_APO_CLSID%
+HKR,FX\0\%SOUNDCURRENT_APO_CONTEXT%,%PKEY_FX_Association%,,%KSNODETYPE_ANY%
+HKR,FX\0\%SOUNDCURRENT_APO_CONTEXT%\User,,,
+
+[Strings]
+ProviderName = "SoundCurrent test package"
+MfgName = "SoundCurrent test package"
+ExtensionDesc = "SoundCurrent APO test endpoint association"
+ApoComponentDesc = "SoundCurrent Native APO (test)"
+KSCATEGORY_AUDIO = "{6994AD04-93EF-11D0-A3CC-00A0C9223196}"
+KSCATEGORY_TOPOLOGY = "{DDA54A40-1E4C-11D1-A050-405705C10000}"
+KSNODETYPE_ANY = "{00000000-0000-0000-0000-000000000000}"
+PKEY_FX_Association = "{D04E05A6-594B-4FB6-A80D-01AF5EED7D1D},0"
+PKEY_FX_StreamEffectClsid = "{D04E05A6-594B-4FB6-A80D-01AF5EED7D1D},5"
+SOUNDCURRENT_APO_CLSID = "{5E9EA3F1-4E50-4C38-B788-9D91967180C6}"
+SOUNDCURRENT_APO_CONTEXT = "{70298F6B-831A-4E17-9436-383D2B3BC510}"

@@ -1,0 +1,74 @@
+; SPDX-License-Identifier: GPL-3.0-only
+; Test-only componentized APO registration for Windows 11 22000+.
+[Version]
+Signature   = "$WINDOWS NT$"
+Class       = AudioProcessingObject
+ClassGuid   = {5989fce8-9cd0-467d-8a6a-5419e31529d4}
+Provider    = %ProviderName%
+DriverVer   = 11/29/2026,0.1.0.1
+CatalogFile = SoundCurrentApoComponent.cat
+PnpLockDown = 1
+
+[Manufacturer]
+%MfgName% = SoundCurrentApo,NT$ARCH$.10.0...22000
+
+[SoundCurrentApo.NT$ARCH$.10.0...22000]
+%ApoComponentDesc% = SoundCurrentApo_Install,SWC\VEN_RHAMENATOR&CID_SOUNDCURRENT_APO
+
+[SoundCurrentApo_Install]
+CopyFiles = SoundCurrentApo_CopyFiles
+AddReg = SoundCurrentApo_AddReg
+
+[SoundCurrentApo_Install.HW]
+AddReg = SoundCurrentApo_HardwareAddReg
+
+[SoundCurrentApo_HardwareAddReg]
+HKR,,FriendlyName,,%ApoComponentDesc%
+
+[SoundCurrentApo_CopyFiles]
+soundcurrent-native-apo.dll
+
+[DestinationDirs]
+SoundCurrentApo_CopyFiles = 13
+
+[SoundCurrentApo_AddReg]
+HKR,Classes\CLSID\%SOUNDCURRENT_APO_CLSID%,,,%ApoFriendlyName%
+HKR,Classes\CLSID\%SOUNDCURRENT_APO_CLSID%\InProcServer32,,0x00020000,%13%\soundcurrent-native-apo.dll
+HKR,Classes\CLSID\%SOUNDCURRENT_APO_CLSID%\InProcServer32,ThreadingModel,,"Both"
+HKR,AudioEngine\AudioProcessingObjects\%SOUNDCURRENT_APO_CLSID%,"FriendlyName",,%ApoFriendlyName%
+HKR,AudioEngine\AudioProcessingObjects\%SOUNDCURRENT_APO_CLSID%,"Copyright",,%Copyright%
+HKR,AudioEngine\AudioProcessingObjects\%SOUNDCURRENT_APO_CLSID%,"MajorVersion",0x00010001,1
+HKR,AudioEngine\AudioProcessingObjects\%SOUNDCURRENT_APO_CLSID%,"MinorVersion",0x00010001,0
+HKR,AudioEngine\AudioProcessingObjects\%SOUNDCURRENT_APO_CLSID%,"Flags",0x00010001,%APO_FLAG_DEFAULT%
+HKR,AudioEngine\AudioProcessingObjects\%SOUNDCURRENT_APO_CLSID%,"MinInputConnections",0x00010001,1
+HKR,AudioEngine\AudioProcessingObjects\%SOUNDCURRENT_APO_CLSID%,"MaxInputConnections",0x00010001,1
+HKR,AudioEngine\AudioProcessingObjects\%SOUNDCURRENT_APO_CLSID%,"MinOutputConnections",0x00010001,1
+HKR,AudioEngine\AudioProcessingObjects\%SOUNDCURRENT_APO_CLSID%,"MaxOutputConnections",0x00010001,1
+HKR,AudioEngine\AudioProcessingObjects\%SOUNDCURRENT_APO_CLSID%,"MaxInstances",0x00010001,0xffffffff
+HKR,AudioEngine\AudioProcessingObjects\%SOUNDCURRENT_APO_CLSID%,"NumAPOInterfaces",0x00010001,1
+HKR,AudioEngine\AudioProcessingObjects\%SOUNDCURRENT_APO_CLSID%,"APOInterface0",,"{FD7F2B29-24D0-4B5C-B177-592C39F9CA10}"
+
+[SoundCurrentApo_Install.Services]
+AddService = ,2 ; component has no function driver; install a null driver
+
+[SourceDisksNames]
+1 = %DiskName%
+
+[SourceDisksFiles]
+soundcurrent-native-apo.dll = 1
+
+[SignatureAttributes]
+soundcurrent-native-apo.dll = SignatureAttributes.PETrust
+
+[SignatureAttributes.PETrust]
+PETrust = true
+
+[Strings]
+ProviderName = "SoundCurrent test package"
+MfgName = "SoundCurrent test package"
+ApoComponentDesc = "SoundCurrent Native APO (test)"
+ApoFriendlyName = "SoundCurrent Equalizer APO (test)"
+Copyright = "GPL-3.0-only"
+DiskName = "SoundCurrent APO test package"
+SOUNDCURRENT_APO_CLSID = "{5E9EA3F1-4E50-4C38-B788-9D91967180C6}"
+APO_FLAG_DEFAULT = 0x0000000e

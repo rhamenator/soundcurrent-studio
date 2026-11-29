@@ -8,9 +8,11 @@ launching a one-shot elevated profile writer.
 The prototype has a small Win32 UI that lists active render endpoints, attempts to
 read the SoundCurrent profile blob, and can write a known **disabled, flat** profile
 to the SoundCurrent property key. The sample profile leaves APO processing bypassed.
-The tool never installs an APO, registers a COM class, changes default devices, or
-edits device/driver registry keys. It only works when the selected endpoint already
-has the SoundCurrent CAPX store created by an APO/driver package.
+The MSIX itself never installs an APO, registers a COM class, changes default
+devices, or edits device/driver registry keys. For an isolated test only, see the
+separate [virtual APO endpoint package](../apo-endpoint-prototype/README.md). That
+package applies to the SoundCurrent virtual playback endpoint; it is not part of the
+production installer and has not completed Windows VM validation yet.
 
 ## Capability and distribution constraints
 

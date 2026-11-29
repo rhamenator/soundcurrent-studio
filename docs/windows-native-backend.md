@@ -131,13 +131,18 @@ endpoint or on a retail Windows installation. The test did not enroll an APO,
 write an endpoint property store, or exercise notification delivery from the audio
 service. The Linux processor tests remain a separate check.
 
-This is not yet deployable on an endpoint. There is no extension INF/property-store
-association. A one-shot profile-writer CLI prototype exists, but the app does not
-invoke it and its same-user UAC launch flow is not implemented. A separate
-full-trust MSIX settings prototype declares the restricted
+Test-only CAPX endpoint assets now exist under
+`native/windows/apo-endpoint-prototype/`: an APO component INX, a render-endpoint
+extension INX that creates the context store, and scoped install/rollback scripts.
+They target only the SoundCurrent virtual endpoint and deliberately do not change
+the production driver package. The INFs passed WDK stamping/catalog validation,
+were locally signed and installed on a full independent Windows 11 VM clone, and
+created the expected endpoint context key. Packaged CAPX read/write and audio
+processing remain unverified; see the endpoint prototype's verification notes.
+A one-shot profile-writer CLI prototype exists, but Studio does not invoke it and
+its same-user UAC launch flow is not implemented. A separate full-trust MSIX settings prototype declares the restricted
 `audioDeviceConfiguration` capability and builds an unsigned package; capability
 grant, package activation, and real property-store access remain unverified. Do not
 use the local DLL-signing helper to install the APO. The next gate is to connect the
-desktop controls through the same-user UAC flow, then create a device-specific test
-package and test both settings routes on a full independent VM clone with reversible
-endpoint association and verified rollback.
+desktop controls through the same-user UAC flow, then test the endpoint package and
+settings routes on a full independent VM clone with verified rollback.

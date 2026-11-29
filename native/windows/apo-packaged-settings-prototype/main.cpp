@@ -2,7 +2,9 @@
 // Small full-trust MSIX prototype for the restricted CAPX settings capability.
 #include <windows.h>
 #include <mmdeviceapi.h>
+#include <audioclient.h>
 #include <functiondiscoverykeys_devpkey.h>
+#include <appmodel.h>
 #include <propvarutil.h>
 #include <propsys.h>
 #include <wrl/client.h>
@@ -162,6 +164,164 @@ bool openUserStore(IMMDevice *endpoint, ComPtr<IPropertyStore> &userStore) {
     return true;
 }
 
+NativeProfile flatDisabledProfile();
+
+void saveSelfTestReport(const std::wstring &path, const std::wstring &report) {
+    HANDLE file = CreateFileW(path.c_str(), GENERIC_WRITE, FILE_SHARE_READ, nullptr,
+                              CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, nullptr);
+    if (file == INVALID_HANDLE_VALUE) return;
+    const int bytesNeeded = WideCharToMultiByte(CP_UTF8, 0, report.data(),
+        static_cast<int>(report.size()), nullptr, 0, nullptr, nullptr);
+    if (bytesNeeded > 0) {
+        std::vector<char> utf8(static_cast<std::size_t>(bytesNeeded));
+        WideCharToMultiByte(CP_UTF8, 0, report.data(), static_cast<int>(report.size()),
+                            utf8.data(), bytesNeeded, nullptr, nullptr);
+        DWORD written = 0;
+        WriteFile(file, utf8.data(), static_cast<DWORD>(utf8.size()), &written, nullptr);
+    }
+    CloseHandle(file);
+}
+
+bool exerciseSilentRender(IMMDevice *endpoint, std::wstring &report) {
+    ComPtr<IAudioClient> audioClient;
+    HRESULT hr = endpoint->Activate(__uuidof(IAudioClient), CLSCTX_ALL, nullptr,
+                                    reinterpret_cast<void **>(audioClient.GetAddressOf()));
+    if (FAILED(hr) || !audioClient) {
+        report += L"WASAPI activation failed: " + hresultText(hr) + L"\r\n";
+        return false;
+    }
+    WAVEFORMATEX *format = nullptr;
+    hr = audioClient->GetMixFormat(&format);
+    if (FAILED(hr) || !format) {
+        report += L"GetMixFormat failed: " + hresultText(hr) + L"\r\n";
+        return false;
+    }
+    hr = audioClient->Initialize(AUDCLNT_SHAREMODE_SHARED, 0, 10000000, 0, format, nullptr);
+    CoTaskMemFree(format);
+    if (FAILED(hr)) {
+        report += L"WASAPI shared-mode Initialize failed: " + hresultText(hr) + L"\r\n";
+        return false;
+    }
+    UINT32 frames = 0;
+    hr = audioClient->GetBufferSize(&frames);
+    ComPtr<IAudioRenderClient> renderClient;
+    if (SUCCEEDED(hr))
+        hr = audioClient->GetService(__uuidof(IAudioRenderClient),
+                                     reinterpret_cast<void **>(renderClient.GetAddressOf()));
+    BYTE *buffer = nullptr;
+    if (SUCCEEDED(hr)) hr = renderClient->GetBuffer(frames, &buffer);
+    if (SUCCEEDED(hr)) hr = renderClient->ReleaseBuffer(frames, AUDCLNT_BUFFERFLAGS_SILENT);
+    if (FAILED(hr)) {
+        report += L"WASAPI render buffer setup failed: " + hresultText(hr) + L"\r\n";
+        return false;
+    }
+    hr = audioClient->Start();
+    if (SUCCEEDED(hr)) {
+        Sleep(500);
+        hr = audioClient->Stop();
+    }
+    if (FAILED(hr)) {
+        report += L"WASAPI silent render start/stop failed: " + hresultText(hr) + L"\r\n";
+        return false;
+    }
+    report += L"Silent WASAPI render stream started and stopped on the selected SoundCurrent endpoint.\r\n";
+    return true;
+}
+
+int runPackagedSelfTest(const wchar_t *commandLine) {
+    constexpr wchar_t prefix[] = L"--capx-self-test=";
+    const std::size_t prefixLength = std::size(prefix) - 1;
+    if (!commandLine || wcsncmp(commandLine, prefix, prefixLength) != 0) return 2;
+    const std::wstring reportPath = commandLine + prefixLength;
+    std::wstring report = L"SoundCurrent packaged CAPX endpoint self-test\r\n";
+    UINT32 packageNameLength = 0;
+    const LONG packageStatus = GetCurrentPackageFullName(&packageNameLength, nullptr);
+    if (packageStatus == APPMODEL_ERROR_NO_PACKAGE) {
+        report += L"This process has no MSIX package identity. Launch the installed package; an unpackaged executable cannot test the restricted CAPX capability.\r\n";
+        saveSelfTestReport(reportPath, report);
+        return 2;
+    }
+    if (packageStatus != ERROR_INSUFFICIENT_BUFFER) {
+        report += L"Could not confirm package identity: " + hresultText(HRESULT_FROM_WIN32(packageStatus)) + L"\r\n";
+        saveSelfTestReport(reportPath, report);
+        return 2;
+    }
+    bool passed = false;
+    ComPtr<IMMDeviceEnumerator> enumerator;
+    HRESULT hr = CoCreateInstance(__uuidof(MMDeviceEnumerator), nullptr, CLSCTX_INPROC_SERVER,
+                                  IID_PPV_ARGS(&enumerator));
+    ComPtr<IMMDeviceCollection> devices;
+    if (SUCCEEDED(hr)) hr = enumerator->EnumAudioEndpoints(eRender, DEVICE_STATE_ACTIVE, &devices);
+    if (FAILED(hr) || !devices) {
+        report += L"Playback enumeration failed: " + hresultText(hr) + L"\r\n";
+    } else {
+        UINT count = 0;
+        devices->GetCount(&count);
+        for (UINT i = 0; i < count && !passed; ++i) {
+            ComPtr<IMMDevice> endpoint;
+            if (FAILED(devices->Item(i, &endpoint)) || !endpoint) continue;
+            const std::wstring name = endpointName(endpoint.Get());
+            if (name.find(L"Speakers (SoundCurrent Audio)") == std::wstring::npos) continue;
+            report += L"Candidate endpoint: " + name + L"\r\n";
+
+            PROPVARIANT activation{};
+            PropVariantInit(&activation);
+            hr = InitPropVariantFromCLSID(propertyContext, &activation);
+            ComPtr<IAudioSystemEffectsPropertyStore> effects;
+            if (SUCCEEDED(hr))
+                hr = endpoint->Activate(__uuidof(IAudioSystemEffectsPropertyStore), CLSCTX_ALL,
+                    &activation, reinterpret_cast<void **>(effects.GetAddressOf()));
+            PropVariantClear(&activation);
+            if (FAILED(hr) || !effects) {
+                report += L"CAPX activation failed: " + hresultText(hr) + L"\r\n";
+                continue;
+            }
+            ComPtr<IPropertyStore> store;
+            hr = effects->OpenUserPropertyStore(STGM_READWRITE, &store);
+            if (FAILED(hr) || !store) {
+                report += L"OpenUserPropertyStore failed: " + hresultText(hr) + L"\r\n";
+                continue;
+            }
+            report += L"CAPX user property store opened read/write.\r\n";
+            const NativeProfile profile = flatDisabledProfile();
+            PROPVARIANT value{};
+            PropVariantInit(&value);
+            value.vt = VT_BLOB;
+            value.blob.cbSize = sizeof(profile);
+            value.blob.pBlobData = static_cast<BYTE *>(CoTaskMemAlloc(sizeof(profile)));
+            if (!value.blob.pBlobData) {
+                report += L"Could not allocate profile blob.\r\n";
+                continue;
+            }
+            std::memcpy(value.blob.pBlobData, &profile, sizeof(profile));
+            hr = store->SetValue(profileKey, value);
+            PropVariantClear(&value);
+            if (SUCCEEDED(hr)) hr = store->Commit();
+            if (FAILED(hr)) {
+                report += L"SetValue/Commit failed: " + hresultText(hr) + L"\r\n";
+                continue;
+            }
+            PROPVARIANT verified{};
+            PropVariantInit(&verified);
+            hr = store->GetValue(profileKey, &verified);
+            const bool profileVerified = SUCCEEDED(hr) && verified.vt == VT_BLOB &&
+                verified.blob.cbSize == sizeof(profile) && verified.blob.pBlobData &&
+                std::memcmp(verified.blob.pBlobData, &profile, sizeof(profile)) == 0;
+            PropVariantClear(&verified);
+            if (!profileVerified) {
+                report += L"CAPX profile read-back verification failed: " + hresultText(hr) + L"\r\n";
+                continue;
+            }
+            report += L"Disabled flat profile wrote and read back exactly.\r\n";
+            passed = exerciseSilentRender(endpoint.Get(), report);
+        }
+    }
+    if (!passed) report += L"SELF-TEST FAILED: no SoundCurrent endpoint passed all checks.\r\n";
+    else report += L"SELF-TEST PASSED.\r\n";
+    saveSelfTestReport(reportPath, report);
+    return passed ? 0 : 1;
+}
+
 NativeProfile flatDisabledProfile() {
     NativeProfile profile{};
     profile.bytes = sizeof(profile);
@@ -315,9 +475,14 @@ LRESULT CALLBACK windowProc(HWND window, UINT message, WPARAM wParam, LPARAM lPa
 }
 }
 
-int WINAPI wWinMain(HINSTANCE instance, HINSTANCE, PWSTR, int show) {
+int WINAPI wWinMain(HINSTANCE instance, HINSTANCE, PWSTR commandLine, int show) {
     const HRESULT init = CoInitializeEx(nullptr, COINIT_APARTMENTTHREADED);
     if (FAILED(init)) return 1;
+    if (commandLine && wcsncmp(commandLine, L"--capx-self-test=", 17) == 0) {
+        const int result = runPackagedSelfTest(commandLine);
+        CoUninitialize();
+        return result;
+    }
     WNDCLASSW klass{};
     klass.lpfnWndProc = windowProc;
     klass.hInstance = instance;
