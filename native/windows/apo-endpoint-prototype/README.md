@@ -71,7 +71,9 @@ silent WASAPI render stream. This validates that path on this disposable Windows
 or processing quality. An earlier direct launch from the build directory had no
 MSIX identity and returned `0x80070490`; that was not a valid capability test.
 The Linux native processor test passed separately and does not validate Windows
-CAPX.
+CAPX. A normal app-broker activation did start the settings process but did not
+produce a visible window in this VM session, so the Read/Write button flow still
+needs a separate UI-launch check.
 
 ## References
 
