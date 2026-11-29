@@ -113,18 +113,31 @@ The APO source now exposes `IAudioSystemEffects3` and
 APO-context user property store, reads a versioned `NativeProfile` blob, and queues
 matching property-change updates through the existing bounded processor mailbox.
 The notification and effects-state paths are serialized behind a non-RT mutex;
-`APOProcess` does not take it. Legacy initialization without a CAPX endpoint keeps
-the current test-harness behavior.
+`APOProcess` does not take it. The APO opens its user effects property store
+read-only: the audio engine consumes settings, while Windows restricts store writes
+to administrator clients unless a packaged app has the restricted
+`audioDeviceConfiguration` capability. Profile writes therefore need an explicit
+privileged control path; the initial desktop prototype will use a one-shot UAC
+helper rather than a persistent elevated service. Legacy initialization without a
+CAPX endpoint keeps the current test-harness behavior.
 
-Both repositories' APO DLLs and COM harnesses compiled with the Windows 10.0.26100
-SDK using Visual Studio 18 on the `soundcurrent-win11-dev` VM. The processor and APO
-COM harness tests passed in both builds. The VM reports Windows 10 Pro, build 26300;
-this is compile and harness evidence, not proof of CAPX activation through a real
-endpoint or on a retail Windows 10 installation. The harness did not enroll an APO,
+Both repositories' APO DLLs, profile writers, and COM harnesses compiled with the
+Windows 10.0.26100 SDK using Visual Studio 18 on the `soundcurrent-win11-dev` VM.
+The processor and APO COM harness tests passed in both builds. The VM reports
+Windows 11 Pro, build 26300. The writer's read-only endpoint enumeration succeeded;
+invalid and missing profile inputs were rejected before a property-store write.
+This is compile and harness evidence, not proof of CAPX activation through a real
+endpoint or on a retail Windows installation. The test did not enroll an APO,
 write an endpoint property store, or exercise notification delivery from the audio
 service. The Linux processor tests remain a separate check.
 
 This is not yet deployable on an endpoint. There is no extension INF/property-store
-association or app-facing property-store writer yet. Do not use the local DLL-signing
-helper to install it. The next gate is a device-specific test package plus a full
-independent VM clone, with reversible endpoint association and verified rollback.
+association. A one-shot profile-writer CLI prototype exists, but the app does not
+invoke it and its same-user UAC launch flow is not implemented. A separate
+full-trust MSIX settings prototype declares the restricted
+`audioDeviceConfiguration` capability and builds an unsigned package; capability
+grant, package activation, and real property-store access remain unverified. Do not
+use the local DLL-signing helper to install the APO. The next gate is to connect the
+desktop controls through the same-user UAC flow, then create a device-specific test
+package and test both settings routes on a full independent VM clone with reversible
+endpoint association and verified rollback.

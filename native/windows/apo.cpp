@@ -213,7 +213,10 @@ public:
                 hr = endpoint_->Activate(__uuidof(IAudioSystemEffectsPropertyStore), CLSCTX_ALL,
                                          &context, reinterpret_cast<void **>(&effectsStore));
                 if (SUCCEEDED(hr) && effectsStore) {
-                    hr = effectsStore->OpenUserPropertyStore(STGM_READWRITE, &userStore_);
+                    // The audio engine only consumes settings. Ordinary user
+                    // clients are read-only; writes belong in the elevated,
+                    // installer-managed control path.
+                    hr = effectsStore->OpenUserPropertyStore(STGM_READ, &userStore_);
                     effectsStore->Release();
                 }
             }

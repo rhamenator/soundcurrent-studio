@@ -73,11 +73,26 @@ jobs:
       - name: Build and test the privileged driver manager
         shell: pwsh
         run: |
+          cmake -S native/windows -B build-native-apo -A x64 -DCMAKE_SYSTEM_VERSION=10.0.26100.0
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          cmake --build build-native-apo --config Release --parallel 2
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          ctest --test-dir build-native-apo -C Release --output-on-failure
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          cmake -S native/windows/apo-packaged-settings-prototype -B build-apo-packaged-settings -A x64 -DCMAKE_SYSTEM_VERSION=10.0.26100.0
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          cmake --build build-apo-packaged-settings --config Release --parallel 2
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           cmake -S native/windows/driver-manager -B build-driver-manager -A x64
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           cmake --build build-driver-manager --config Release --parallel 2
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           python tests/security_policy.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           powershell.exe -NoProfile -NonInteractive -File tests/windows_driver_signing_inputs.ps1
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           powershell.exe -NoProfile -NonInteractive -File tests/windows_native_release_qualification_contract.ps1
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - uses: github/codeql-action/analyze@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
         with:
           category: /language:c-cpp/platform:windows-driver-manager
