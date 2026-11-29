@@ -61,16 +61,17 @@ On the disposable Windows 11 QEMU/KVM clone, both package INFs passed StampInf,
 Inf2Cat reported no errors or warnings, and SignTool verified the APO DLL and
 both catalog memberships. The extension installed on `ROOT\MEDIA\0001`
 (`SoundCurrent Audio`), and Windows created the expected context key in that
-endpoint's `FxProperties` registry store. The APO association is present on the
-virtual endpoint, but CAPX app access has not yet passed.
+endpoint's `FxProperties` registry store.
 
-An earlier automated CAPX attempt launched the executable directly from its
-build directory. That process had no MSIX package identity, so its `0x80070490`
-result does not test the manifest's restricted capability and is inconclusive
-about packaged access. The decisive check is to launch the installed MSIX in an
-interactive user session, then read, write, and read back the disabled profile.
-Do not treat the capability route as validated until that succeeds. The Linux
-native processor test passed separately; it does not validate Windows CAPX.
+The installed MSIX was activated in the clone's interactive user session. Its
+restricted-capability process opened the SoundCurrent user property store,
+wrote a disabled flat profile, read it back byte-for-byte, and started/stopped a
+silent WASAPI render stream. This validates that path on this disposable Windows
+11 clone only; it does not prove Store approval, physical-endpoint compatibility,
+or processing quality. An earlier direct launch from the build directory had no
+MSIX identity and returned `0x80070490`; that was not a valid capability test.
+The Linux native processor test passed separately and does not validate Windows
+CAPX.
 
 ## References
 

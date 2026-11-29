@@ -137,8 +137,10 @@ extension INX that creates the context store, and scoped install/rollback script
 They target only the SoundCurrent virtual endpoint and deliberately do not change
 the production driver package. The INFs passed WDK stamping/catalog validation,
 were locally signed and installed on a full independent Windows 11 VM clone, and
-created the expected endpoint context key. Packaged CAPX read/write and audio
-processing remain unverified; see the endpoint prototype's verification notes.
+created the expected endpoint context key. In an interactive packaged-MSIX test,
+CAPX user-store read/write/read-back and a silent WASAPI stream passed on that
+virtual endpoint. This is not yet evidence for physical endpoints, Store approval,
+or measured audio quality; see the endpoint prototype's verification notes.
 A one-shot profile-writer CLI prototype exists, but Studio does not invoke it and
 its same-user UAC launch flow is not implemented. A separate full-trust MSIX settings prototype declares the restricted
 `audioDeviceConfiguration` capability and builds an unsigned package; capability
