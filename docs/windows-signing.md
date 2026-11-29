@@ -1,5 +1,37 @@
 # Windows signing and release setup
 
+SoundCurrent has two separate Windows audio paths. The SYSVAD-derived virtual
+audio driver remains an active, preserved implementation. The user-mode APO is
+an additional experimental endpoint-processing path. Its local signing helper
+does not replace, modify, sign, install or remove the SYSVAD package.
+
+## Local APO developer signing
+
+The Windows installers include `local-apo-signing.ps1` and a Start menu help
+shortcut. This helper is limited to `soundcurrent-native-apo.dll`; it cannot sign
+the virtual driver, `.sys`, `.inf` or `.cat` files. It can create a non-exportable
+code-signing certificate in the current Windows user's certificate store, sign
+and verify the APO DLL, and add/remove the certificate from that user's Root and
+TrustedPublisher stores after an explicit typed confirmation. It never runs
+automatically during installation.
+
+Example, from PowerShell:
+
+```powershell
+& "$env:LOCALAPPDATA\Programs\SoundCurrent Studio\local-apo-signing.ps1" -CreateCertificate
+& "$env:LOCALAPPDATA\Programs\SoundCurrent Studio\local-apo-signing.ps1" -SignPath C:\path\to\soundcurrent-native-apo.dll
+& "$env:LOCALAPPDATA\Programs\SoundCurrent Studio\local-apo-signing.ps1" -VerifyPath C:\path\to\soundcurrent-native-apo.dll
+```
+
+Use `-TrustCurrentUser` only on an isolated development account when testing
+requires local trust. The helper does not enable test-signing, modify BCD or
+Secure Boot, create a driver package, enroll an endpoint, or bypass Windows
+Audio protected-process policy. A self-signed local certificate is not a
+production signature and does not establish that Windows will load an APO. It
+does not replace the verified Microsoft driver-signing route described below.
+The helper's private key stays non-exportable in the current user's profile;
+uninstalling either app does not remove user certificates or trust settings.
+
 ## Current route
 
 SoundCurrent uses its own SYSVAD-derived **kernel virtual audio driver** plus
@@ -7,9 +39,10 @@ GPL userspace apps, a route guardian and a privileged driver manager. The driver
 has separate MS-PL licensing. It registers only `Root\SOUNDCURRENTVAD` with
 service `SoundCurrentVAD`; it does not replace physical-device drivers.
 
-The earlier native APO experiments are historical. Their DLL preflight and
-protected-AudioDG deployment questions do not establish readiness of the current
-virtual driver. This release requires the actual SoundCurrent INF/SYS/CAT package.
+The APO experiments do not establish readiness of the current virtual driver, and
+the virtual-driver acceptance evidence does not establish APO readiness. Each path
+has its own package, test evidence and release gates. The existing virtual-driver
+route continues to use the SoundCurrent INF/SYS/CAT package described below.
 
 ## Owner prerequisites
 

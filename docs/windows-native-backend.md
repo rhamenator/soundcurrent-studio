@@ -39,6 +39,11 @@ Use a user-mode system-effect Audio Processing Object (APO). Share the existing
 framework-independent C++ DSP and versioned parameter model with both applications;
 do not load Qt into the Windows audio-engine process. Prefer endpoint correction
 placement where supported; inspect existing OEM effects before selecting placement.
+For Windows 11 deployment, implement the CAPX contracts including
+`IAudioSystemEffects3` settings and `IAudioProcessingObjectNotifications`; Windows
+10 does not expose these APIs. SFX is per stream, MFX is per processing mode, and
+EFX is endpoint-wide after the mode mixes on render. Choose and validate the slot
+that provides the intended scope, rather than assuming one position fits all.
 Do not overwrite manufacturer effects or claim compatibility with every driver.
 Exclusive/ASIO, hardware-offloaded and other bypass paths need separate testing and
 clear supported-path reporting. WASAPI loopback captures a copy of already rendered
@@ -63,26 +68,63 @@ shared backend, including background processes and multiple Windows sessions.
 1. Build a separate APO DLL and host harness; verify float formats/channel layouts,
    silence, in-place/out-of-place buffers, bypass, latency/tails and parity with DSP
    reference output. Start with stereo EQ; keep Studio channel layouts explicit.
-2. Demonstrate attachment on a full independent Windows VM clone, using a reversible
-   test deployment. Preserve original VMs and normal host music. Verify rollback and
-   that default endpoint IDs/roles are unchanged throughout. Do not ship test signing.
-3. Add bounded secure control transport, metering, immediate controls, ownership and
-   device-disconnect handling; exercise crash/restart and Windows audio-service restart.
-4. Test real native USB/onboard/Bluetooth devices, OEM effect coexistence, sample-rate
+2. Implement Windows 11 CAPX Settings and Notifications on the APO, with bounded,
+   race-safe parameter handoff. Notifications are serialized, but the audio callback
+   must remain bounded; settings changes must not perform allocation, blocking work,
+   or unbounded retry in APOProcess. CAPX is Windows 11-only; Windows 10 needs a
+   separately specified compatibility path.
+3. Add the authenticated app-to-APO control path, ownership, metering, immediate
+   controls and device-disconnect handling; exercise crash/restart and audio-service
+   restart. The local COM interface in the current harness is not that control path.
+4. Build and validate an APO package with an explicit SFX/MFX/EFX insertion point.
+   MFX is per processing mode; EFX applies at endpoint scope across modes. Inspect
+   existing OEM effects and use a reversible, device-specific test package on a full
+   independent Windows VM clone. Preserve original VMs and host playback; verify
+   rollback and unchanged endpoint IDs/roles. Do not ship test signing.
+5. Test real native USB/onboard/Bluetooth devices, OEM effect coexistence, sample-rate
    changes, Windows volume, unsupported bypass paths and driver-update recovery.
-5. Ship signed installation/removal with per-device status, diagnostics and repair.
+6. Ship signed installation/removal with per-device status, diagnostics and repair.
    Cable-free mode is offered only after these gates pass.
 
-Next implementation task: implement authenticated endpoint control and transactional
-per-device enrollment/rollback on an independent VM clone, followed by full Studio
-graph support. Signed deployment is required before production enrollment is offered.
-The read-only trust preflight rejects the present unsigned DLL; Authenticode trust
-alone does not establish protected-audio eligibility. See windows-signing.md.
+The APO path and the existing SoundCurrent virtual audio driver are separate backends.
+The latter remains supported and its SYSVAD source, manager, setup and signing workflow
+must be preserved. The APO is an optional future path, not a replacement or a license
+to remove the virtual driver.
+
+Next implementation task: provide the app-to-APO profile writer and a device-specific
+test package with reversible enrollment/rollback, then exercise the complete path on
+a full independent VM clone. The read-only trust preflight rejects the present
+unsigned DLL; Authenticode trust alone does not establish protected-audio eligibility.
+See windows-signing.md.
 
 ## Sources checked 2026-10-05
 
 - https://learn.microsoft.com/en-us/windows-hardware/drivers/audio/audio-processing-object-architecture
 - https://learn.microsoft.com/en-us/windows-hardware/drivers/audio/implementing-audio-processing-objects
+- https://learn.microsoft.com/en-us/windows-hardware/drivers/audio/windows-11-apis-for-audio-processing-objects
 - https://learn.microsoft.com/en-us/windows/win32/coreaudio/loopback-recording
 
 The present Linux backend uses PipeWire filter-chain processing, not VB-CABLE.
+
+## CAPX implementation status (2026-11-28)
+
+The APO source now exposes `IAudioSystemEffects3` and
+`IAudioProcessingObjectNotifications`. On Windows 11 initialization it opens the
+APO-context user property store, reads a versioned `NativeProfile` blob, and queues
+matching property-change updates through the existing bounded processor mailbox.
+The notification and effects-state paths are serialized behind a non-RT mutex;
+`APOProcess` does not take it. Legacy initialization without a CAPX endpoint keeps
+the current test-harness behavior.
+
+Both repositories' APO DLLs and COM harnesses compiled with the Windows 10.0.26100
+SDK using Visual Studio 18 on the `soundcurrent-win11-dev` VM. The processor and APO
+COM harness tests passed in both builds. The VM reports Windows 10 Pro, build 26300;
+this is compile and harness evidence, not proof of CAPX activation through a real
+endpoint or on a retail Windows 10 installation. The harness did not enroll an APO,
+write an endpoint property store, or exercise notification delivery from the audio
+service. The Linux processor tests remain a separate check.
+
+This is not yet deployable on an endpoint. There is no extension INF/property-store
+association or app-facing property-store writer yet. Do not use the local DLL-signing
+helper to install it. The next gate is a device-specific test package plus a full
+independent VM clone, with reversible endpoint association and verified rollback.
