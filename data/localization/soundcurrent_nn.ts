@@ -473,6 +473,10 @@ Vil du likevel sletta ho?</translation>
       <translation>Automatisk</translation>
     </message>
     <message>
+      <source>Automatic (SoundCurrent Audio, then VB-CABLE)</source>
+      <translation>Automatisk (SoundCurrent Audio, deretter VB-CABLE)</translation>
+    </message>
+    <message>
       <source>Automatic (SoundCurrent Microphone)</source>
       <translation>Automatisk (SoundCurrent Microphone)</translation>
     </message>
@@ -2783,6 +2787,14 @@ Vil du likevel sletta ho?</translation>
       <translation>Avspelingsmonitor</translation>
     </message>
     <message>
+      <source>Playback source</source>
+      <translation>Avspelingskjelde</translation>
+    </message>
+    <message>
+      <source>Playback source device</source>
+      <translation>Eining for avspelingskjelde</translation>
+    </message>
+    <message>
       <source>Playing a logarithmic sweep from 20 Hz to 25 kHz</source>
       <translation>Spelar av eit logaritmisk sveip frå 20 Hz til 25 kHz</translation>
       <extracomment>Calibration worker progress while playing a logarithmic frequency sweep. Preserve the physical 20 Hz and 25 kHz bounds; do not change synthesis or sample rate.</extracomment>
@@ -4313,6 +4325,10 @@ Vil du likevel sletta ho?</translation>
     <message>
       <source>Waveform</source>
       <translation>Bølgjeform</translation>
+    </message>
+    <message>
+      <source>Where Windows sends sound for processing. Automatic uses SoundCurrent Audio, then VB-CABLE. Any other output device, such as another virtual audio driver, can be captured instead; it must use 48 kHz and is hidden from the output list while selected.</source>
+      <translation>Kvar Windows sender lyd for handsaming. Automatisk brukar SoundCurrent Audio og deretter VB-CABLE. Ei kva som helst anna utgangseining, til dømes ein annan virtuell lyddrivar, kan fangast i staden; ho må bruke 48 kHz og blir gøymd frå utgangslista medan ho er vald.</translation>
     </message>
     <message>
       <source>White noise</source>

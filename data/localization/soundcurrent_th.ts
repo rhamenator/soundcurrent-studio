@@ -473,6 +473,10 @@ Do you want to delete it anyway?</source>
       <translation>อัตโนมัติ</translation>
     </message>
     <message>
+      <source>Automatic (SoundCurrent Audio, then VB-CABLE)</source>
+      <translation>อัตโนมัติ (SoundCurrent Audio แล้วจึง VB-CABLE)</translation>
+    </message>
+    <message>
       <source>Automatic (SoundCurrent Microphone)</source>
       <translation>อัตโนมัติ (SoundCurrent Microphone)</translation>
     </message>
@@ -2783,6 +2787,14 @@ Do you want to delete it anyway?</source>
       <translation>มอนิเตอร์การเล่น</translation>
     </message>
     <message>
+      <source>Playback source</source>
+      <translation>แหล่งเล่นเสียง</translation>
+    </message>
+    <message>
+      <source>Playback source device</source>
+      <translation>อุปกรณ์แหล่งเล่นเสียง</translation>
+    </message>
+    <message>
       <source>Playing a logarithmic sweep from 20 Hz to 25 kHz</source>
       <translation>กำลังเล่นสัญญาณกวาดความถี่แบบลอการิทึมจาก 20 Hz ถึง 25 kHz</translation>
       <extracomment>Calibration worker progress while playing a logarithmic frequency sweep. Preserve the physical 20 Hz and 25 kHz bounds; do not change synthesis or sample rate.</extracomment>
@@ -4313,6 +4325,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Waveform</source>
       <translation>รูปคลื่น</translation>
+    </message>
+    <message>
+      <source>Where Windows sends sound for processing. Automatic uses SoundCurrent Audio, then VB-CABLE. Any other output device, such as another virtual audio driver, can be captured instead; it must use 48 kHz and is hidden from the output list while selected.</source>
+      <translation>ตำแหน่งที่ Windows ส่งเสียงไปประมวลผล โหมดอัตโนมัติใช้ SoundCurrent Audio แล้วจึง VB-CABLE สามารถจับเสียงจากอุปกรณ์เอาต์พุตอื่นแทนได้ เช่น ไดรเวอร์เสียงเสมือนตัวอื่น อุปกรณ์นั้นต้องใช้ 48 kHz และจะถูกซ่อนจากรายการเอาต์พุตขณะที่เลือกอยู่</translation>
     </message>
     <message>
       <source>White noise</source>

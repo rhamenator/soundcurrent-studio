@@ -473,6 +473,10 @@ Do you want to delete it anyway?</source>
       <translation>自动</translation>
     </message>
     <message>
+      <source>Automatic (SoundCurrent Audio, then VB-CABLE)</source>
+      <translation>自动（SoundCurrent Audio，然后 VB-CABLE）</translation>
+    </message>
+    <message>
       <source>Automatic (SoundCurrent Microphone)</source>
       <translation>自动（SoundCurrent Microphone）</translation>
     </message>
@@ -2783,6 +2787,14 @@ Do you want to delete it anyway?</source>
       <translation>播放监听</translation>
     </message>
     <message>
+      <source>Playback source</source>
+      <translation>播放源</translation>
+    </message>
+    <message>
+      <source>Playback source device</source>
+      <translation>播放源设备</translation>
+    </message>
+    <message>
       <source>Playing a logarithmic sweep from 20 Hz to 25 kHz</source>
       <translation>正在播放从 20 Hz 到 25 kHz 的对数扫频</translation>
       <extracomment>Calibration worker progress while playing a logarithmic frequency sweep. Preserve the physical 20 Hz and 25 kHz bounds; do not change synthesis or sample rate.</extracomment>
@@ -4313,6 +4325,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Waveform</source>
       <translation>波形</translation>
+    </message>
+    <message>
+      <source>Where Windows sends sound for processing. Automatic uses SoundCurrent Audio, then VB-CABLE. Any other output device, such as another virtual audio driver, can be captured instead; it must use 48 kHz and is hidden from the output list while selected.</source>
+      <translation>Windows 将声音发送到此处进行处理。自动模式先使用 SoundCurrent Audio，然后使用 VB-CABLE。也可以改为捕获任何其他输出设备，例如另一个虚拟音频驱动程序；该设备必须使用 48 kHz，并且在选中期间会从输出列表中隐藏。</translation>
     </message>
     <message>
       <source>White noise</source>

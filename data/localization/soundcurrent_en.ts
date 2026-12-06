@@ -473,6 +473,10 @@ Do you want to delete it anyway?</translation>
       <translation>Automatic</translation>
     </message>
     <message>
+      <source>Automatic (SoundCurrent Audio, then VB-CABLE)</source>
+      <translation>Automatic (SoundCurrent Audio, then VB-CABLE)</translation>
+    </message>
+    <message>
       <source>Automatic (SoundCurrent Microphone)</source>
       <translation>Automatic (SoundCurrent Microphone)</translation>
     </message>
@@ -2783,6 +2787,14 @@ Do you want to delete it anyway?</translation>
       <translation>Playback monitor</translation>
     </message>
     <message>
+      <source>Playback source</source>
+      <translation>Playback source</translation>
+    </message>
+    <message>
+      <source>Playback source device</source>
+      <translation>Playback source device</translation>
+    </message>
+    <message>
       <source>Playing a logarithmic sweep from 20 Hz to 25 kHz</source>
       <translation>Playing a logarithmic sweep from 20 Hz to 25 kHz</translation>
       <extracomment>Calibration worker progress while playing a logarithmic frequency sweep. Preserve the physical 20 Hz and 25 kHz bounds; do not change synthesis or sample rate.</extracomment>
@@ -4313,6 +4325,10 @@ Do you want to delete it anyway?</translation>
     <message>
       <source>Waveform</source>
       <translation>Waveform</translation>
+    </message>
+    <message>
+      <source>Where Windows sends sound for processing. Automatic uses SoundCurrent Audio, then VB-CABLE. Any other output device, such as another virtual audio driver, can be captured instead; it must use 48 kHz and is hidden from the output list while selected.</source>
+      <translation>Where Windows sends sound for processing. Automatic uses SoundCurrent Audio, then VB-CABLE. Any other output device, such as another virtual audio driver, can be captured instead; it must use 48 kHz and is hidden from the output list while selected.</translation>
     </message>
     <message>
       <source>White noise</source>

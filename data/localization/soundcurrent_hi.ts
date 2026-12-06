@@ -473,6 +473,10 @@ Do you want to delete it anyway?</source>
       <translation>स्वचालित</translation>
     </message>
     <message>
+      <source>Automatic (SoundCurrent Audio, then VB-CABLE)</source>
+      <translation>स्वचालित (SoundCurrent Audio, फिर VB-CABLE)</translation>
+    </message>
+    <message>
       <source>Automatic (SoundCurrent Microphone)</source>
       <translation>स्वचालित (SoundCurrent Microphone)</translation>
     </message>
@@ -2783,6 +2787,14 @@ Do you want to delete it anyway?</source>
       <translation>प्लेबैक मॉनिटर</translation>
     </message>
     <message>
+      <source>Playback source</source>
+      <translation>प्लेबैक स्रोत</translation>
+    </message>
+    <message>
+      <source>Playback source device</source>
+      <translation>प्लेबैक स्रोत डिवाइस</translation>
+    </message>
+    <message>
       <source>Playing a logarithmic sweep from 20 Hz to 25 kHz</source>
       <translation>20 Hz से 25 kHz तक लघुगणकीय स्वीप चल रहा है</translation>
       <extracomment>Calibration worker progress while playing a logarithmic frequency sweep. Preserve the physical 20 Hz and 25 kHz bounds; do not change synthesis or sample rate.</extracomment>
@@ -4313,6 +4325,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Waveform</source>
       <translation>तरंगरूप</translation>
+    </message>
+    <message>
+      <source>Where Windows sends sound for processing. Automatic uses SoundCurrent Audio, then VB-CABLE. Any other output device, such as another virtual audio driver, can be captured instead; it must use 48 kHz and is hidden from the output list while selected.</source>
+      <translation>Windows प्रोसेसिंग के लिए ध्वनि कहाँ भेजता है। स्वचालित पहले SoundCurrent Audio, फिर VB-CABLE का उपयोग करता है। इसके बजाय कोई भी अन्य आउटपुट डिवाइस, जैसे कोई दूसरा वर्चुअल ऑडियो ड्राइवर, कैप्चर किया जा सकता है; उसे 48 kHz का उपयोग करना होगा और चुने रहने तक वह आउटपुट सूची से छिपा रहता है।</translation>
     </message>
     <message>
       <source>White noise</source>

@@ -473,6 +473,10 @@ Do you want to delete it anyway?</source>
       <translation>Автоматически</translation>
     </message>
     <message>
+      <source>Automatic (SoundCurrent Audio, then VB-CABLE)</source>
+      <translation>Автоматически (SoundCurrent Audio, затем VB-CABLE)</translation>
+    </message>
+    <message>
       <source>Automatic (SoundCurrent Microphone)</source>
       <translation>Автоматически (SoundCurrent Microphone)</translation>
     </message>
@@ -2783,6 +2787,14 @@ Do you want to delete it anyway?</source>
       <translation>Монитор воспроизведения</translation>
     </message>
     <message>
+      <source>Playback source</source>
+      <translation>Источник воспроизведения</translation>
+    </message>
+    <message>
+      <source>Playback source device</source>
+      <translation>Устройство источника воспроизведения</translation>
+    </message>
+    <message>
       <source>Playing a logarithmic sweep from 20 Hz to 25 kHz</source>
       <translation>Воспроизведение логарифмического свипа от 20 Hz до 25 kHz</translation>
       <extracomment>Calibration worker progress while playing a logarithmic frequency sweep. Preserve the physical 20 Hz and 25 kHz bounds; do not change synthesis or sample rate.</extracomment>
@@ -4313,6 +4325,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Waveform</source>
       <translation>Форма волны</translation>
+    </message>
+    <message>
+      <source>Where Windows sends sound for processing. Automatic uses SoundCurrent Audio, then VB-CABLE. Any other output device, such as another virtual audio driver, can be captured instead; it must use 48 kHz and is hidden from the output list while selected.</source>
+      <translation>Куда Windows отправляет звук для обработки. В автоматическом режиме используется SoundCurrent Audio, затем VB-CABLE. Вместо этого можно захватывать любое другое устройство вывода, например другой виртуальный аудиодрайвер; оно должно работать на 48 kHz и скрывается из списка выходов, пока выбрано.</translation>
     </message>
     <message>
       <source>White noise</source>

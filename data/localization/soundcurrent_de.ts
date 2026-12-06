@@ -473,6 +473,10 @@ Möchten Sie die Datei trotzdem löschen?</translation>
       <translation>Automatisch</translation>
     </message>
     <message>
+      <source>Automatic (SoundCurrent Audio, then VB-CABLE)</source>
+      <translation>Automatisch (SoundCurrent Audio, dann VB-CABLE)</translation>
+    </message>
+    <message>
       <source>Automatic (SoundCurrent Microphone)</source>
       <translation>Automatisch (SoundCurrent Microphone)</translation>
     </message>
@@ -2783,6 +2787,14 @@ Möchten Sie die Datei trotzdem löschen?</translation>
       <translation>Wiedergabemonitor</translation>
     </message>
     <message>
+      <source>Playback source</source>
+      <translation>Wiedergabequelle</translation>
+    </message>
+    <message>
+      <source>Playback source device</source>
+      <translation>Gerät für die Wiedergabequelle</translation>
+    </message>
+    <message>
       <source>Playing a logarithmic sweep from 20 Hz to 25 kHz</source>
       <translation>Logarithmischer Sweep von 20 Hz bis 25 kHz wird abgespielt</translation>
       <extracomment>Calibration worker progress while playing a logarithmic frequency sweep. Preserve the physical 20 Hz and 25 kHz bounds; do not change synthesis or sample rate.</extracomment>
@@ -4313,6 +4325,10 @@ Möchten Sie die Datei trotzdem löschen?</translation>
     <message>
       <source>Waveform</source>
       <translation>Wellenform</translation>
+    </message>
+    <message>
+      <source>Where Windows sends sound for processing. Automatic uses SoundCurrent Audio, then VB-CABLE. Any other output device, such as another virtual audio driver, can be captured instead; it must use 48 kHz and is hidden from the output list while selected.</source>
+      <translation>Wohin Windows den Ton zur Verarbeitung sendet. Automatisch verwendet SoundCurrent Audio, dann VB-CABLE. Stattdessen kann jedes andere Ausgabegerät erfasst werden, etwa ein anderer virtueller Audiotreiber; es muss 48 kHz verwenden und wird bei Auswahl in der Ausgabeliste ausgeblendet.</translation>
     </message>
     <message>
       <source>White noise</source>

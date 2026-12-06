@@ -473,6 +473,10 @@ Vuoi eliminarlo comunque?</translation>
       <translation>Automatico</translation>
     </message>
     <message>
+      <source>Automatic (SoundCurrent Audio, then VB-CABLE)</source>
+      <translation>Automatico (SoundCurrent Audio, poi VB-CABLE)</translation>
+    </message>
+    <message>
       <source>Automatic (SoundCurrent Microphone)</source>
       <translation>Automatico (SoundCurrent Microphone)</translation>
     </message>
@@ -2783,6 +2787,14 @@ Vuoi eliminarlo comunque?</translation>
       <translation>Monitor di riproduzione</translation>
     </message>
     <message>
+      <source>Playback source</source>
+      <translation>Sorgente di riproduzione</translation>
+    </message>
+    <message>
+      <source>Playback source device</source>
+      <translation>Dispositivo sorgente di riproduzione</translation>
+    </message>
+    <message>
       <source>Playing a logarithmic sweep from 20 Hz to 25 kHz</source>
       <translation>Riproduzione di uno sweep logaritmico da 20 Hz a 25 kHz</translation>
       <extracomment>Calibration worker progress while playing a logarithmic frequency sweep. Preserve the physical 20 Hz and 25 kHz bounds; do not change synthesis or sample rate.</extracomment>
@@ -4313,6 +4325,10 @@ Vuoi eliminarlo comunque?</translation>
     <message>
       <source>Waveform</source>
       <translation>Forma d’onda</translation>
+    </message>
+    <message>
+      <source>Where Windows sends sound for processing. Automatic uses SoundCurrent Audio, then VB-CABLE. Any other output device, such as another virtual audio driver, can be captured instead; it must use 48 kHz and is hidden from the output list while selected.</source>
+      <translation>Dove Windows invia l'audio da elaborare. Automatico usa SoundCurrent Audio, poi VB-CABLE. In alternativa si può acquisire qualsiasi altro dispositivo di uscita, ad esempio un altro driver audio virtuale; deve usare 48 kHz e resta nascosto dall'elenco delle uscite finché è selezionato.</translation>
     </message>
     <message>
       <source>White noise</source>

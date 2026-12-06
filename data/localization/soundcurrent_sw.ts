@@ -473,6 +473,10 @@ Unataka kuifuta hata hivyo?</translation>
       <translation>Otomatiki</translation>
     </message>
     <message>
+      <source>Automatic (SoundCurrent Audio, then VB-CABLE)</source>
+      <translation>Otomatiki (SoundCurrent Audio, kisha VB-CABLE)</translation>
+    </message>
+    <message>
       <source>Automatic (SoundCurrent Microphone)</source>
       <translation>Kiotomatiki (SoundCurrent Microphone)</translation>
     </message>
@@ -2783,6 +2787,14 @@ Unataka kuifuta hata hivyo?</translation>
       <translation>Kichunguzi cha uchezaji</translation>
     </message>
     <message>
+      <source>Playback source</source>
+      <translation>Chanzo cha uchezaji</translation>
+    </message>
+    <message>
+      <source>Playback source device</source>
+      <translation>Kifaa cha chanzo cha uchezaji</translation>
+    </message>
+    <message>
       <source>Playing a logarithmic sweep from 20 Hz to 25 kHz</source>
       <translation>Inacheza mfululizo wa masafa wa kilogarithimu kutoka 20 Hz hadi 25 kHz</translation>
       <extracomment>Calibration worker progress while playing a logarithmic frequency sweep. Preserve the physical 20 Hz and 25 kHz bounds; do not change synthesis or sample rate.</extracomment>
@@ -4313,6 +4325,10 @@ Unataka kuifuta hata hivyo?</translation>
     <message>
       <source>Waveform</source>
       <translation>Umbo la wimbi</translation>
+    </message>
+    <message>
+      <source>Where Windows sends sound for processing. Automatic uses SoundCurrent Audio, then VB-CABLE. Any other output device, such as another virtual audio driver, can be captured instead; it must use 48 kHz and is hidden from the output list while selected.</source>
+      <translation>Mahali ambapo Windows hutuma sauti ili ichakatwe. Otomatiki hutumia SoundCurrent Audio, kisha VB-CABLE. Badala yake, kifaa kingine chochote cha kutoa sauti, kama kiendeshi kingine cha sauti pepe, kinaweza kunaswa; lazima kitumie 48 kHz na hufichwa kwenye orodha ya vifaa vya kutoa sauti kikiwa kimechaguliwa.</translation>
     </message>
     <message>
       <source>White noise</source>

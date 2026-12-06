@@ -473,6 +473,10 @@ Doriți să îl ștergeți totuși?</translation>
       <translation>Automat</translation>
     </message>
     <message>
+      <source>Automatic (SoundCurrent Audio, then VB-CABLE)</source>
+      <translation>Automat (SoundCurrent Audio, apoi VB-CABLE)</translation>
+    </message>
+    <message>
       <source>Automatic (SoundCurrent Microphone)</source>
       <translation>Automat (SoundCurrent Microphone)</translation>
     </message>
@@ -2783,6 +2787,14 @@ Doriți să îl ștergeți totuși?</translation>
       <translation>Monitor de redare</translation>
     </message>
     <message>
+      <source>Playback source</source>
+      <translation>Sursă de redare</translation>
+    </message>
+    <message>
+      <source>Playback source device</source>
+      <translation>Dispozitiv sursă de redare</translation>
+    </message>
+    <message>
       <source>Playing a logarithmic sweep from 20 Hz to 25 kHz</source>
       <translation>Se redă o baleiere logaritmică de la 20 Hz la 25 kHz</translation>
       <extracomment>Calibration worker progress while playing a logarithmic frequency sweep. Preserve the physical 20 Hz and 25 kHz bounds; do not change synthesis or sample rate.</extracomment>
@@ -4313,6 +4325,10 @@ Doriți să îl ștergeți totuși?</translation>
     <message>
       <source>Waveform</source>
       <translation>Formă de undă</translation>
+    </message>
+    <message>
+      <source>Where Windows sends sound for processing. Automatic uses SoundCurrent Audio, then VB-CABLE. Any other output device, such as another virtual audio driver, can be captured instead; it must use 48 kHz and is hidden from the output list while selected.</source>
+      <translation>Unde trimite Windows sunetul pentru procesare. Modul automat folosește SoundCurrent Audio, apoi VB-CABLE. În schimb poate fi capturat orice alt dispozitiv de ieșire, cum ar fi un alt driver audio virtual; acesta trebuie să folosească 48 kHz și este ascuns din lista de ieșiri cât timp este selectat.</translation>
     </message>
     <message>
       <source>White noise</source>

@@ -473,6 +473,10 @@ Czy na pewno chcesz go usunąć?</translation>
       <translation>Automatycznie</translation>
     </message>
     <message>
+      <source>Automatic (SoundCurrent Audio, then VB-CABLE)</source>
+      <translation>Automatycznie (SoundCurrent Audio, potem VB-CABLE)</translation>
+    </message>
+    <message>
       <source>Automatic (SoundCurrent Microphone)</source>
       <translation>Automatycznie (SoundCurrent Microphone)</translation>
     </message>
@@ -2783,6 +2787,14 @@ Czy na pewno chcesz go usunąć?</translation>
       <translation>Monitor odtwarzania</translation>
     </message>
     <message>
+      <source>Playback source</source>
+      <translation>Źródło odtwarzania</translation>
+    </message>
+    <message>
+      <source>Playback source device</source>
+      <translation>Urządzenie źródła odtwarzania</translation>
+    </message>
+    <message>
       <source>Playing a logarithmic sweep from 20 Hz to 25 kHz</source>
       <translation>Odtwarzanie przemiatania logarytmicznego od 20 Hz do 25 kHz</translation>
       <extracomment>Calibration worker progress while playing a logarithmic frequency sweep. Preserve the physical 20 Hz and 25 kHz bounds; do not change synthesis or sample rate.</extracomment>
@@ -4313,6 +4325,10 @@ Czy na pewno chcesz go usunąć?</translation>
     <message>
       <source>Waveform</source>
       <translation>Przebieg fali</translation>
+    </message>
+    <message>
+      <source>Where Windows sends sound for processing. Automatic uses SoundCurrent Audio, then VB-CABLE. Any other output device, such as another virtual audio driver, can be captured instead; it must use 48 kHz and is hidden from the output list while selected.</source>
+      <translation>Miejsce, do którego Windows wysyła dźwięk do przetworzenia. Tryb automatyczny używa SoundCurrent Audio, a potem VB-CABLE. Zamiast tego można przechwytywać dowolne inne urządzenie wyjściowe, na przykład inny wirtualny sterownik audio; musi ono używać 48 kHz i jest ukryte na liście wyjść, dopóki jest wybrane.</translation>
     </message>
     <message>
       <source>White noise</source>

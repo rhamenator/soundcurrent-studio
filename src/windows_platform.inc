@@ -11,10 +11,28 @@ QString soundCurrentOutput() {
         if (d.soundCurrent) return QString::fromStdWString(d.id);
     return {};
 }
+// Any other render endpoint (typically a third-party virtual audio device)
+// that the user chose to capture with WASAPI render loopback. Empty means
+// Automatic: SoundCurrent Audio, then VB-CABLE.
+constexpr auto kLoopbackSourceKey = "loopbackSourceId";
+std::vector<soundcurrent::AudioEndpoint> loopbackSourceCandidates() {
+    auto all = soundcurrent::windowsAudioEndpoints(false);
+    std::erase_if(all, [](const auto &d) { return d.virtualCable || d.channels < 2; });
+    return all;
+}
+// The chosen loopback source while it is still present; empty otherwise.
+QString customLoopbackSource() {
+    const auto id = QSettings().value(kLoopbackSourceKey).toString().toStdWString();
+    if (id.empty()) return {};
+    for (const auto &d : loopbackSourceCandidates())
+        if (d.id == id) return QString::fromStdWString(d.id);
+    return {};
+}
 QString standardCable(bool capture) {
     if (!capture) {
-        const auto own = soundCurrentOutput();
-        if (!own.isEmpty()) return own;
+        auto source = customLoopbackSource();
+        if (source.isEmpty()) source = soundCurrentOutput();
+        if (!source.isEmpty()) return source;
     }
     for (const auto &d : cableEndpoints(capture)) {
         const auto name = QString::fromStdWString(d.name);
@@ -32,8 +50,10 @@ QString defaultSource() { return QString::fromStdWString(soundcurrent::windowsDe
 QList<Device> devices() {
     QList<Device> result;
     const auto current = soundcurrent::windowsDefaultOutputId();
+    // The chosen loopback source carries the unprocessed mix; it is never a destination.
+    const auto source = customLoopbackSource().toStdWString();
     for (const auto &d : soundcurrent::windowsAudioEndpoints(false)) {
-        if (d.virtualCable || d.channels < 2) continue;
+        if (d.virtualCable || d.channels < 2 || (!source.empty() && d.id == source)) continue;
         result.append({QString::fromStdWString(d.id), QString::fromStdWString(d.name), -1,
                        d.id == current ? 100 : 0});
     }
@@ -90,17 +110,23 @@ public:
         const auto available = devices();
         if (std::none_of(available.begin(), available.end(), [&](const Device &d) { return d.name == device.name; }))
             throw std::runtime_error(SC_TR("Selected speakers are disconnected").toStdString());
-        const auto own = soundCurrentOutput();
-        const bool loopback = !own.isEmpty();
-        const auto render = loopback ? own : standardCable(false);
-        const auto capture = loopback ? own : standardCable(true);
+        // An explicitly chosen loopback source wins; Automatic prefers
+        // SoundCurrent Audio, then falls back to VB-CABLE.
+        const auto custom = customLoopbackSource();
+        const auto source = custom.isEmpty() ? soundCurrentOutput() : custom;
+        const bool loopback = !source.isEmpty();
+        const auto render = loopback ? source : standardCable(false);
+        const auto capture = loopback ? source : standardCable(true);
+        // SoundCurrent's own route keeps the plain FIFO; third-party devices
+        // (VB-CABLE or a chosen loopback source) get fill-level control.
+        const bool fillControl = !loopback || !custom.isEmpty();
         for(const auto &d:soundcurrent::windowsAudioEndpoints(false))if(d.id==device.name.toStdWString()&&session_.engine.channels.size()>d.channels)
             throw std::runtime_error(SC_TR("This Studio layout has more channels than the output device. Use offline editing or select a compatible device.").toStdString());
         update(bands, gain, balance);
         try {
             route_ = std::make_unique<ManagedWindowsRoute>(false, render.toStdWString(),
                                                                        device.name.toStdWString(), true, [this] { bridge_.stop(); });
-            if (!bridge_.start(capture.toStdWString(), device.name.toStdWString(), false, loopback, soundcurrent::buffering::requestedMs()))
+            if (!bridge_.start(capture.toStdWString(), device.name.toStdWString(), false, loopback, soundcurrent::buffering::requestedMs(), fillControl))
                 throw std::runtime_error(bridge_.error().empty() ? SC_TR("Audio bridge did not start").toStdString() : bridge_.error());
             target_ = device;
             playbackMeterSource = &bridge_;
@@ -176,7 +202,10 @@ public:
         if (selected.render.isEmpty())
             throw std::runtime_error(SC_TR("Install SoundCurrent Audio using Audio driver setup, then reopen the app to enable the microphone route.").toStdString());
         update(adjustments, gain);
-        if (!bridge_.start(device.name.toStdWString(), selected.render.toStdWString(), true, false, soundcurrent::buffering::requestedMs()))
+        // Legacy VB-CABLE microphone pairs get fill-level control; the
+        // SoundCurrent Microphone route keeps the plain FIFO.
+        const bool fillControl = selected.description != QStringLiteral("SoundCurrent Microphone");
+        if (!bridge_.start(device.name.toStdWString(), selected.render.toStdWString(), true, false, soundcurrent::buffering::requestedMs(), fillControl))
             throw std::runtime_error(bridge_.error().empty() ? SC_TR("Microphone audio bridge did not start").toStdString() : bridge_.error());
         try {
             route_ = std::make_unique<ManagedWindowsRoute>(true, selected.capture.toStdWString(),

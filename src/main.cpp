@@ -2176,6 +2176,25 @@ public:
         auto *refresh = new QPushButton(SC_TR("Refresh devices"));
         deviceRow->addWidget(refresh);
         deviceLayout->addWidget(deviceRow);
+#ifdef Q_OS_WIN
+        auto *loopbackRow = new soundcurrent::ui::ResponsiveRow;
+        loopbackRow->addWidget(new QLabel(SC_TR("Playback source")));
+        loopbackCombo_ = new QComboBox;
+        loopbackCombo_->setObjectName("loopbackSource");
+        loopbackCombo_->setAccessibleName(SC_TR("Playback source device"));
+        loopbackCombo_->setToolTip(SC_TR("Where Windows sends sound for processing. Automatic uses SoundCurrent Audio, then VB-CABLE. Any other output device, such as another virtual audio driver, can be captured instead; it must use 48 kHz and is hidden from the output list while selected."));
+        loopbackCombo_->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Preferred);
+        loopbackRow->addWidget(loopbackCombo_, 1);
+        deviceLayout->addWidget(loopbackRow);
+        refreshLoopbackSources();
+        connect(loopbackCombo_, &QComboBox::currentIndexChanged, this, [this] {
+            QSettings().setValue(kLoopbackSourceKey, loopbackCombo_->currentData().toString());
+            try {
+                refreshDevices();
+                if (power_->isChecked()) restartBufferedAudio();
+            } catch (const std::exception &error) { showError(QString::fromStdString(error.what())); }
+        });
+#endif
         power_ = new QCheckBox(SC_TR("Equalizer off"));
         power_->setObjectName("powerToggle");
         power_->setAccessibleName(SC_TR("Equalizer on or off"));
@@ -4388,7 +4407,30 @@ private:
         return bestDevice(devices_);
     }
 
+#ifdef Q_OS_WIN
+    void refreshLoopbackSources() {
+        if (!loopbackCombo_) return;
+        const auto saved = QSettings().value(kLoopbackSourceKey).toString();
+        QStringList ids;
+        const auto candidates = loopbackSourceCandidates();
+        for (const auto &d : candidates) ids.append(QString::fromStdWString(d.id));
+        if (ids == loopbackSourceIds_ && loopbackCombo_->count()) return;
+        loopbackSourceIds_ = ids;
+        const QSignalBlocker block(loopbackCombo_);
+        loopbackCombo_->clear();
+        loopbackCombo_->addItem(SC_TR("Automatic (SoundCurrent Audio, then VB-CABLE)"), QString());
+        for (const auto &d : candidates)
+            loopbackCombo_->addItem(QString::fromStdWString(d.name), QString::fromStdWString(d.id));
+        // A saved source that is unplugged stays saved; Automatic applies meanwhile.
+        loopbackCombo_->setCurrentIndex(std::max(0, loopbackCombo_->findData(saved)));
+    }
+    QComboBox *loopbackCombo_ = nullptr;
+    QStringList loopbackSourceIds_;
+#endif
     void refreshDevices() {
+#ifdef Q_OS_WIN
+        try { refreshLoopbackSources(); } catch (const std::exception &) {}
+#endif
         try {
             const auto latest = devices();
             const auto selectedName = outputCombo_->currentData().toString();

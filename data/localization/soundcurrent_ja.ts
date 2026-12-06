@@ -473,6 +473,10 @@ Do you want to delete it anyway?</source>
       <translation>自動</translation>
     </message>
     <message>
+      <source>Automatic (SoundCurrent Audio, then VB-CABLE)</source>
+      <translation>自動（SoundCurrent Audio、次に VB-CABLE）</translation>
+    </message>
+    <message>
       <source>Automatic (SoundCurrent Microphone)</source>
       <translation>自動（SoundCurrent Microphone）</translation>
     </message>
@@ -2783,6 +2787,14 @@ Do you want to delete it anyway?</source>
       <translation>再生モニター</translation>
     </message>
     <message>
+      <source>Playback source</source>
+      <translation>再生ソース</translation>
+    </message>
+    <message>
+      <source>Playback source device</source>
+      <translation>再生ソースデバイス</translation>
+    </message>
+    <message>
       <source>Playing a logarithmic sweep from 20 Hz to 25 kHz</source>
       <translation>20 Hz から 25 kHz までの対数スイープを再生中</translation>
       <extracomment>Calibration worker progress while playing a logarithmic frequency sweep. Preserve the physical 20 Hz and 25 kHz bounds; do not change synthesis or sample rate.</extracomment>
@@ -4313,6 +4325,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Waveform</source>
       <translation>波形</translation>
+    </message>
+    <message>
+      <source>Where Windows sends sound for processing. Automatic uses SoundCurrent Audio, then VB-CABLE. Any other output device, such as another virtual audio driver, can be captured instead; it must use 48 kHz and is hidden from the output list while selected.</source>
+      <translation>Windows が処理のためにサウンドを送る先です。自動では SoundCurrent Audio、次に VB-CABLE を使用します。代わりに、別の仮想オーディオ ドライバーなど、他の任意の出力デバイスをキャプチャできます。そのデバイスは 48 kHz を使用する必要があり、選択中は出力一覧に表示されません。</translation>
     </message>
     <message>
       <source>White noise</source>

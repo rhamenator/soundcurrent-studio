@@ -473,6 +473,10 @@ Vill du ta bort den ändå?</translation>
       <translation>Automatiskt</translation>
     </message>
     <message>
+      <source>Automatic (SoundCurrent Audio, then VB-CABLE)</source>
+      <translation>Automatiskt (SoundCurrent Audio, sedan VB-CABLE)</translation>
+    </message>
+    <message>
       <source>Automatic (SoundCurrent Microphone)</source>
       <translation>Automatiskt (SoundCurrent Microphone)</translation>
     </message>
@@ -2783,6 +2787,14 @@ Vill du ta bort den ändå?</translation>
       <translation>Uppspelningsmonitor</translation>
     </message>
     <message>
+      <source>Playback source</source>
+      <translation>Uppspelningskälla</translation>
+    </message>
+    <message>
+      <source>Playback source device</source>
+      <translation>Enhet för uppspelningskälla</translation>
+    </message>
+    <message>
       <source>Playing a logarithmic sweep from 20 Hz to 25 kHz</source>
       <translation>Spelar en logaritmisk svepning från 20 Hz till 25 kHz</translation>
       <extracomment>Calibration worker progress while playing a logarithmic frequency sweep. Preserve the physical 20 Hz and 25 kHz bounds; do not change synthesis or sample rate.</extracomment>
@@ -4313,6 +4325,10 @@ Vill du ta bort den ändå?</translation>
     <message>
       <source>Waveform</source>
       <translation>Vågform</translation>
+    </message>
+    <message>
+      <source>Where Windows sends sound for processing. Automatic uses SoundCurrent Audio, then VB-CABLE. Any other output device, such as another virtual audio driver, can be captured instead; it must use 48 kHz and is hidden from the output list while selected.</source>
+      <translation>Dit Windows skickar ljud för bearbetning. Automatiskt använder SoundCurrent Audio och sedan VB-CABLE. Vilken annan utgångsenhet som helst, till exempel en annan virtuell ljuddrivrutin, kan fångas i stället; den måste använda 48 kHz och döljs i utgångslistan medan den är vald.</translation>
     </message>
     <message>
       <source>White noise</source>

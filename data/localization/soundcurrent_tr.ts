@@ -473,6 +473,10 @@ Yine de silmek istiyor musunuz?</translation>
       <translation>Otomatik</translation>
     </message>
     <message>
+      <source>Automatic (SoundCurrent Audio, then VB-CABLE)</source>
+      <translation>Otomatik (SoundCurrent Audio, ardından VB-CABLE)</translation>
+    </message>
+    <message>
       <source>Automatic (SoundCurrent Microphone)</source>
       <translation>Otomatik (SoundCurrent Microphone)</translation>
     </message>
@@ -2783,6 +2787,14 @@ Yine de silmek istiyor musunuz?</translation>
       <translation>Çalma monitörü</translation>
     </message>
     <message>
+      <source>Playback source</source>
+      <translation>Oynatma kaynağı</translation>
+    </message>
+    <message>
+      <source>Playback source device</source>
+      <translation>Oynatma kaynağı aygıtı</translation>
+    </message>
+    <message>
       <source>Playing a logarithmic sweep from 20 Hz to 25 kHz</source>
       <translation>20 Hz ile 25 kHz arasında logaritmik tarama çalınıyor</translation>
       <extracomment>Calibration worker progress while playing a logarithmic frequency sweep. Preserve the physical 20 Hz and 25 kHz bounds; do not change synthesis or sample rate.</extracomment>
@@ -4313,6 +4325,10 @@ Yine de silmek istiyor musunuz?</translation>
     <message>
       <source>Waveform</source>
       <translation>Dalga biçimi</translation>
+    </message>
+    <message>
+      <source>Where Windows sends sound for processing. Automatic uses SoundCurrent Audio, then VB-CABLE. Any other output device, such as another virtual audio driver, can be captured instead; it must use 48 kHz and is hidden from the output list while selected.</source>
+      <translation>Windows'un sesi işlenmek üzere gönderdiği yer. Otomatik mod önce SoundCurrent Audio'yu, ardından VB-CABLE'ı kullanır. Bunun yerine başka bir sanal ses sürücüsü gibi herhangi bir çıkış aygıtı yakalanabilir; aygıt 48 kHz kullanmalıdır ve seçili olduğu sürece çıkış listesinde gizlenir.</translation>
     </message>
     <message>
       <source>White noise</source>

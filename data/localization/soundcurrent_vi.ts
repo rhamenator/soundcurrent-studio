@@ -473,6 +473,10 @@ Bạn vẫn muốn xóa không?</translation>
       <translation>Tự động</translation>
     </message>
     <message>
+      <source>Automatic (SoundCurrent Audio, then VB-CABLE)</source>
+      <translation>Tự động (SoundCurrent Audio, sau đó VB-CABLE)</translation>
+    </message>
+    <message>
       <source>Automatic (SoundCurrent Microphone)</source>
       <translation>Tự động (SoundCurrent Microphone)</translation>
     </message>
@@ -2783,6 +2787,14 @@ Bạn vẫn muốn xóa không?</translation>
       <translation>Giám sát phát lại</translation>
     </message>
     <message>
+      <source>Playback source</source>
+      <translation>Nguồn phát</translation>
+    </message>
+    <message>
+      <source>Playback source device</source>
+      <translation>Thiết bị nguồn phát</translation>
+    </message>
+    <message>
       <source>Playing a logarithmic sweep from 20 Hz to 25 kHz</source>
       <translation>Đang phát quét tần số lôgarit từ 20 Hz đến 25 kHz</translation>
       <extracomment>Calibration worker progress while playing a logarithmic frequency sweep. Preserve the physical 20 Hz and 25 kHz bounds; do not change synthesis or sample rate.</extracomment>
@@ -4313,6 +4325,10 @@ Bạn vẫn muốn xóa không?</translation>
     <message>
       <source>Waveform</source>
       <translation>Dạng sóng</translation>
+    </message>
+    <message>
+      <source>Where Windows sends sound for processing. Automatic uses SoundCurrent Audio, then VB-CABLE. Any other output device, such as another virtual audio driver, can be captured instead; it must use 48 kHz and is hidden from the output list while selected.</source>
+      <translation>Nơi Windows gửi âm thanh để xử lý. Chế độ tự động dùng SoundCurrent Audio, sau đó VB-CABLE. Thay vào đó có thể thu từ bất kỳ thiết bị đầu ra nào khác, chẳng hạn một trình điều khiển âm thanh ảo khác; thiết bị đó phải dùng 48 kHz và bị ẩn khỏi danh sách đầu ra khi đang được chọn.</translation>
     </message>
     <message>
       <source>White noise</source>

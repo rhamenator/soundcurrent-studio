@@ -473,6 +473,10 @@ Do you want to delete it anyway?</source>
       <translation>אוטומטי</translation>
     </message>
     <message>
+      <source>Automatic (SoundCurrent Audio, then VB-CABLE)</source>
+      <translation>אוטומטי (SoundCurrent Audio, ואז VB-CABLE)</translation>
+    </message>
+    <message>
       <source>Automatic (SoundCurrent Microphone)</source>
       <translation>אוטומטי (SoundCurrent Microphone)</translation>
     </message>
@@ -2783,6 +2787,14 @@ Do you want to delete it anyway?</source>
       <translation>ניטור השמעה</translation>
     </message>
     <message>
+      <source>Playback source</source>
+      <translation>מקור הפעלה</translation>
+    </message>
+    <message>
+      <source>Playback source device</source>
+      <translation>התקן מקור ההפעלה</translation>
+    </message>
+    <message>
       <source>Playing a logarithmic sweep from 20 Hz to 25 kHz</source>
       <translation>השמעת סריקה לוגריתמית מ־20 Hz עד 25 kHz</translation>
       <extracomment>Calibration worker progress while playing a logarithmic frequency sweep. Preserve the physical 20 Hz and 25 kHz bounds; do not change synthesis or sample rate.</extracomment>
@@ -4313,6 +4325,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Waveform</source>
       <translation>צורת גל</translation>
+    </message>
+    <message>
+      <source>Where Windows sends sound for processing. Automatic uses SoundCurrent Audio, then VB-CABLE. Any other output device, such as another virtual audio driver, can be captured instead; it must use 48 kHz and is hidden from the output list while selected.</source>
+      <translation>לאן Windows שולח את הצליל לעיבוד. מצב אוטומטי משתמש ב-SoundCurrent Audio ואז ב-VB-CABLE. במקום זאת ניתן ללכוד כל התקן פלט אחר, כמו מנהל התקן שמע וירטואלי אחר; עליו להשתמש ב-48 kHz והוא מוסתר מרשימת הפלט כל עוד הוא נבחר.</translation>
     </message>
     <message>
       <source>White noise</source>

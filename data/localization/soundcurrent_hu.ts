@@ -473,6 +473,10 @@ Mindenképp törölni szeretné?</translation>
       <translation>Automatikus</translation>
     </message>
     <message>
+      <source>Automatic (SoundCurrent Audio, then VB-CABLE)</source>
+      <translation>Automatikus (SoundCurrent Audio, majd VB-CABLE)</translation>
+    </message>
+    <message>
       <source>Automatic (SoundCurrent Microphone)</source>
       <translation>Automatikus (SoundCurrent Microphone)</translation>
     </message>
@@ -2783,6 +2787,14 @@ Mindenképp törölni szeretné?</translation>
       <translation>Lejátszásfigyelő</translation>
     </message>
     <message>
+      <source>Playback source</source>
+      <translation>Lejátszási forrás</translation>
+    </message>
+    <message>
+      <source>Playback source device</source>
+      <translation>Lejátszási forráseszköz</translation>
+    </message>
+    <message>
       <source>Playing a logarithmic sweep from 20 Hz to 25 kHz</source>
       <translation>Logaritmikus söprés lejátszása 20 Hz és 25 kHz között</translation>
       <extracomment>Calibration worker progress while playing a logarithmic frequency sweep. Preserve the physical 20 Hz and 25 kHz bounds; do not change synthesis or sample rate.</extracomment>
@@ -4313,6 +4325,10 @@ Mindenképp törölni szeretné?</translation>
     <message>
       <source>Waveform</source>
       <translation>Hullámforma</translation>
+    </message>
+    <message>
+      <source>Where Windows sends sound for processing. Automatic uses SoundCurrent Audio, then VB-CABLE. Any other output device, such as another virtual audio driver, can be captured instead; it must use 48 kHz and is hidden from the output list while selected.</source>
+      <translation>Ahová a Windows feldolgozásra küldi a hangot. Az automatikus mód a SoundCurrent Audiót, majd a VB-CABLE-t használja. Helyette bármely más kimeneti eszköz rögzíthető, például egy másik virtuális hangillesztő; ennek 48 kHz-et kell használnia, és amíg ki van választva, rejtve marad a kimenetek listájában.</translation>
     </message>
     <message>
       <source>White noise</source>

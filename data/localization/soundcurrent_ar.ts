@@ -473,6 +473,10 @@ Do you want to delete it anyway?</source>
       <translation>تلقائي</translation>
     </message>
     <message>
+      <source>Automatic (SoundCurrent Audio, then VB-CABLE)</source>
+      <translation>تلقائي (SoundCurrent Audio، ثم VB-CABLE)</translation>
+    </message>
+    <message>
       <source>Automatic (SoundCurrent Microphone)</source>
       <translation>تلقائي (SoundCurrent Microphone)</translation>
     </message>
@@ -2783,6 +2787,14 @@ Do you want to delete it anyway?</source>
       <translation>مراقبة التشغيل</translation>
     </message>
     <message>
+      <source>Playback source</source>
+      <translation>مصدر التشغيل</translation>
+    </message>
+    <message>
+      <source>Playback source device</source>
+      <translation>جهاز مصدر التشغيل</translation>
+    </message>
+    <message>
       <source>Playing a logarithmic sweep from 20 Hz to 25 kHz</source>
       <translation>تشغيل مسح ترددي لوغاريتمي من 20 Hz إلى 25 kHz</translation>
       <extracomment>Calibration worker progress while playing a logarithmic frequency sweep. Preserve the physical 20 Hz and 25 kHz bounds; do not change synthesis or sample rate.</extracomment>
@@ -4313,6 +4325,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Waveform</source>
       <translation>شكل الموجة</translation>
+    </message>
+    <message>
+      <source>Where Windows sends sound for processing. Automatic uses SoundCurrent Audio, then VB-CABLE. Any other output device, such as another virtual audio driver, can be captured instead; it must use 48 kHz and is hidden from the output list while selected.</source>
+      <translation>الجهاز الذي يرسل إليه Windows الصوت للمعالجة. يستخدم الوضع التلقائي SoundCurrent Audio، ثم VB-CABLE. يمكن بدلاً من ذلك التقاط أي جهاز إخراج آخر، مثل برنامج تشغيل صوت افتراضي آخر؛ ويجب أن يعمل بتردد 48 kHz ويُخفى من قائمة الإخراج أثناء تحديده.</translation>
     </message>
     <message>
       <source>White noise</source>

@@ -473,6 +473,10 @@ Vil du slette den alligevel?</translation>
       <translation>Automatisk</translation>
     </message>
     <message>
+      <source>Automatic (SoundCurrent Audio, then VB-CABLE)</source>
+      <translation>Automatisk (SoundCurrent Audio, derefter VB-CABLE)</translation>
+    </message>
+    <message>
       <source>Automatic (SoundCurrent Microphone)</source>
       <translation>Automatisk (SoundCurrent Microphone)</translation>
     </message>
@@ -2783,6 +2787,14 @@ Vil du slette den alligevel?</translation>
       <translation>Afspilningsmonitor</translation>
     </message>
     <message>
+      <source>Playback source</source>
+      <translation>Afspilningskilde</translation>
+    </message>
+    <message>
+      <source>Playback source device</source>
+      <translation>Enhed til afspilningskilde</translation>
+    </message>
+    <message>
       <source>Playing a logarithmic sweep from 20 Hz to 25 kHz</source>
       <translation>Afspiller et logaritmisk sweep fra 20 Hz til 25 kHz</translation>
       <extracomment>Calibration worker progress while playing a logarithmic frequency sweep. Preserve the physical 20 Hz and 25 kHz bounds; do not change synthesis or sample rate.</extracomment>
@@ -4313,6 +4325,10 @@ Vil du slette den alligevel?</translation>
     <message>
       <source>Waveform</source>
       <translation>Bølgeform</translation>
+    </message>
+    <message>
+      <source>Where Windows sends sound for processing. Automatic uses SoundCurrent Audio, then VB-CABLE. Any other output device, such as another virtual audio driver, can be captured instead; it must use 48 kHz and is hidden from the output list while selected.</source>
+      <translation>Hvor Windows sender lyd hen til behandling. Automatisk bruger SoundCurrent Audio og derefter VB-CABLE. Enhver anden outputenhed, f.eks. en anden virtuel lyddriver, kan optages i stedet; den skal bruge 48 kHz og skjules fra outputlisten, mens den er valgt.</translation>
     </message>
     <message>
       <source>White noise</source>
