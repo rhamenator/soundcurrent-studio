@@ -1221,6 +1221,18 @@ Möchten Sie die Datei trotzdem löschen?</translation>
       <extracomment>Displayed dynamic range in dB. Does not change hardware microphone gain.</extracomment>
     </message>
     <message>
+      <source>Downloading update %1…</source>
+      <translation>Update %1 wird heruntergeladen…</translation>
+    </message>
+    <message>
+      <source>Downloading update %1… %2%</source>
+      <translation>Update %1 wird heruntergeladen… %2%</translation>
+    </message>
+    <message>
+      <source>Downloads the installer from this app's GitHub release, checks the release's signature and SHA-256 checksums, then asks before installing.</source>
+      <translation>Lädt das Installationsprogramm aus dem GitHub-Release dieser App herunter, prüft die Signatur des Releases und die SHA-256-Prüfsummen und fragt vor der Installation nach.</translation>
+    </message>
+    <message>
       <source>Drag curve points or tune the selected band below.</source>
       <translation>Ziehen Sie Kurvenpunkte oder passen Sie das ausgewählte Band unten an.</translation>
     </message>
@@ -1848,6 +1860,10 @@ Möchten Sie die Datei trotzdem löschen?</translation>
     <message>
       <source>Install the Windows audio route using Audio driver setup, then reopen the app.</source>
       <translation>Installieren Sie den Windows-Audioweg über „Audiotreiber einrichten“ und öffnen Sie die App erneut.</translation>
+    </message>
+    <message>
+      <source>Install update</source>
+      <translation>Update installieren</translation>
     </message>
     <message>
       <source>Installed version: %1</source>
@@ -2923,6 +2939,10 @@ Möchten Sie die Datei trotzdem löschen?</translation>
       <translation>Das veröffentlichte Update %1 ist verfügbar. Öffnen Sie die Versionsdownloads, installieren Sie es über diese Version und öffnen Sie die App erneut.</translation>
     </message>
     <message>
+      <source>Published update %1 is available. Use Install update to download, verify and install it.</source>
+      <translation>Das veröffentlichte Update %1 ist verfügbar. Mit Update installieren wird es heruntergeladen, geprüft und installiert.</translation>
+    </message>
+    <message>
       <source>Punchy Bass</source>
       <translation>Kräftiger Bass</translation>
     </message>
@@ -3918,6 +3938,18 @@ Möchten Sie die Datei trotzdem löschen?</translation>
       <translation>Die benutzerdefinierte Bibliothek fasst bis zu 256 Profile.</translation>
     </message>
     <message>
+      <source>The downloaded installer changed after it was verified. Nothing was installed.</source>
+      <translation>Das heruntergeladene Installationsprogramm wurde nach der Prüfung verändert. Es wurde nichts installiert.</translation>
+    </message>
+    <message>
+      <source>The downloaded installer does not match the release's published checksum and was deleted. Nothing was installed.</source>
+      <translation>Das heruntergeladene Installationsprogramm entspricht nicht der veröffentlichten Prüfsumme des Releases und wurde gelöscht. Es wurde nichts installiert.</translation>
+    </message>
+    <message>
+      <source>The downloaded installer has an invalid digital signature and was deleted. Nothing was installed.</source>
+      <translation>Das heruntergeladene Installationsprogramm hat eine ungültige digitale Signatur und wurde gelöscht. Es wurde nichts installiert.</translation>
+    </message>
+    <message>
       <source>The driver manager is not signed. Install a signed SoundCurrent release.</source>
       <translation>Der Treibermanager ist nicht signiert. Installieren Sie eine signierte SoundCurrent-Version.</translation>
     </message>
@@ -3930,6 +3962,10 @@ Möchten Sie die Datei trotzdem löschen?</translation>
       <translation>Die unvollständige VB-CABLE-Installation wurde entfernt. Starten Sie Windows neu, öffnen Sie %1 erneut, klicken Sie auf Install Driver und starten Sie anschließend nochmals neu.</translation>
     </message>
     <message>
+      <source>The installer could not be started. Open the update folder and run it after you quit.</source>
+      <translation>Das Installationsprogramm konnte nicht gestartet werden. Öffnen Sie den Update-Ordner und führen Sie es nach dem Beenden aus.</translation>
+    </message>
+    <message>
       <source>The route-preserving setup helper is missing.</source>
       <translation>Die Einrichtungshilfe zum Erhalten der Audiowege fehlt.</translation>
       <extracomment>The installed executable that preserves prior default audio routing while launching driver setup is missing. Route refers to audio endpoints, not navigation/network routing.</extracomment>
@@ -3939,8 +3975,24 @@ Möchten Sie die Datei trotzdem löschen?</translation>
       <translation>Der gemeinsame Treibermanager fehlt. Reparieren Sie die App-Installation.</translation>
     </message>
     <message>
+      <source>The update could not be saved in the update folder. Nothing was installed.</source>
+      <translation>Das Update konnte nicht im Update-Ordner gespeichert werden. Es wurde nichts installiert.</translation>
+    </message>
+    <message>
+      <source>The update could not be verified because its published checksum is missing. Nothing was installed.</source>
+      <translation>Das Update konnte nicht geprüft werden, weil die veröffentlichte Prüfsumme fehlt. Es wurde nichts installiert.</translation>
+    </message>
+    <message>
+      <source>The update download did not finish. Nothing was installed.</source>
+      <translation>Der Download des Updates wurde nicht abgeschlossen. Es wurde nichts installiert.</translation>
+    </message>
+    <message>
       <source>The update response was invalid. No installer was opened.</source>
       <translation>Die Updateantwort war ungültig. Kein Installationsprogramm wurde geöffnet.</translation>
+    </message>
+    <message>
+      <source>The update's release signature is missing or invalid. Nothing was installed.</source>
+      <translation>Die Release-Signatur des Updates fehlt oder ist ungültig. Es wurde nichts installiert.</translation>
     </message>
     <message>
       <source>This Studio layout has more channels than the output device. Use offline editing or select a compatible device.</source>
@@ -4154,8 +4206,20 @@ Möchten Sie die Datei trotzdem löschen?</translation>
       <extracomment>Button opening the official software-release downloads. Does not refresh audio data or install automatically.</extracomment>
     </message>
     <message>
+      <source>Update %1 is downloaded and verified: %2.</source>
+      <translation>Update %1 ist heruntergeladen und geprüft: %2.</translation>
+    </message>
+    <message>
       <source>Update %1 is downloaded: %2. Quit, install over the existing app, then reopen.</source>
       <translation>Update %1 wurde heruntergeladen: %2. Beenden Sie die App, installieren Sie es über die bestehende App und öffnen Sie sie erneut.</translation>
+    </message>
+    <message>
+      <source>Update %1 is signed with the SoundCurrent release key and matches its published checksums.
+
+%2 will quit and the installer will open. Install now?</source>
+      <translation>Update %1 ist mit dem SoundCurrent-Release-Schlüssel signiert und entspricht den veröffentlichten Prüfsummen.
+
+%2 wird beendet und das Installationsprogramm geöffnet. Jetzt installieren?</translation>
     </message>
     <message>
       <source>Update download folder</source>

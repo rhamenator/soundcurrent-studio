@@ -1221,6 +1221,18 @@ Apakah Anda tetap ingin menghapusnya?</translation>
       <extracomment>Displayed dynamic range in dB. Does not change hardware microphone gain.</extracomment>
     </message>
     <message>
+      <source>Downloading update %1…</source>
+      <translation>Mengunduh pembaruan %1…</translation>
+    </message>
+    <message>
+      <source>Downloading update %1… %2%</source>
+      <translation>Mengunduh pembaruan %1… %2%</translation>
+    </message>
+    <message>
+      <source>Downloads the installer from this app's GitHub release, checks the release's signature and SHA-256 checksums, then asks before installing.</source>
+      <translation>Mengunduh penginstal dari rilis GitHub aplikasi ini, memeriksa tanda tangan rilis dan checksum SHA-256, lalu bertanya sebelum menginstal.</translation>
+    </message>
+    <message>
       <source>Drag curve points or tune the selected band below.</source>
       <translation>Seret titik kurva atau sesuaikan pita yang dipilih di bawah.</translation>
     </message>
@@ -1848,6 +1860,10 @@ Apakah Anda tetap ingin menghapusnya?</translation>
     <message>
       <source>Install the Windows audio route using Audio driver setup, then reopen the app.</source>
       <translation>Instal rute audio Windows melalui pengaturan driver audio, lalu buka kembali aplikasi.</translation>
+    </message>
+    <message>
+      <source>Install update</source>
+      <translation>Instal pembaruan</translation>
     </message>
     <message>
       <source>Installed version: %1</source>
@@ -2923,6 +2939,10 @@ Apakah Anda tetap ingin menghapusnya?</translation>
       <translation>Pembaruan %1 yang dipublikasikan tersedia. Buka unduhan rilis, lalu instal di atas versi ini dan buka kembali.</translation>
     </message>
     <message>
+      <source>Published update %1 is available. Use Install update to download, verify and install it.</source>
+      <translation>Pembaruan terbitan %1 tersedia. Gunakan Instal pembaruan untuk mengunduh, memverifikasi, dan menginstalnya.</translation>
+    </message>
+    <message>
       <source>Punchy Bass</source>
       <translation>Bas menghentak</translation>
     </message>
@@ -3918,6 +3938,18 @@ Apakah Anda tetap ingin menghapusnya?</translation>
       <translation>Pustaka kustom menampung hingga 256 profil.</translation>
     </message>
     <message>
+      <source>The downloaded installer changed after it was verified. Nothing was installed.</source>
+      <translation>Penginstal yang diunduh berubah setelah diverifikasi. Tidak ada yang diinstal.</translation>
+    </message>
+    <message>
+      <source>The downloaded installer does not match the release's published checksum and was deleted. Nothing was installed.</source>
+      <translation>Penginstal yang diunduh tidak cocok dengan checksum yang diterbitkan untuk rilis dan telah dihapus. Tidak ada yang diinstal.</translation>
+    </message>
+    <message>
+      <source>The downloaded installer has an invalid digital signature and was deleted. Nothing was installed.</source>
+      <translation>Penginstal yang diunduh memiliki tanda tangan digital yang tidak valid dan telah dihapus. Tidak ada yang diinstal.</translation>
+    </message>
+    <message>
       <source>The driver manager is not signed. Install a signed SoundCurrent release.</source>
       <translation>Pengelola driver tidak ditandatangani. Pasang rilis SoundCurrent yang ditandatangani.</translation>
     </message>
@@ -3930,6 +3962,10 @@ Apakah Anda tetap ingin menghapusnya?</translation>
       <translation>Instalasi VB-CABLE yang tidak lengkap telah dihapus. Mulai ulang Windows, buka %1 lagi, klik Install Driver, lalu mulai ulang sekali lagi.</translation>
     </message>
     <message>
+      <source>The installer could not be started. Open the update folder and run it after you quit.</source>
+      <translation>Penginstal tidak dapat dijalankan. Buka folder pembaruan dan jalankan setelah Anda keluar.</translation>
+    </message>
+    <message>
       <source>The route-preserving setup helper is missing.</source>
       <translation>Program bantu pengaturan yang mempertahankan rute audio tidak ditemukan.</translation>
       <extracomment>The installed executable that preserves prior default audio routing while launching driver setup is missing. Route refers to audio endpoints, not navigation/network routing.</extracomment>
@@ -3939,8 +3975,24 @@ Apakah Anda tetap ingin menghapusnya?</translation>
       <translation>Pengelola driver bersama tidak ditemukan. Perbaiki instalasi aplikasi.</translation>
     </message>
     <message>
+      <source>The update could not be saved in the update folder. Nothing was installed.</source>
+      <translation>Pembaruan tidak dapat disimpan di folder pembaruan. Tidak ada yang diinstal.</translation>
+    </message>
+    <message>
+      <source>The update could not be verified because its published checksum is missing. Nothing was installed.</source>
+      <translation>Pembaruan tidak dapat diverifikasi karena checksum yang diterbitkan tidak ada. Tidak ada yang diinstal.</translation>
+    </message>
+    <message>
+      <source>The update download did not finish. Nothing was installed.</source>
+      <translation>Unduhan pembaruan tidak selesai. Tidak ada yang diinstal.</translation>
+    </message>
+    <message>
       <source>The update response was invalid. No installer was opened.</source>
       <translation>Respons pembaruan tidak valid. Tidak ada penginstal yang dibuka.</translation>
+    </message>
+    <message>
+      <source>The update's release signature is missing or invalid. Nothing was installed.</source>
+      <translation>Tanda tangan rilis pembaruan tidak ada atau tidak valid. Tidak ada yang diinstal.</translation>
     </message>
     <message>
       <source>This Studio layout has more channels than the output device. Use offline editing or select a compatible device.</source>
@@ -4154,8 +4206,20 @@ Apakah Anda tetap ingin menghapusnya?</translation>
       <extracomment>Button opening the official software-release downloads. Does not refresh audio data or install automatically.</extracomment>
     </message>
     <message>
+      <source>Update %1 is downloaded and verified: %2.</source>
+      <translation>Pembaruan %1 telah diunduh dan diverifikasi: %2.</translation>
+    </message>
+    <message>
       <source>Update %1 is downloaded: %2. Quit, install over the existing app, then reopen.</source>
       <translation>Pembaruan %1 telah diunduh: %2. Keluar, instal di atas aplikasi yang ada, lalu buka kembali.</translation>
+    </message>
+    <message>
+      <source>Update %1 is signed with the SoundCurrent release key and matches its published checksums.
+
+%2 will quit and the installer will open. Install now?</source>
+      <translation>Pembaruan %1 ditandatangani dengan kunci rilis SoundCurrent dan cocok dengan checksum yang diterbitkan.
+
+%2 akan keluar dan penginstal akan terbuka. Instal sekarang?</translation>
     </message>
     <message>
       <source>Update download folder</source>

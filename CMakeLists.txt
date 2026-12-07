@@ -487,3 +487,13 @@ if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
   add_test(NAME linux-child-lifetime COMMAND soundcurrent-linux-child-lifetime-test)
   set_tests_properties(linux-child-lifetime PROPERTIES TIMEOUT 15)
 endif()
+
+# In-app update install: release-signature and Authenticode checks (Windows only).
+if(WIN32)
+  foreach(target IN ITEMS soundcurrent-studio soundcurrent-eq soundcurrent-update-test soundcurrent-analysis-test)
+    if(TARGET ${target})
+      target_sources(${target} PRIVATE src/update_trust.cpp)
+      target_link_libraries(${target} PRIVATE wintrust bcrypt)
+    endif()
+  endforeach()
+endif()

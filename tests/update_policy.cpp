@@ -1,5 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-only
 #include "update_panel.h"
+#ifdef Q_OS_WIN
+#include "update_trust.h"
+#endif
 #include <QApplication>
 #include <QTemporaryDir>
 #include <QFile>
@@ -30,5 +33,52 @@ int main(int argc,char **argv){QApplication app(argc,argv);try{
  QJsonArray releases{release("0.7.5","https://github.com/rhamenator/soundcurrent-eq/releases/tag/0.7.5"),release("0.7.8","https://example.org/",false),release("0.7.9","https://github.com/rhamenator/soundcurrent-studio/releases/tag/0.7.9"),release("preview-0.7.7","https://github.com/rhamenator/soundcurrent-eq/releases/tag/preview-0.7.7",true),release("0.7.10","https://github.com/rhamenator/soundcurrent-eq/releases/tag/0.7.10",false,true)};
  require(publishedUpdate(releases,"soundcurrent-eq","0.7.4",false)=="0.7.5","stable/draft/source filtering");
  require(publishedUpdate(releases,"soundcurrent-eq","0.7.4",true)=="0.7.7","preview selection");
- std::cout<<"PASS: update version ordering, local package selection, app isolation, published preview/draft/source policy; no network or installation performed\n";return 0;
+#ifdef Q_OS_WIN
+ {using namespace soundcurrent::updates;
+  const QByteArray good(64,'a'),other(64,'b');
+  auto asset=[](const QString &repo,const QString &tag,const QString &name,qint64 size,const QString &digest=QString()){
+   QJsonObject o{{"name",name},{"size",size},{"state","uploaded"},{"browser_download_url","https://github.com/rhamenator/"+repo+"/releases/download/"+tag+"/"+name}};if(!digest.isEmpty())o["digest"]=digest;return o;};
+  auto published=[&](const QString &repo,const QString &tag,const QString &version,const QJsonArray &assets,bool preview=false){
+   return QJsonObject{{"tag_name",tag},{"html_url","https://github.com/rhamenator/"+repo+"/releases/tag/"+tag},{"prerelease",preview},{"draft",false},{"assets",assets}};};
+  const QString name="SoundCurrent-EQ-0.7.6-windows-x64-setup.exe";
+  QJsonArray list{published("soundcurrent-eq","v0.7.6","0.7.6",{asset("soundcurrent-eq","v0.7.6",name,1000,"sha256:"+QString(good)),asset("soundcurrent-eq","v0.7.6","SHA256SUMS",200),asset("soundcurrent-eq","v0.7.6","SHA256SUMS.sig",89)}),
+                  published("soundcurrent-eq","v0.7.5","0.7.5",{asset("soundcurrent-eq","v0.7.5","SoundCurrent-EQ-0.7.5-windows-x64-setup.exe",900),asset("soundcurrent-eq","v0.7.5","SHA256SUMS",200),asset("soundcurrent-eq","v0.7.5","SHA256SUMS.sig",89)})};
+  auto found=installerAsset(list,"soundcurrent-eq","0.7.4",false,false);
+  require(found.valid() && found.version=="0.7.6" && found.name==name && found.size==1000 && found.digest==good,"published installer selection");
+  require(!installerAsset(list,"soundcurrent-eq","0.7.4",false,true).valid(),"cable installer offered to native route");
+  require(!installerAsset(list,"soundcurrent-studio","0.7.4",false,false).valid(),"other app installer offered");
+  require(!installerAsset(list,"soundcurrent-eq","0.7.6",false,false).valid(),"current version offered");
+  QJsonArray foreign{published("soundcurrent-eq","v0.7.6","0.7.6",{QJsonObject{{"name",name},{"size",1000},{"browser_download_url","https://example.org/"+name}},asset("soundcurrent-eq","v0.7.6","SHA256SUMS",200),asset("soundcurrent-eq","v0.7.6","SHA256SUMS.sig",89)})};
+  require(!installerAsset(foreign,"soundcurrent-eq","0.7.4",false,false).valid(),"foreign download host accepted");
+  QJsonArray noSums{published("soundcurrent-eq","v0.7.6","0.7.6",{asset("soundcurrent-eq","v0.7.6",name,1000),asset("soundcurrent-eq","v0.7.6","SHA256SUMS.sig",89)})};
+  QJsonArray unsignedRelease{published("soundcurrent-eq","v0.7.6","0.7.6",{asset("soundcurrent-eq","v0.7.6",name,1000),asset("soundcurrent-eq","v0.7.6","SHA256SUMS",200)})};
+  require(!installerAsset(unsignedRelease,"soundcurrent-eq","0.7.4",false,false).valid(),"release without signature offered");
+  require(!installerAsset(noSums,"soundcurrent-eq","0.7.4",false,false).valid(),"release without checksums offered");
+  QJsonArray newerBroken=list;newerBroken.append(published("soundcurrent-eq","v0.7.7","0.7.7",{}));
+  require(!installerAsset(newerBroken,"soundcurrent-eq","0.7.4",false,false).valid(),"older installer offered over newer release");
+  const QByteArray sums=good+"  "+name.toUtf8()+"\n"+other+"  other.exe\n";
+  require(checksumFor(sums,name)==good && checksumFor(good+" *"+name.toUtf8(),name)==good,"checksum parsing");
+  require(checksumFor(sums+other+"  "+name.toUtf8()+"\n",name).isEmpty(),"conflicting checksum accepted");
+  require(verifyInstaller(found,1000,good,sums)==Verdict::Genuine,"genuine installer rejected");
+  require(verifyInstaller(found,999,good,sums)==Verdict::WrongSize,"wrong size accepted");
+  require(verifyInstaller(found,1000,other,sums)==Verdict::ChecksumMismatch,"tampered installer accepted");
+  require(verifyInstaller(found,1000,good,other+"  other.exe\n")==Verdict::ChecksumMissing,"missing checksum accepted");
+  auto badDigest=found;badDigest.digest=other;require(verifyInstaller(badDigest,1000,good,sums)==Verdict::DigestMismatch,"GitHub digest mismatch accepted");
+  require(trustedRedirect(QUrl("https://release-assets.githubusercontent.com/x"))&&trustedRedirect(QUrl("https://objects.githubusercontent.com/x")),"GitHub asset redirect refused");
+  require(!trustedRedirect(QUrl("http://objects.githubusercontent.com/x"))&&!trustedRedirect(QUrl("https://example.org/x"))&&!trustedRedirect(QUrl("https://evilgithubusercontent.com/x")),"untrusted redirect accepted");
+  // Throwaway test key, not the release key: generated once for this test only.
+  const auto testKey=decodePublicKey("nwgyX4nbND//k3G0M2RW7gJdrfY3VheEObScR/HymUl9BQu7OmRTvdJjoxV8V6PitlvfSFGs7yXYraNKn0/E3Q==");
+  const auto testSignature=decodeSignature("dYJwaPnbkdsk0tHKy1Z9ohBKL6NpSP+4UDfJqsZyGCWIHGIVCqgUyja9kFsztajZIIwrD7MUIGiokNVTXuw4yg==\n");
+  const QByteArray signedSums=good+"  "+name.toUtf8()+"\n";
+  require(testKey.size()==64 && testSignature.size()==64,"key/signature decoding");
+  require(releaseSignatureValid(testKey,signedSums,testSignature),"valid release signature rejected");
+  require(!releaseSignatureValid(testKey,signedSums+"x",testSignature),"signature accepted for altered SHA256SUMS");
+  auto flipped=testSignature;flipped[10]=char(flipped[10]^1);require(!releaseSignatureValid(testKey,signedSums,flipped),"altered signature accepted");
+  auto otherKey=testKey;otherKey[5]=char(otherKey[5]^1);require(!releaseSignatureValid(otherKey,signedSums,testSignature),"signature accepted for another key");
+  require(!releaseSignatureValid(QByteArray(),signedSums,testSignature) && decodePublicKey("").isEmpty() && decodeSignature("not base64!").isEmpty(),"missing key or signature accepted");
+  require(authenticode(QCoreApplication::applicationFilePath())!=Signature::Invalid,"unsigned test binary reported invalid");
+  QFile fake(folder.filePath("fake.exe"));require(fake.open(QIODevice::WriteOnly),"fake file");fake.write("MZ not really");fake.close();
+  require(authenticode(fake.fileName())==Signature::Unsigned,"unsigned file not reported unsigned");}
+#endif
+ std::cout<<"PASS: update version ordering, local package selection, app isolation, published preview/draft/source policy, installer checksum and release-signature verification; no network or installation performed\n";return 0;
 }catch(const std::exception &e){std::cerr<<e.what()<<'\n';return 1;}}

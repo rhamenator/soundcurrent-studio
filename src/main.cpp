@@ -2618,8 +2618,8 @@ public:
         soundcurrent::ui::settingsSection(settingsRoot, calibrationBox, this, "calibrationSetup");
         auto *updates=new soundcurrent::UpdatePanel("soundcurrent-studio","SoundCurrent Studio",SOUNDCURRENT_VERSION,startEnabled);
         updates->onReminder=[this](const QString &message){if(tray_)tray_->showMessage(SC_TR("Application update"),message,QSystemTrayIcon::Information,10000);};
-        updates->onAvailabilityChanged = [updateNow](bool available) { updateNow->setVisible(available); };
-        connect(updateNow, &QPushButton::clicked, updates, &soundcurrent::UpdatePanel::openDownloads);
+        updates->onAvailabilityChanged = [updateNow, updates](bool available) { updateNow->setVisible(available); updateNow->setToolTip(updates->updateNowToolTip()); };
+        connect(updateNow, &QPushButton::clicked, updates, &soundcurrent::UpdatePanel::updateNow);
         settingsRoot->addWidget(languagePanel);
         settingsRoot->addWidget(startupPanel);
         settingsRoot->addWidget(updates);

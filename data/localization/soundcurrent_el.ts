@@ -1221,6 +1221,18 @@ Do you want to delete it anyway?</source>
       <extracomment>Displayed dynamic range in dB. Does not change hardware microphone gain.</extracomment>
     </message>
     <message>
+      <source>Downloading update %1…</source>
+      <translation>Λήψη ενημέρωσης %1…</translation>
+    </message>
+    <message>
+      <source>Downloading update %1… %2%</source>
+      <translation>Λήψη ενημέρωσης %1… %2%</translation>
+    </message>
+    <message>
+      <source>Downloads the installer from this app's GitHub release, checks the release's signature and SHA-256 checksums, then asks before installing.</source>
+      <translation>Κατεβάζει το πρόγραμμα εγκατάστασης από την έκδοση GitHub αυτής της εφαρμογής, ελέγχει την υπογραφή της έκδοσης και τα αθροίσματα SHA-256 και ρωτά πριν από την εγκατάσταση.</translation>
+    </message>
+    <message>
       <source>Drag curve points or tune the selected band below.</source>
       <translation>Σύρετε σημεία της καμπύλης ή ρυθμίστε την επιλεγμένη ζώνη παρακάτω.</translation>
     </message>
@@ -1848,6 +1860,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Install the Windows audio route using Audio driver setup, then reopen the app.</source>
       <translation>Εγκαταστήστε τη διαδρομή ήχου των Windows μέσω της ρύθμισης προγράμματος οδήγησης ήχου και ανοίξτε ξανά την εφαρμογή.</translation>
+    </message>
+    <message>
+      <source>Install update</source>
+      <translation>Εγκατάσταση ενημέρωσης</translation>
     </message>
     <message>
       <source>Installed version: %1</source>
@@ -2923,6 +2939,10 @@ Do you want to delete it anyway?</source>
       <translation>Η δημοσιευμένη ενημέρωση %1 είναι διαθέσιμη. Ανοίξτε τις λήψεις εκδόσεων, εγκαταστήστε πάνω από αυτή την έκδοση και ανοίξτε ξανά την εφαρμογή.</translation>
     </message>
     <message>
+      <source>Published update %1 is available. Use Install update to download, verify and install it.</source>
+      <translation>Η δημοσιευμένη ενημέρωση %1 είναι διαθέσιμη. Χρησιμοποιήστε την Εγκατάσταση ενημέρωσης για λήψη, έλεγχο και εγκατάσταση.</translation>
+    </message>
+    <message>
       <source>Punchy Bass</source>
       <translation>Δυνατά κρουστικά μπάσα</translation>
     </message>
@@ -3918,6 +3938,18 @@ Do you want to delete it anyway?</source>
       <translation>Η προσαρμοσμένη βιβλιοθήκη χωρά έως 256 προφίλ.</translation>
     </message>
     <message>
+      <source>The downloaded installer changed after it was verified. Nothing was installed.</source>
+      <translation>Το πρόγραμμα εγκατάστασης που λήφθηκε άλλαξε μετά τον έλεγχο. Δεν εγκαταστάθηκε τίποτα.</translation>
+    </message>
+    <message>
+      <source>The downloaded installer does not match the release's published checksum and was deleted. Nothing was installed.</source>
+      <translation>Το πρόγραμμα εγκατάστασης που λήφθηκε δεν ταιριάζει με το δημοσιευμένο άθροισμα ελέγχου της έκδοσης και διαγράφηκε. Δεν εγκαταστάθηκε τίποτα.</translation>
+    </message>
+    <message>
+      <source>The downloaded installer has an invalid digital signature and was deleted. Nothing was installed.</source>
+      <translation>Το πρόγραμμα εγκατάστασης που λήφθηκε έχει μη έγκυρη ψηφιακή υπογραφή και διαγράφηκε. Δεν εγκαταστάθηκε τίποτα.</translation>
+    </message>
+    <message>
       <source>The driver manager is not signed. Install a signed SoundCurrent release.</source>
       <translation>Ο διαχειριστής προγραμμάτων οδήγησης δεν είναι υπογεγραμμένος. Εγκαταστήστε μια υπογεγραμμένη έκδοση του SoundCurrent.</translation>
     </message>
@@ -3930,6 +3962,10 @@ Do you want to delete it anyway?</source>
       <translation>Η ελλιπής εγκατάσταση του VB-CABLE αφαιρέθηκε. Επανεκκινήστε τα Windows, ανοίξτε ξανά το %1, κάντε κλικ στο Install Driver και επανεκκινήστε άλλη μία φορά.</translation>
     </message>
     <message>
+      <source>The installer could not be started. Open the update folder and run it after you quit.</source>
+      <translation>Δεν ήταν δυνατή η εκκίνηση του προγράμματος εγκατάστασης. Ανοίξτε τον φάκελο ενημερώσεων και εκτελέστε το αφού κλείσετε την εφαρμογή.</translation>
+    </message>
+    <message>
       <source>The route-preserving setup helper is missing.</source>
       <translation>Λείπει το βοηθητικό πρόγραμμα ρύθμισης που διατηρεί τη δρομολόγηση ήχου.</translation>
       <extracomment>The installed executable that preserves prior default audio routing while launching driver setup is missing. Route refers to audio endpoints, not navigation/network routing.</extracomment>
@@ -3939,8 +3975,24 @@ Do you want to delete it anyway?</source>
       <translation>Λείπει ο κοινόχρηστος διαχειριστής προγραμμάτων οδήγησης. Επιδιορθώστε την εγκατάσταση της εφαρμογής.</translation>
     </message>
     <message>
+      <source>The update could not be saved in the update folder. Nothing was installed.</source>
+      <translation>Δεν ήταν δυνατή η αποθήκευση της ενημέρωσης στον φάκελο ενημερώσεων. Δεν εγκαταστάθηκε τίποτα.</translation>
+    </message>
+    <message>
+      <source>The update could not be verified because its published checksum is missing. Nothing was installed.</source>
+      <translation>Δεν ήταν δυνατός ο έλεγχος της ενημέρωσης επειδή λείπει το δημοσιευμένο άθροισμα ελέγχου. Δεν εγκαταστάθηκε τίποτα.</translation>
+    </message>
+    <message>
+      <source>The update download did not finish. Nothing was installed.</source>
+      <translation>Η λήψη της ενημέρωσης δεν ολοκληρώθηκε. Δεν εγκαταστάθηκε τίποτα.</translation>
+    </message>
+    <message>
       <source>The update response was invalid. No installer was opened.</source>
       <translation>Η απάντηση ενημέρωσης ήταν μη έγκυρη. Δεν άνοιξε πρόγραμμα εγκατάστασης.</translation>
+    </message>
+    <message>
+      <source>The update's release signature is missing or invalid. Nothing was installed.</source>
+      <translation>Η υπογραφή έκδοσης της ενημέρωσης λείπει ή δεν είναι έγκυρη. Δεν εγκαταστάθηκε τίποτα.</translation>
     </message>
     <message>
       <source>This Studio layout has more channels than the output device. Use offline editing or select a compatible device.</source>
@@ -4154,8 +4206,20 @@ Do you want to delete it anyway?</source>
       <extracomment>Button opening the official software-release downloads. Does not refresh audio data or install automatically.</extracomment>
     </message>
     <message>
+      <source>Update %1 is downloaded and verified: %2.</source>
+      <translation>Η ενημέρωση %1 λήφθηκε και ελέγχθηκε: %2.</translation>
+    </message>
+    <message>
       <source>Update %1 is downloaded: %2. Quit, install over the existing app, then reopen.</source>
       <translation>Η ενημέρωση %1 έχει ληφθεί: %2. Τερματίστε, εγκαταστήστε πάνω από την υπάρχουσα εφαρμογή και ανοίξτε ξανά.</translation>
+    </message>
+    <message>
+      <source>Update %1 is signed with the SoundCurrent release key and matches its published checksums.
+
+%2 will quit and the installer will open. Install now?</source>
+      <translation>Η ενημέρωση %1 είναι υπογεγραμμένη με το κλειδί έκδοσης του SoundCurrent και ταιριάζει με τα δημοσιευμένα αθροίσματα ελέγχου.
+
+Το %2 θα κλείσει και θα ανοίξει το πρόγραμμα εγκατάστασης. Εγκατάσταση τώρα;</translation>
     </message>
     <message>
       <source>Update download folder</source>

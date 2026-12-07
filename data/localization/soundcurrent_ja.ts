@@ -1221,6 +1221,18 @@ Do you want to delete it anyway?</source>
       <extracomment>Displayed dynamic range in dB. Does not change hardware microphone gain.</extracomment>
     </message>
     <message>
+      <source>Downloading update %1…</source>
+      <translation>更新 %1 をダウンロードしています…</translation>
+    </message>
+    <message>
+      <source>Downloading update %1… %2%</source>
+      <translation>更新 %1 をダウンロードしています… %2%</translation>
+    </message>
+    <message>
+      <source>Downloads the installer from this app's GitHub release, checks the release's signature and SHA-256 checksums, then asks before installing.</source>
+      <translation>このアプリの GitHub リリースからインストーラーをダウンロードし、リリースの署名と SHA-256 チェックサムを確認してから、インストール前に確認します。</translation>
+    </message>
+    <message>
       <source>Drag curve points or tune the selected band below.</source>
       <translation>カーブ上の点をドラッグするか、下の選択したバンドを調整してください。</translation>
     </message>
@@ -1848,6 +1860,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Install the Windows audio route using Audio driver setup, then reopen the app.</source>
       <translation>オーディオドライバーのセットアップから Windows の音声経路をインストールし、アプリを開き直してください。</translation>
+    </message>
+    <message>
+      <source>Install update</source>
+      <translation>更新をインストール</translation>
     </message>
     <message>
       <source>Installed version: %1</source>
@@ -2923,6 +2939,10 @@ Do you want to delete it anyway?</source>
       <translation>公開された更新 %1 が利用できます。リリースのダウンロードページを開き、このバージョンに上書きインストールしてから開き直してください。</translation>
     </message>
     <message>
+      <source>Published update %1 is available. Use Install update to download, verify and install it.</source>
+      <translation>公開された更新 %1 を利用できます。[更新をインストール] でダウンロード、検証、インストールを行えます。</translation>
+    </message>
+    <message>
       <source>Punchy Bass</source>
       <translation>力強い低音</translation>
     </message>
@@ -3918,6 +3938,18 @@ Do you want to delete it anyway?</source>
       <translation>カスタムライブラリには最大 256 個のプロファイルを保存できます。</translation>
     </message>
     <message>
+      <source>The downloaded installer changed after it was verified. Nothing was installed.</source>
+      <translation>ダウンロードしたインストーラーが検証後に変更されました。何もインストールされていません。</translation>
+    </message>
+    <message>
+      <source>The downloaded installer does not match the release's published checksum and was deleted. Nothing was installed.</source>
+      <translation>ダウンロードしたインストーラーがリリースの公開チェックサムと一致しないため、削除しました。何もインストールされていません。</translation>
+    </message>
+    <message>
+      <source>The downloaded installer has an invalid digital signature and was deleted. Nothing was installed.</source>
+      <translation>ダウンロードしたインストーラーのデジタル署名が無効なため、削除しました。何もインストールされていません。</translation>
+    </message>
+    <message>
       <source>The driver manager is not signed. Install a signed SoundCurrent release.</source>
       <translation>ドライバーマネージャーが署名されていません。署名済みの SoundCurrent リリースをインストールしてください。</translation>
     </message>
@@ -3930,6 +3962,10 @@ Do you want to delete it anyway?</source>
       <translation>不完全な VB-CABLE のインストールが削除されました。Windows を再起動し、%1 を再度開いて Install Driver をクリックしてから、もう一度再起動してください。</translation>
     </message>
     <message>
+      <source>The installer could not be started. Open the update folder and run it after you quit.</source>
+      <translation>インストーラーを起動できませんでした。更新フォルダーを開き、終了後に実行してください。</translation>
+    </message>
+    <message>
       <source>The route-preserving setup helper is missing.</source>
       <translation>音声ルーティングを保持するセットアップ補助プログラムが見つかりません。</translation>
       <extracomment>The installed executable that preserves prior default audio routing while launching driver setup is missing. Route refers to audio endpoints, not navigation/network routing.</extracomment>
@@ -3939,8 +3975,24 @@ Do you want to delete it anyway?</source>
       <translation>共有のドライバーマネージャーが見つかりません。アプリのインストールを修復してください。</translation>
     </message>
     <message>
+      <source>The update could not be saved in the update folder. Nothing was installed.</source>
+      <translation>更新を更新フォルダーに保存できませんでした。何もインストールされていません。</translation>
+    </message>
+    <message>
+      <source>The update could not be verified because its published checksum is missing. Nothing was installed.</source>
+      <translation>公開されたチェックサムがないため、更新を検証できませんでした。何もインストールされていません。</translation>
+    </message>
+    <message>
+      <source>The update download did not finish. Nothing was installed.</source>
+      <translation>更新のダウンロードが完了しませんでした。何もインストールされていません。</translation>
+    </message>
+    <message>
       <source>The update response was invalid. No installer was opened.</source>
       <translation>更新の応答が無効でした。インストーラーは開いていません。</translation>
+    </message>
+    <message>
+      <source>The update's release signature is missing or invalid. Nothing was installed.</source>
+      <translation>更新のリリース署名がないか、無効です。何もインストールされていません。</translation>
     </message>
     <message>
       <source>This Studio layout has more channels than the output device. Use offline editing or select a compatible device.</source>
@@ -4154,8 +4206,20 @@ Do you want to delete it anyway?</source>
       <extracomment>Button opening the official software-release downloads. Does not refresh audio data or install automatically.</extracomment>
     </message>
     <message>
+      <source>Update %1 is downloaded and verified: %2.</source>
+      <translation>更新 %1 をダウンロードして検証しました: %2。</translation>
+    </message>
+    <message>
       <source>Update %1 is downloaded: %2. Quit, install over the existing app, then reopen.</source>
       <translation>更新 %1 をダウンロード済みです: %2。終了し、既存のアプリに上書きインストールしてから開き直してください。</translation>
+    </message>
+    <message>
+      <source>Update %1 is signed with the SoundCurrent release key and matches its published checksums.
+
+%2 will quit and the installer will open. Install now?</source>
+      <translation>更新 %1 は SoundCurrent のリリース キーで署名されており、公開されたチェックサムと一致します。
+
+%2 を終了してインストーラーを開きます。今すぐインストールしますか?</translation>
     </message>
     <message>
       <source>Update download folder</source>

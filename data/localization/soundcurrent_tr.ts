@@ -1221,6 +1221,18 @@ Yine de silmek istiyor musunuz?</translation>
       <extracomment>Displayed dynamic range in dB. Does not change hardware microphone gain.</extracomment>
     </message>
     <message>
+      <source>Downloading update %1…</source>
+      <translation>%1 güncellemesi indiriliyor…</translation>
+    </message>
+    <message>
+      <source>Downloading update %1… %2%</source>
+      <translation>%1 güncellemesi indiriliyor… %%2</translation>
+    </message>
+    <message>
+      <source>Downloads the installer from this app's GitHub release, checks the release's signature and SHA-256 checksums, then asks before installing.</source>
+      <translation>Yükleyiciyi bu uygulamanın GitHub sürümünden indirir, sürümün imzasını ve SHA-256 sağlama toplamlarını denetler ve yüklemeden önce sorar.</translation>
+    </message>
+    <message>
       <source>Drag curve points or tune the selected band below.</source>
       <translation>Eğri noktalarını sürükleyin veya seçili bandı aşağıda ayarlayın.</translation>
     </message>
@@ -1848,6 +1860,10 @@ Yine de silmek istiyor musunuz?</translation>
     <message>
       <source>Install the Windows audio route using Audio driver setup, then reopen the app.</source>
       <translation>Ses sürücüsü kurulumu üzerinden Windows ses yolunu yükleyin, ardından uygulamayı yeniden açın.</translation>
+    </message>
+    <message>
+      <source>Install update</source>
+      <translation>Güncellemeyi yükle</translation>
     </message>
     <message>
       <source>Installed version: %1</source>
@@ -2923,6 +2939,10 @@ Yine de silmek istiyor musunuz?</translation>
       <translation>Yayımlanan %1 güncellemesi kullanılabilir. Sürüm indirmelerini açın, bu sürümün üzerine yükleyip yeniden açın.</translation>
     </message>
     <message>
+      <source>Published update %1 is available. Use Install update to download, verify and install it.</source>
+      <translation>Yayımlanan %1 güncellemesi kullanılabilir. İndirmek, doğrulamak ve yüklemek için Güncellemeyi yükle'yi kullanın.</translation>
+    </message>
+    <message>
       <source>Punchy Bass</source>
       <translation>Vurucu bas</translation>
     </message>
@@ -3918,6 +3938,18 @@ Yine de silmek istiyor musunuz?</translation>
       <translation>Özel kitaplık en fazla 256 profil tutar.</translation>
     </message>
     <message>
+      <source>The downloaded installer changed after it was verified. Nothing was installed.</source>
+      <translation>İndirilen yükleyici doğrulandıktan sonra değişti. Hiçbir şey yüklenmedi.</translation>
+    </message>
+    <message>
+      <source>The downloaded installer does not match the release's published checksum and was deleted. Nothing was installed.</source>
+      <translation>İndirilen yükleyici, sürümün yayımlanan sağlama toplamıyla eşleşmiyor ve silindi. Hiçbir şey yüklenmedi.</translation>
+    </message>
+    <message>
+      <source>The downloaded installer has an invalid digital signature and was deleted. Nothing was installed.</source>
+      <translation>İndirilen yükleyicinin dijital imzası geçersiz ve silindi. Hiçbir şey yüklenmedi.</translation>
+    </message>
+    <message>
       <source>The driver manager is not signed. Install a signed SoundCurrent release.</source>
       <translation>Sürücü yöneticisi imzalı değil. İmzalı bir SoundCurrent sürümü yükleyin.</translation>
     </message>
@@ -3930,6 +3962,10 @@ Yine de silmek istiyor musunuz?</translation>
       <translation>Eksik VB-CABLE kurulumu kaldırıldı. Windows’u yeniden başlatın, %1 öğesini tekrar açın, Install Driver düğmesine tıklayın ve bir kez daha yeniden başlatın.</translation>
     </message>
     <message>
+      <source>The installer could not be started. Open the update folder and run it after you quit.</source>
+      <translation>Yükleyici başlatılamadı. Güncelleme klasörünü açın ve çıktıktan sonra çalıştırın.</translation>
+    </message>
+    <message>
       <source>The route-preserving setup helper is missing.</source>
       <translation>Ses yönlendirmesini koruyan kurulum yardımcısı eksik.</translation>
       <extracomment>The installed executable that preserves prior default audio routing while launching driver setup is missing. Route refers to audio endpoints, not navigation/network routing.</extracomment>
@@ -3939,8 +3975,24 @@ Yine de silmek istiyor musunuz?</translation>
       <translation>Paylaşılan sürücü yöneticisi eksik. Uygulama kurulumunu onarın.</translation>
     </message>
     <message>
+      <source>The update could not be saved in the update folder. Nothing was installed.</source>
+      <translation>Güncelleme, güncelleme klasörüne kaydedilemedi. Hiçbir şey yüklenmedi.</translation>
+    </message>
+    <message>
+      <source>The update could not be verified because its published checksum is missing. Nothing was installed.</source>
+      <translation>Yayımlanan sağlama toplamı eksik olduğu için güncelleme doğrulanamadı. Hiçbir şey yüklenmedi.</translation>
+    </message>
+    <message>
+      <source>The update download did not finish. Nothing was installed.</source>
+      <translation>Güncellemenin indirilmesi tamamlanmadı. Hiçbir şey yüklenmedi.</translation>
+    </message>
+    <message>
       <source>The update response was invalid. No installer was opened.</source>
       <translation>Güncelleme yanıtı geçersizdi. Hiçbir yükleyici açılmadı.</translation>
+    </message>
+    <message>
+      <source>The update's release signature is missing or invalid. Nothing was installed.</source>
+      <translation>Güncellemenin sürüm imzası eksik veya geçersiz. Hiçbir şey yüklenmedi.</translation>
     </message>
     <message>
       <source>This Studio layout has more channels than the output device. Use offline editing or select a compatible device.</source>
@@ -4154,8 +4206,20 @@ Yine de silmek istiyor musunuz?</translation>
       <extracomment>Button opening the official software-release downloads. Does not refresh audio data or install automatically.</extracomment>
     </message>
     <message>
+      <source>Update %1 is downloaded and verified: %2.</source>
+      <translation>%1 güncellemesi indirildi ve doğrulandı: %2.</translation>
+    </message>
+    <message>
       <source>Update %1 is downloaded: %2. Quit, install over the existing app, then reopen.</source>
       <translation>%1 güncellemesi indirildi: %2. Çıkın, mevcut uygulamanın üzerine yükleyip yeniden açın.</translation>
+    </message>
+    <message>
+      <source>Update %1 is signed with the SoundCurrent release key and matches its published checksums.
+
+%2 will quit and the installer will open. Install now?</source>
+      <translation>%1 güncellemesi SoundCurrent sürüm anahtarıyla imzalanmış ve yayımlanan sağlama toplamlarıyla eşleşiyor.
+
+%2 kapanacak ve yükleyici açılacak. Şimdi yüklensin mi?</translation>
     </message>
     <message>
       <source>Update download folder</source>

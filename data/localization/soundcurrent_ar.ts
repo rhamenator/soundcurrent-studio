@@ -1221,6 +1221,18 @@ Do you want to delete it anyway?</source>
       <extracomment>Displayed dynamic range in dB. Does not change hardware microphone gain.</extracomment>
     </message>
     <message>
+      <source>Downloading update %1…</source>
+      <translation>جارٍ تنزيل التحديث %1…</translation>
+    </message>
+    <message>
+      <source>Downloading update %1… %2%</source>
+      <translation>جارٍ تنزيل التحديث %1… %2%</translation>
+    </message>
+    <message>
+      <source>Downloads the installer from this app's GitHub release, checks the release's signature and SHA-256 checksums, then asks before installing.</source>
+      <translation>ينزّل المثبّت من إصدار GitHub الخاص بهذا التطبيق، ويتحقق من توقيع الإصدار ومجاميع SHA-256، ثم يسأل قبل التثبيت.</translation>
+    </message>
+    <message>
       <source>Drag curve points or tune the selected band below.</source>
       <translation>اسحب نقاط المنحنى أو اضبط النطاق المحدد أدناه.</translation>
     </message>
@@ -1848,6 +1860,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Install the Windows audio route using Audio driver setup, then reopen the app.</source>
       <translation>ثبّت مسار الصوت في Windows باستخدام إعداد برنامج تشغيل الصوت، ثم أعد فتح التطبيق.</translation>
+    </message>
+    <message>
+      <source>Install update</source>
+      <translation>تثبيت التحديث</translation>
     </message>
     <message>
       <source>Installed version: %1</source>
@@ -2923,6 +2939,10 @@ Do you want to delete it anyway?</source>
       <translation>يتوفر التحديث المنشور %1. افتح تنزيلات الإصدارات، ثم ثبّته فوق هذا الإصدار وأعد فتح التطبيق.</translation>
     </message>
     <message>
+      <source>Published update %1 is available. Use Install update to download, verify and install it.</source>
+      <translation>التحديث المنشور %1 متاح. استخدم تثبيت التحديث لتنزيله والتحقق منه وتثبيته.</translation>
+    </message>
+    <message>
       <source>Punchy Bass</source>
       <translation>جهير قوي</translation>
     </message>
@@ -3918,6 +3938,18 @@ Do you want to delete it anyway?</source>
       <translation>تستوعب المكتبة المخصصة حتى 256 ملف تعريف.</translation>
     </message>
     <message>
+      <source>The downloaded installer changed after it was verified. Nothing was installed.</source>
+      <translation>تغيّر المثبّت الذي تم تنزيله بعد التحقق منه. لم يُثبَّت أي شيء.</translation>
+    </message>
+    <message>
+      <source>The downloaded installer does not match the release's published checksum and was deleted. Nothing was installed.</source>
+      <translation>المثبّت الذي تم تنزيله لا يطابق المجموع الاختباري المنشور مع الإصدار وقد حُذف. لم يُثبَّت أي شيء.</translation>
+    </message>
+    <message>
+      <source>The downloaded installer has an invalid digital signature and was deleted. Nothing was installed.</source>
+      <translation>المثبّت الذي تم تنزيله يحمل توقيعًا رقميًا غير صالح وقد حُذف. لم يُثبَّت أي شيء.</translation>
+    </message>
+    <message>
       <source>The driver manager is not signed. Install a signed SoundCurrent release.</source>
       <translation>مدير برامج التشغيل غير موقّع. ثبّت إصدارًا موقّعًا من SoundCurrent.</translation>
     </message>
@@ -3930,6 +3962,10 @@ Do you want to delete it anyway?</source>
       <translation>تمت إزالة تثبيت VB-CABLE غير المكتمل. أعد تشغيل Windows، وافتح %1 مرة أخرى، وانقر على Install Driver، ثم أعد التشغيل مرة أخرى.</translation>
     </message>
     <message>
+      <source>The installer could not be started. Open the update folder and run it after you quit.</source>
+      <translation>تعذّر تشغيل المثبّت. افتح مجلد التحديثات وشغّله بعد الإنهاء.</translation>
+    </message>
+    <message>
       <source>The route-preserving setup helper is missing.</source>
       <translation>أداة الإعداد المساعدة التي تحافظ على توجيه الصوت مفقودة.</translation>
       <extracomment>The installed executable that preserves prior default audio routing while launching driver setup is missing. Route refers to audio endpoints, not navigation/network routing.</extracomment>
@@ -3939,8 +3975,24 @@ Do you want to delete it anyway?</source>
       <translation>مدير برامج التشغيل المشترك مفقود. أصلح تثبيت التطبيق.</translation>
     </message>
     <message>
+      <source>The update could not be saved in the update folder. Nothing was installed.</source>
+      <translation>تعذّر حفظ التحديث في مجلد التحديثات. لم يُثبَّت أي شيء.</translation>
+    </message>
+    <message>
+      <source>The update could not be verified because its published checksum is missing. Nothing was installed.</source>
+      <translation>تعذّر التحقق من التحديث لأن المجموع الاختباري المنشور مفقود. لم يُثبَّت أي شيء.</translation>
+    </message>
+    <message>
+      <source>The update download did not finish. Nothing was installed.</source>
+      <translation>لم يكتمل تنزيل التحديث. لم يُثبَّت أي شيء.</translation>
+    </message>
+    <message>
       <source>The update response was invalid. No installer was opened.</source>
       <translation>كانت استجابة التحديث غير صالحة. لم يتم فتح أي برنامج تثبيت.</translation>
+    </message>
+    <message>
+      <source>The update's release signature is missing or invalid. Nothing was installed.</source>
+      <translation>توقيع إصدار التحديث مفقود أو غير صالح. لم يُثبَّت أي شيء.</translation>
     </message>
     <message>
       <source>This Studio layout has more channels than the output device. Use offline editing or select a compatible device.</source>
@@ -4154,8 +4206,20 @@ Do you want to delete it anyway?</source>
       <extracomment>Button opening the official software-release downloads. Does not refresh audio data or install automatically.</extracomment>
     </message>
     <message>
+      <source>Update %1 is downloaded and verified: %2.</source>
+      <translation>تم تنزيل التحديث %1 والتحقق منه: %2.</translation>
+    </message>
+    <message>
       <source>Update %1 is downloaded: %2. Quit, install over the existing app, then reopen.</source>
       <translation>تم تنزيل التحديث %1: %2. أنهِ التطبيق، وثبّته فوق التطبيق الحالي، ثم أعد فتحه.</translation>
+    </message>
+    <message>
+      <source>Update %1 is signed with the SoundCurrent release key and matches its published checksums.
+
+%2 will quit and the installer will open. Install now?</source>
+      <translation>التحديث %1 موقّع بمفتاح إصدار SoundCurrent ويطابق مجاميعه الاختبارية المنشورة.
+
+سيتم إغلاق %2 وسيفتح المثبّت. هل تريد التثبيت الآن؟</translation>
     </message>
     <message>
       <source>Update download folder</source>
