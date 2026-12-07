@@ -92,7 +92,14 @@ public:
         enabled_=new QCheckBox(reminderText);enabled_->setAccessibleName(SC_TR("Remind me when updates are available or a restart is needed"));enabled_->setChecked(QSettings().value("updates/reminders",true).toBool());layout->addWidget(enabled_);
         preview_=new QCheckBox(SC_TR("Include preview releases"));preview_->setChecked(QSettings().value("updates/previews",true).toBool());layout->addWidget(preview_);
         status_=new QLabel(SC_TR("Checks published releases and downloaded installers. No update is installed automatically."));status_->setWordWrap(true);status_->setTextFormat(Qt::PlainText);layout->addWidget(status_);
-        auto *row=new QGridLayout;auto *check=new QPushButton(SC_TR("Check for updates"));auto *download=new QPushButton(SC_TR("Open release downloads"));auto *folder=new QPushButton(SC_TR("Open update folder"));auto *choose=new QPushButton(SC_TR("Choose update folder…"));row->addWidget(check,0,0);row->addWidget(download,0,1);row->addWidget(folder,1,0);row->addWidget(choose,1,1);
+        auto *row=new QGridLayout;auto *check=new QPushButton(SC_TR("Check for updates"));auto *download=new QPushButton(SC_TR("Open release downloads"));auto *folder=new QPushButton(SC_TR("Open update folder"));row->addWidget(check,0,0);row->addWidget(download,0,1);
+#ifdef Q_OS_WIN
+        // In-app installs always use one update folder, so there is no folder to choose,
+        // and the manual instructions and release-page button give way to Install update.
+        row->addWidget(folder,1,0,1,2);help_=help;download_=download;download->setObjectName("openReleaseDownloads");
+#else
+        auto *choose=new QPushButton(SC_TR("Choose update folder…"));row->addWidget(folder,1,0);row->addWidget(choose,1,1);
+#endif
 #ifdef Q_OS_WIN
         install_=new QPushButton(SC_TR("Install update"));install_->setObjectName("installUpdate");
         install_->setToolTip(SC_TR("Downloads the installer from this app's GitHub release, checks the release's signature and SHA-256 checksums, then asks before installing."));
@@ -102,11 +109,23 @@ public:
         layout->addLayout(row);
         const auto downloads=QStandardPaths::writableLocation(QStandardPaths::DownloadLocation);
         const auto suggested=downloads+"/SoundCurrent-Updates";
+#ifdef Q_OS_WIN
+        // A folder chosen in an earlier version is kept. Otherwise installs go to
+        // Downloads\SoundCurrent-Updates, and installers saved by hand are also found in Downloads.
+        const auto saved=QSettings().value("updates/folder");folder_=saved.isValid()?saved.toString():suggested;if(!saved.isValid())downloads_=downloads;
+#else
         folder_=QSettings().value("updates/folder",QFileInfo::exists(suggested)?suggested:downloads).toString();
+#endif
         connect(check,&QPushButton::clicked,this,[this]{checkUpdates(true);});
         connect(download,&QPushButton::clicked,this,[this]{openDownloads();});
-        connect(folder,&QPushButton::clicked,this,[this]{QDesktopServices::openUrl(QUrl::fromLocalFile(folder_));});
+        connect(folder,&QPushButton::clicked,this,[this]{
+#ifdef Q_OS_WIN
+            QDir().mkpath(folder_);
+#endif
+            QDesktopServices::openUrl(QUrl::fromLocalFile(folder_));});
+#ifndef Q_OS_WIN
         connect(choose,&QPushButton::clicked,this,[this]{auto path=soundcurrent::i18n::FileDialogs::getExistingDirectory(this,SC_TR("Update download folder"),folder_);if(path.isEmpty())return;folder_=path;QSettings().setValue("updates/folder",path);checkLocal();});
+#endif
         connect(enabled_,&QCheckBox::toggled,this,[](bool on){QSettings().setValue("updates/reminders",on);});
         connect(preview_,&QCheckBox::toggled,this,[this](bool on){QSettings().setValue("updates/previews",on);
 #ifdef Q_OS_WIN
@@ -126,7 +145,12 @@ public:
     void checkDownloadedUpdates() { checkLocal(); }
     std::function<QNetworkReply *(const QNetworkRequest &)> requestSender;
     bool updateAvailable() const { return newerUpdate(localVersion_, version_) || newerUpdate(publishedVersion_, version_); }
-    void refreshAvailability() { if (onAvailabilityChanged) onAvailabilityChanged(updateAvailable()); }
+    void refreshAvailability() {
+#ifdef Q_OS_WIN
+        if(download_){const bool ready=installReady();download_->setVisible(!ready);help_->setVisible(!ready);}
+#endif
+        if (onAvailabilityChanged) onAvailabilityChanged(updateAvailable());
+    }
     // True when a verified update can be installed from inside the app.
     bool installReady() const {
 #ifdef Q_OS_WIN
@@ -162,7 +186,12 @@ public:
 private:
     void remind(const QString &message){status_->setText(message);if(enabled_->isChecked() && message!=lastReminder_){lastReminder_=message;if(onReminder)onReminder(message);}}
     void checkLocal(){
-        const auto candidate=downloadedUpdate(repo_,version_,folder_,nativeRoute_);const auto newest=candidate.first,file=candidate.second;
+        auto candidate=downloadedUpdate(repo_,version_,folder_,nativeRoute_);
+#ifdef Q_OS_WIN
+        // Installers downloaded by hand usually land in Downloads itself.
+        if(!downloads_.isEmpty() && QDir(downloads_)!=QDir(folder_)){const auto loose=downloadedUpdate(repo_,version_,downloads_,nativeRoute_);if(!loose.second.isEmpty() && newerUpdate(loose.first,candidate.first))candidate=loose;}
+#endif
+        const auto newest=candidate.first,file=candidate.second;
         localVersion_ = file.isEmpty() ? version_ : newest; refreshAvailability();
         if(!file.isEmpty())remind(SC_TR("Update %1 is downloaded: %2. Quit, install over the existing app, then reopen.").arg(newest,file));
     }
@@ -304,7 +333,7 @@ private:
             if(quitApp)quitApp();else QCoreApplication::quit();
         });
     }
-    updates::InstallerAsset installable_;QPushButton *install_=nullptr;bool downloading_=false;quint64 offerGeneration_=0;
+    updates::InstallerAsset installable_;QPushButton *install_=nullptr;bool downloading_=false;quint64 offerGeneration_=0;QLabel *help_=nullptr;QPushButton *download_=nullptr;QString downloads_;
 #endif
     QString repo_,title_,version_,folder_,lastReminder_,localVersion_,publishedVersion_;QNetworkAccessManager network_;QTimer timer_;QLabel *status_;QCheckBox *enabled_,*preview_;qint64 size_=0;QDateTime modified_;bool busy_=false,nativeRoute_=false;
 };

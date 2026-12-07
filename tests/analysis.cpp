@@ -288,7 +288,7 @@ int main(int argc,char **argv){soundcurrent::microphone::permit(true);QApplicati
       "{\"name\":\"SoundCurrent-EQ-1.2.2-windows-x64-setup.exe\",\"size\":35,\"digest\":\"sha256:"+digest+"\",\"browser_download_url\":\""+base+"SoundCurrent-EQ-1.2.2-windows-x64-setup.exe\"},"
       "{\"name\":\"SHA256SUMS\",\"browser_download_url\":\""+base+"SHA256SUMS\"},"
       "{\"name\":\"SHA256SUMS.sig\",\"browser_download_url\":\""+base+"SHA256SUMS.sig\"}]}]";};
-  struct Outcome{bool offered=false,started=false,quit=false,lockedAtLaunch=false,kept=false,hiddenAfterPreviewOff=false,topButtonInstalls=false;};
+  struct Outcome{bool offered=false,started=false,quit=false,lockedAtLaunch=false,kept=false,hiddenAfterPreviewOff=false,topButtonInstalls=false,releasePageHidden=false,folderChooser=false;};
   auto attempt=[&](const QByteArray &signature,const QByteArray &installerBytes,bool preview,bool click,bool turnPreviewsOff=false,bool viaTopButton=false){
    QTemporaryDir folder;QSettings().setValue("updates/folder",folder.path());QSettings().setValue("updates/previews",true);
    soundcurrent::UpdatePanel panel("soundcurrent-eq","EQ","1.2.1",true);panel.releaseKey=testKey;Outcome out;
@@ -303,6 +303,8 @@ int main(int argc,char **argv){soundcurrent::microphone::permit(true);QApplicati
    out.offered=!install->isHidden();
    if(turnPreviewsOff){panel.findChildren<QCheckBox *>().at(1)->setChecked(false);events(300);out.hiddenAfterPreviewOff=install->isHidden();}
    out.topButtonInstalls=panel.installReady() && panel.updateNowToolTip()==install->toolTip();
+   auto *releasePage=panel.findChild<QPushButton *>("openReleaseDownloads");check(releasePage,"release page button missing");out.releasePageHidden=releasePage->isHidden();
+   out.folderChooser=panel.findChildren<QPushButton *>().size()!=4; // Check, release page, update folder, Install update
    if(click&&out.offered){if(viaTopButton)panel.updateNow();else install->click();events(300);}
    out.kept=QFile::exists(QDir(folder.path()).filePath("SoundCurrent-EQ-1.2.2-windows-x64-setup.exe"));
    QSettings().setValue("updates/previews",true);
@@ -311,8 +313,10 @@ int main(int argc,char **argv){soundcurrent::microphone::permit(true);QApplicati
   check(good.offered && good.started && good.quit && good.kept,"signed, matching update was not installed");
   check(good.lockedAtLaunch,"installer could be rewritten while it was being launched");
   check(good.topButtonInstalls,"the app's Update button did not offer the verified install");
+  check(good.releasePageHidden && !good.folderChooser,"redundant update controls stayed visible beside Install update");
   const auto otherKey=attempt(otherKeySignature,genuine,false,false);
   check(!otherKey.offered && !otherKey.topButtonInstalls,"update signed by another key was offered");
+  check(!otherKey.releasePageHidden,"release downloads were hidden without a verified install");
   check(!attempt("",genuine,false,false).offered,"update without a signature was offered");
   check(!attempt("bm90IGEgc2lnbmF0dXJl\n",genuine,false,false).offered,"update with a malformed signature was offered");
   const auto forged=attempt(goodSignature,tampered,false,true);
