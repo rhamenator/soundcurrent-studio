@@ -2177,23 +2177,18 @@ public:
         deviceRow->addWidget(refresh);
         deviceLayout->addWidget(deviceRow);
 #ifdef Q_OS_WIN
-        auto *loopbackRow = new soundcurrent::ui::ResponsiveRow;
-        loopbackRow->addWidget(new QLabel(SC_TR("Playback source")));
+        loopbackRow_ = new soundcurrent::ui::ResponsiveRow;
+        loopbackRow_->addWidget(new QLabel(SC_TR("Playback source")));
         loopbackCombo_ = new QComboBox;
         loopbackCombo_->setObjectName("loopbackSource");
         loopbackCombo_->setAccessibleName(SC_TR("Playback source device"));
-        loopbackCombo_->setToolTip(SC_TR("Where Windows sends sound for processing. Automatic uses SoundCurrent Audio, then VB-CABLE. Any other output device, such as another virtual audio driver, can be captured instead; it must use 48 kHz and is hidden from the output list while selected."));
+        loopbackCombo_->setToolTip(SC_TR("Where Windows sends sound for processing: SoundCurrent Audio or another virtual audio driver. It must use 48 kHz and is hidden from the output list while selected."));
+        loopbackCombo_->setPlaceholderText(SC_TR("Choose a playback source"));
         loopbackCombo_->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Preferred);
-        loopbackRow->addWidget(loopbackCombo_, 1);
-        deviceLayout->addWidget(loopbackRow);
+        loopbackRow_->addWidget(loopbackCombo_, 1);
+        deviceLayout->addWidget(loopbackRow_);
         refreshLoopbackSources();
-        connect(loopbackCombo_, &QComboBox::currentIndexChanged, this, [this] {
-            QSettings().setValue(kLoopbackSourceKey, loopbackCombo_->currentData().toString());
-            try {
-                refreshDevices();
-                if (power_->isChecked()) restartBufferedAudio();
-            } catch (const std::exception &error) { showError(QString::fromStdString(error.what())); }
-        });
+        connect(loopbackCombo_, &QComboBox::currentIndexChanged, this, [this] { applyLoopbackSource(); });
 #endif
         power_ = new QCheckBox(SC_TR("Equalizer off"));
         power_->setObjectName("powerToggle");
@@ -2348,10 +2343,12 @@ public:
         deviceLayout->addWidget(driverSetup);
         auto *cableSettings = new QPushButton(SC_TR("VB-CABLE settings"));
         cableSettings->setObjectName("cableSettings");
-        cableSettings->setEnabled(QFileInfo::exists(QDir(QCoreApplication::applicationDirPath()).filePath("cable-setup.ps1")));
         cableSettings->setAccessibleName(SC_TR("Open VB-CABLE control panel"));
         cableSettings->setToolTip(SC_TR("Open VB-Audio's control panel for cable latency and internal sample rate. Changing these while audio is running can interrupt playback."));
         deviceLayout->addWidget(cableSettings);
+        driverSetup_ = driverSetup;
+        cableSettings_ = cableSettings;
+        updateSetupButtons();
         driverSetup->setToolTip(SC_TR("Pause processing and open audio setup. The app stays open and reports the result. Restart Windows after installing the driver."));
         auto *audioSetup = new QProcess(this);
         audioSetup->setProcessChannelMode(QProcess::MergedChannels);
@@ -3563,6 +3560,7 @@ private:
         calibrationMode_->setEnabled(false);
         inputCombo_->setEnabled(false);
         outputCombo_->setEnabled(false);
+        if (loopbackCombo_) loopbackCombo_->setEnabled(false);
         micPower_->setEnabled(false);
         microphone_.stop();
         calibrationStatus_->setText(SC_TR("Playing quiet test audio. Stop if it is uncomfortable."));
@@ -3584,6 +3582,7 @@ private:
             calibrationMode_->setEnabled(true);
             inputCombo_->setEnabled(true);
             outputCombo_->setEnabled(true);
+            if (loopbackCombo_) loopbackCombo_->setEnabled(true);
             micPower_->setEnabled(true);
             refreshInputs();
             calibrationStatus_->setText(SC_TR("Could not start the measurement."));
@@ -3608,6 +3607,7 @@ private:
         calibrationMode_->setEnabled(true);
         inputCombo_->setEnabled(true);
         outputCombo_->setEnabled(true);
+        if (loopbackCombo_) loopbackCombo_->setEnabled(true);
         micPower_->setEnabled(true);
         refreshInputs();
         if (cancelled) { calibrationStatus_->setText(SC_TR("Measurement stopped.")); return; }
@@ -4414,19 +4414,70 @@ private:
         QStringList ids;
         const auto candidates = loopbackSourceCandidates();
         for (const auto &d : candidates) ids.append(QString::fromStdWString(d.id));
-        if (ids == loopbackSourceIds_ && loopbackCombo_->count()) return;
-        loopbackSourceIds_ = ids;
+        // The installed built-in route (empty setting) is listed by its own
+        // name, and only when it exists.
+        const auto route = automaticRoute();
+        const QString builtIn = route == AutomaticRoute::SoundCurrent ? QStringLiteral("SoundCurrent Audio")
+                              : route == AutomaticRoute::Cable ? QStringLiteral("VB-CABLE") : QString();
+        ids.prepend(builtIn);
         const QSignalBlocker block(loopbackCombo_);
-        loopbackCombo_->clear();
-        loopbackCombo_->addItem(SC_TR("Automatic (SoundCurrent Audio, then VB-CABLE)"), QString());
-        for (const auto &d : candidates)
-            loopbackCombo_->addItem(QString::fromStdWString(d.name), QString::fromStdWString(d.id));
-        // A saved source that is unplugged stays saved; Automatic applies meanwhile.
-        loopbackCombo_->setCurrentIndex(std::max(0, loopbackCombo_->findData(saved)));
+        if (ids != loopbackSourceIds_) {
+            loopbackSourceIds_ = ids;
+            loopbackCombo_->clear();
+            if (!builtIn.isEmpty()) loopbackCombo_->addItem(builtIn, QString());
+            for (const auto &d : candidates)
+                loopbackCombo_->addItem(QString::fromStdWString(d.name), QString::fromStdWString(d.id));
+        }
+        // A saved source that is unplugged stays saved; the built-in route
+        // applies meanwhile. With neither, the placeholder asks for a choice.
+        int index = loopbackCombo_->findData(saved);
+        if (index < 0 && !builtIn.isEmpty()) index = 0;
+        loopbackCombo_->setCurrentIndex(index);
+        if (loopbackRow_) loopbackRow_->setVisible(loopbackCombo_->count() > 0);
+        updateSetupButtons();
     }
-    QComboBox *loopbackCombo_ = nullptr;
+    // Driver setup only when its installer is shipped and VB-CABLE does not
+    // already provide a route; VB-CABLE settings only when VB-CABLE exists.
+    void updateSetupButtons() {
+        const QDir folder(QCoreApplication::applicationDirPath());
+        const bool cable = vbCableInstalled();
+        if (driverSetup_) driverSetup_->setVisible(!cable && QFileInfo::exists(folder.filePath("audio-setup.ps1")));
+        if (cableSettings_) cableSettings_->setVisible(cable && QFileInfo::exists(folder.filePath("cable-setup.ps1")));
+    }
+    soundcurrent::ui::ResponsiveRow *loopbackRow_ = nullptr;
+    QPushButton *driverSetup_ = nullptr;
+    QPushButton *cableSettings_ = nullptr;
+    // Switch the playback source live. Processing stops first so Windows'
+    // default output returns to the real speakers before the device lists
+    // change; otherwise the old source looks like a physical output and the
+    // restart picks it as the destination or reports a bypass. If the new
+    // source cannot start, the previous one is restored and restarted.
+    void applyLoopbackSource() {
+        QSettings settings;
+        const auto previous = settings.value(kLoopbackSourceKey).toString();
+        const auto chosen = loopbackCombo_->currentData().toString();
+        if (chosen == previous) return;
+        const bool wasOn = power_->isChecked();
+        if (wasOn) {
+            const QSignalBlocker block(power_);
+            meter_.stop();
+            audio_.stop();
+            power_->setChecked(false);
+        }
+        settings.setValue(kLoopbackSourceKey, chosen);
+        refreshDevices();
+        if (!wasOn) return;
+        power_->setChecked(true);
+        if (power_->isChecked()) return;
+        const auto failure = status_->text();
+        settings.setValue(kLoopbackSourceKey, previous);
+        refreshDevices();
+        power_->setChecked(true);
+        status_->setText(failure + ' ' + SC_TR("Kept the previous playback source."));
+    }
     QStringList loopbackSourceIds_;
 #endif
+    QComboBox *loopbackCombo_ = nullptr;
     void refreshDevices() {
 #ifdef Q_OS_WIN
         try { refreshLoopbackSources(); } catch (const std::exception &) {}

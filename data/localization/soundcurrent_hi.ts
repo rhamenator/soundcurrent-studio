@@ -473,10 +473,6 @@ Do you want to delete it anyway?</source>
       <translation>स्वचालित</translation>
     </message>
     <message>
-      <source>Automatic (SoundCurrent Audio, then VB-CABLE)</source>
-      <translation>स्वचालित (SoundCurrent Audio, फिर VB-CABLE)</translation>
-    </message>
-    <message>
       <source>Automatic (SoundCurrent Microphone)</source>
       <translation>स्वचालित (SoundCurrent Microphone)</translation>
     </message>
@@ -853,6 +849,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Choose a name that is not a built-in preset.</source>
       <translation>ऐसा नाम चुनें जो पहले से उपलब्ध प्रीसेट का न हो।</translation>
+    </message>
+    <message>
+      <source>Choose a playback source</source>
+      <translation>प्लेबैक स्रोत चुनें</translation>
     </message>
     <message>
       <source>Choose one audio setup action.</source>
@@ -2075,6 +2075,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Keep current EQ</source>
       <translation>वर्तमान EQ बनाए रखें</translation>
+    </message>
+    <message>
+      <source>Kept the previous playback source.</source>
+      <translation>पिछला प्लेबैक स्रोत बनाए रखा गया।</translation>
     </message>
     <message>
       <source>Known component responses</source>
@@ -4327,8 +4331,8 @@ Do you want to delete it anyway?</source>
       <translation>तरंगरूप</translation>
     </message>
     <message>
-      <source>Where Windows sends sound for processing. Automatic uses SoundCurrent Audio, then VB-CABLE. Any other output device, such as another virtual audio driver, can be captured instead; it must use 48 kHz and is hidden from the output list while selected.</source>
-      <translation>Windows प्रोसेसिंग के लिए ध्वनि कहाँ भेजता है। स्वचालित पहले SoundCurrent Audio, फिर VB-CABLE का उपयोग करता है। इसके बजाय कोई भी अन्य आउटपुट डिवाइस, जैसे कोई दूसरा वर्चुअल ऑडियो ड्राइवर, कैप्चर किया जा सकता है; उसे 48 kHz का उपयोग करना होगा और चुने रहने तक वह आउटपुट सूची से छिपा रहता है।</translation>
+      <source>Where Windows sends sound for processing: SoundCurrent Audio or another virtual audio driver. It must use 48 kHz and is hidden from the output list while selected.</source>
+      <translation>Windows प्रोसेसिंग के लिए ध्वनि कहाँ भेजता है: SoundCurrent Audio या कोई दूसरा वर्चुअल ऑडियो ड्राइवर। इसे 48 kHz का उपयोग करना होगा और चुने रहने तक यह आउटपुट सूची से छिपा रहता है।</translation>
     </message>
     <message>
       <source>White noise</source>

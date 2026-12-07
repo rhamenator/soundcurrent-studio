@@ -473,10 +473,6 @@ Do you want to delete it anyway?</source>
       <translation>자동</translation>
     </message>
     <message>
-      <source>Automatic (SoundCurrent Audio, then VB-CABLE)</source>
-      <translation>자동(SoundCurrent Audio, 다음 VB-CABLE)</translation>
-    </message>
-    <message>
       <source>Automatic (SoundCurrent Microphone)</source>
       <translation>자동 (SoundCurrent Microphone)</translation>
     </message>
@@ -853,6 +849,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Choose a name that is not a built-in preset.</source>
       <translation>기본 제공 프리셋과 다른 이름을 선택하세요.</translation>
+    </message>
+    <message>
+      <source>Choose a playback source</source>
+      <translation>재생 소스를 선택하세요</translation>
     </message>
     <message>
       <source>Choose one audio setup action.</source>
@@ -2075,6 +2075,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Keep current EQ</source>
       <translation>현재 EQ 유지</translation>
+    </message>
+    <message>
+      <source>Kept the previous playback source.</source>
+      <translation>이전 재생 소스를 유지했습니다.</translation>
     </message>
     <message>
       <source>Known component responses</source>
@@ -4327,8 +4331,8 @@ Do you want to delete it anyway?</source>
       <translation>파형</translation>
     </message>
     <message>
-      <source>Where Windows sends sound for processing. Automatic uses SoundCurrent Audio, then VB-CABLE. Any other output device, such as another virtual audio driver, can be captured instead; it must use 48 kHz and is hidden from the output list while selected.</source>
-      <translation>Windows가 처리할 소리를 보내는 곳입니다. 자동은 SoundCurrent Audio를 먼저 사용하고 그다음 VB-CABLE을 사용합니다. 대신 다른 가상 오디오 드라이버 같은 다른 출력 장치를 캡처할 수 있습니다. 해당 장치는 48 kHz를 사용해야 하며 선택되어 있는 동안 출력 목록에서 숨겨집니다.</translation>
+      <source>Where Windows sends sound for processing: SoundCurrent Audio or another virtual audio driver. It must use 48 kHz and is hidden from the output list while selected.</source>
+      <translation>Windows가 처리할 소리를 보내는 곳: SoundCurrent Audio 또는 다른 가상 오디오 드라이버입니다. 48 kHz를 사용해야 하며 선택되어 있는 동안 출력 목록에서 숨겨집니다.</translation>
     </message>
     <message>
       <source>White noise</source>

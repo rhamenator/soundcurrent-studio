@@ -473,10 +473,6 @@ Do you want to delete it anyway?</source>
       <translation>自動</translation>
     </message>
     <message>
-      <source>Automatic (SoundCurrent Audio, then VB-CABLE)</source>
-      <translation>自動（SoundCurrent Audio，然後 VB-CABLE）</translation>
-    </message>
-    <message>
       <source>Automatic (SoundCurrent Microphone)</source>
       <translation>自動（SoundCurrent Microphone）</translation>
     </message>
@@ -853,6 +849,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Choose a name that is not a built-in preset.</source>
       <translation>請選擇與內建預設名稱不同的名稱。</translation>
+    </message>
+    <message>
+      <source>Choose a playback source</source>
+      <translation>選擇播放來源</translation>
     </message>
     <message>
       <source>Choose one audio setup action.</source>
@@ -2075,6 +2075,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Keep current EQ</source>
       <translation>保留目前的等化設定</translation>
+    </message>
+    <message>
+      <source>Kept the previous playback source.</source>
+      <translation>已保留先前的播放來源。</translation>
     </message>
     <message>
       <source>Known component responses</source>
@@ -4327,8 +4331,8 @@ Do you want to delete it anyway?</source>
       <translation>波形</translation>
     </message>
     <message>
-      <source>Where Windows sends sound for processing. Automatic uses SoundCurrent Audio, then VB-CABLE. Any other output device, such as another virtual audio driver, can be captured instead; it must use 48 kHz and is hidden from the output list while selected.</source>
-      <translation>Windows 將聲音傳送到此處進行處理。自動模式先使用 SoundCurrent Audio，然後使用 VB-CABLE。也可以改為擷取任何其他輸出裝置，例如另一個虛擬音訊驅動程式；該裝置必須使用 48 kHz，且在選取期間會從輸出清單中隱藏。</translation>
+      <source>Where Windows sends sound for processing: SoundCurrent Audio or another virtual audio driver. It must use 48 kHz and is hidden from the output list while selected.</source>
+      <translation>Windows 將聲音傳送到此處進行處理：SoundCurrent Audio 或其他虛擬音訊驅動程式。它必須使用 48 kHz，且在選取期間會從輸出清單中隱藏。</translation>
     </message>
     <message>
       <source>White noise</source>

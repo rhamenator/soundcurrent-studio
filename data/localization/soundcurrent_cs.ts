@@ -473,10 +473,6 @@ Přesto chcete soubor smazat?</translation>
       <translation>Automaticky</translation>
     </message>
     <message>
-      <source>Automatic (SoundCurrent Audio, then VB-CABLE)</source>
-      <translation>Automaticky (SoundCurrent Audio, poté VB-CABLE)</translation>
-    </message>
-    <message>
       <source>Automatic (SoundCurrent Microphone)</source>
       <translation>Automaticky (SoundCurrent Microphone)</translation>
     </message>
@@ -853,6 +849,10 @@ Přesto chcete soubor smazat?</translation>
     <message>
       <source>Choose a name that is not a built-in preset.</source>
       <translation>Zvolte název, který nepatří vestavěné předvolbě.</translation>
+    </message>
+    <message>
+      <source>Choose a playback source</source>
+      <translation>Vyberte zdroj přehrávání</translation>
     </message>
     <message>
       <source>Choose one audio setup action.</source>
@@ -2075,6 +2075,10 @@ Přesto chcete soubor smazat?</translation>
     <message>
       <source>Keep current EQ</source>
       <translation>Zachovat současné nastavení EQ</translation>
+    </message>
+    <message>
+      <source>Kept the previous playback source.</source>
+      <translation>Byl ponechán předchozí zdroj přehrávání.</translation>
     </message>
     <message>
       <source>Known component responses</source>
@@ -4327,8 +4331,8 @@ Přesto chcete soubor smazat?</translation>
       <translation>Průběh vlny</translation>
     </message>
     <message>
-      <source>Where Windows sends sound for processing. Automatic uses SoundCurrent Audio, then VB-CABLE. Any other output device, such as another virtual audio driver, can be captured instead; it must use 48 kHz and is hidden from the output list while selected.</source>
-      <translation>Kam Windows posílá zvuk ke zpracování. Automatický režim použije SoundCurrent Audio, poté VB-CABLE. Místo toho lze zachytávat jakékoli jiné výstupní zařízení, například jiný virtuální zvukový ovladač; musí používat 48 kHz a během výběru je skryto ze seznamu výstupů.</translation>
+      <source>Where Windows sends sound for processing: SoundCurrent Audio or another virtual audio driver. It must use 48 kHz and is hidden from the output list while selected.</source>
+      <translation>Kam Windows posílá zvuk ke zpracování: SoundCurrent Audio nebo jiný virtuální zvukový ovladač. Musí používat 48 kHz a během výběru je skryt ze seznamu výstupů.</translation>
     </message>
     <message>
       <source>White noise</source>

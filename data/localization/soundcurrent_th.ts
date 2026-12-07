@@ -473,10 +473,6 @@ Do you want to delete it anyway?</source>
       <translation>อัตโนมัติ</translation>
     </message>
     <message>
-      <source>Automatic (SoundCurrent Audio, then VB-CABLE)</source>
-      <translation>อัตโนมัติ (SoundCurrent Audio แล้วจึง VB-CABLE)</translation>
-    </message>
-    <message>
       <source>Automatic (SoundCurrent Microphone)</source>
       <translation>อัตโนมัติ (SoundCurrent Microphone)</translation>
     </message>
@@ -853,6 +849,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Choose a name that is not a built-in preset.</source>
       <translation>เลือกชื่อที่ไม่ซ้ำกับพรีเซ็ตที่มีมาให้</translation>
+    </message>
+    <message>
+      <source>Choose a playback source</source>
+      <translation>เลือกแหล่งเล่นเสียง</translation>
     </message>
     <message>
       <source>Choose one audio setup action.</source>
@@ -2075,6 +2075,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Keep current EQ</source>
       <translation>คง EQ ปัจจุบัน</translation>
+    </message>
+    <message>
+      <source>Kept the previous playback source.</source>
+      <translation>คงแหล่งเล่นเสียงก่อนหน้าไว้</translation>
     </message>
     <message>
       <source>Known component responses</source>
@@ -4327,8 +4331,8 @@ Do you want to delete it anyway?</source>
       <translation>รูปคลื่น</translation>
     </message>
     <message>
-      <source>Where Windows sends sound for processing. Automatic uses SoundCurrent Audio, then VB-CABLE. Any other output device, such as another virtual audio driver, can be captured instead; it must use 48 kHz and is hidden from the output list while selected.</source>
-      <translation>ตำแหน่งที่ Windows ส่งเสียงไปประมวลผล โหมดอัตโนมัติใช้ SoundCurrent Audio แล้วจึง VB-CABLE สามารถจับเสียงจากอุปกรณ์เอาต์พุตอื่นแทนได้ เช่น ไดรเวอร์เสียงเสมือนตัวอื่น อุปกรณ์นั้นต้องใช้ 48 kHz และจะถูกซ่อนจากรายการเอาต์พุตขณะที่เลือกอยู่</translation>
+      <source>Where Windows sends sound for processing: SoundCurrent Audio or another virtual audio driver. It must use 48 kHz and is hidden from the output list while selected.</source>
+      <translation>ตำแหน่งที่ Windows ส่งเสียงไปประมวลผล: SoundCurrent Audio หรือไดรเวอร์เสียงเสมือนตัวอื่น ต้องใช้ 48 kHz และจะถูกซ่อนจากรายการเอาต์พุตขณะที่เลือกอยู่</translation>
     </message>
     <message>
       <source>White noise</source>

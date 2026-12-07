@@ -473,10 +473,6 @@ Apakah Anda tetap ingin menghapusnya?</translation>
       <translation>Otomatis</translation>
     </message>
     <message>
-      <source>Automatic (SoundCurrent Audio, then VB-CABLE)</source>
-      <translation>Otomatis (SoundCurrent Audio, lalu VB-CABLE)</translation>
-    </message>
-    <message>
       <source>Automatic (SoundCurrent Microphone)</source>
       <translation>Otomatis (SoundCurrent Microphone)</translation>
     </message>
@@ -853,6 +849,10 @@ Apakah Anda tetap ingin menghapusnya?</translation>
     <message>
       <source>Choose a name that is not a built-in preset.</source>
       <translation>Pilih nama yang berbeda dari preset bawaan.</translation>
+    </message>
+    <message>
+      <source>Choose a playback source</source>
+      <translation>Pilih sumber pemutaran</translation>
     </message>
     <message>
       <source>Choose one audio setup action.</source>
@@ -2075,6 +2075,10 @@ Apakah Anda tetap ingin menghapusnya?</translation>
     <message>
       <source>Keep current EQ</source>
       <translation>Pertahankan EQ saat ini</translation>
+    </message>
+    <message>
+      <source>Kept the previous playback source.</source>
+      <translation>Sumber pemutaran sebelumnya tetap digunakan.</translation>
     </message>
     <message>
       <source>Known component responses</source>
@@ -4327,8 +4331,8 @@ Apakah Anda tetap ingin menghapusnya?</translation>
       <translation>Bentuk gelombang</translation>
     </message>
     <message>
-      <source>Where Windows sends sound for processing. Automatic uses SoundCurrent Audio, then VB-CABLE. Any other output device, such as another virtual audio driver, can be captured instead; it must use 48 kHz and is hidden from the output list while selected.</source>
-      <translation>Tempat Windows mengirim suara untuk diproses. Otomatis menggunakan SoundCurrent Audio, lalu VB-CABLE. Perangkat output lain, seperti driver audio virtual lain, dapat ditangkap sebagai gantinya; perangkat itu harus memakai 48 kHz dan disembunyikan dari daftar output selama dipilih.</translation>
+      <source>Where Windows sends sound for processing: SoundCurrent Audio or another virtual audio driver. It must use 48 kHz and is hidden from the output list while selected.</source>
+      <translation>Tempat Windows mengirim suara untuk diproses: SoundCurrent Audio atau driver audio virtual lain. Driver itu harus memakai 48 kHz dan disembunyikan dari daftar output selama dipilih.</translation>
     </message>
     <message>
       <source>White noise</source>

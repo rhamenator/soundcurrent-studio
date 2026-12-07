@@ -27,6 +27,8 @@ struct AudioEndpoint {
     bool soundCurrent = false;
     bool soundCurrentMicFeed = false;
     bool soundCurrentMicCapture = false;
+    // Root- or software-enumerated driver (a virtual audio device, not hardware).
+    bool softwareDevice = false;
 };
 
 std::vector<AudioEndpoint> windowsAudioEndpoints(bool capture);

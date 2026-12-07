@@ -473,10 +473,6 @@ Wilt u het toch verwijderen?</translation>
       <translation>Automatisch</translation>
     </message>
     <message>
-      <source>Automatic (SoundCurrent Audio, then VB-CABLE)</source>
-      <translation>Automatisch (SoundCurrent Audio, daarna VB-CABLE)</translation>
-    </message>
-    <message>
       <source>Automatic (SoundCurrent Microphone)</source>
       <translation>Automatisch (SoundCurrent Microphone)</translation>
     </message>
@@ -853,6 +849,10 @@ Wilt u het toch verwijderen?</translation>
     <message>
       <source>Choose a name that is not a built-in preset.</source>
       <translation>Kies een naam die geen ingebouwde preset is.</translation>
+    </message>
+    <message>
+      <source>Choose a playback source</source>
+      <translation>Kies een afspeelbron</translation>
     </message>
     <message>
       <source>Choose one audio setup action.</source>
@@ -2075,6 +2075,10 @@ Wilt u het toch verwijderen?</translation>
     <message>
       <source>Keep current EQ</source>
       <translation>Huidige EQ behouden</translation>
+    </message>
+    <message>
+      <source>Kept the previous playback source.</source>
+      <translation>De vorige afspeelbron is behouden.</translation>
     </message>
     <message>
       <source>Known component responses</source>
@@ -4327,8 +4331,8 @@ Wilt u het toch verwijderen?</translation>
       <translation>Golfvorm</translation>
     </message>
     <message>
-      <source>Where Windows sends sound for processing. Automatic uses SoundCurrent Audio, then VB-CABLE. Any other output device, such as another virtual audio driver, can be captured instead; it must use 48 kHz and is hidden from the output list while selected.</source>
-      <translation>Waar Windows geluid naartoe stuurt voor verwerking. Automatisch gebruikt SoundCurrent Audio en daarna VB-CABLE. In plaats daarvan kan elk ander uitvoerapparaat worden opgenomen, zoals een ander virtueel audiostuurprogramma; het moet 48 kHz gebruiken en wordt verborgen in de uitvoerlijst zolang het is geselecteerd.</translation>
+      <source>Where Windows sends sound for processing: SoundCurrent Audio or another virtual audio driver. It must use 48 kHz and is hidden from the output list while selected.</source>
+      <translation>Waar Windows geluid naartoe stuurt voor verwerking: SoundCurrent Audio of een ander virtueel audiostuurprogramma. Het moet 48 kHz gebruiken en wordt verborgen in de uitvoerlijst zolang het is geselecteerd.</translation>
     </message>
     <message>
       <source>White noise</source>

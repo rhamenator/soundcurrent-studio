@@ -473,10 +473,6 @@ Do you want to delete it anyway?</source>
       <translation>خودکار</translation>
     </message>
     <message>
-      <source>Automatic (SoundCurrent Audio, then VB-CABLE)</source>
-      <translation>خودکار (SoundCurrent Audio، سپس VB-CABLE)</translation>
-    </message>
-    <message>
       <source>Automatic (SoundCurrent Microphone)</source>
       <translation>خودکار (SoundCurrent Microphone)</translation>
     </message>
@@ -853,6 +849,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Choose a name that is not a built-in preset.</source>
       <translation>نامی انتخاب کنید که با نام یک پیش‌تنظیم داخلی یکسان نباشد.</translation>
+    </message>
+    <message>
+      <source>Choose a playback source</source>
+      <translation>یک منبع پخش انتخاب کنید</translation>
     </message>
     <message>
       <source>Choose one audio setup action.</source>
@@ -2075,6 +2075,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Keep current EQ</source>
       <translation>حفظ تنظیمات فعلی اکولایزر</translation>
+    </message>
+    <message>
+      <source>Kept the previous playback source.</source>
+      <translation>منبع پخش قبلی حفظ شد.</translation>
     </message>
     <message>
       <source>Known component responses</source>
@@ -4327,8 +4331,8 @@ Do you want to delete it anyway?</source>
       <translation>شکل موج</translation>
     </message>
     <message>
-      <source>Where Windows sends sound for processing. Automatic uses SoundCurrent Audio, then VB-CABLE. Any other output device, such as another virtual audio driver, can be captured instead; it must use 48 kHz and is hidden from the output list while selected.</source>
-      <translation>جایی که Windows صدا را برای پردازش به آن می‌فرستد. حالت خودکار از SoundCurrent Audio و سپس VB-CABLE استفاده می‌کند. به‌جای آن می‌توان هر دستگاه خروجی دیگری، مانند یک درایور صوتی مجازی دیگر، را ضبط کرد؛ این دستگاه باید از 48 kHz استفاده کند و تا زمانی که انتخاب شده از فهرست خروجی پنهان می‌ماند.</translation>
+      <source>Where Windows sends sound for processing: SoundCurrent Audio or another virtual audio driver. It must use 48 kHz and is hidden from the output list while selected.</source>
+      <translation>جایی که Windows صدا را برای پردازش به آن می‌فرستد: SoundCurrent Audio یا یک درایور صوتی مجازی دیگر. باید از 48 kHz استفاده کند و تا زمانی که انتخاب شده از فهرست خروجی پنهان می‌ماند.</translation>
     </message>
     <message>
       <source>White noise</source>

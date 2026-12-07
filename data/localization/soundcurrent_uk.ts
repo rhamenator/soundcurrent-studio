@@ -473,10 +473,6 @@ Do you want to delete it anyway?</source>
       <translation>Автоматично</translation>
     </message>
     <message>
-      <source>Automatic (SoundCurrent Audio, then VB-CABLE)</source>
-      <translation>Автоматично (SoundCurrent Audio, потім VB-CABLE)</translation>
-    </message>
-    <message>
       <source>Automatic (SoundCurrent Microphone)</source>
       <translation>Автоматично (SoundCurrent Microphone)</translation>
     </message>
@@ -853,6 +849,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Choose a name that is not a built-in preset.</source>
       <translation>Виберіть назву, яка не належить вбудованому пресету.</translation>
+    </message>
+    <message>
+      <source>Choose a playback source</source>
+      <translation>Виберіть джерело відтворення</translation>
     </message>
     <message>
       <source>Choose one audio setup action.</source>
@@ -2075,6 +2075,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Keep current EQ</source>
       <translation>Зберегти поточні налаштування EQ</translation>
+    </message>
+    <message>
+      <source>Kept the previous playback source.</source>
+      <translation>Збережено попереднє джерело відтворення.</translation>
     </message>
     <message>
       <source>Known component responses</source>
@@ -4327,8 +4331,8 @@ Do you want to delete it anyway?</source>
       <translation>Форма хвилі</translation>
     </message>
     <message>
-      <source>Where Windows sends sound for processing. Automatic uses SoundCurrent Audio, then VB-CABLE. Any other output device, such as another virtual audio driver, can be captured instead; it must use 48 kHz and is hidden from the output list while selected.</source>
-      <translation>Куди Windows надсилає звук для обробки. В автоматичному режимі використовується SoundCurrent Audio, потім VB-CABLE. Натомість можна захоплювати будь-який інший пристрій виводу, наприклад інший віртуальний аудіодрайвер; він має працювати на 48 kHz і приховується зі списку виходів, поки вибраний.</translation>
+      <source>Where Windows sends sound for processing: SoundCurrent Audio or another virtual audio driver. It must use 48 kHz and is hidden from the output list while selected.</source>
+      <translation>Куди Windows надсилає звук для обробки: SoundCurrent Audio або інший віртуальний аудіодрайвер. Він має працювати на 48 kHz і приховується зі списку виходів, поки вибраний.</translation>
     </message>
     <message>
       <source>White noise</source>

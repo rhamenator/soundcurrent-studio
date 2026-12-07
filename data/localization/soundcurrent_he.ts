@@ -473,10 +473,6 @@ Do you want to delete it anyway?</source>
       <translation>אוטומטי</translation>
     </message>
     <message>
-      <source>Automatic (SoundCurrent Audio, then VB-CABLE)</source>
-      <translation>אוטומטי (SoundCurrent Audio, ואז VB-CABLE)</translation>
-    </message>
-    <message>
       <source>Automatic (SoundCurrent Microphone)</source>
       <translation>אוטומטי (SoundCurrent Microphone)</translation>
     </message>
@@ -853,6 +849,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Choose a name that is not a built-in preset.</source>
       <translation>יש לבחור שם שאינו שם של קביעה מוגדרת מראש מובנית.</translation>
+    </message>
+    <message>
+      <source>Choose a playback source</source>
+      <translation>בחר מקור הפעלה</translation>
     </message>
     <message>
       <source>Choose one audio setup action.</source>
@@ -2075,6 +2075,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Keep current EQ</source>
       <translation>שמירת הגדרות האקולייזר הנוכחיות</translation>
+    </message>
+    <message>
+      <source>Kept the previous playback source.</source>
+      <translation>מקור ההפעלה הקודם נשמר.</translation>
     </message>
     <message>
       <source>Known component responses</source>
@@ -4327,8 +4331,8 @@ Do you want to delete it anyway?</source>
       <translation>צורת גל</translation>
     </message>
     <message>
-      <source>Where Windows sends sound for processing. Automatic uses SoundCurrent Audio, then VB-CABLE. Any other output device, such as another virtual audio driver, can be captured instead; it must use 48 kHz and is hidden from the output list while selected.</source>
-      <translation>לאן Windows שולח את הצליל לעיבוד. מצב אוטומטי משתמש ב-SoundCurrent Audio ואז ב-VB-CABLE. במקום זאת ניתן ללכוד כל התקן פלט אחר, כמו מנהל התקן שמע וירטואלי אחר; עליו להשתמש ב-48 kHz והוא מוסתר מרשימת הפלט כל עוד הוא נבחר.</translation>
+      <source>Where Windows sends sound for processing: SoundCurrent Audio or another virtual audio driver. It must use 48 kHz and is hidden from the output list while selected.</source>
+      <translation>לאן Windows שולח את הצליל לעיבוד: SoundCurrent Audio או מנהל התקן שמע וירטואלי אחר. עליו להשתמש ב-48 kHz והוא מוסתר מרשימת הפלט כל עוד הוא נבחר.</translation>
     </message>
     <message>
       <source>White noise</source>

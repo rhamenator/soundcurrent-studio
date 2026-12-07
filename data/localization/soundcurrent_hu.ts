@@ -473,10 +473,6 @@ Mindenképp törölni szeretné?</translation>
       <translation>Automatikus</translation>
     </message>
     <message>
-      <source>Automatic (SoundCurrent Audio, then VB-CABLE)</source>
-      <translation>Automatikus (SoundCurrent Audio, majd VB-CABLE)</translation>
-    </message>
-    <message>
       <source>Automatic (SoundCurrent Microphone)</source>
       <translation>Automatikus (SoundCurrent Microphone)</translation>
     </message>
@@ -853,6 +849,10 @@ Mindenképp törölni szeretné?</translation>
     <message>
       <source>Choose a name that is not a built-in preset.</source>
       <translation>Válasszon olyan nevet, amely nem egy beépített előbeállítás neve.</translation>
+    </message>
+    <message>
+      <source>Choose a playback source</source>
+      <translation>Válasszon lejátszási forrást</translation>
     </message>
     <message>
       <source>Choose one audio setup action.</source>
@@ -2075,6 +2075,10 @@ Mindenképp törölni szeretné?</translation>
     <message>
       <source>Keep current EQ</source>
       <translation>Jelenlegi EQ megtartása</translation>
+    </message>
+    <message>
+      <source>Kept the previous playback source.</source>
+      <translation>Az előző lejátszási forrás megmaradt.</translation>
     </message>
     <message>
       <source>Known component responses</source>
@@ -4327,8 +4331,8 @@ Mindenképp törölni szeretné?</translation>
       <translation>Hullámforma</translation>
     </message>
     <message>
-      <source>Where Windows sends sound for processing. Automatic uses SoundCurrent Audio, then VB-CABLE. Any other output device, such as another virtual audio driver, can be captured instead; it must use 48 kHz and is hidden from the output list while selected.</source>
-      <translation>Ahová a Windows feldolgozásra küldi a hangot. Az automatikus mód a SoundCurrent Audiót, majd a VB-CABLE-t használja. Helyette bármely más kimeneti eszköz rögzíthető, például egy másik virtuális hangillesztő; ennek 48 kHz-et kell használnia, és amíg ki van választva, rejtve marad a kimenetek listájában.</translation>
+      <source>Where Windows sends sound for processing: SoundCurrent Audio or another virtual audio driver. It must use 48 kHz and is hidden from the output list while selected.</source>
+      <translation>Ahová a Windows feldolgozásra küldi a hangot: SoundCurrent Audio vagy egy másik virtuális hangillesztő. 48 kHz-et kell használnia, és amíg ki van választva, rejtve marad a kimenetek listájában.</translation>
     </message>
     <message>
       <source>White noise</source>

@@ -17,7 +17,9 @@ QString soundCurrentOutput() {
 constexpr auto kLoopbackSourceKey = "loopbackSourceId";
 std::vector<soundcurrent::AudioEndpoint> loopbackSourceCandidates() {
     auto all = soundcurrent::windowsAudioEndpoints(false);
-    std::erase_if(all, [](const auto &d) { return d.virtualCable || d.channels < 2; });
+    // Only virtual audio drivers: capturing physical speakers would leave the
+    // processed audio nowhere to play.
+    std::erase_if(all, [](const auto &d) { return d.virtualCable || !d.softwareDevice || d.channels < 2; });
     return all;
 }
 // The chosen loopback source while it is still present; empty otherwise.
@@ -27,6 +29,18 @@ QString customLoopbackSource() {
     for (const auto &d : loopbackSourceCandidates())
         if (d.id == id) return QString::fromStdWString(d.id);
     return {};
+}
+// What the Automatic playback source resolves to on this PC.
+enum class AutomaticRoute { None, SoundCurrent, Cable };
+bool vbCableInstalled() {
+    for (const auto &d : cableEndpoints(false))
+        if (QString::fromStdWString(d.name).startsWith("CABLE Input (", Qt::CaseInsensitive))
+            return true;
+    return false;
+}
+AutomaticRoute automaticRoute() {
+    if (!soundCurrentOutput().isEmpty()) return AutomaticRoute::SoundCurrent;
+    return vbCableInstalled() ? AutomaticRoute::Cable : AutomaticRoute::None;
 }
 QString standardCable(bool capture) {
     if (!capture) {

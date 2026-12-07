@@ -473,10 +473,6 @@ Do you want to delete it anyway?</source>
       <translation>Αυτόματα</translation>
     </message>
     <message>
-      <source>Automatic (SoundCurrent Audio, then VB-CABLE)</source>
-      <translation>Αυτόματα (SoundCurrent Audio, έπειτα VB-CABLE)</translation>
-    </message>
-    <message>
       <source>Automatic (SoundCurrent Microphone)</source>
       <translation>Αυτόματα (SoundCurrent Microphone)</translation>
     </message>
@@ -853,6 +849,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Choose a name that is not a built-in preset.</source>
       <translation>Επιλέξτε όνομα που δεν ανήκει σε ενσωματωμένη προρύθμιση.</translation>
+    </message>
+    <message>
+      <source>Choose a playback source</source>
+      <translation>Επιλέξτε πηγή αναπαραγωγής</translation>
     </message>
     <message>
       <source>Choose one audio setup action.</source>
@@ -2075,6 +2075,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Keep current EQ</source>
       <translation>Διατήρηση τρέχοντος EQ</translation>
+    </message>
+    <message>
+      <source>Kept the previous playback source.</source>
+      <translation>Διατηρήθηκε η προηγούμενη πηγή αναπαραγωγής.</translation>
     </message>
     <message>
       <source>Known component responses</source>
@@ -4327,8 +4331,8 @@ Do you want to delete it anyway?</source>
       <translation>Κυματομορφή</translation>
     </message>
     <message>
-      <source>Where Windows sends sound for processing. Automatic uses SoundCurrent Audio, then VB-CABLE. Any other output device, such as another virtual audio driver, can be captured instead; it must use 48 kHz and is hidden from the output list while selected.</source>
-      <translation>Πού στέλνουν τα Windows τον ήχο για επεξεργασία. Η αυτόματη επιλογή χρησιμοποιεί το SoundCurrent Audio και έπειτα το VB-CABLE. Μπορεί να καταγραφεί οποιαδήποτε άλλη συσκευή εξόδου, όπως άλλο εικονικό πρόγραμμα οδήγησης ήχου· πρέπει να χρησιμοποιεί 48 kHz και κρύβεται από τη λίστα εξόδων όσο είναι επιλεγμένη.</translation>
+      <source>Where Windows sends sound for processing: SoundCurrent Audio or another virtual audio driver. It must use 48 kHz and is hidden from the output list while selected.</source>
+      <translation>Πού στέλνουν τα Windows τον ήχο για επεξεργασία: SoundCurrent Audio ή άλλο εικονικό πρόγραμμα οδήγησης ήχου. Πρέπει να χρησιμοποιεί 48 kHz και κρύβεται από τη λίστα εξόδων όσο είναι επιλεγμένο.</translation>
     </message>
     <message>
       <source>White noise</source>

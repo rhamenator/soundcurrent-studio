@@ -473,10 +473,6 @@ Vil du slette den alligevel?</translation>
       <translation>Automatisk</translation>
     </message>
     <message>
-      <source>Automatic (SoundCurrent Audio, then VB-CABLE)</source>
-      <translation>Automatisk (SoundCurrent Audio, derefter VB-CABLE)</translation>
-    </message>
-    <message>
       <source>Automatic (SoundCurrent Microphone)</source>
       <translation>Automatisk (SoundCurrent Microphone)</translation>
     </message>
@@ -853,6 +849,10 @@ Vil du slette den alligevel?</translation>
     <message>
       <source>Choose a name that is not a built-in preset.</source>
       <translation>Vælg et navn, der ikke tilhører en indbygget forudindstilling.</translation>
+    </message>
+    <message>
+      <source>Choose a playback source</source>
+      <translation>Vælg en afspilningskilde</translation>
     </message>
     <message>
       <source>Choose one audio setup action.</source>
@@ -2075,6 +2075,10 @@ Vil du slette den alligevel?</translation>
     <message>
       <source>Keep current EQ</source>
       <translation>Behold aktuel EQ</translation>
+    </message>
+    <message>
+      <source>Kept the previous playback source.</source>
+      <translation>Den tidligere afspilningskilde blev bevaret.</translation>
     </message>
     <message>
       <source>Known component responses</source>
@@ -4327,8 +4331,8 @@ Vil du slette den alligevel?</translation>
       <translation>Bølgeform</translation>
     </message>
     <message>
-      <source>Where Windows sends sound for processing. Automatic uses SoundCurrent Audio, then VB-CABLE. Any other output device, such as another virtual audio driver, can be captured instead; it must use 48 kHz and is hidden from the output list while selected.</source>
-      <translation>Hvor Windows sender lyd hen til behandling. Automatisk bruger SoundCurrent Audio og derefter VB-CABLE. Enhver anden outputenhed, f.eks. en anden virtuel lyddriver, kan optages i stedet; den skal bruge 48 kHz og skjules fra outputlisten, mens den er valgt.</translation>
+      <source>Where Windows sends sound for processing: SoundCurrent Audio or another virtual audio driver. It must use 48 kHz and is hidden from the output list while selected.</source>
+      <translation>Hvor Windows sender lyd hen til behandling: SoundCurrent Audio eller en anden virtuel lyddriver. Den skal bruge 48 kHz og skjules fra outputlisten, mens den er valgt.</translation>
     </message>
     <message>
       <source>White noise</source>

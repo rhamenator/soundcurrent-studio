@@ -473,10 +473,6 @@ Vill du ta bort den ändå?</translation>
       <translation>Automatiskt</translation>
     </message>
     <message>
-      <source>Automatic (SoundCurrent Audio, then VB-CABLE)</source>
-      <translation>Automatiskt (SoundCurrent Audio, sedan VB-CABLE)</translation>
-    </message>
-    <message>
       <source>Automatic (SoundCurrent Microphone)</source>
       <translation>Automatiskt (SoundCurrent Microphone)</translation>
     </message>
@@ -853,6 +849,10 @@ Vill du ta bort den ändå?</translation>
     <message>
       <source>Choose a name that is not a built-in preset.</source>
       <translation>Välj ett namn som inte tillhör en inbyggd förinställning.</translation>
+    </message>
+    <message>
+      <source>Choose a playback source</source>
+      <translation>Välj en uppspelningskälla</translation>
     </message>
     <message>
       <source>Choose one audio setup action.</source>
@@ -2075,6 +2075,10 @@ Vill du ta bort den ändå?</translation>
     <message>
       <source>Keep current EQ</source>
       <translation>Behåll aktuell EQ</translation>
+    </message>
+    <message>
+      <source>Kept the previous playback source.</source>
+      <translation>Den tidigare uppspelningskällan behölls.</translation>
     </message>
     <message>
       <source>Known component responses</source>
@@ -4327,8 +4331,8 @@ Vill du ta bort den ändå?</translation>
       <translation>Vågform</translation>
     </message>
     <message>
-      <source>Where Windows sends sound for processing. Automatic uses SoundCurrent Audio, then VB-CABLE. Any other output device, such as another virtual audio driver, can be captured instead; it must use 48 kHz and is hidden from the output list while selected.</source>
-      <translation>Dit Windows skickar ljud för bearbetning. Automatiskt använder SoundCurrent Audio och sedan VB-CABLE. Vilken annan utgångsenhet som helst, till exempel en annan virtuell ljuddrivrutin, kan fångas i stället; den måste använda 48 kHz och döljs i utgångslistan medan den är vald.</translation>
+      <source>Where Windows sends sound for processing: SoundCurrent Audio or another virtual audio driver. It must use 48 kHz and is hidden from the output list while selected.</source>
+      <translation>Dit Windows skickar ljud för bearbetning: SoundCurrent Audio eller en annan virtuell ljuddrivrutin. Den måste använda 48 kHz och döljs i utgångslistan medan den är vald.</translation>
     </message>
     <message>
       <source>White noise</source>

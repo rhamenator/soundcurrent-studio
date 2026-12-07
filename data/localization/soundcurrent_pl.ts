@@ -473,10 +473,6 @@ Czy na pewno chcesz go usunąć?</translation>
       <translation>Automatycznie</translation>
     </message>
     <message>
-      <source>Automatic (SoundCurrent Audio, then VB-CABLE)</source>
-      <translation>Automatycznie (SoundCurrent Audio, potem VB-CABLE)</translation>
-    </message>
-    <message>
       <source>Automatic (SoundCurrent Microphone)</source>
       <translation>Automatycznie (SoundCurrent Microphone)</translation>
     </message>
@@ -853,6 +849,10 @@ Czy na pewno chcesz go usunąć?</translation>
     <message>
       <source>Choose a name that is not a built-in preset.</source>
       <translation>Wybierz nazwę inną niż nazwa wbudowanego ustawienia.</translation>
+    </message>
+    <message>
+      <source>Choose a playback source</source>
+      <translation>Wybierz źródło odtwarzania</translation>
     </message>
     <message>
       <source>Choose one audio setup action.</source>
@@ -2075,6 +2075,10 @@ Czy na pewno chcesz go usunąć?</translation>
     <message>
       <source>Keep current EQ</source>
       <translation>Zachowaj bieżącą korekcję</translation>
+    </message>
+    <message>
+      <source>Kept the previous playback source.</source>
+      <translation>Zachowano poprzednie źródło odtwarzania.</translation>
     </message>
     <message>
       <source>Known component responses</source>
@@ -4327,8 +4331,8 @@ Czy na pewno chcesz go usunąć?</translation>
       <translation>Przebieg fali</translation>
     </message>
     <message>
-      <source>Where Windows sends sound for processing. Automatic uses SoundCurrent Audio, then VB-CABLE. Any other output device, such as another virtual audio driver, can be captured instead; it must use 48 kHz and is hidden from the output list while selected.</source>
-      <translation>Miejsce, do którego Windows wysyła dźwięk do przetworzenia. Tryb automatyczny używa SoundCurrent Audio, a potem VB-CABLE. Zamiast tego można przechwytywać dowolne inne urządzenie wyjściowe, na przykład inny wirtualny sterownik audio; musi ono używać 48 kHz i jest ukryte na liście wyjść, dopóki jest wybrane.</translation>
+      <source>Where Windows sends sound for processing: SoundCurrent Audio or another virtual audio driver. It must use 48 kHz and is hidden from the output list while selected.</source>
+      <translation>Miejsce, do którego Windows wysyła dźwięk do przetworzenia: SoundCurrent Audio lub inny wirtualny sterownik audio. Musi używać 48 kHz i jest ukryty na liście wyjść, dopóki jest wybrany.</translation>
     </message>
     <message>
       <source>White noise</source>

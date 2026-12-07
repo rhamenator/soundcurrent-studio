@@ -473,10 +473,6 @@ Doriți să îl ștergeți totuși?</translation>
       <translation>Automat</translation>
     </message>
     <message>
-      <source>Automatic (SoundCurrent Audio, then VB-CABLE)</source>
-      <translation>Automat (SoundCurrent Audio, apoi VB-CABLE)</translation>
-    </message>
-    <message>
       <source>Automatic (SoundCurrent Microphone)</source>
       <translation>Automat (SoundCurrent Microphone)</translation>
     </message>
@@ -853,6 +849,10 @@ Doriți să îl ștergeți totuși?</translation>
     <message>
       <source>Choose a name that is not a built-in preset.</source>
       <translation>Alegeți un nume care nu aparține unei presetări încorporate.</translation>
+    </message>
+    <message>
+      <source>Choose a playback source</source>
+      <translation>Alegeți o sursă de redare</translation>
     </message>
     <message>
       <source>Choose one audio setup action.</source>
@@ -2075,6 +2075,10 @@ Doriți să îl ștergeți totuși?</translation>
     <message>
       <source>Keep current EQ</source>
       <translation>Păstrați EQ-ul curent</translation>
+    </message>
+    <message>
+      <source>Kept the previous playback source.</source>
+      <translation>S-a păstrat sursa de redare anterioară.</translation>
     </message>
     <message>
       <source>Known component responses</source>
@@ -4327,8 +4331,8 @@ Doriți să îl ștergeți totuși?</translation>
       <translation>Formă de undă</translation>
     </message>
     <message>
-      <source>Where Windows sends sound for processing. Automatic uses SoundCurrent Audio, then VB-CABLE. Any other output device, such as another virtual audio driver, can be captured instead; it must use 48 kHz and is hidden from the output list while selected.</source>
-      <translation>Unde trimite Windows sunetul pentru procesare. Modul automat folosește SoundCurrent Audio, apoi VB-CABLE. În schimb poate fi capturat orice alt dispozitiv de ieșire, cum ar fi un alt driver audio virtual; acesta trebuie să folosească 48 kHz și este ascuns din lista de ieșiri cât timp este selectat.</translation>
+      <source>Where Windows sends sound for processing: SoundCurrent Audio or another virtual audio driver. It must use 48 kHz and is hidden from the output list while selected.</source>
+      <translation>Unde trimite Windows sunetul pentru procesare: SoundCurrent Audio sau alt driver audio virtual. Trebuie să folosească 48 kHz și este ascuns din lista de ieșiri cât timp este selectat.</translation>
     </message>
     <message>
       <source>White noise</source>

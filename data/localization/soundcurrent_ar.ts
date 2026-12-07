@@ -473,10 +473,6 @@ Do you want to delete it anyway?</source>
       <translation>تلقائي</translation>
     </message>
     <message>
-      <source>Automatic (SoundCurrent Audio, then VB-CABLE)</source>
-      <translation>تلقائي (SoundCurrent Audio، ثم VB-CABLE)</translation>
-    </message>
-    <message>
       <source>Automatic (SoundCurrent Microphone)</source>
       <translation>تلقائي (SoundCurrent Microphone)</translation>
     </message>
@@ -853,6 +849,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Choose a name that is not a built-in preset.</source>
       <translation>اختر اسمًا لا يطابق اسم إعداد مسبق مدمج.</translation>
+    </message>
+    <message>
+      <source>Choose a playback source</source>
+      <translation>اختر مصدر التشغيل</translation>
     </message>
     <message>
       <source>Choose one audio setup action.</source>
@@ -2075,6 +2075,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Keep current EQ</source>
       <translation>الاحتفاظ بإعدادات معادل الصوت الحالية</translation>
+    </message>
+    <message>
+      <source>Kept the previous playback source.</source>
+      <translation>تم الإبقاء على مصدر التشغيل السابق.</translation>
     </message>
     <message>
       <source>Known component responses</source>
@@ -4327,8 +4331,8 @@ Do you want to delete it anyway?</source>
       <translation>شكل الموجة</translation>
     </message>
     <message>
-      <source>Where Windows sends sound for processing. Automatic uses SoundCurrent Audio, then VB-CABLE. Any other output device, such as another virtual audio driver, can be captured instead; it must use 48 kHz and is hidden from the output list while selected.</source>
-      <translation>الجهاز الذي يرسل إليه Windows الصوت للمعالجة. يستخدم الوضع التلقائي SoundCurrent Audio، ثم VB-CABLE. يمكن بدلاً من ذلك التقاط أي جهاز إخراج آخر، مثل برنامج تشغيل صوت افتراضي آخر؛ ويجب أن يعمل بتردد 48 kHz ويُخفى من قائمة الإخراج أثناء تحديده.</translation>
+      <source>Where Windows sends sound for processing: SoundCurrent Audio or another virtual audio driver. It must use 48 kHz and is hidden from the output list while selected.</source>
+      <translation>الجهاز الذي يرسل إليه Windows الصوت للمعالجة: SoundCurrent Audio أو برنامج تشغيل صوت افتراضي آخر. يجب أن يعمل بتردد 48 kHz ويُخفى من قائمة الإخراج أثناء تحديده.</translation>
     </message>
     <message>
       <source>White noise</source>

@@ -473,10 +473,6 @@ Yine de silmek istiyor musunuz?</translation>
       <translation>Otomatik</translation>
     </message>
     <message>
-      <source>Automatic (SoundCurrent Audio, then VB-CABLE)</source>
-      <translation>Otomatik (SoundCurrent Audio, ardından VB-CABLE)</translation>
-    </message>
-    <message>
       <source>Automatic (SoundCurrent Microphone)</source>
       <translation>Otomatik (SoundCurrent Microphone)</translation>
     </message>
@@ -853,6 +849,10 @@ Yine de silmek istiyor musunuz?</translation>
     <message>
       <source>Choose a name that is not a built-in preset.</source>
       <translation>Yerleşik bir hazır ayara ait olmayan bir ad seçin.</translation>
+    </message>
+    <message>
+      <source>Choose a playback source</source>
+      <translation>Bir oynatma kaynağı seçin</translation>
     </message>
     <message>
       <source>Choose one audio setup action.</source>
@@ -2075,6 +2075,10 @@ Yine de silmek istiyor musunuz?</translation>
     <message>
       <source>Keep current EQ</source>
       <translation>Geçerli EQ'yu koru</translation>
+    </message>
+    <message>
+      <source>Kept the previous playback source.</source>
+      <translation>Önceki oynatma kaynağı korundu.</translation>
     </message>
     <message>
       <source>Known component responses</source>
@@ -4327,8 +4331,8 @@ Yine de silmek istiyor musunuz?</translation>
       <translation>Dalga biçimi</translation>
     </message>
     <message>
-      <source>Where Windows sends sound for processing. Automatic uses SoundCurrent Audio, then VB-CABLE. Any other output device, such as another virtual audio driver, can be captured instead; it must use 48 kHz and is hidden from the output list while selected.</source>
-      <translation>Windows'un sesi işlenmek üzere gönderdiği yer. Otomatik mod önce SoundCurrent Audio'yu, ardından VB-CABLE'ı kullanır. Bunun yerine başka bir sanal ses sürücüsü gibi herhangi bir çıkış aygıtı yakalanabilir; aygıt 48 kHz kullanmalıdır ve seçili olduğu sürece çıkış listesinde gizlenir.</translation>
+      <source>Where Windows sends sound for processing: SoundCurrent Audio or another virtual audio driver. It must use 48 kHz and is hidden from the output list while selected.</source>
+      <translation>Windows'un sesi işlenmek üzere gönderdiği yer: SoundCurrent Audio veya başka bir sanal ses sürücüsü. 48 kHz kullanmalıdır ve seçili olduğu sürece çıkış listesinde gizlenir.</translation>
     </message>
     <message>
       <source>White noise</source>

@@ -190,6 +190,14 @@ std::vector<AudioEndpoint> windowsAudioEndpoints(bool capture) {
         check(properties->GetValue(PKEY_Device_FriendlyName, &name), "Read audio endpoint name");
         endpoint.name = name.vt == VT_LPWSTR ? name.pwszVal : L"Unnamed audio endpoint";
         PropVariantClear(&name);
+        PROPVARIANT enumeratorName;
+        PropVariantInit(&enumeratorName);
+        if (SUCCEEDED(properties->GetValue(PKEY_Device_EnumeratorName, &enumeratorName)) &&
+            enumeratorName.vt == VT_LPWSTR) {
+            const std::wstring_view bus = enumeratorName.pwszVal;
+            endpoint.softwareDevice = bus == L"ROOT" || bus == L"SWD";
+        }
+        PropVariantClear(&enumeratorName);
         PROPVARIANT interfaceName;
         PropVariantInit(&interfaceName);
         if (SUCCEEDED(properties->GetValue(PKEY_DeviceInterface_FriendlyName, &interfaceName)) &&
