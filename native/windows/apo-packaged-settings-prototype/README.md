@@ -8,6 +8,16 @@ launching a one-shot elevated profile writer.
 The prototype has a small Win32 UI that lists active render endpoints, attempts to
 read the SoundCurrent profile blob, and can write a known **disabled, flat** profile
 to the SoundCurrent property key. The sample profile leaves APO processing bypassed.
+The controls support keyboard navigation; use **F5** to refresh endpoints,
+**Alt+R** to read the selected endpoint's store, and **Alt+W** to write the
+disabled test profile. These command paths also provide a deterministic way to
+exercise the UI actions when a remote UI Automation provider does not expose an
+Invoke pattern for a control.
+Endpoint entries show whether the SoundCurrent store is available and the
+HRESULT when it is not. If the OS-default render endpoint has no store, startup
+selects the first active endpoint whose SoundCurrent store opens. The output area
+shows the selected endpoint's full device ID, making duplicate friendly names
+distinguishable during setup and support.
 The MSIX itself never installs an APO, registers a COM class, changes default
 devices, or edits device/driver registry keys. For an isolated test only, see the
 separate [virtual APO endpoint package](../apo-endpoint-prototype/README.md). That
@@ -78,9 +88,30 @@ test machine. No signing or installation command is included here.
    removal path, then verify the endpoint returns to its pre-test state.
 
 The Win32 target and unsigned MSIX packaging script have been built successfully
-with the Windows SDK. The package has not been signed or installed. In particular,
-package activation, restricted-capability grant behavior for a locally signed
-full-trust MSIX, and real CAPX property-store reads/writes remain unverified.
+with the Windows SDK. A locally signed package was installed and tested in a
+disposable Windows 11 VM: the packaged self-test opened the CAPX store, wrote and
+read back a disabled profile, and started/stopped a silent WASAPI render stream.
+This does not establish Store approval, production driver integration, or behavior
+on physical audio hardware. The remote UI Automation provider exposes the visible
+controls without an Invoke pattern, so the app also supports keyboard access and
+**Alt+R**. The earlier mismatch came from duplicate friendly names: the OS default
+endpoint had no SoundCurrent store, while endpoint 5 did. The updated UI probes
+each active render endpoint, shows its store result and exact device ID, and
+selects a store-capable endpoint when the OS default lacks one. On the disposable
+VM, endpoint 5 `{0.0.0.00000000}.{773df710-78eb-431b-9df9-131e245f81d7}` was
+selected and **Alt+R** displayed profile v1, zero bands, `enabled=no`, and 0.0 dB
+post gain. The earlier self-test also wrote that disabled profile and verified its
+read-back.
+
+For a side-by-side product check, launch the installed SoundCurrent Studio and
+this separately installed settings prototype in the same disposable VM session.
+The prototype is a companion test UI; it does not replace Studio's audio routing
+or modify the Windows default endpoint. Select the entry marked **SoundCurrent
+store available**, press **Alt+R**, and confirm its device ID and profile details.
+The 1.3.9 Studio release installer was SHA-256 verified and installed app-only in
+the clone; Studio and the settings prototype were both launched in the interactive
+session. This confirms they can be opened together, but does not yet verify audible
+processing through the APO on physical hardware.
 
 ## Microsoft references
 

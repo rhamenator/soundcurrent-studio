@@ -45,8 +45,12 @@ constexpr int idRefresh = 1002;
 constexpr int idRead = 1003;
 constexpr int idWrite = 1004;
 constexpr int idOutput = 1005;
+constexpr int idAccelRefresh = 1101;
+constexpr int idAccelRead = 1102;
+constexpr int idAccelWrite = 1103;
 HWND windowHandle, endpointCombo, outputBox;
 std::vector<std::wstring> endpointIds;
+std::vector<HRESULT> endpointStoreStatuses;
 
 std::wstring hresultText(HRESULT hr) {
     wchar_t buffer[32]{};
@@ -68,8 +72,45 @@ std::wstring endpointName(IMMDevice *device) {
     return name;
 }
 
+std::wstring endpointId(IMMDevice *device) {
+    LPWSTR id = nullptr;
+    if (FAILED(device->GetId(&id)) || !id) return L"(device ID unavailable)";
+    std::wstring result(id);
+    CoTaskMemFree(id);
+    return result;
+}
+
+HRESULT probeUserStore(IMMDevice *endpoint) {
+    PROPVARIANT activation{};
+    PropVariantInit(&activation);
+    HRESULT hr = InitPropVariantFromCLSID(propertyContext, &activation);
+    ComPtr<IAudioSystemEffectsPropertyStore> effects;
+    if (SUCCEEDED(hr))
+        hr = endpoint->Activate(__uuidof(IAudioSystemEffectsPropertyStore), CLSCTX_ALL,
+            &activation, reinterpret_cast<void **>(effects.GetAddressOf()));
+    PropVariantClear(&activation);
+    if (FAILED(hr) || !effects) return hr;
+    ComPtr<IPropertyStore> store;
+    return effects->OpenUserPropertyStore(STGM_READ, &store);
+}
+
+std::wstring selectedEndpointLabel() {
+    wchar_t label[2048]{};
+    if (endpointCombo) GetWindowTextW(endpointCombo, label, static_cast<int>(std::size(label)));
+    return label[0] ? label : L"(no endpoint selected)";
+}
+
+std::wstring selectedEndpointDetails() {
+    const LRESULT row = endpointCombo ? SendMessageW(endpointCombo, CB_GETCURSEL, 0, 0) : CB_ERR;
+    std::wstring details = L"Selected endpoint: " + selectedEndpointLabel();
+    if (row != CB_ERR && static_cast<std::size_t>(row) < endpointIds.size())
+        details += L"\r\nDevice ID: " + endpointIds[static_cast<std::size_t>(row)];
+    return details;
+}
+
 bool enumerateEndpoints() {
     endpointIds.clear();
+    endpointStoreStatuses.clear();
     SendMessageW(endpointCombo, CB_RESETCONTENT, 0, 0);
     ComPtr<IMMDeviceEnumerator> enumerator;
     HRESULT hr = CoCreateInstance(__uuidof(MMDeviceEnumerator), nullptr, CLSCTX_INPROC_SERVER,
@@ -96,26 +137,41 @@ bool enumerateEndpoints() {
             CoTaskMemFree(id);
         }
     }
+    int defaultRow = -1;
+    int firstCapxRow = -1;
     for (UINT index = 0; index < count; ++index) {
         ComPtr<IMMDevice> device;
         if (FAILED(devices->Item(index, &device)) || !device) continue;
-        LPWSTR id = nullptr;
-        if (FAILED(device->GetId(&id)) || !id) continue;
-        endpointIds.emplace_back(id);
-        const std::wstring label = endpointName(device.Get()) + L"  [" + id + L"]";
+        const std::wstring id = endpointId(device.Get());
+        if (id == L"(device ID unavailable)") continue;
+        endpointIds.push_back(id);
+        const HRESULT storeStatus = probeUserStore(device.Get());
+        endpointStoreStatuses.push_back(storeStatus);
+        const auto row = static_cast<int>(endpointIds.size() - 1);
+        const std::wstring label = endpointName(device.Get()) + L"  (endpoint " +
+            std::to_wstring(row + 1) + L")  " +
+            (SUCCEEDED(storeStatus) ? L"SoundCurrent store available" :
+                L"No SoundCurrent store " + hresultText(storeStatus));
         const auto item = SendMessageW(endpointCombo, CB_ADDSTRING, 0,
                                        reinterpret_cast<LPARAM>(label.c_str()));
         SendMessageW(endpointCombo, CB_SETITEMDATA, item, endpointIds.size() - 1);
-        if (endpointIds.back() == defaultId)
-            SendMessageW(endpointCombo, CB_SETCURSEL, item, 0);
-        CoTaskMemFree(id);
+        if (endpointIds.back() == defaultId) defaultRow = row;
+        if (firstCapxRow < 0 && SUCCEEDED(storeStatus)) firstCapxRow = row;
     }
-    if (!endpointIds.empty() && SendMessageW(endpointCombo, CB_GETCURSEL, 0, 0) == CB_ERR)
-        SendMessageW(endpointCombo, CB_SETCURSEL, 0, 0);
-    SetWindowTextW(outputBox,
-        endpointIds.empty()
-            ? L"No active playback endpoints were found."
-            : L"Choose an endpoint. Read checks for the SoundCurrent context; Write stores a disabled, flat profile.");
+    int selectedRow = defaultRow;
+    if (selectedRow < 0 || FAILED(endpointStoreStatuses[static_cast<std::size_t>(selectedRow)]))
+        selectedRow = firstCapxRow;
+    if (selectedRow < 0 && !endpointIds.empty()) selectedRow = 0;
+    if (selectedRow >= 0) SendMessageW(endpointCombo, CB_SETCURSEL, selectedRow, 0);
+    if (endpointIds.empty()) {
+        SetWindowTextW(outputBox, L"No active playback endpoints were found.");
+    } else {
+        const HRESULT selectedStatus = endpointStoreStatuses[static_cast<std::size_t>(selectedRow)];
+        SetWindowTextW(outputBox, (selectedEndpointDetails() + L"\r\n" +
+            (SUCCEEDED(selectedStatus)
+                ? L"The SoundCurrent CAPX store is available. Read checks the profile; Write stores a disabled, flat profile."
+                : L"This endpoint has no SoundCurrent CAPX store. Select an endpoint marked 'SoundCurrent store available'.")).c_str());
+    }
     return true;
 }
 
@@ -151,13 +207,15 @@ bool openUserStore(IMMDevice *endpoint, ComPtr<IPropertyStore> &userStore) {
                                 &activation, reinterpret_cast<void **>(effects.GetAddressOf()));
     PropVariantClear(&activation);
     if (FAILED(hr) || !effects) {
-        SetWindowTextW(outputBox, (L"This endpoint does not expose the SoundCurrent CAPX property store. "
-            L"An APO/device package must create it first. HRESULT " + hresultText(hr)).c_str());
+        SetWindowTextW(outputBox, (selectedEndpointDetails() + L"\r\n"
+            L"It does not expose the SoundCurrent CAPX property store. An APO/device package must create it first. HRESULT " +
+            hresultText(hr)).c_str());
         return false;
     }
     hr = effects->OpenUserPropertyStore(STGM_READ, &userStore);
     if (FAILED(hr) || !userStore) {
-        SetWindowTextW(outputBox, (L"Could not open the SoundCurrent user property store: " +
+        SetWindowTextW(outputBox, (selectedEndpointDetails() + L"\r\n"
+            L"Could not open the SoundCurrent user property store: " +
             hresultText(hr) + L". Check package identity and capability approval.").c_str());
         return false;
     }
@@ -262,7 +320,7 @@ int runPackagedSelfTest(const wchar_t *commandLine) {
             if (FAILED(devices->Item(i, &endpoint)) || !endpoint) continue;
             const std::wstring name = endpointName(endpoint.Get());
             if (name.find(L"Speakers (SoundCurrent Audio)") == std::wstring::npos) continue;
-            report += L"Candidate endpoint: " + name + L"\r\n";
+            report += L"Candidate endpoint: " + name + L" [" + endpointId(endpoint.Get()) + L"]\r\n";
 
             PROPVARIANT activation{};
             PropVariantInit(&activation);
@@ -358,10 +416,12 @@ void readProfile() {
     PropVariantInit(&value);
     const HRESULT hr = store->GetValue(profileKey, &value);
     if (FAILED(hr)) {
-        SetWindowTextW(outputBox, (L"SoundCurrent profile value is not present: " + hresultText(hr)).c_str());
+        SetWindowTextW(outputBox, (selectedEndpointDetails() + L"\r\n"
+            L"SoundCurrent profile value is not present: " + hresultText(hr)).c_str());
     } else if (value.vt != VT_BLOB || value.blob.cbSize != sizeof(NativeProfile) ||
                !value.blob.pBlobData) {
-        SetWindowTextW(outputBox, L"A profile value exists, but its format is not this prototype's versioned NativeProfile blob.");
+        SetWindowTextW(outputBox, (selectedEndpointDetails() + L"\r\n"
+            L"A profile value exists, but its format is not this prototype's versioned NativeProfile blob.").c_str());
     } else {
         NativeProfile profile{};
         std::memcpy(&profile, value.blob.pBlobData, sizeof(profile));
@@ -369,7 +429,7 @@ void readProfile() {
         swprintf_s(summary, L"Read profile v%u: %u bands, enabled=%s, post gain=%.1f dB.\r\n"
                             L"The package accessed the CAPX store without a UAC prompt.",
                    profile.version, profile.count, profile.enabled ? L"yes" : L"no", profile.gain);
-        SetWindowTextW(outputBox, summary);
+        SetWindowTextW(outputBox, (selectedEndpointDetails() + L"\r\n" + summary).c_str());
     }
     PropVariantClear(&value);
 }
@@ -390,7 +450,8 @@ void writeDisabledProfile() {
                                 &activation, reinterpret_cast<void **>(effects.GetAddressOf()));
     PropVariantClear(&activation);
     if (FAILED(hr) || !effects) {
-        SetWindowTextW(outputBox, (L"This endpoint has no SoundCurrent CAPX property store: " +
+        SetWindowTextW(outputBox, (selectedEndpointDetails() + L"\r\n"
+            L"This endpoint has no SoundCurrent CAPX property store: " +
             hresultText(hr)).c_str());
         return;
     }
@@ -438,13 +499,13 @@ LRESULT CALLBACK windowProc(HWND window, UINT message, WPARAM wParam, LPARAM lPa
         CreateWindowW(L"STATIC", L"Playback endpoint", WS_CHILD | WS_VISIBLE, 16, 16, 130, 24,
                       window, nullptr, nullptr, nullptr);
         endpointCombo = CreateWindowW(L"COMBOBOX", nullptr,
-            WS_CHILD | WS_VISIBLE | WS_VSCROLL | CBS_DROPDOWNLIST | CBS_HASSTRINGS,
+            WS_CHILD | WS_VISIBLE | WS_TABSTOP | WS_VSCROLL | CBS_DROPDOWNLIST | CBS_HASSTRINGS,
             150, 12, 690, 240, window, reinterpret_cast<HMENU>(static_cast<INT_PTR>(idEndpoint)), nullptr, nullptr);
-        CreateWindowW(L"BUTTON", L"Refresh", WS_CHILD | WS_VISIBLE | BS_PUSHBUTTON,
+        CreateWindowW(L"BUTTON", L"&Refresh", WS_CHILD | WS_VISIBLE | WS_TABSTOP | BS_PUSHBUTTON,
                       850, 12, 95, 30, window, reinterpret_cast<HMENU>(static_cast<INT_PTR>(idRefresh)), nullptr, nullptr);
-        CreateWindowW(L"BUTTON", L"Read store", WS_CHILD | WS_VISIBLE | BS_PUSHBUTTON,
+        CreateWindowW(L"BUTTON", L"&Read store", WS_CHILD | WS_VISIBLE | WS_TABSTOP | BS_PUSHBUTTON,
                       16, 52, 130, 32, window, reinterpret_cast<HMENU>(static_cast<INT_PTR>(idRead)), nullptr, nullptr);
-        CreateWindowW(L"BUTTON", L"Write disabled profile", WS_CHILD | WS_VISIBLE | BS_PUSHBUTTON,
+        CreateWindowW(L"BUTTON", L"&Write disabled profile", WS_CHILD | WS_VISIBLE | WS_TABSTOP | BS_PUSHBUTTON,
                       156, 52, 180, 32, window, reinterpret_cast<HMENU>(static_cast<INT_PTR>(idWrite)), nullptr, nullptr);
         outputBox = CreateWindowW(L"EDIT", nullptr,
             WS_CHILD | WS_VISIBLE | WS_BORDER | ES_MULTILINE | ES_READONLY | ES_AUTOVSCROLL | WS_VSCROLL,
@@ -459,9 +520,24 @@ LRESULT CALLBACK windowProc(HWND window, UINT message, WPARAM wParam, LPARAM lPa
         return 0;
     case WM_COMMAND:
         switch (LOWORD(wParam)) {
-        case idRefresh: enumerateEndpoints(); return 0;
-        case idRead: readProfile(); return 0;
-        case idWrite: writeDisabledProfile(); return 0;
+        case idRefresh:
+        case idAccelRefresh: enumerateEndpoints(); return 0;
+        case idRead:
+        case idAccelRead: readProfile(); return 0;
+        case idWrite:
+        case idAccelWrite: writeDisabledProfile(); return 0;
+        case idEndpoint:
+            if (HIWORD(wParam) == CBN_SELCHANGE) {
+                const LRESULT row = SendMessageW(endpointCombo, CB_GETCURSEL, 0, 0);
+                if (row != CB_ERR && static_cast<std::size_t>(row) < endpointStoreStatuses.size()) {
+                    const HRESULT storeStatus = endpointStoreStatuses[static_cast<std::size_t>(row)];
+                    const std::wstring status = SUCCEEDED(storeStatus)
+                        ? L"The SoundCurrent CAPX store is available."
+                        : L"No SoundCurrent CAPX store is available. HRESULT " + hresultText(storeStatus);
+                    SetWindowTextW(outputBox, (selectedEndpointDetails() + L"\r\n" + status).c_str());
+                }
+            }
+            return 0;
         default: break;
         }
         break;
@@ -494,14 +570,22 @@ int WINAPI wWinMain(HINSTANCE instance, HINSTANCE, PWSTR commandLine, int show) 
         L"SoundCurrent APO Settings Prototype", WS_OVERLAPPEDWINDOW,
         CW_USEDEFAULT, CW_USEDEFAULT, 980, 480, nullptr, nullptr, instance, nullptr);
     if (!windowHandle) { CoUninitialize(); return 1; }
+    ACCEL accelerators[] = {
+        { FVIRTKEY, VK_F5, idAccelRefresh },
+        { FVIRTKEY | FALT, 'R', idAccelRead },
+        { FVIRTKEY | FALT, 'W', idAccelWrite },
+    };
+    HACCEL acceleratorTable = CreateAcceleratorTableW(accelerators, static_cast<int>(std::size(accelerators)));
     ShowWindow(windowHandle, show);
     UpdateWindow(windowHandle);
     enumerateEndpoints();
     MSG message{};
     while (GetMessageW(&message, nullptr, 0, 0) > 0) {
+        if (TranslateAcceleratorW(windowHandle, acceleratorTable, &message)) continue;
         TranslateMessage(&message);
         DispatchMessageW(&message);
     }
+    if (acceleratorTable) DestroyAcceleratorTable(acceleratorTable);
     CoUninitialize();
     return static_cast<int>(message.wParam);
 }

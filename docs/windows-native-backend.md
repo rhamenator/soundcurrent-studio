@@ -148,3 +148,29 @@ grant, package activation, and real property-store access remain unverified. Do 
 use the local DLL-signing helper to install the APO. The next gate is to connect the
 desktop controls through the same-user UAC flow, then test the endpoint package and
 settings routes on a full independent VM clone with verified rollback.
+
+### Packaged settings UI endpoint-selection follow-up (2026-11-29)
+
+The packaged UI initially selected Windows' default multimedia endpoint by
+friendly name. The clone had multiple render endpoints named `Speakers
+(SoundCurrent Audio)`: its default endpoint returned `0x80070490`, while a second
+endpoint exposed the SoundCurrent CAPX store. The self-test had selected the latter
+by enumeration order, which is why it passed while a manual UI read failed.
+
+The UI now probes each active render endpoint read-only, labels the store status,
+shows an endpoint index and full device ID in the detail area, and selects a
+store-capable endpoint if the OS default has no SoundCurrent store. It also has
+keyboard navigation, `F5` refresh, `Alt+R` read, and `Alt+W` write. The remote UI
+Automation provider did not offer an Invoke pattern for its controls; keyboard
+access provides a direct user route.
+
+On disposable clone `soundcurrent-native-apo-test-20261128`, the updated locally
+signed MSIX selected endpoint 5,
+`{0.0.0.00000000}.{773df710-78eb-431b-9df9-131e245f81d7}`. `Alt+R` opened the CAPX
+store and reported profile v1, zero bands, disabled, and 0.0 dB post gain. The
+earlier packaged self-test wrote and verified that disabled profile. SoundCurrent
+Studio 1.3.9 was installed app-only in the same clone and launched concurrently
+with the settings UI. This verifies UI access and side-by-side launch in the VM;
+it does not prove that Studio's current production route uses the native APO, or
+that physical devices, Windows Store approval, and audible processing behave
+correctly. No physical host was changed.
