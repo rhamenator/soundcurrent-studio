@@ -19,3 +19,7 @@ not apply correction. An active or restored selection remains visible outside th
 filters. The equipment library also filters speaker/microphone/amplifier kind and
 family, and exposes editable subtype and active/passive metadata. Unknown types stay
 explicitly unclassified. Editing a published profile saves a custom copy.
+
+Settings shows the installed version followed by the short source commit, as does
+`--version`, so builds with the same version number can be told apart. A build made
+without Git information shows the version alone.

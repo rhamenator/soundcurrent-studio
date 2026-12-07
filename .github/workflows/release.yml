@@ -32,7 +32,7 @@ jobs:
         run: ctest --test-dir build --output-on-failure
       - name: Build and check Fedora 44 RPM
         run: |
-          docker run --rm -v "$PWD:/src" -w /src fedora:44 bash -lc '
+          docker run --rm -e SOUNDCURRENT_COMMIT="$GITHUB_SHA" -v "$PWD:/src" -w /src fedora:44 bash -lc '
             set -euo pipefail
             dnf install -y --allowerasing systemd
             dnf install -y cmake gcc-c++ qt6-qtbase-devel pipewire-devel pkgconf-pkg-config rpm-build tar gzip
@@ -42,7 +42,7 @@ jobs:
           '
       - name: Build and check RHEL 10 compatible RPM
         run: |
-          docker run --rm -v "$PWD:/src" -w /src almalinux:10 bash -lc '
+          docker run --rm -e SOUNDCURRENT_COMMIT="$GITHUB_SHA" -v "$PWD:/src" -w /src almalinux:10 bash -lc '
             set -euo pipefail
             dnf install -y --allowerasing systemd
             dnf install -y cmake gcc-c++ qt6-qtbase-devel pipewire-devel pkgconf-pkg-config rpm-build tar gzip

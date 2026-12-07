@@ -37,7 +37,15 @@
 #include <QMessageBox>
 #include <QProcess>
 #endif
+#ifndef SOUNDCURRENT_COMMIT
+#define SOUNDCURRENT_COMMIT ""
+#endif
 namespace soundcurrent {
+// " (abc1234)" to follow a displayed version, or empty when the commit is unknown.
+// Display only: update comparisons use the bare version.
+inline QString commitSuffix(const QString &commit=QStringLiteral(SOUNDCURRENT_COMMIT)) {
+    return commit.isEmpty()?QString():" ("+commit+")";
+}
 // Conservative remote-check baseline for Cache-Control/NTLM/HTTP2 advisories.
 // Older distro versions may carry backports, but must be qualified separately;
 // their version number alone is not evidence of a patched parser.
@@ -113,7 +121,7 @@ class UpdatePanel : public QGroupBox {
 public:
     UpdatePanel(QString repo,QString title,QString version,bool active,QWidget *parent=nullptr)
         :QGroupBox(SC_TR("Application updates"),parent),repo_(std::move(repo)),title_(std::move(title)),version_(std::move(version)),network_(this) {
-        auto *layout=new QVBoxLayout(this);layout->addWidget(new QLabel(SC_TR("Installed version: %1").arg(version_)));
+        auto *layout=new QVBoxLayout(this);layout->addWidget(new QLabel(SC_TR("Installed version: %1").arg(version_+commitSuffix())));
         auto *help=new QLabel(SC_TR("Install new packages over this version — no uninstall needed. Presets and profiles are kept. Save your work, use Quit (closing the window keeps it running), install the update, then reopen."));help->setWordWrap(true);layout->addWidget(help);
         auto reminderText=SC_TR("Remind me when updates are available or a restart is needed");
         const int middle=reminderText.size()/2;

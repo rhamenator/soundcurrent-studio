@@ -1,6 +1,22 @@
 cmake_minimum_required(VERSION 3.20)
 project(soundcurrent-studio VERSION 1.3.10 LANGUAGES CXX)
 
+# Short source commit shown beside the version. Packaging that builds without a
+# Git checkout passes it in the SOUNDCURRENT_COMMIT environment variable.
+set(soundcurrent_commit "$ENV{SOUNDCURRENT_COMMIT}")
+if(soundcurrent_commit STREQUAL "" AND EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/.git")
+  find_package(Git QUIET)
+  if(GIT_FOUND)
+    execute_process(COMMAND "${GIT_EXECUTABLE}" rev-parse HEAD WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
+      OUTPUT_VARIABLE soundcurrent_commit OUTPUT_STRIP_TRAILING_WHITESPACE ERROR_QUIET)
+  endif()
+endif()
+if(soundcurrent_commit MATCHES "^[0-9a-f]+$")
+  string(SUBSTRING "${soundcurrent_commit}" 0 7 soundcurrent_commit)
+else()
+  set(soundcurrent_commit "")
+endif()
+
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 option(SOUNDCURRENT_BUILD_DESKTOP "Build the Qt desktop equalizer" ON)
@@ -266,7 +282,7 @@ add_test(NAME sound-enhancements COMMAND soundcurrent-enhancement-test)
 set_tests_properties(sound-enhancements PROPERTIES TIMEOUT 45)
 
 if(TARGET soundcurrent-studio)
-  target_compile_definitions(soundcurrent-studio PRIVATE SOUNDCURRENT_VERSION="${PROJECT_VERSION}")
+  target_compile_definitions(soundcurrent-studio PRIVATE SOUNDCURRENT_VERSION="${PROJECT_VERSION}" SOUNDCURRENT_COMMIT="${soundcurrent_commit}")
 endif()
 
 if(SOUNDCURRENT_BUILD_DESKTOP)
