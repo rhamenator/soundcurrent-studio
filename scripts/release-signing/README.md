@@ -18,7 +18,9 @@ needed.
    ```
 
    You type a passphrase of at least 12 characters. The encrypted private key is
-   written to `%USERPROFILE%\SoundCurrent-Release-Key\release-signing-key.pem`.
+   written to `SoundCurrent-Release-Key/release-signing-key.pem` in your home folder.
+   It doesn't need an administrator window. The scripts also run with PowerShell on
+   Linux (with `gh` signed in for signing); there the key file is readable only by you.
 
 2. Back up that `.pem` file somewhere off this PC, such as a USB stick. Keep the
    passphrase somewhere separate, such as a password manager. If you lose either,

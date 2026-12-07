@@ -17,8 +17,8 @@ Commit that header change in each repository.
 pwsh scripts/release-signing/new-release-key.ps1 -Repositories E:\E-work-current\soundcurrent-studio, E:\E-work-current\soundcurrent-eq
 #>
 param(
-    [string]$KeyPath = (Join-Path $HOME 'SoundCurrent-Release-Key\release-signing-key.pem'),
-    [string[]]$Repositories = @((Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path),
+    [string]$KeyPath = (Join-Path $HOME 'SoundCurrent-Release-Key' 'release-signing-key.pem'),
+    [string[]]$Repositories = @((Resolve-Path (Join-Path $PSScriptRoot '..' '..')).Path),
     # Replace a public key that is already pinned. Apps built with the old key will
     # then refuse updates signed with the new one until they are reinstalled by hand.
     [switch]$ReplacePinnedKey
@@ -32,8 +32,8 @@ if (Test-Path -LiteralPath $KeyPath) {
     throw "A key already exists at $KeyPath. It was not replaced. Move it away first only if you really mean to make a new key."
 }
 $headers = foreach ($repository in $Repositories) {
-    $header = Join-Path $repository 'src\release_signing_key.h'
-    if (-not (Test-Path -LiteralPath $header)) { throw "Not a SoundCurrent repository (no src\release_signing_key.h): $repository" }
+    $header = Join-Path $repository 'src' 'release_signing_key.h'
+    if (-not (Test-Path -LiteralPath $header)) { throw "Not a SoundCurrent repository (no src/release_signing_key.h): $repository" }
     $text = Get-Content -LiteralPath $header -Raw
     if ($text -notmatch 'releaseSigningKey\[\] = "([^"]*)";') { throw "Unexpected format in $header" }
     if ($Matches[1] -and -not $ReplacePinnedKey) {
@@ -60,7 +60,14 @@ try {
     $key.Dispose()
 }
 
-New-Item -ItemType Directory -Force -Path (Split-Path -Parent $KeyPath) | Out-Null
+$folder = New-Item -ItemType Directory -Force -Path (Split-Path -Parent $KeyPath)
+if (-not $IsWindows) {
+    # Keep the (encrypted) key readable by its owner only.
+    [System.IO.File]::SetUnixFileMode($folder.FullName, [System.IO.UnixFileMode]'UserRead, UserWrite, UserExecute')
+    $stream = [System.IO.File]::Open($KeyPath, [System.IO.FileStreamOptions]@{
+        Mode = 'CreateNew'; Access = 'Write'; UnixCreateMode = [System.IO.UnixFileMode]'UserRead, UserWrite' })
+    $stream.Dispose()
+}
 [System.IO.File]::WriteAllText($KeyPath, $pem)
 [System.IO.File]::WriteAllText([System.IO.Path]::ChangeExtension($KeyPath, '.pub.txt'), "$public`n")
 

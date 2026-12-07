@@ -22,13 +22,13 @@ param(
     [Parameter(Mandatory)][string]$Tag,
     # owner/name on GitHub; defaults to this checkout's repository.
     [string]$Repository,
-    [string]$KeyPath = (Join-Path $HOME 'SoundCurrent-Release-Key\release-signing-key.pem'),
+    [string]$KeyPath = (Join-Path $HOME 'SoundCurrent-Release-Key' 'release-signing-key.pem'),
     # Write SHA256SUMS.sig to the current folder instead of uploading it.
     [switch]$NoUpload
 )
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
-$root = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
+$root = (Resolve-Path (Join-Path $PSScriptRoot '..' '..')).Path
 
 if (-not (Get-Command gh -ErrorAction SilentlyContinue)) { throw 'The GitHub CLI (gh) is required.' }
 if (-not (Test-Path -LiteralPath $KeyPath)) { throw "No release key at $KeyPath. Create one with new-release-key.ps1, or pass -KeyPath." }
@@ -38,7 +38,7 @@ if (-not $Repository) {
     if ($LASTEXITCODE -ne 0 -or -not $Repository) { throw 'Could not tell which GitHub repository this is. Pass -Repository owner/name.' }
 }
 
-$header = Get-Content -LiteralPath (Join-Path $root 'src\release_signing_key.h') -Raw
+$header = Get-Content -LiteralPath (Join-Path $root 'src' 'release_signing_key.h') -Raw
 if ($header -notmatch 'releaseSigningKey\[\] = "([^"]+)";') { throw 'src/release_signing_key.h pins no key yet. Run new-release-key.ps1 first.' }
 $pinned = $Matches[1]
 
