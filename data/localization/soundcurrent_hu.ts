@@ -1225,8 +1225,8 @@ Mindenképp törölni szeretné?</translation>
       <translation>A(z) %1 frissítés letöltése… %2%</translation>
     </message>
     <message>
-      <source>Downloads the installer from this app's GitHub release, checks that it matches the release's published SHA-256 checksums, then asks before installing.</source>
-      <translation>Letölti a telepítőt az alkalmazás GitHub-kiadásából, ellenőrzi, hogy megfelel-e a kiadással közzétett SHA-256 ellenőrzőösszegeknek, majd telepítés előtt rákérdez.</translation>
+      <source>Downloads the installer from this app's GitHub release, checks the release's signature and SHA-256 checksums, then asks before installing.</source>
+      <translation>Letölti a telepítőt az alkalmazás GitHub-kiadásából, ellenőrzi a kiadás aláírását és az SHA-256 ellenőrzőösszegeket, majd telepítés előtt rákérdez.</translation>
     </message>
     <message>
       <source>Drag curve points or tune the selected band below.</source>
@@ -3975,6 +3975,10 @@ Mindenképp törölni szeretné?</translation>
       <translation>A frissítési válasz érvénytelen volt. Nem nyílt meg telepítő.</translation>
     </message>
     <message>
+      <source>The update's release signature is missing or invalid. Nothing was installed.</source>
+      <translation>A frissítés kiadási aláírása hiányzik vagy érvénytelen. Semmi sem lett telepítve.</translation>
+    </message>
+    <message>
       <source>This Studio layout has more channels than the output device. Use offline editing or select a compatible device.</source>
       <translation>Ez a Studio-elrendezés több csatornát tartalmaz, mint a kimeneti eszköz. Használjon offline szerkesztést vagy válasszon kompatibilis eszközt.</translation>
     </message>
@@ -4194,10 +4198,10 @@ Mindenképp törölni szeretné?</translation>
       <translation>A(z) %1 frissítés letöltve: %2. Lépjen ki, telepítse a meglévő alkalmazásra, majd nyissa meg újra.</translation>
     </message>
     <message>
-      <source>Update %1 matches the checksums published with its GitHub release.
+      <source>Update %1 is signed with the SoundCurrent release key and matches its published checksums.
 
 %2 will quit and the installer will open. Install now?</source>
-      <translation>A(z) %1 frissítés megfelel a GitHub-kiadásával közzétett ellenőrzőösszegeknek.
+      <translation>A(z) %1 frissítés a SoundCurrent kiadási kulcsával van aláírva, és megfelel a közzétett ellenőrzőösszegeknek.
 
 A(z) %2 kilép, és megnyílik a telepítő. Telepíti most?</translation>
     </message>

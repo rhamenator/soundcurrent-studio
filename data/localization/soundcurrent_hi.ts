@@ -1225,8 +1225,8 @@ Do you want to delete it anyway?</source>
       <translation>अपडेट %1 डाउनलोड हो रहा है… %2%</translation>
     </message>
     <message>
-      <source>Downloads the installer from this app's GitHub release, checks that it matches the release's published SHA-256 checksums, then asks before installing.</source>
-      <translation>इस ऐप की GitHub रिलीज़ से इंस्टॉलर डाउनलोड करता है, जाँचता है कि वह रिलीज़ के साथ प्रकाशित SHA-256 चेकसम से मेल खाता है, फिर इंस्टॉल करने से पहले पूछता है।</translation>
+      <source>Downloads the installer from this app's GitHub release, checks the release's signature and SHA-256 checksums, then asks before installing.</source>
+      <translation>इस ऐप की GitHub रिलीज़ से इंस्टॉलर डाउनलोड करता है, रिलीज़ का हस्ताक्षर और SHA-256 चेकसम जाँचता है, फिर इंस्टॉल करने से पहले पूछता है।</translation>
     </message>
     <message>
       <source>Drag curve points or tune the selected band below.</source>
@@ -3975,6 +3975,10 @@ Do you want to delete it anyway?</source>
       <translation>अपडेट का उत्तर अमान्य था। कोई इंस्टॉलर नहीं खोला गया।</translation>
     </message>
     <message>
+      <source>The update's release signature is missing or invalid. Nothing was installed.</source>
+      <translation>अपडेट का रिलीज़ हस्ताक्षर मौजूद नहीं है या अमान्य है। कुछ भी इंस्टॉल नहीं किया गया।</translation>
+    </message>
+    <message>
       <source>This Studio layout has more channels than the output device. Use offline editing or select a compatible device.</source>
       <translation>इस Studio लेआउट में आउटपुट उपकरण से अधिक चैनल हैं। ऑफ़लाइन संपादन का उपयोग करें या संगत उपकरण चुनें।</translation>
     </message>
@@ -4194,10 +4198,10 @@ Do you want to delete it anyway?</source>
       <translation>अपडेट %1 डाउनलोड हो गया है: %2। ऐप से बाहर निकलें, मौजूदा ऐप के ऊपर इंस्टॉल करें और दोबारा खोलें।</translation>
     </message>
     <message>
-      <source>Update %1 matches the checksums published with its GitHub release.
+      <source>Update %1 is signed with the SoundCurrent release key and matches its published checksums.
 
 %2 will quit and the installer will open. Install now?</source>
-      <translation>अपडेट %1 अपनी GitHub रिलीज़ के साथ प्रकाशित चेकसम से मेल खाता है।
+      <translation>अपडेट %1 SoundCurrent रिलीज़ कुंजी से हस्ताक्षरित है और अपने प्रकाशित चेकसम से मेल खाता है।
 
 %2 बंद हो जाएगा और इंस्टॉलर खुलेगा। अभी इंस्टॉल करें?</translation>
     </message>

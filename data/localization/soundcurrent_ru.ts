@@ -1225,8 +1225,8 @@ Do you want to delete it anyway?</source>
       <translation>Загрузка обновления %1… %2%</translation>
     </message>
     <message>
-      <source>Downloads the installer from this app's GitHub release, checks that it matches the release's published SHA-256 checksums, then asks before installing.</source>
-      <translation>Загружает установщик из выпуска этого приложения на GitHub, проверяет, что он совпадает с контрольными суммами SHA-256, опубликованными с выпуском, и спрашивает перед установкой.</translation>
+      <source>Downloads the installer from this app's GitHub release, checks the release's signature and SHA-256 checksums, then asks before installing.</source>
+      <translation>Загружает установщик из выпуска этого приложения на GitHub, проверяет подпись выпуска и контрольные суммы SHA-256 и спрашивает перед установкой.</translation>
     </message>
     <message>
       <source>Drag curve points or tune the selected band below.</source>
@@ -3975,6 +3975,10 @@ Do you want to delete it anyway?</source>
       <translation>Ответ службы обновлений был недопустимым. Установщик не открывался.</translation>
     </message>
     <message>
+      <source>The update's release signature is missing or invalid. Nothing was installed.</source>
+      <translation>Подпись выпуска обновления отсутствует или недействительна. Ничего не установлено.</translation>
+    </message>
+    <message>
       <source>This Studio layout has more channels than the output device. Use offline editing or select a compatible device.</source>
       <translation>Эта конфигурация Studio имеет больше каналов, чем выходное устройство. Воспользуйтесь офлайн-редактированием или выберите совместимое устройство.</translation>
     </message>
@@ -4194,10 +4198,10 @@ Do you want to delete it anyway?</source>
       <translation>Обновление %1 загружено: %2. Завершите работу, установите поверх имеющегося приложения и откройте снова.</translation>
     </message>
     <message>
-      <source>Update %1 matches the checksums published with its GitHub release.
+      <source>Update %1 is signed with the SoundCurrent release key and matches its published checksums.
 
 %2 will quit and the installer will open. Install now?</source>
-      <translation>Обновление %1 совпадает с контрольными суммами, опубликованными с его выпуском на GitHub.
+      <translation>Обновление %1 подписано ключом выпусков SoundCurrent и совпадает с опубликованными контрольными суммами.
 
 %2 закроется, и откроется установщик. Установить сейчас?</translation>
     </message>

@@ -1225,8 +1225,8 @@ Bạn vẫn muốn xóa không?</translation>
       <translation>Đang tải bản cập nhật %1… %2%</translation>
     </message>
     <message>
-      <source>Downloads the installer from this app's GitHub release, checks that it matches the release's published SHA-256 checksums, then asks before installing.</source>
-      <translation>Tải trình cài đặt từ bản phát hành GitHub của ứng dụng này, kiểm tra xem nó có khớp với tổng kiểm SHA-256 được công bố cùng bản phát hành hay không, rồi hỏi trước khi cài đặt.</translation>
+      <source>Downloads the installer from this app's GitHub release, checks the release's signature and SHA-256 checksums, then asks before installing.</source>
+      <translation>Tải trình cài đặt từ bản phát hành GitHub của ứng dụng này, kiểm tra chữ ký bản phát hành và tổng kiểm SHA-256, rồi hỏi trước khi cài đặt.</translation>
     </message>
     <message>
       <source>Drag curve points or tune the selected band below.</source>
@@ -3975,6 +3975,10 @@ Bạn vẫn muốn xóa không?</translation>
       <translation>Phản hồi cập nhật không hợp lệ. Không có trình cài đặt nào được mở.</translation>
     </message>
     <message>
+      <source>The update's release signature is missing or invalid. Nothing was installed.</source>
+      <translation>Chữ ký bản phát hành của bản cập nhật bị thiếu hoặc không hợp lệ. Không có gì được cài đặt.</translation>
+    </message>
+    <message>
       <source>This Studio layout has more channels than the output device. Use offline editing or select a compatible device.</source>
       <translation>Bố trí Studio này có nhiều kênh hơn thiết bị đầu ra. Dùng chỉnh sửa ngoại tuyến hoặc chọn thiết bị tương thích.</translation>
     </message>
@@ -4194,10 +4198,10 @@ Bạn vẫn muốn xóa không?</translation>
       <translation>Đã tải bản cập nhật %1: %2. Thoát, cài đè lên ứng dụng hiện có, rồi mở lại.</translation>
     </message>
     <message>
-      <source>Update %1 matches the checksums published with its GitHub release.
+      <source>Update %1 is signed with the SoundCurrent release key and matches its published checksums.
 
 %2 will quit and the installer will open. Install now?</source>
-      <translation>Bản cập nhật %1 khớp với tổng kiểm được công bố cùng bản phát hành GitHub của nó.
+      <translation>Bản cập nhật %1 được ký bằng khóa phát hành SoundCurrent và khớp với tổng kiểm đã công bố.
 
 %2 sẽ thoát và trình cài đặt sẽ mở. Cài đặt ngay?</translation>
     </message>

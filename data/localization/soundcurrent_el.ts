@@ -1225,8 +1225,8 @@ Do you want to delete it anyway?</source>
       <translation>Λήψη ενημέρωσης %1… %2%</translation>
     </message>
     <message>
-      <source>Downloads the installer from this app's GitHub release, checks that it matches the release's published SHA-256 checksums, then asks before installing.</source>
-      <translation>Κατεβάζει το πρόγραμμα εγκατάστασης από την έκδοση GitHub αυτής της εφαρμογής, ελέγχει ότι ταιριάζει με τα αθροίσματα SHA-256 που δημοσιεύτηκαν με την έκδοση και ρωτά πριν από την εγκατάσταση.</translation>
+      <source>Downloads the installer from this app's GitHub release, checks the release's signature and SHA-256 checksums, then asks before installing.</source>
+      <translation>Κατεβάζει το πρόγραμμα εγκατάστασης από την έκδοση GitHub αυτής της εφαρμογής, ελέγχει την υπογραφή της έκδοσης και τα αθροίσματα SHA-256 και ρωτά πριν από την εγκατάσταση.</translation>
     </message>
     <message>
       <source>Drag curve points or tune the selected band below.</source>
@@ -3975,6 +3975,10 @@ Do you want to delete it anyway?</source>
       <translation>Η απάντηση ενημέρωσης ήταν μη έγκυρη. Δεν άνοιξε πρόγραμμα εγκατάστασης.</translation>
     </message>
     <message>
+      <source>The update's release signature is missing or invalid. Nothing was installed.</source>
+      <translation>Η υπογραφή έκδοσης της ενημέρωσης λείπει ή δεν είναι έγκυρη. Δεν εγκαταστάθηκε τίποτα.</translation>
+    </message>
+    <message>
       <source>This Studio layout has more channels than the output device. Use offline editing or select a compatible device.</source>
       <translation>Αυτή η διάταξη Studio έχει περισσότερα κανάλια από τη συσκευή εξόδου. Χρησιμοποιήστε επεξεργασία εκτός ζωντανής λειτουργίας ή επιλέξτε συμβατή συσκευή.</translation>
     </message>
@@ -4194,10 +4198,10 @@ Do you want to delete it anyway?</source>
       <translation>Η ενημέρωση %1 έχει ληφθεί: %2. Τερματίστε, εγκαταστήστε πάνω από την υπάρχουσα εφαρμογή και ανοίξτε ξανά.</translation>
     </message>
     <message>
-      <source>Update %1 matches the checksums published with its GitHub release.
+      <source>Update %1 is signed with the SoundCurrent release key and matches its published checksums.
 
 %2 will quit and the installer will open. Install now?</source>
-      <translation>Η ενημέρωση %1 ταιριάζει με τα αθροίσματα ελέγχου που δημοσιεύτηκαν με την έκδοσή της στο GitHub.
+      <translation>Η ενημέρωση %1 είναι υπογεγραμμένη με το κλειδί έκδοσης του SoundCurrent και ταιριάζει με τα δημοσιευμένα αθροίσματα ελέγχου.
 
 Το %2 θα κλείσει και θα ανοίξει το πρόγραμμα εγκατάστασης. Εγκατάσταση τώρα;</translation>
     </message>

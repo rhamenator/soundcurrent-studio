@@ -1225,8 +1225,8 @@ Do you want to delete it anyway?</source>
       <translation>جارٍ تنزيل التحديث %1… %2%</translation>
     </message>
     <message>
-      <source>Downloads the installer from this app's GitHub release, checks that it matches the release's published SHA-256 checksums, then asks before installing.</source>
-      <translation>ينزّل المثبّت من إصدار GitHub الخاص بهذا التطبيق، ويتحقق من مطابقته لمجاميع SHA-256 المنشورة مع الإصدار، ثم يسأل قبل التثبيت.</translation>
+      <source>Downloads the installer from this app's GitHub release, checks the release's signature and SHA-256 checksums, then asks before installing.</source>
+      <translation>ينزّل المثبّت من إصدار GitHub الخاص بهذا التطبيق، ويتحقق من توقيع الإصدار ومجاميع SHA-256، ثم يسأل قبل التثبيت.</translation>
     </message>
     <message>
       <source>Drag curve points or tune the selected band below.</source>
@@ -3975,6 +3975,10 @@ Do you want to delete it anyway?</source>
       <translation>كانت استجابة التحديث غير صالحة. لم يتم فتح أي برنامج تثبيت.</translation>
     </message>
     <message>
+      <source>The update's release signature is missing or invalid. Nothing was installed.</source>
+      <translation>توقيع إصدار التحديث مفقود أو غير صالح. لم يُثبَّت أي شيء.</translation>
+    </message>
+    <message>
       <source>This Studio layout has more channels than the output device. Use offline editing or select a compatible device.</source>
       <translation>يتضمن تخطيط Studio هذا قنوات أكثر من جهاز الإخراج. استخدم التحرير دون اتصال أو اختر جهازًا متوافقًا.</translation>
     </message>
@@ -4194,10 +4198,10 @@ Do you want to delete it anyway?</source>
       <translation>تم تنزيل التحديث %1: %2. أنهِ التطبيق، وثبّته فوق التطبيق الحالي، ثم أعد فتحه.</translation>
     </message>
     <message>
-      <source>Update %1 matches the checksums published with its GitHub release.
+      <source>Update %1 is signed with the SoundCurrent release key and matches its published checksums.
 
 %2 will quit and the installer will open. Install now?</source>
-      <translation>التحديث %1 يطابق المجاميع الاختبارية المنشورة مع إصدار GitHub الخاص به.
+      <translation>التحديث %1 موقّع بمفتاح إصدار SoundCurrent ويطابق مجاميعه الاختبارية المنشورة.
 
 سيتم إغلاق %2 وسيفتح المثبّت. هل تريد التثبيت الآن؟</translation>
     </message>

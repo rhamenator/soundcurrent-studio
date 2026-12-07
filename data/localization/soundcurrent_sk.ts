@@ -1225,8 +1225,8 @@ Chcete ho aj tak zmazať?</translation>
       <translation>Sťahuje sa aktualizácia %1… %2 %</translation>
     </message>
     <message>
-      <source>Downloads the installer from this app's GitHub release, checks that it matches the release's published SHA-256 checksums, then asks before installing.</source>
-      <translation>Stiahne inštalačný program z vydania tejto aplikácie na GitHube, overí, že zodpovedá kontrolným súčtom SHA-256 zverejneným s vydaním, a pred inštaláciou sa opýta.</translation>
+      <source>Downloads the installer from this app's GitHub release, checks the release's signature and SHA-256 checksums, then asks before installing.</source>
+      <translation>Stiahne inštalačný program z vydania tejto aplikácie na GitHube, overí podpis vydania a kontrolné súčty SHA-256 a pred inštaláciou sa opýta.</translation>
     </message>
     <message>
       <source>Drag curve points or tune the selected band below.</source>
@@ -3975,6 +3975,10 @@ Chcete ho aj tak zmazať?</translation>
       <translation>Odpoveď aktualizačnej služby bola neplatná. Žiadny inštalátor nebol otvorený.</translation>
     </message>
     <message>
+      <source>The update's release signature is missing or invalid. Nothing was installed.</source>
+      <translation>Podpis vydania aktualizácie chýba alebo je neplatný. Nič nebolo nainštalované.</translation>
+    </message>
+    <message>
       <source>This Studio layout has more channels than the output device. Use offline editing or select a compatible device.</source>
       <translation>Toto rozloženie Studio má viac kanálov než výstupné zariadenie. Použite offline úpravy alebo vyberte kompatibilné zariadenie.</translation>
     </message>
@@ -4194,10 +4198,10 @@ Chcete ho aj tak zmazať?</translation>
       <translation>Aktualizácia %1 je stiahnutá: %2. Ukončite aplikáciu, nainštalujte ju cez existujúcu aplikáciu a znovu ju otvorte.</translation>
     </message>
     <message>
-      <source>Update %1 matches the checksums published with its GitHub release.
+      <source>Update %1 is signed with the SoundCurrent release key and matches its published checksums.
 
 %2 will quit and the installer will open. Install now?</source>
-      <translation>Aktualizácia %1 zodpovedá kontrolným súčtom zverejneným s jej vydaním na GitHube.
+      <translation>Aktualizácia %1 je podpísaná kľúčom vydaní SoundCurrent a zodpovedá zverejneným kontrolným súčtom.
 
 %2 sa ukončí a otvorí sa inštalačný program. Nainštalovať teraz?</translation>
     </message>

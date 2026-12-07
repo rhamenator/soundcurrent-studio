@@ -3,6 +3,8 @@
 // Verification rules for installing a published Windows update from inside the
 // app. Every check must pass before an installer is run:
 //  * the release is a published (non-draft) release of rhamenator/<repo>;
+//  * the release's SHA256SUMS carries a valid signature from the maintainer's
+//    offline release key (SHA256SUMS.sig), pinned in release_signing_key.h;
 //  * the installer asset has the exact expected file name and is downloaded
 //    from that release's own github.com download URL (redirects may only go to
 //    GitHub's release-asset hosts, over HTTPS);
@@ -22,10 +24,10 @@ namespace soundcurrent::updates {
 
 struct InstallerAsset {
     QString version, tag, name;
-    QUrl url, sumsUrl;
+    QUrl url, sumsUrl, signatureUrl;
     qint64 size = 0;
     QByteArray digest; // lower-case hex from GitHub's "sha256:" digest; may be empty
-    bool valid() const { return !name.isEmpty() && url.isValid() && sumsUrl.isValid() && size > 0; }
+    bool valid() const { return !name.isEmpty() && url.isValid() && sumsUrl.isValid() && signatureUrl.isValid() && size > 0; }
 };
 
 inline QString installerName(const QString &repo, const QString &version, bool nativeRoute) {
@@ -91,6 +93,8 @@ inline InstallerAsset installerAsset(const QJsonArray &releases, const QString &
                 if (digest.startsWith("sha256:")) found.digest = hexDigest(digest.mid(7));
             } else if (name == "SHA256SUMS") {
                 found.sumsUrl = url;
+            } else if (name == "SHA256SUMS.sig") {
+                found.signatureUrl = url;
             }
         }
         // A newer release without a usable installer is not offered, but it
@@ -129,6 +133,18 @@ inline Verdict verifyInstaller(const InstallerAsset &asset, qint64 size, const Q
     if (expected != sha256Hex) return Verdict::ChecksumMismatch;
     if (!asset.digest.isEmpty() && asset.digest != sha256Hex) return Verdict::DigestMismatch;
     return Verdict::Genuine;
+}
+
+// SHA256SUMS.sig holds the base64 of the raw 64-byte r||s signature.
+inline QByteArray decodeSignature(const QByteArray &text) {
+    const auto decoded = QByteArray::fromBase64(text.trimmed(), QByteArray::AbortOnBase64DecodingErrors);
+    return decoded.size() == 64 ? decoded : QByteArray();
+}
+
+// The pinned public key, or empty when none is configured.
+inline QByteArray decodePublicKey(const char *base64) {
+    const auto decoded = QByteArray::fromBase64(QByteArray(base64), QByteArray::AbortOnBase64DecodingErrors);
+    return decoded.size() == 64 ? decoded : QByteArray();
 }
 
 } // namespace soundcurrent::updates

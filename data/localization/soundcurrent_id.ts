@@ -1225,8 +1225,8 @@ Apakah Anda tetap ingin menghapusnya?</translation>
       <translation>Mengunduh pembaruan %1… %2%</translation>
     </message>
     <message>
-      <source>Downloads the installer from this app's GitHub release, checks that it matches the release's published SHA-256 checksums, then asks before installing.</source>
-      <translation>Mengunduh penginstal dari rilis GitHub aplikasi ini, memeriksa bahwa penginstal cocok dengan checksum SHA-256 yang diterbitkan bersama rilis, lalu bertanya sebelum menginstal.</translation>
+      <source>Downloads the installer from this app's GitHub release, checks the release's signature and SHA-256 checksums, then asks before installing.</source>
+      <translation>Mengunduh penginstal dari rilis GitHub aplikasi ini, memeriksa tanda tangan rilis dan checksum SHA-256, lalu bertanya sebelum menginstal.</translation>
     </message>
     <message>
       <source>Drag curve points or tune the selected band below.</source>
@@ -3975,6 +3975,10 @@ Apakah Anda tetap ingin menghapusnya?</translation>
       <translation>Respons pembaruan tidak valid. Tidak ada penginstal yang dibuka.</translation>
     </message>
     <message>
+      <source>The update's release signature is missing or invalid. Nothing was installed.</source>
+      <translation>Tanda tangan rilis pembaruan tidak ada atau tidak valid. Tidak ada yang diinstal.</translation>
+    </message>
+    <message>
       <source>This Studio layout has more channels than the output device. Use offline editing or select a compatible device.</source>
       <translation>Tata letak Studio ini memiliki lebih banyak kanal daripada perangkat keluaran. Gunakan pengeditan offline atau pilih perangkat yang kompatibel.</translation>
     </message>
@@ -4194,10 +4198,10 @@ Apakah Anda tetap ingin menghapusnya?</translation>
       <translation>Pembaruan %1 telah diunduh: %2. Keluar, instal di atas aplikasi yang ada, lalu buka kembali.</translation>
     </message>
     <message>
-      <source>Update %1 matches the checksums published with its GitHub release.
+      <source>Update %1 is signed with the SoundCurrent release key and matches its published checksums.
 
 %2 will quit and the installer will open. Install now?</source>
-      <translation>Pembaruan %1 cocok dengan checksum yang diterbitkan bersama rilis GitHub-nya.
+      <translation>Pembaruan %1 ditandatangani dengan kunci rilis SoundCurrent dan cocok dengan checksum yang diterbitkan.
 
 %2 akan keluar dan penginstal akan terbuka. Instal sekarang?</translation>
     </message>

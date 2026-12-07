@@ -1225,8 +1225,8 @@ Möchten Sie die Datei trotzdem löschen?</translation>
       <translation>Update %1 wird heruntergeladen… %2%</translation>
     </message>
     <message>
-      <source>Downloads the installer from this app's GitHub release, checks that it matches the release's published SHA-256 checksums, then asks before installing.</source>
-      <translation>Lädt das Installationsprogramm aus dem GitHub-Release dieser App herunter, prüft, ob es den mit dem Release veröffentlichten SHA-256-Prüfsummen entspricht, und fragt vor der Installation nach.</translation>
+      <source>Downloads the installer from this app's GitHub release, checks the release's signature and SHA-256 checksums, then asks before installing.</source>
+      <translation>Lädt das Installationsprogramm aus dem GitHub-Release dieser App herunter, prüft die Signatur des Releases und die SHA-256-Prüfsummen und fragt vor der Installation nach.</translation>
     </message>
     <message>
       <source>Drag curve points or tune the selected band below.</source>
@@ -3975,6 +3975,10 @@ Möchten Sie die Datei trotzdem löschen?</translation>
       <translation>Die Updateantwort war ungültig. Kein Installationsprogramm wurde geöffnet.</translation>
     </message>
     <message>
+      <source>The update's release signature is missing or invalid. Nothing was installed.</source>
+      <translation>Die Release-Signatur des Updates fehlt oder ist ungültig. Es wurde nichts installiert.</translation>
+    </message>
+    <message>
       <source>This Studio layout has more channels than the output device. Use offline editing or select a compatible device.</source>
       <translation>Diese Studio-Konfiguration hat mehr Kanäle als das Ausgabegerät. Verwenden Sie Offline-Bearbeitung oder wählen Sie ein kompatibles Gerät.</translation>
     </message>
@@ -4194,10 +4198,10 @@ Möchten Sie die Datei trotzdem löschen?</translation>
       <translation>Update %1 wurde heruntergeladen: %2. Beenden Sie die App, installieren Sie es über die bestehende App und öffnen Sie sie erneut.</translation>
     </message>
     <message>
-      <source>Update %1 matches the checksums published with its GitHub release.
+      <source>Update %1 is signed with the SoundCurrent release key and matches its published checksums.
 
 %2 will quit and the installer will open. Install now?</source>
-      <translation>Update %1 entspricht den mit seinem GitHub-Release veröffentlichten Prüfsummen.
+      <translation>Update %1 ist mit dem SoundCurrent-Release-Schlüssel signiert und entspricht den veröffentlichten Prüfsummen.
 
 %2 wird beendet und das Installationsprogramm geöffnet. Jetzt installieren?</translation>
     </message>

@@ -1225,8 +1225,8 @@ Do you want to delete it anyway?</source>
       <translation>מוריד את העדכון %1… %2%</translation>
     </message>
     <message>
-      <source>Downloads the installer from this app's GitHub release, checks that it matches the release's published SHA-256 checksums, then asks before installing.</source>
-      <translation>מוריד את תוכנית ההתקנה מגרסת ה-GitHub של האפליקציה, בודק שהיא תואמת לסכומי SHA-256 שפורסמו עם הגרסה, ושואל לפני ההתקנה.</translation>
+      <source>Downloads the installer from this app's GitHub release, checks the release's signature and SHA-256 checksums, then asks before installing.</source>
+      <translation>מוריד את תוכנית ההתקנה מגרסת ה-GitHub של האפליקציה, בודק את חתימת הגרסה ואת סכומי SHA-256, ושואל לפני ההתקנה.</translation>
     </message>
     <message>
       <source>Drag curve points or tune the selected band below.</source>
@@ -3975,6 +3975,10 @@ Do you want to delete it anyway?</source>
       <translation>תגובת העדכון לא הייתה תקינה. לא נפתחה תוכנת התקנה.</translation>
     </message>
     <message>
+      <source>The update's release signature is missing or invalid. Nothing was installed.</source>
+      <translation>חתימת הגרסה של העדכון חסרה או לא חוקית. דבר לא הותקן.</translation>
+    </message>
+    <message>
       <source>This Studio layout has more channels than the output device. Use offline editing or select a compatible device.</source>
       <translation>לתצורת Studio זו יש יותר ערוצים מאשר למכשיר היציאה. יש להשתמש בעריכה ללא חיבור או לבחור מכשיר תואם.</translation>
     </message>
@@ -4194,10 +4198,10 @@ Do you want to delete it anyway?</source>
       <translation>עדכון %1 הורד: %2. יש לצאת, להתקין על האפליקציה הקיימת ולפתוח מחדש.</translation>
     </message>
     <message>
-      <source>Update %1 matches the checksums published with its GitHub release.
+      <source>Update %1 is signed with the SoundCurrent release key and matches its published checksums.
 
 %2 will quit and the installer will open. Install now?</source>
-      <translation>העדכון %1 תואם לסכומי הביקורת שפורסמו עם גרסת ה-GitHub שלו.
+      <translation>העדכון %1 חתום במפתח הגרסאות של SoundCurrent ותואם לסכומי הביקורת שפורסמו.
 
 %2 ייסגר ותוכנית ההתקנה תיפתח. להתקין עכשיו?</translation>
     </message>

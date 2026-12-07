@@ -1225,8 +1225,8 @@ Pretende eliminá-lo mesmo assim?</translation>
       <translation>A transferir a atualização %1… %2%</translation>
     </message>
     <message>
-      <source>Downloads the installer from this app's GitHub release, checks that it matches the release's published SHA-256 checksums, then asks before installing.</source>
-      <translation>Transfere o instalador da versão do GitHub desta aplicação, verifica se corresponde às somas SHA-256 publicadas com a versão e pergunta antes de instalar.</translation>
+      <source>Downloads the installer from this app's GitHub release, checks the release's signature and SHA-256 checksums, then asks before installing.</source>
+      <translation>Transfere o instalador da versão do GitHub desta aplicação, verifica a assinatura da versão e as somas SHA-256 e pergunta antes de instalar.</translation>
     </message>
     <message>
       <source>Drag curve points or tune the selected band below.</source>
@@ -3975,6 +3975,10 @@ Pretende eliminá-lo mesmo assim?</translation>
       <translation>A resposta de atualização era inválida. Nenhum instalador foi aberto.</translation>
     </message>
     <message>
+      <source>The update's release signature is missing or invalid. Nothing was installed.</source>
+      <translation>A assinatura da versão da atualização está em falta ou é inválida. Nada foi instalado.</translation>
+    </message>
+    <message>
       <source>This Studio layout has more channels than the output device. Use offline editing or select a compatible device.</source>
       <translation>Esta disposição do Studio tem mais canais do que o dispositivo de saída. Use a edição offline ou selecione um dispositivo compatível.</translation>
     </message>
@@ -4194,10 +4198,10 @@ Pretende eliminá-lo mesmo assim?</translation>
       <translation>A atualização %1 foi descarregada: %2. Saia, instale sobre a aplicação existente e volte a abrir.</translation>
     </message>
     <message>
-      <source>Update %1 matches the checksums published with its GitHub release.
+      <source>Update %1 is signed with the SoundCurrent release key and matches its published checksums.
 
 %2 will quit and the installer will open. Install now?</source>
-      <translation>A atualização %1 corresponde às somas de verificação publicadas com a respetiva versão do GitHub.
+      <translation>A atualização %1 está assinada com a chave de versões do SoundCurrent e corresponde às somas de verificação publicadas.
 
 %2 será fechado e o instalador será aberto. Instalar agora?</translation>
     </message>
