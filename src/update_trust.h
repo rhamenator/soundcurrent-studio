@@ -19,4 +19,21 @@ Signature authenticode(const QString &path);
 // signature the raw 64-byte r||s value (IEEE P1363).
 bool releaseSignatureValid(const QByteArray &publicKey, const QByteArray &message, const QByteArray &signature);
 
+// Keeps a file open for reading while denying other writers, renames and
+// deletion (also of its folder), so a verified installer can't be swapped
+// between its last check and the moment it starts. Reading and running it
+// stay allowed.
+class LockedFile {
+public:
+    explicit LockedFile(const QString &path);
+    ~LockedFile();
+    LockedFile(const LockedFile &) = delete;
+    LockedFile &operator=(const LockedFile &) = delete;
+    bool isOpen() const;
+    qint64 size() const;          // -1 when not open
+    QByteArray sha256Hex() const; // lower-case hex; empty when not open or unreadable
+private:
+    void *handle_;
+};
+
 } // namespace soundcurrent::updates

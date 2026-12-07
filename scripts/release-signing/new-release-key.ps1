@@ -45,7 +45,7 @@ $headers = foreach ($repository in $Repositories) {
 $first = Read-Host 'Passphrase for the new release key' -AsSecureString
 $second = Read-Host 'Repeat the passphrase' -AsSecureString
 $passphrase = ConvertFrom-SecureString $first -AsPlainText
-if ($passphrase -ne (ConvertFrom-SecureString $second -AsPlainText)) { throw 'The passphrases differ. Nothing was created.' }
+if ($passphrase -cne (ConvertFrom-SecureString $second -AsPlainText)) { throw 'The passphrases differ. Nothing was created.' }
 if ($passphrase.Length -lt 12) { throw 'Use a passphrase of at least 12 characters. Nothing was created.' }
 
 $key = [System.Security.Cryptography.ECDsa]::Create([System.Security.Cryptography.ECCurve+NamedCurves]::nistP256)

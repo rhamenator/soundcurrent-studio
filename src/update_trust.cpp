@@ -8,6 +8,7 @@
 #include <softpub.h>
 #include <wintrust.h>
 #include <QCryptographicHash>
+#include <QDir>
 #include <cstring>
 #include <string>
 #include <vector>
@@ -59,6 +60,41 @@ bool releaseSignatureValid(const QByteArray &publicKey, const QByteArray &messag
     }
     BCryptCloseAlgorithmProvider(algorithm, 0);
     return valid;
+}
+
+LockedFile::LockedFile(const QString &path) : handle_(INVALID_HANDLE_VALUE) {
+    const std::wstring wide = QDir::toNativeSeparators(path).toStdWString();
+    // FILE_SHARE_READ only: others may read or execute it, but not write,
+    // rename or delete it while this handle is open.
+    handle_ = CreateFileW(wide.c_str(), GENERIC_READ, FILE_SHARE_READ, nullptr, OPEN_EXISTING,
+                          FILE_ATTRIBUTE_NORMAL | FILE_FLAG_SEQUENTIAL_SCAN, nullptr);
+}
+
+LockedFile::~LockedFile() {
+    if (isOpen()) CloseHandle(static_cast<HANDLE>(handle_));
+}
+
+bool LockedFile::isOpen() const { return handle_ != INVALID_HANDLE_VALUE && handle_ != nullptr; }
+
+qint64 LockedFile::size() const {
+    LARGE_INTEGER size{};
+    return isOpen() && GetFileSizeEx(static_cast<HANDLE>(handle_), &size) ? qint64(size.QuadPart) : -1;
+}
+
+QByteArray LockedFile::sha256Hex() const {
+    if (!isOpen()) return {};
+    const auto handle = static_cast<HANDLE>(handle_);
+    LARGE_INTEGER start{};
+    if (!SetFilePointerEx(handle, start, nullptr, FILE_BEGIN)) return {};
+    QCryptographicHash hash(QCryptographicHash::Sha256);
+    std::vector<char> buffer(1 << 16);
+    for (;;) {
+        DWORD got = 0;
+        if (!ReadFile(handle, buffer.data(), static_cast<DWORD>(buffer.size()), &got, nullptr)) return {};
+        if (got == 0) break;
+        hash.addData(QByteArrayView(buffer.data(), qsizetype(got)));
+    }
+    return hash.result().toHex();
 }
 
 } // namespace soundcurrent::updates

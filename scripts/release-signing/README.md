@@ -3,7 +3,14 @@
 On Windows, SoundCurrent offers **Install update** only for releases whose
 `SHA256SUMS` file is signed with the maintainer's offline release key. The private
 key never goes on GitHub, so someone who took over the GitHub account or the
-release workflow still couldn't publish an update the app would install.
+release workflow couldn't publish an update the app would install on their own:
+it still takes your signature.
+
+Your signature is your approval, so only sign a release you started yourself. The
+signing script checks that the files match what GitHub recorded at upload and
+lists the workflow runs for the tag's commit. It can't tell whether the build
+itself was tampered with, because the builds aren't reproducible. If a run, an
+actor or a commit looks unfamiliar, don't sign.
 
 The key is ECDSA P-256. The app checks it with Windows' built-in cryptography
 (BCrypt), and the scripts here use PowerShell 7.3 or later, so no extra tools are
@@ -43,7 +50,8 @@ script:
 
 1. Checks every file in `SHA256SUMS` against the digest GitHub recorded when the file
    was uploaded.
-2. Shows the tag's commit and the checksums.
+2. Shows the tag's commit, the workflow runs for that commit (who started them and
+   how), and the checksums.
 3. Asks before signing.
 4. Uploads `SHA256SUMS.sig`.
 

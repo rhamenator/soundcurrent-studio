@@ -80,9 +80,17 @@ try {
     Write-Host "Repository: $Repository"
     Write-Host "Release:    $Tag (commit $commit)"
     Write-Host ''
+    # Matching digests only show the files weren't changed after upload. Whether the
+    # build itself is trustworthy depends on the run that made it: show who started what.
+    Write-Host 'Workflow runs for this commit:'
+    $runs = @(gh api "repos/$Repository/actions/runs?head_sha=$commit&per_page=30" -q '.workflow_runs[] | "  \(.created_at)  \(.name)  [\(.event) by \(.triggering_actor.login // .actor.login)]  \(.conclusion // .status)"')
+    if ($LASTEXITCODE -ne 0) { throw 'Could not list the workflow runs for this commit.' }
+    if ($runs.Count) { $runs | Write-Host } else { Write-Host '  (none found)' }
+    Write-Host ''
     Get-Content -LiteralPath $sumsPath | Write-Host
     Write-Host ''
     Write-Host "All $($listed.Count) listed files match the digests GitHub recorded at upload."
+    Write-Host 'Sign only if you started this release and the runs above look right.'
     if ((Read-Host 'Sign this SHA256SUMS with the release key? (y/N)') -notmatch '^(y|yes)$') { Write-Host 'Not signed.'; return }
 
     $passphrase = ConvertFrom-SecureString (Read-Host 'Release key passphrase' -AsSecureString) -AsPlainText
