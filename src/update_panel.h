@@ -208,7 +208,7 @@ private:
                 if(*written>asset.size || file->write(chunk)!=chunk.size()){reply->abort();return;}
                 hash->addData(chunk);});
             connect(reply,&QNetworkReply::downloadProgress,this,[this,asset](qint64 got,qint64){
-                status_->setText(SC_TR("Downloading update %1… %2%").arg(asset.version).arg(asset.size>0?qBound<qint64>(0,got*100/asset.size,100):0));});
+                status_->setText(SC_TR("Downloading update %1… %2%").arg(asset.version).arg(asset.size>0?int(qBound(qint64(0),got*100/asset.size,qint64(100))):0));});
             connect(reply,&QNetworkReply::finished,this,[this,reply,file,hash,written,asset,sums,target,partial]{
                 reply->deleteLater();
                 const auto tail=reply->readAll();*written+=tail.size();
