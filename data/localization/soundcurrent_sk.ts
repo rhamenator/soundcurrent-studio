@@ -851,6 +851,10 @@ Chcete ho aj tak zmazať?</translation>
       <translation>Zvoľte názov, ktorý nepatrí vstavanej predvoľbe.</translation>
     </message>
     <message>
+      <source>Choose a playback source</source>
+      <translation>Vyberte zdroj prehrávania</translation>
+    </message>
+    <message>
       <source>Choose one audio setup action.</source>
       <translation>Vyberte práve jednu akciu nastavenia zvuku.</translation>
       <extracomment>Exactly one helper action switch must be selected; this is action validation, not an audio-device choice.</extracomment>
@@ -1215,6 +1219,18 @@ Chcete ho aj tak zmazať?</translation>
       <source>Display sensitivity</source>
       <translation>Citlivosť zobrazenia</translation>
       <extracomment>Displayed dynamic range in dB. Does not change hardware microphone gain.</extracomment>
+    </message>
+    <message>
+      <source>Downloading update %1…</source>
+      <translation>Sťahuje sa aktualizácia %1…</translation>
+    </message>
+    <message>
+      <source>Downloading update %1… %2%</source>
+      <translation>Sťahuje sa aktualizácia %1… %2 %</translation>
+    </message>
+    <message>
+      <source>Downloads the installer from this app's GitHub release, checks the release's signature and SHA-256 checksums, then asks before installing.</source>
+      <translation>Stiahne inštalačný program z vydania tejto aplikácie na GitHube, overí podpis vydania a kontrolné súčty SHA-256 a pred inštaláciou sa opýta.</translation>
     </message>
     <message>
       <source>Drag curve points or tune the selected band below.</source>
@@ -1846,6 +1862,10 @@ Chcete ho aj tak zmazať?</translation>
       <translation>Nainštalujte zvukovú cestu Windows pomocou nastavenia zvukového ovládača a potom aplikáciu znovu otvorte.</translation>
     </message>
     <message>
+      <source>Install update</source>
+      <translation>Nainštalovať aktualizáciu</translation>
+    </message>
+    <message>
       <source>Installed version: %1</source>
       <translation>Nainštalovaná verzia: %1</translation>
     </message>
@@ -2071,6 +2091,10 @@ Chcete ho aj tak zmazať?</translation>
     <message>
       <source>Keep current EQ</source>
       <translation>Zachovať súčasné nastavenie EQ</translation>
+    </message>
+    <message>
+      <source>Kept the previous playback source.</source>
+      <translation>Ponechal sa predchádzajúci zdroj prehrávania.</translation>
     </message>
     <message>
       <source>Known component responses</source>
@@ -2783,6 +2807,14 @@ Chcete ho aj tak zmazať?</translation>
       <translation>Monitor prehrávania</translation>
     </message>
     <message>
+      <source>Playback source</source>
+      <translation>Zdroj prehrávania</translation>
+    </message>
+    <message>
+      <source>Playback source device</source>
+      <translation>Zariadenie zdroja prehrávania</translation>
+    </message>
+    <message>
       <source>Playing a logarithmic sweep from 20 Hz to 25 kHz</source>
       <translation>Prehrávanie logaritmického prelaďovania od 20 Hz do 25 kHz</translation>
       <extracomment>Calibration worker progress while playing a logarithmic frequency sweep. Preserve the physical 20 Hz and 25 kHz bounds; do not change synthesis or sample rate.</extracomment>
@@ -2905,6 +2937,10 @@ Chcete ho aj tak zmazať?</translation>
     <message>
       <source>Published update %1 is available. Open release downloads, then install over this version and reopen.</source>
       <translation>Je k dispozícii vydaná aktualizácia %1. Otvorte sťahovanie vydaných verzií, nainštalujte ju cez túto verziu a aplikáciu znovu otvorte.</translation>
+    </message>
+    <message>
+      <source>Published update %1 is available. Use Install update to download, verify and install it.</source>
+      <translation>Je k dispozícii zverejnená aktualizácia %1. Pomocou Nainštalovať aktualizáciu ju stiahnete, overíte a nainštalujete.</translation>
     </message>
     <message>
       <source>Punchy Bass</source>
@@ -3902,6 +3938,18 @@ Chcete ho aj tak zmazať?</translation>
       <translation>Vlastná knižnica pojme najviac 256 profilov.</translation>
     </message>
     <message>
+      <source>The downloaded installer changed after it was verified. Nothing was installed.</source>
+      <translation>Stiahnutý inštalačný program sa po overení zmenil. Nič nebolo nainštalované.</translation>
+    </message>
+    <message>
+      <source>The downloaded installer does not match the release's published checksum and was deleted. Nothing was installed.</source>
+      <translation>Stiahnutý inštalačný program nezodpovedá kontrolnému súčtu zverejnenému s vydaním a bol odstránený. Nič nebolo nainštalované.</translation>
+    </message>
+    <message>
+      <source>The downloaded installer has an invalid digital signature and was deleted. Nothing was installed.</source>
+      <translation>Stiahnutý inštalačný program má neplatný digitálny podpis a bol odstránený. Nič nebolo nainštalované.</translation>
+    </message>
+    <message>
       <source>The driver manager is not signed. Install a signed SoundCurrent release.</source>
       <translation>Správca ovládačov nie je podpísaný. Nainštalujte podpísané vydanie SoundCurrent.</translation>
     </message>
@@ -3914,6 +3962,10 @@ Chcete ho aj tak zmazať?</translation>
       <translation>Neúplná inštalácia VB-CABLE bola odstránená. Reštartujte systém Windows, znova otvorte %1, kliknite na Install Driver a potom znova reštartujte.</translation>
     </message>
     <message>
+      <source>The installer could not be started. Open the update folder and run it after you quit.</source>
+      <translation>Inštalačný program nebolo možné spustiť. Otvorte priečinok aktualizácií a spustite ho po ukončení aplikácie.</translation>
+    </message>
+    <message>
       <source>The route-preserving setup helper is missing.</source>
       <translation>Chýba pomocný program nastavenia zachovávajúci smerovanie zvuku.</translation>
       <extracomment>The installed executable that preserves prior default audio routing while launching driver setup is missing. Route refers to audio endpoints, not navigation/network routing.</extracomment>
@@ -3923,8 +3975,24 @@ Chcete ho aj tak zmazať?</translation>
       <translation>Zdieľaný správca ovládačov chýba. Opravte inštaláciu aplikácie.</translation>
     </message>
     <message>
+      <source>The update could not be saved in the update folder. Nothing was installed.</source>
+      <translation>Aktualizáciu nebolo možné uložiť do priečinka aktualizácií. Nič nebolo nainštalované.</translation>
+    </message>
+    <message>
+      <source>The update could not be verified because its published checksum is missing. Nothing was installed.</source>
+      <translation>Aktualizáciu nebolo možné overiť, pretože chýba zverejnený kontrolný súčet. Nič nebolo nainštalované.</translation>
+    </message>
+    <message>
+      <source>The update download did not finish. Nothing was installed.</source>
+      <translation>Sťahovanie aktualizácie sa nedokončilo. Nič nebolo nainštalované.</translation>
+    </message>
+    <message>
       <source>The update response was invalid. No installer was opened.</source>
       <translation>Odpoveď aktualizačnej služby bola neplatná. Žiadny inštalátor nebol otvorený.</translation>
+    </message>
+    <message>
+      <source>The update's release signature is missing or invalid. Nothing was installed.</source>
+      <translation>Podpis vydania aktualizácie chýba alebo je neplatný. Nič nebolo nainštalované.</translation>
     </message>
     <message>
       <source>This Studio layout has more channels than the output device. Use offline editing or select a compatible device.</source>
@@ -4138,8 +4206,20 @@ Chcete ho aj tak zmazať?</translation>
       <extracomment>Button opening the official software-release downloads. Does not refresh audio data or install automatically.</extracomment>
     </message>
     <message>
+      <source>Update %1 is downloaded and verified: %2.</source>
+      <translation>Aktualizácia %1 je stiahnutá a overená: %2.</translation>
+    </message>
+    <message>
       <source>Update %1 is downloaded: %2. Quit, install over the existing app, then reopen.</source>
       <translation>Aktualizácia %1 je stiahnutá: %2. Ukončite aplikáciu, nainštalujte ju cez existujúcu aplikáciu a znovu ju otvorte.</translation>
+    </message>
+    <message>
+      <source>Update %1 is signed with the SoundCurrent release key and matches its published checksums.
+
+%2 will quit and the installer will open. Install now?</source>
+      <translation>Aktualizácia %1 je podpísaná kľúčom vydaní SoundCurrent a zodpovedá zverejneným kontrolným súčtom.
+
+%2 sa ukončí a otvorí sa inštalačný program. Nainštalovať teraz?</translation>
     </message>
     <message>
       <source>Update download folder</source>
@@ -4313,6 +4393,10 @@ Chcete ho aj tak zmazať?</translation>
     <message>
       <source>Waveform</source>
       <translation>Priebeh vlny</translation>
+    </message>
+    <message>
+      <source>Where Windows sends sound for processing: SoundCurrent Audio or another virtual audio driver. It must use 48 kHz and is hidden from the output list while selected.</source>
+      <translation>Kam Windows posiela zvuk na spracovanie: SoundCurrent Audio alebo iný virtuálny zvukový ovládač. Musí používať 48 kHz a počas výberu je skrytý zo zoznamu výstupov.</translation>
     </message>
     <message>
       <source>White noise</source>

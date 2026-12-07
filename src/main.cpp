@@ -2176,6 +2176,22 @@ public:
         auto *refresh = new QPushButton(SC_TR("Refresh devices"));
         deviceRow->addWidget(refresh);
         deviceLayout->addWidget(deviceRow);
+#ifdef Q_OS_WIN
+        loopbackRow_ = new soundcurrent::ui::ResponsiveRow;
+        loopbackRow_->addWidget(new QLabel(SC_TR("Playback source")));
+        loopbackCombo_ = new QComboBox;
+        loopbackCombo_->setObjectName("loopbackSource");
+        loopbackCombo_->setAccessibleName(SC_TR("Playback source device"));
+        loopbackCombo_->setToolTip(SC_TR("Where Windows sends sound for processing: SoundCurrent Audio or another virtual audio driver. It must use 48 kHz and is hidden from the output list while selected."));
+        loopbackCombo_->setPlaceholderText(SC_TR("Choose a playback source"));
+        loopbackCombo_->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Preferred);
+        loopbackRow_->addWidget(loopbackCombo_, 1);
+        deviceLayout->addWidget(loopbackRow_);
+        refreshLoopbackSources();
+        // activated, not currentIndexChanged: choosing the item already shown
+        // (the fallback while a saved source is unplugged) must still commit it.
+        connect(loopbackCombo_, &QComboBox::activated, this, [this] { applyLoopbackSource(); });
+#endif
         power_ = new QCheckBox(SC_TR("Equalizer off"));
         power_->setObjectName("powerToggle");
         power_->setAccessibleName(SC_TR("Equalizer on or off"));
@@ -2329,10 +2345,12 @@ public:
         deviceLayout->addWidget(driverSetup);
         auto *cableSettings = new QPushButton(SC_TR("VB-CABLE settings"));
         cableSettings->setObjectName("cableSettings");
-        cableSettings->setEnabled(QFileInfo::exists(QDir(QCoreApplication::applicationDirPath()).filePath("cable-setup.ps1")));
         cableSettings->setAccessibleName(SC_TR("Open VB-CABLE control panel"));
         cableSettings->setToolTip(SC_TR("Open VB-Audio's control panel for cable latency and internal sample rate. Changing these while audio is running can interrupt playback."));
         deviceLayout->addWidget(cableSettings);
+        driverSetup_ = driverSetup;
+        cableSettings_ = cableSettings;
+        updateSetupButtons();
         driverSetup->setToolTip(SC_TR("Pause processing and open audio setup. The app stays open and reports the result. Restart Windows after installing the driver."));
         auto *audioSetup = new QProcess(this);
         audioSetup->setProcessChannelMode(QProcess::MergedChannels);
@@ -2600,8 +2618,8 @@ public:
         soundcurrent::ui::settingsSection(settingsRoot, calibrationBox, this, "calibrationSetup");
         auto *updates=new soundcurrent::UpdatePanel("soundcurrent-studio","SoundCurrent Studio",SOUNDCURRENT_VERSION,startEnabled);
         updates->onReminder=[this](const QString &message){if(tray_)tray_->showMessage(SC_TR("Application update"),message,QSystemTrayIcon::Information,10000);};
-        updates->onAvailabilityChanged = [updateNow](bool available) { updateNow->setVisible(available); };
-        connect(updateNow, &QPushButton::clicked, updates, &soundcurrent::UpdatePanel::openDownloads);
+        updates->onAvailabilityChanged = [updateNow, updates](bool available) { updateNow->setVisible(available); updateNow->setToolTip(updates->updateNowToolTip()); };
+        connect(updateNow, &QPushButton::clicked, updates, &soundcurrent::UpdatePanel::updateNow);
         settingsRoot->addWidget(languagePanel);
         settingsRoot->addWidget(startupPanel);
         settingsRoot->addWidget(updates);
@@ -3544,6 +3562,7 @@ private:
         calibrationMode_->setEnabled(false);
         inputCombo_->setEnabled(false);
         outputCombo_->setEnabled(false);
+        if (loopbackCombo_) loopbackCombo_->setEnabled(false);
         micPower_->setEnabled(false);
         microphone_.stop();
         calibrationStatus_->setText(SC_TR("Playing quiet test audio. Stop if it is uncomfortable."));
@@ -3565,6 +3584,7 @@ private:
             calibrationMode_->setEnabled(true);
             inputCombo_->setEnabled(true);
             outputCombo_->setEnabled(true);
+            if (loopbackCombo_) loopbackCombo_->setEnabled(true);
             micPower_->setEnabled(true);
             refreshInputs();
             calibrationStatus_->setText(SC_TR("Could not start the measurement."));
@@ -3589,6 +3609,7 @@ private:
         calibrationMode_->setEnabled(true);
         inputCombo_->setEnabled(true);
         outputCombo_->setEnabled(true);
+        if (loopbackCombo_) loopbackCombo_->setEnabled(true);
         micPower_->setEnabled(true);
         refreshInputs();
         if (cancelled) { calibrationStatus_->setText(SC_TR("Measurement stopped.")); return; }
@@ -4224,6 +4245,9 @@ private:
             micCableIds_ = ids;
         }
         microphone_.setCable(micCableCombo_->currentData().toString());
+        // Playback may have taken the cable this route uses; stop it so the
+        // caller restarts it on the cable it should use now.
+        if (microphone_.active() && microphone_.cable() != microphone_.resolvedCable()) microphone_.stop();
     }
     QComboBox *micCableCombo_ = nullptr;
     QStringList micCableIds_;
@@ -4388,7 +4412,91 @@ private:
         return bestDevice(devices_);
     }
 
+#ifdef Q_OS_WIN
+    void refreshLoopbackSources() {
+        if (!loopbackCombo_) return;
+        const auto saved = QSettings().value(kLoopbackSourceKey).toString();
+        QStringList ids;
+        const auto candidates = loopbackSourceCandidates();
+        for (const auto &d : candidates) ids.append(QString::fromStdWString(d.id));
+        // The installed built-in route (empty setting) is listed by its own
+        // name, and only when it exists.
+        const auto route = automaticRoute();
+        const QString builtIn = route == AutomaticRoute::SoundCurrent ? QStringLiteral("SoundCurrent Audio")
+                              : route == AutomaticRoute::Cable ? QStringLiteral("VB-CABLE") : QString();
+        ids.prepend(builtIn);
+        const QSignalBlocker block(loopbackCombo_);
+        if (ids != loopbackSourceIds_) {
+            loopbackSourceIds_ = ids;
+            loopbackCombo_->clear();
+            if (!builtIn.isEmpty()) loopbackCombo_->addItem(builtIn, QString());
+            for (const auto &d : candidates)
+                loopbackCombo_->addItem(QString::fromStdWString(d.name), QString::fromStdWString(d.id));
+        }
+        // A saved source that is unplugged stays saved; the built-in route
+        // applies meanwhile. With neither, the placeholder asks for a choice.
+        int index = loopbackCombo_->findData(saved);
+        if (index < 0 && !builtIn.isEmpty()) index = 0;
+        loopbackCombo_->setCurrentIndex(index);
+        if (loopbackRow_) loopbackRow_->setVisible(loopbackCombo_->count() > 0);
+        updateSetupButtons();
+    }
+    // Driver setup only when its installer is shipped and VB-CABLE does not
+    // already provide a route; VB-CABLE settings only when VB-CABLE exists.
+    void updateSetupButtons() {
+        const QDir folder(QCoreApplication::applicationDirPath());
+        const bool cable = vbCableInstalled();
+        if (driverSetup_) driverSetup_->setVisible(!cable && QFileInfo::exists(folder.filePath("audio-setup.ps1")));
+        if (cableSettings_) cableSettings_->setVisible(cable && QFileInfo::exists(folder.filePath("cable-setup.ps1")));
+    }
+    soundcurrent::ui::ResponsiveRow *loopbackRow_ = nullptr;
+    QPushButton *driverSetup_ = nullptr;
+    QPushButton *cableSettings_ = nullptr;
+    // Switch the playback source live. Processing stops first so Windows'
+    // default output returns to the real speakers before the device lists
+    // change; otherwise the old source looks like a physical output and the
+    // restart picks it as the destination or reports a bypass. If the new
+    // source cannot start, the previous one is restored and restarted.
+    void applyLoopbackSource() {
+        QSettings settings;
+        const auto previous = settings.value(kLoopbackSourceKey).toString();
+        const auto chosen = loopbackCombo_->currentData().toString();
+        if (chosen == previous) return;
+        const bool wasOn = power_->isChecked();
+        // The new source may be the pinned output, which then leaves the
+        // output list; a rollback must put that choice back.
+        const auto output = outputCombo_->currentData().toString();
+        if (wasOn) {
+            const QSignalBlocker block(power_);
+            meter_.stop();
+            audio_.stop();
+            power_->setChecked(false);
+        }
+        settings.setValue(kLoopbackSourceKey, chosen);
+        refreshDevices();
+        // Move a microphone route off a cable that playback now uses.
+        refreshInputs();
+        if (!wasOn) return;
+        power_->setChecked(true);
+        if (power_->isChecked()) return;
+        const auto failure = status_->text();
+        settings.setValue(kLoopbackSourceKey, previous);
+        refreshDevices();
+        if (const int index = outputCombo_->findData(output); index >= 0) {
+            const QSignalBlocker block(outputCombo_);
+            outputCombo_->setCurrentIndex(index);
+        }
+        refreshInputs();
+        power_->setChecked(true);
+        status_->setText(failure + ' ' + SC_TR("Kept the previous playback source."));
+    }
+    QStringList loopbackSourceIds_;
+#endif
+    QComboBox *loopbackCombo_ = nullptr;
     void refreshDevices() {
+#ifdef Q_OS_WIN
+        try { refreshLoopbackSources(); } catch (const std::exception &) {}
+#endif
         try {
             const auto latest = devices();
             const auto selectedName = outputCombo_->currentData().toString();
@@ -4414,15 +4522,19 @@ private:
             }
             power_->setEnabled(!devices_.isEmpty());
             if (!power_->isChecked()) return;
-            bool reconnectDisconnectedOutput = false;
+            bool reconnectDisconnectedOutput = false, sourceChanged = false;
 #ifdef Q_OS_WIN
             // Device invalidation may stop WASAPI before this refresh observes
             // the unplug. Keep the user's enabled state while choosing a new
             // physical output, provided crash recovery is still available.
             reconnectDisconnectedOutput = audio_.routeHealthy() &&
                 !audio_.target().isEmpty() && findDevice(audio_.target()).name.isEmpty();
+            // The playback source is resolved again on every refresh: a saved
+            // source that returns replaces the fallback, and one that goes away
+            // falls back to the built-in route instead of turning processing off.
+            sourceChanged = !audio_.source().isEmpty() && audio_.source() != playbackCapture();
 #endif
-            if (!audio_.active() && !reconnectDisconnectedOutput) {
+            if (!audio_.active() && !reconnectDisconnectedOutput && !sourceChanged) {
                 power_->setChecked(false);
                 showError(SC_TR("The audio processor stopped unexpectedly."));
                 return;
@@ -4435,7 +4547,7 @@ private:
             const bool pinnedOutputBypassed = !selectedName.isEmpty() && index >= 0 &&
                 !findDevice(audio_.target()).name.isEmpty() &&
                 !findDevice(windowsOutput).name.isEmpty();
-            if (windowsOutput == audio_.target() || pinnedOutputBypassed) {
+            if (!sourceChanged && (windowsOutput == audio_.target() || pinnedOutputBypassed)) {
                 power_->setChecked(false);
                 status_->setText(SC_TR("Equalizer is off. Windows selected the physical output directly."));
                 return;
@@ -4460,7 +4572,11 @@ private:
                 const auto current = defaultSink();
                 if (current != kSink && !findDevice(current).name.isEmpty()) desired = findDevice(current);
             } else desired = bestDevice(devices_);
-            if (desired.name != audio_.target()) {
+            if (desired.name != audio_.target() || (sourceChanged && !desired.name.isEmpty())) {
+#ifdef Q_OS_WIN
+                // Free any microphone cable the new source takes before playback starts.
+                if (sourceChanged) refreshInputs();
+#endif
                 if (desired.name.isEmpty()) {
                     meter_.stop();
                     audio_.stop();
@@ -4468,7 +4584,8 @@ private:
                     status_->setText(SC_TR("No output device is connected."));
                 } else {
                     meter_.stop();
-                    audio_.start(desired, processingBands(), outputGainDb(), balance_->value());
+                    try { audio_.start(desired, processingBands(), outputGainDb(), balance_->value()); }
+                    catch (...) { if (sourceChanged) power_->setChecked(false); throw; }
                     if (isVisible()) meter_.start();
                     showPlaybackStatus(desired);
                 }

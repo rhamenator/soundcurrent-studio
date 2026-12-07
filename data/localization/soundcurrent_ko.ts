@@ -851,6 +851,10 @@ Do you want to delete it anyway?</source>
       <translation>기본 제공 프리셋과 다른 이름을 선택하세요.</translation>
     </message>
     <message>
+      <source>Choose a playback source</source>
+      <translation>재생 소스를 선택하세요</translation>
+    </message>
+    <message>
       <source>Choose one audio setup action.</source>
       <translation>오디오 설정 작업을 하나만 선택하세요.</translation>
       <extracomment>Exactly one helper action switch must be selected; this is action validation, not an audio-device choice.</extracomment>
@@ -1215,6 +1219,18 @@ Do you want to delete it anyway?</source>
       <source>Display sensitivity</source>
       <translation>표시 감도</translation>
       <extracomment>Displayed dynamic range in dB. Does not change hardware microphone gain.</extracomment>
+    </message>
+    <message>
+      <source>Downloading update %1…</source>
+      <translation>업데이트 %1 다운로드 중…</translation>
+    </message>
+    <message>
+      <source>Downloading update %1… %2%</source>
+      <translation>업데이트 %1 다운로드 중… %2%</translation>
+    </message>
+    <message>
+      <source>Downloads the installer from this app's GitHub release, checks the release's signature and SHA-256 checksums, then asks before installing.</source>
+      <translation>이 앱의 GitHub 릴리스에서 설치 프로그램을 다운로드하고, 릴리스 서명과 SHA-256 체크섬을 확인한 다음 설치 전에 묻습니다.</translation>
     </message>
     <message>
       <source>Drag curve points or tune the selected band below.</source>
@@ -1846,6 +1862,10 @@ Do you want to delete it anyway?</source>
       <translation>오디오 드라이버 설정을 통해 Windows 오디오 경로를 설치한 다음 앱을 다시 여세요.</translation>
     </message>
     <message>
+      <source>Install update</source>
+      <translation>업데이트 설치</translation>
+    </message>
+    <message>
       <source>Installed version: %1</source>
       <translation>설치된 버전: %1</translation>
     </message>
@@ -2071,6 +2091,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Keep current EQ</source>
       <translation>현재 EQ 유지</translation>
+    </message>
+    <message>
+      <source>Kept the previous playback source.</source>
+      <translation>이전 재생 소스를 유지했습니다.</translation>
     </message>
     <message>
       <source>Known component responses</source>
@@ -2783,6 +2807,14 @@ Do you want to delete it anyway?</source>
       <translation>재생 모니터</translation>
     </message>
     <message>
+      <source>Playback source</source>
+      <translation>재생 소스</translation>
+    </message>
+    <message>
+      <source>Playback source device</source>
+      <translation>재생 소스 장치</translation>
+    </message>
+    <message>
       <source>Playing a logarithmic sweep from 20 Hz to 25 kHz</source>
       <translation>20 Hz에서 25 kHz까지 로그 스윕 재생 중</translation>
       <extracomment>Calibration worker progress while playing a logarithmic frequency sweep. Preserve the physical 20 Hz and 25 kHz bounds; do not change synthesis or sample rate.</extracomment>
@@ -2905,6 +2937,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Published update %1 is available. Open release downloads, then install over this version and reopen.</source>
       <translation>공개 업데이트 %1을 사용할 수 있습니다. 릴리스 다운로드 페이지를 열고 이 버전에 덮어 설치한 후 다시 여세요.</translation>
+    </message>
+    <message>
+      <source>Published update %1 is available. Use Install update to download, verify and install it.</source>
+      <translation>게시된 업데이트 %1을(를) 사용할 수 있습니다. 업데이트 설치를 사용해 다운로드, 확인 및 설치하세요.</translation>
     </message>
     <message>
       <source>Punchy Bass</source>
@@ -3902,6 +3938,18 @@ Do you want to delete it anyway?</source>
       <translation>사용자 지정 라이브러리에는 최대 256개 프로파일을 저장할 수 있습니다.</translation>
     </message>
     <message>
+      <source>The downloaded installer changed after it was verified. Nothing was installed.</source>
+      <translation>다운로드한 설치 프로그램이 확인 후 변경되었습니다. 아무것도 설치되지 않았습니다.</translation>
+    </message>
+    <message>
+      <source>The downloaded installer does not match the release's published checksum and was deleted. Nothing was installed.</source>
+      <translation>다운로드한 설치 프로그램이 릴리스에 게시된 체크섬과 일치하지 않아 삭제했습니다. 아무것도 설치되지 않았습니다.</translation>
+    </message>
+    <message>
+      <source>The downloaded installer has an invalid digital signature and was deleted. Nothing was installed.</source>
+      <translation>다운로드한 설치 프로그램의 디지털 서명이 유효하지 않아 삭제했습니다. 아무것도 설치되지 않았습니다.</translation>
+    </message>
+    <message>
       <source>The driver manager is not signed. Install a signed SoundCurrent release.</source>
       <translation>드라이버 관리자가 서명되지 않았습니다. 서명된 SoundCurrent 릴리스를 설치하세요.</translation>
     </message>
@@ -3914,6 +3962,10 @@ Do you want to delete it anyway?</source>
       <translation>불완전한 VB-CABLE 설치가 제거되었습니다. Windows를 다시 시작하고 %1을 다시 열어 Install Driver를 클릭한 후 한 번 더 다시 시작하세요.</translation>
     </message>
     <message>
+      <source>The installer could not be started. Open the update folder and run it after you quit.</source>
+      <translation>설치 프로그램을 시작할 수 없습니다. 업데이트 폴더를 열고 앱을 종료한 후 실행하세요.</translation>
+    </message>
+    <message>
       <source>The route-preserving setup helper is missing.</source>
       <translation>오디오 라우팅을 유지하는 설정 도우미가 없습니다.</translation>
       <extracomment>The installed executable that preserves prior default audio routing while launching driver setup is missing. Route refers to audio endpoints, not navigation/network routing.</extracomment>
@@ -3923,8 +3975,24 @@ Do you want to delete it anyway?</source>
       <translation>공유 드라이버 관리자가 없습니다. 앱 설치를 복구하세요.</translation>
     </message>
     <message>
+      <source>The update could not be saved in the update folder. Nothing was installed.</source>
+      <translation>업데이트를 업데이트 폴더에 저장할 수 없습니다. 아무것도 설치되지 않았습니다.</translation>
+    </message>
+    <message>
+      <source>The update could not be verified because its published checksum is missing. Nothing was installed.</source>
+      <translation>게시된 체크섬이 없어 업데이트를 확인할 수 없습니다. 아무것도 설치되지 않았습니다.</translation>
+    </message>
+    <message>
+      <source>The update download did not finish. Nothing was installed.</source>
+      <translation>업데이트 다운로드가 완료되지 않았습니다. 아무것도 설치되지 않았습니다.</translation>
+    </message>
+    <message>
       <source>The update response was invalid. No installer was opened.</source>
       <translation>업데이트 응답이 잘못되었습니다. 설치 프로그램은 열리지 않았습니다.</translation>
+    </message>
+    <message>
+      <source>The update's release signature is missing or invalid. Nothing was installed.</source>
+      <translation>업데이트의 릴리스 서명이 없거나 유효하지 않습니다. 아무것도 설치되지 않았습니다.</translation>
     </message>
     <message>
       <source>This Studio layout has more channels than the output device. Use offline editing or select a compatible device.</source>
@@ -4138,8 +4206,20 @@ Do you want to delete it anyway?</source>
       <extracomment>Button opening the official software-release downloads. Does not refresh audio data or install automatically.</extracomment>
     </message>
     <message>
+      <source>Update %1 is downloaded and verified: %2.</source>
+      <translation>업데이트 %1을(를) 다운로드하고 확인했습니다: %2.</translation>
+    </message>
+    <message>
       <source>Update %1 is downloaded: %2. Quit, install over the existing app, then reopen.</source>
       <translation>업데이트 %1이 다운로드되었습니다: %2. 종료하고 기존 앱에 덮어 설치한 후 다시 여세요.</translation>
+    </message>
+    <message>
+      <source>Update %1 is signed with the SoundCurrent release key and matches its published checksums.
+
+%2 will quit and the installer will open. Install now?</source>
+      <translation>업데이트 %1은(는) SoundCurrent 릴리스 키로 서명되었으며 게시된 체크섬과 일치합니다.
+
+%2이(가) 종료되고 설치 프로그램이 열립니다. 지금 설치할까요?</translation>
     </message>
     <message>
       <source>Update download folder</source>
@@ -4313,6 +4393,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Waveform</source>
       <translation>파형</translation>
+    </message>
+    <message>
+      <source>Where Windows sends sound for processing: SoundCurrent Audio or another virtual audio driver. It must use 48 kHz and is hidden from the output list while selected.</source>
+      <translation>Windows가 처리할 소리를 보내는 곳: SoundCurrent Audio 또는 다른 가상 오디오 드라이버입니다. 48 kHz를 사용해야 하며 선택되어 있는 동안 출력 목록에서 숨겨집니다.</translation>
     </message>
     <message>
       <source>White noise</source>

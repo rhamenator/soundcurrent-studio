@@ -851,6 +851,10 @@ Doriți să îl ștergeți totuși?</translation>
       <translation>Alegeți un nume care nu aparține unei presetări încorporate.</translation>
     </message>
     <message>
+      <source>Choose a playback source</source>
+      <translation>Alegeți o sursă de redare</translation>
+    </message>
+    <message>
       <source>Choose one audio setup action.</source>
       <translation>Alegeți o singură acțiune de configurare audio.</translation>
       <extracomment>Exactly one helper action switch must be selected; this is action validation, not an audio-device choice.</extracomment>
@@ -1215,6 +1219,18 @@ Doriți să îl ștergeți totuși?</translation>
       <source>Display sensitivity</source>
       <translation>Sensibilitatea afișării</translation>
       <extracomment>Displayed dynamic range in dB. Does not change hardware microphone gain.</extracomment>
+    </message>
+    <message>
+      <source>Downloading update %1…</source>
+      <translation>Se descarcă actualizarea %1…</translation>
+    </message>
+    <message>
+      <source>Downloading update %1… %2%</source>
+      <translation>Se descarcă actualizarea %1… %2%</translation>
+    </message>
+    <message>
+      <source>Downloads the installer from this app's GitHub release, checks the release's signature and SHA-256 checksums, then asks before installing.</source>
+      <translation>Descarcă programul de instalare din versiunea GitHub a acestei aplicații, verifică semnătura versiunii și sumele SHA-256, apoi întreabă înainte de instalare.</translation>
     </message>
     <message>
       <source>Drag curve points or tune the selected band below.</source>
@@ -1846,6 +1862,10 @@ Doriți să îl ștergeți totuși?</translation>
       <translation>Instalează ruta audio Windows prin configurarea driverului audio, apoi redeschide aplicația.</translation>
     </message>
     <message>
+      <source>Install update</source>
+      <translation>Instalează actualizarea</translation>
+    </message>
+    <message>
       <source>Installed version: %1</source>
       <translation>Versiune instalată: %1</translation>
     </message>
@@ -2071,6 +2091,10 @@ Doriți să îl ștergeți totuși?</translation>
     <message>
       <source>Keep current EQ</source>
       <translation>Păstrați EQ-ul curent</translation>
+    </message>
+    <message>
+      <source>Kept the previous playback source.</source>
+      <translation>S-a păstrat sursa de redare anterioară.</translation>
     </message>
     <message>
       <source>Known component responses</source>
@@ -2783,6 +2807,14 @@ Doriți să îl ștergeți totuși?</translation>
       <translation>Monitor de redare</translation>
     </message>
     <message>
+      <source>Playback source</source>
+      <translation>Sursă de redare</translation>
+    </message>
+    <message>
+      <source>Playback source device</source>
+      <translation>Dispozitiv sursă de redare</translation>
+    </message>
+    <message>
       <source>Playing a logarithmic sweep from 20 Hz to 25 kHz</source>
       <translation>Se redă o baleiere logaritmică de la 20 Hz la 25 kHz</translation>
       <extracomment>Calibration worker progress while playing a logarithmic frequency sweep. Preserve the physical 20 Hz and 25 kHz bounds; do not change synthesis or sample rate.</extracomment>
@@ -2905,6 +2937,10 @@ Doriți să îl ștergeți totuși?</translation>
     <message>
       <source>Published update %1 is available. Open release downloads, then install over this version and reopen.</source>
       <translation>Actualizarea publicată %1 este disponibilă. Deschideți descărcările versiunilor, instalați peste această versiune și redeschideți.</translation>
+    </message>
+    <message>
+      <source>Published update %1 is available. Use Install update to download, verify and install it.</source>
+      <translation>Actualizarea publicată %1 este disponibilă. Folosiți Instalează actualizarea pentru a o descărca, verifica și instala.</translation>
     </message>
     <message>
       <source>Punchy Bass</source>
@@ -3902,6 +3938,18 @@ Doriți să îl ștergeți totuși?</translation>
       <translation>Biblioteca personalizată poate conține până la 256 de profiluri.</translation>
     </message>
     <message>
+      <source>The downloaded installer changed after it was verified. Nothing was installed.</source>
+      <translation>Programul de instalare descărcat s-a modificat după verificare. Nu s-a instalat nimic.</translation>
+    </message>
+    <message>
+      <source>The downloaded installer does not match the release's published checksum and was deleted. Nothing was installed.</source>
+      <translation>Programul de instalare descărcat nu se potrivește cu suma de control publicată a versiunii și a fost șters. Nu s-a instalat nimic.</translation>
+    </message>
+    <message>
+      <source>The downloaded installer has an invalid digital signature and was deleted. Nothing was installed.</source>
+      <translation>Programul de instalare descărcat are o semnătură digitală nevalidă și a fost șters. Nu s-a instalat nimic.</translation>
+    </message>
+    <message>
       <source>The driver manager is not signed. Install a signed SoundCurrent release.</source>
       <translation>Managerul de drivere nu este semnat. Instalați o versiune semnată de SoundCurrent.</translation>
     </message>
@@ -3914,6 +3962,10 @@ Doriți să îl ștergeți totuși?</translation>
       <translation>Instalarea incompletă a VB-CABLE a fost eliminată. Reporniți Windows, deschideți din nou %1, faceți clic pe Install Driver, apoi reporniți încă o dată.</translation>
     </message>
     <message>
+      <source>The installer could not be started. Open the update folder and run it after you quit.</source>
+      <translation>Programul de instalare nu a putut fi pornit. Deschideți folderul de actualizări și rulați-l după ce ieșiți.</translation>
+    </message>
+    <message>
       <source>The route-preserving setup helper is missing.</source>
       <translation>Lipsește asistentul de configurare care păstrează rutarea audio.</translation>
       <extracomment>The installed executable that preserves prior default audio routing while launching driver setup is missing. Route refers to audio endpoints, not navigation/network routing.</extracomment>
@@ -3923,8 +3975,24 @@ Doriți să îl ștergeți totuși?</translation>
       <translation>Lipsește managerul de drivere partajat. Reparați instalarea aplicației.</translation>
     </message>
     <message>
+      <source>The update could not be saved in the update folder. Nothing was installed.</source>
+      <translation>Actualizarea nu a putut fi salvată în folderul de actualizări. Nu s-a instalat nimic.</translation>
+    </message>
+    <message>
+      <source>The update could not be verified because its published checksum is missing. Nothing was installed.</source>
+      <translation>Actualizarea nu a putut fi verificată deoarece lipsește suma de control publicată. Nu s-a instalat nimic.</translation>
+    </message>
+    <message>
+      <source>The update download did not finish. Nothing was installed.</source>
+      <translation>Descărcarea actualizării nu s-a finalizat. Nu s-a instalat nimic.</translation>
+    </message>
+    <message>
       <source>The update response was invalid. No installer was opened.</source>
       <translation>Răspunsul de actualizare a fost nevalid. Niciun program de instalare nu a fost deschis.</translation>
+    </message>
+    <message>
+      <source>The update's release signature is missing or invalid. Nothing was installed.</source>
+      <translation>Semnătura versiunii actualizării lipsește sau nu este validă. Nu s-a instalat nimic.</translation>
     </message>
     <message>
       <source>This Studio layout has more channels than the output device. Use offline editing or select a compatible device.</source>
@@ -4138,8 +4206,20 @@ Doriți să îl ștergeți totuși?</translation>
       <extracomment>Button opening the official software-release downloads. Does not refresh audio data or install automatically.</extracomment>
     </message>
     <message>
+      <source>Update %1 is downloaded and verified: %2.</source>
+      <translation>Actualizarea %1 a fost descărcată și verificată: %2.</translation>
+    </message>
+    <message>
       <source>Update %1 is downloaded: %2. Quit, install over the existing app, then reopen.</source>
       <translation>Actualizarea %1 a fost descărcată: %2. Ieșiți, instalați peste aplicația existentă, apoi redeschideți.</translation>
+    </message>
+    <message>
+      <source>Update %1 is signed with the SoundCurrent release key and matches its published checksums.
+
+%2 will quit and the installer will open. Install now?</source>
+      <translation>Actualizarea %1 este semnată cu cheia de versiuni SoundCurrent și se potrivește cu sumele de control publicate.
+
+%2 se va închide și se va deschide programul de instalare. Instalați acum?</translation>
     </message>
     <message>
       <source>Update download folder</source>
@@ -4313,6 +4393,10 @@ Doriți să îl ștergeți totuși?</translation>
     <message>
       <source>Waveform</source>
       <translation>Formă de undă</translation>
+    </message>
+    <message>
+      <source>Where Windows sends sound for processing: SoundCurrent Audio or another virtual audio driver. It must use 48 kHz and is hidden from the output list while selected.</source>
+      <translation>Unde trimite Windows sunetul pentru procesare: SoundCurrent Audio sau alt driver audio virtual. Trebuie să folosească 48 kHz și este ascuns din lista de ieșiri cât timp este selectat.</translation>
     </message>
     <message>
       <source>White noise</source>

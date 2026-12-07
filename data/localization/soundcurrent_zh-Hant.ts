@@ -851,6 +851,10 @@ Do you want to delete it anyway?</source>
       <translation>請選擇與內建預設名稱不同的名稱。</translation>
     </message>
     <message>
+      <source>Choose a playback source</source>
+      <translation>選擇播放來源</translation>
+    </message>
+    <message>
       <source>Choose one audio setup action.</source>
       <translation>請選擇一項音訊設定操作。</translation>
       <extracomment>Exactly one helper action switch must be selected; this is action validation, not an audio-device choice.</extracomment>
@@ -1215,6 +1219,18 @@ Do you want to delete it anyway?</source>
       <source>Display sensitivity</source>
       <translation>顯示靈敏度</translation>
       <extracomment>Displayed dynamic range in dB. Does not change hardware microphone gain.</extracomment>
+    </message>
+    <message>
+      <source>Downloading update %1…</source>
+      <translation>正在下載更新 %1…</translation>
+    </message>
+    <message>
+      <source>Downloading update %1… %2%</source>
+      <translation>正在下載更新 %1… %2%</translation>
+    </message>
+    <message>
+      <source>Downloads the installer from this app's GitHub release, checks the release's signature and SHA-256 checksums, then asks before installing.</source>
+      <translation>從此應用程式的 GitHub 發行版本下載安裝程式，檢查發行簽章與 SHA-256 檢查碼，然後在安裝前詢問。</translation>
     </message>
     <message>
       <source>Drag curve points or tune the selected band below.</source>
@@ -1846,6 +1862,10 @@ Do you want to delete it anyway?</source>
       <translation>請透過音訊驅動程式設定安裝 Windows 音訊路徑，然後重新開啟應用程式。</translation>
     </message>
     <message>
+      <source>Install update</source>
+      <translation>安裝更新</translation>
+    </message>
+    <message>
       <source>Installed version: %1</source>
       <translation>已安裝版本：%1</translation>
     </message>
@@ -2071,6 +2091,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Keep current EQ</source>
       <translation>保留目前的等化設定</translation>
+    </message>
+    <message>
+      <source>Kept the previous playback source.</source>
+      <translation>已保留先前的播放來源。</translation>
     </message>
     <message>
       <source>Known component responses</source>
@@ -2783,6 +2807,14 @@ Do you want to delete it anyway?</source>
       <translation>播放監聽</translation>
     </message>
     <message>
+      <source>Playback source</source>
+      <translation>播放來源</translation>
+    </message>
+    <message>
+      <source>Playback source device</source>
+      <translation>播放來源裝置</translation>
+    </message>
+    <message>
       <source>Playing a logarithmic sweep from 20 Hz to 25 kHz</source>
       <translation>正在播放從 20 Hz 到 25 kHz 的對數掃頻</translation>
       <extracomment>Calibration worker progress while playing a logarithmic frequency sweep. Preserve the physical 20 Hz and 25 kHz bounds; do not change synthesis or sample rate.</extracomment>
@@ -2905,6 +2937,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Published update %1 is available. Open release downloads, then install over this version and reopen.</source>
       <translation>已發布的更新 %1 可用。開啟版本下載頁面，然後在此版本上直接安裝並重新開啟。</translation>
+    </message>
+    <message>
+      <source>Published update %1 is available. Use Install update to download, verify and install it.</source>
+      <translation>已發布的更新 %1 可用。使用「安裝更新」下載、驗證並安裝它。</translation>
     </message>
     <message>
       <source>Punchy Bass</source>
@@ -3902,6 +3938,18 @@ Do you want to delete it anyway?</source>
       <translation>自訂資料庫最多可儲存 256 個設定檔。</translation>
     </message>
     <message>
+      <source>The downloaded installer changed after it was verified. Nothing was installed.</source>
+      <translation>下載的安裝程式在驗證後發生了變更。未安裝任何內容。</translation>
+    </message>
+    <message>
+      <source>The downloaded installer does not match the release's published checksum and was deleted. Nothing was installed.</source>
+      <translation>下載的安裝程式與發行版本公布的檢查碼不一致，已刪除。未安裝任何內容。</translation>
+    </message>
+    <message>
+      <source>The downloaded installer has an invalid digital signature and was deleted. Nothing was installed.</source>
+      <translation>下載的安裝程式數位簽章無效，已刪除。未安裝任何內容。</translation>
+    </message>
+    <message>
       <source>The driver manager is not signed. Install a signed SoundCurrent release.</source>
       <translation>驅動程式管理器未簽章。請安裝已簽章的 SoundCurrent 版本。</translation>
     </message>
@@ -3914,6 +3962,10 @@ Do you want to delete it anyway?</source>
       <translation>不完整的 VB-CABLE 安裝已移除。請重新啟動 Windows，再次開啟 %1，點擊 Install Driver，然後再重新啟動一次。</translation>
     </message>
     <message>
+      <source>The installer could not be started. Open the update folder and run it after you quit.</source>
+      <translation>無法啟動安裝程式。請開啟更新資料夾，並在結束後執行它。</translation>
+    </message>
+    <message>
       <source>The route-preserving setup helper is missing.</source>
       <translation>缺少用於保留音訊路由的設定輔助程式。</translation>
       <extracomment>The installed executable that preserves prior default audio routing while launching driver setup is missing. Route refers to audio endpoints, not navigation/network routing.</extracomment>
@@ -3923,8 +3975,24 @@ Do you want to delete it anyway?</source>
       <translation>共用驅動程式管理器缺失。請修復應用程式安裝。</translation>
     </message>
     <message>
+      <source>The update could not be saved in the update folder. Nothing was installed.</source>
+      <translation>無法將更新儲存到更新資料夾。未安裝任何內容。</translation>
+    </message>
+    <message>
+      <source>The update could not be verified because its published checksum is missing. Nothing was installed.</source>
+      <translation>由於缺少已公布的檢查碼，無法驗證更新。未安裝任何內容。</translation>
+    </message>
+    <message>
+      <source>The update download did not finish. Nothing was installed.</source>
+      <translation>更新下載未完成。未安裝任何內容。</translation>
+    </message>
+    <message>
       <source>The update response was invalid. No installer was opened.</source>
       <translation>更新響應無效。未開啟任何安裝程式。</translation>
+    </message>
+    <message>
+      <source>The update's release signature is missing or invalid. Nothing was installed.</source>
+      <translation>更新的發行簽章遺失或無效。未安裝任何內容。</translation>
     </message>
     <message>
       <source>This Studio layout has more channels than the output device. Use offline editing or select a compatible device.</source>
@@ -4138,8 +4206,20 @@ Do you want to delete it anyway?</source>
       <extracomment>Button opening the official software-release downloads. Does not refresh audio data or install automatically.</extracomment>
     </message>
     <message>
+      <source>Update %1 is downloaded and verified: %2.</source>
+      <translation>更新 %1 已下載並驗證：%2。</translation>
+    </message>
+    <message>
       <source>Update %1 is downloaded: %2. Quit, install over the existing app, then reopen.</source>
       <translation>更新 %1 已下載：%2。請結束，在現有應用程式上直接安裝，然後重新開啟。</translation>
+    </message>
+    <message>
+      <source>Update %1 is signed with the SoundCurrent release key and matches its published checksums.
+
+%2 will quit and the installer will open. Install now?</source>
+      <translation>更新 %1 已使用 SoundCurrent 發行金鑰簽署，且與其公布的檢查碼一致。
+
+%2 將結束並開啟安裝程式。要立即安裝嗎？</translation>
     </message>
     <message>
       <source>Update download folder</source>
@@ -4313,6 +4393,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Waveform</source>
       <translation>波形</translation>
+    </message>
+    <message>
+      <source>Where Windows sends sound for processing: SoundCurrent Audio or another virtual audio driver. It must use 48 kHz and is hidden from the output list while selected.</source>
+      <translation>Windows 將聲音傳送到此處進行處理：SoundCurrent Audio 或其他虛擬音訊驅動程式。它必須使用 48 kHz，且在選取期間會從輸出清單中隱藏。</translation>
     </message>
     <message>
       <source>White noise</source>

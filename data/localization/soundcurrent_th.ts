@@ -851,6 +851,10 @@ Do you want to delete it anyway?</source>
       <translation>เลือกชื่อที่ไม่ซ้ำกับพรีเซ็ตที่มีมาให้</translation>
     </message>
     <message>
+      <source>Choose a playback source</source>
+      <translation>เลือกแหล่งเล่นเสียง</translation>
+    </message>
+    <message>
       <source>Choose one audio setup action.</source>
       <translation>เลือกการดำเนินการตั้งค่าเสียงเพียงหนึ่งรายการ</translation>
       <extracomment>Exactly one helper action switch must be selected; this is action validation, not an audio-device choice.</extracomment>
@@ -1215,6 +1219,18 @@ Do you want to delete it anyway?</source>
       <source>Display sensitivity</source>
       <translation>ความไวการแสดงผล</translation>
       <extracomment>Displayed dynamic range in dB. Does not change hardware microphone gain.</extracomment>
+    </message>
+    <message>
+      <source>Downloading update %1…</source>
+      <translation>กำลังดาวน์โหลดการอัปเดต %1…</translation>
+    </message>
+    <message>
+      <source>Downloading update %1… %2%</source>
+      <translation>กำลังดาวน์โหลดการอัปเดต %1… %2%</translation>
+    </message>
+    <message>
+      <source>Downloads the installer from this app's GitHub release, checks the release's signature and SHA-256 checksums, then asks before installing.</source>
+      <translation>ดาวน์โหลดตัวติดตั้งจากรีลีส GitHub ของแอปนี้ ตรวจสอบลายเซ็นของรีลีสและ checksum SHA-256 แล้วถามก่อนติดตั้ง</translation>
     </message>
     <message>
       <source>Drag curve points or tune the selected band below.</source>
@@ -1846,6 +1862,10 @@ Do you want to delete it anyway?</source>
       <translation>ติดตั้งเส้นทางเสียง Windows ผ่านการตั้งค่าไดรเวอร์เสียง แล้วเปิดแอปใหม่</translation>
     </message>
     <message>
+      <source>Install update</source>
+      <translation>ติดตั้งการอัปเดต</translation>
+    </message>
+    <message>
       <source>Installed version: %1</source>
       <translation>เวอร์ชันที่ติดตั้ง: %1</translation>
     </message>
@@ -2071,6 +2091,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Keep current EQ</source>
       <translation>คง EQ ปัจจุบัน</translation>
+    </message>
+    <message>
+      <source>Kept the previous playback source.</source>
+      <translation>คงแหล่งเล่นเสียงก่อนหน้าไว้</translation>
     </message>
     <message>
       <source>Known component responses</source>
@@ -2783,6 +2807,14 @@ Do you want to delete it anyway?</source>
       <translation>มอนิเตอร์การเล่น</translation>
     </message>
     <message>
+      <source>Playback source</source>
+      <translation>แหล่งเล่นเสียง</translation>
+    </message>
+    <message>
+      <source>Playback source device</source>
+      <translation>อุปกรณ์แหล่งเล่นเสียง</translation>
+    </message>
+    <message>
       <source>Playing a logarithmic sweep from 20 Hz to 25 kHz</source>
       <translation>กำลังเล่นสัญญาณกวาดความถี่แบบลอการิทึมจาก 20 Hz ถึง 25 kHz</translation>
       <extracomment>Calibration worker progress while playing a logarithmic frequency sweep. Preserve the physical 20 Hz and 25 kHz bounds; do not change synthesis or sample rate.</extracomment>
@@ -2905,6 +2937,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Published update %1 is available. Open release downloads, then install over this version and reopen.</source>
       <translation>มีอัปเดต %1 ที่เผยแพร่แล้ว เปิดหน้าดาวน์โหลดรุ่นที่เผยแพร่ จากนั้นติดตั้งทับเวอร์ชันนี้และเปิดใหม่</translation>
+    </message>
+    <message>
+      <source>Published update %1 is available. Use Install update to download, verify and install it.</source>
+      <translation>มีการอัปเดตที่เผยแพร่แล้ว %1 ใช้ ติดตั้งการอัปเดต เพื่อดาวน์โหลด ตรวจสอบ และติดตั้ง</translation>
     </message>
     <message>
       <source>Punchy Bass</source>
@@ -3902,6 +3938,18 @@ Do you want to delete it anyway?</source>
       <translation>คลังกำหนดเองรองรับสูงสุด 256 โปรไฟล์</translation>
     </message>
     <message>
+      <source>The downloaded installer changed after it was verified. Nothing was installed.</source>
+      <translation>ตัวติดตั้งที่ดาวน์โหลดเปลี่ยนแปลงหลังจากตรวจสอบแล้ว ไม่มีการติดตั้งใดๆ</translation>
+    </message>
+    <message>
+      <source>The downloaded installer does not match the release's published checksum and was deleted. Nothing was installed.</source>
+      <translation>ตัวติดตั้งที่ดาวน์โหลดไม่ตรงกับ checksum ที่เผยแพร่ของรีลีสและถูกลบแล้ว ไม่มีการติดตั้งใดๆ</translation>
+    </message>
+    <message>
+      <source>The downloaded installer has an invalid digital signature and was deleted. Nothing was installed.</source>
+      <translation>ตัวติดตั้งที่ดาวน์โหลดมีลายเซ็นดิจิทัลที่ไม่ถูกต้องและถูกลบแล้ว ไม่มีการติดตั้งใดๆ</translation>
+    </message>
+    <message>
       <source>The driver manager is not signed. Install a signed SoundCurrent release.</source>
       <translation>ตัวจัดการไดรเวอร์ไม่ได้ลงลายเซ็น โปรดติดตั้ง SoundCurrent รุ่นที่ลงลายเซ็นแล้ว</translation>
     </message>
@@ -3914,6 +3962,10 @@ Do you want to delete it anyway?</source>
       <translation>ลบการติดตั้ง VB-CABLE ที่ไม่สมบูรณ์แล้ว เริ่ม Windows ใหม่ เปิด %1 อีกครั้ง คลิก Install Driver แล้วเริ่มใหม่อีกครั้ง</translation>
     </message>
     <message>
+      <source>The installer could not be started. Open the update folder and run it after you quit.</source>
+      <translation>ไม่สามารถเริ่มตัวติดตั้งได้ เปิดโฟลเดอร์อัปเดตแล้วเรียกใช้หลังจากออกจากแอป</translation>
+    </message>
+    <message>
       <source>The route-preserving setup helper is missing.</source>
       <translation>ไม่พบโปรแกรมช่วยตั้งค่าที่คงการกำหนดเส้นทางเสียงไว้</translation>
       <extracomment>The installed executable that preserves prior default audio routing while launching driver setup is missing. Route refers to audio endpoints, not navigation/network routing.</extracomment>
@@ -3923,8 +3975,24 @@ Do you want to delete it anyway?</source>
       <translation>ไม่พบตัวจัดการไดรเวอร์ที่ใช้ร่วมกัน โปรดซ่อมแซมการติดตั้งแอป</translation>
     </message>
     <message>
+      <source>The update could not be saved in the update folder. Nothing was installed.</source>
+      <translation>ไม่สามารถบันทึกการอัปเดตลงในโฟลเดอร์อัปเดตได้ ไม่มีการติดตั้งใดๆ</translation>
+    </message>
+    <message>
+      <source>The update could not be verified because its published checksum is missing. Nothing was installed.</source>
+      <translation>ไม่สามารถตรวจสอบการอัปเดตได้เนื่องจากไม่มี checksum ที่เผยแพร่ ไม่มีการติดตั้งใดๆ</translation>
+    </message>
+    <message>
+      <source>The update download did not finish. Nothing was installed.</source>
+      <translation>การดาวน์โหลดการอัปเดตไม่เสร็จสมบูรณ์ ไม่มีการติดตั้งใดๆ</translation>
+    </message>
+    <message>
       <source>The update response was invalid. No installer was opened.</source>
       <translation>การตอบกลับอัปเดตไม่ถูกต้อง ไม่ได้เปิดตัวติดตั้ง</translation>
+    </message>
+    <message>
+      <source>The update's release signature is missing or invalid. Nothing was installed.</source>
+      <translation>ลายเซ็นรีลีสของการอัปเดตหายไปหรือไม่ถูกต้อง ไม่มีการติดตั้งใดๆ</translation>
     </message>
     <message>
       <source>This Studio layout has more channels than the output device. Use offline editing or select a compatible device.</source>
@@ -4138,8 +4206,20 @@ Do you want to delete it anyway?</source>
       <extracomment>Button opening the official software-release downloads. Does not refresh audio data or install automatically.</extracomment>
     </message>
     <message>
+      <source>Update %1 is downloaded and verified: %2.</source>
+      <translation>ดาวน์โหลดและตรวจสอบการอัปเดต %1 แล้ว: %2</translation>
+    </message>
+    <message>
       <source>Update %1 is downloaded: %2. Quit, install over the existing app, then reopen.</source>
       <translation>ดาวน์โหลดอัปเดต %1 แล้ว: %2 ออกจากแอป ติดตั้งทับแอปเดิม แล้วเปิดใหม่</translation>
+    </message>
+    <message>
+      <source>Update %1 is signed with the SoundCurrent release key and matches its published checksums.
+
+%2 will quit and the installer will open. Install now?</source>
+      <translation>การอัปเดต %1 ลงนามด้วยคีย์รีลีสของ SoundCurrent และตรงกับ checksum ที่เผยแพร่
+
+%2 จะปิดและตัวติดตั้งจะเปิดขึ้น ติดตั้งตอนนี้หรือไม่</translation>
     </message>
     <message>
       <source>Update download folder</source>
@@ -4313,6 +4393,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Waveform</source>
       <translation>รูปคลื่น</translation>
+    </message>
+    <message>
+      <source>Where Windows sends sound for processing: SoundCurrent Audio or another virtual audio driver. It must use 48 kHz and is hidden from the output list while selected.</source>
+      <translation>ตำแหน่งที่ Windows ส่งเสียงไปประมวลผล: SoundCurrent Audio หรือไดรเวอร์เสียงเสมือนตัวอื่น ต้องใช้ 48 kHz และจะถูกซ่อนจากรายการเอาต์พุตขณะที่เลือกอยู่</translation>
     </message>
     <message>
       <source>White noise</source>

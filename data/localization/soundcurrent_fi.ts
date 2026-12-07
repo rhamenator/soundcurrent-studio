@@ -851,6 +851,10 @@ Haluatko silti poistaa sen?</translation>
       <translation>Valitse nimi, joka ei kuulu sisäänrakennetulle esiasetukselle.</translation>
     </message>
     <message>
+      <source>Choose a playback source</source>
+      <translation>Valitse toistolähde</translation>
+    </message>
+    <message>
       <source>Choose one audio setup action.</source>
       <translation>Valitse vain yksi ääniasetustoiminto.</translation>
       <extracomment>Exactly one helper action switch must be selected; this is action validation, not an audio-device choice.</extracomment>
@@ -1215,6 +1219,18 @@ Haluatko silti poistaa sen?</translation>
       <source>Display sensitivity</source>
       <translation>Näytön herkkyys</translation>
       <extracomment>Displayed dynamic range in dB. Does not change hardware microphone gain.</extracomment>
+    </message>
+    <message>
+      <source>Downloading update %1…</source>
+      <translation>Ladataan päivitystä %1…</translation>
+    </message>
+    <message>
+      <source>Downloading update %1… %2%</source>
+      <translation>Ladataan päivitystä %1… %2 %</translation>
+    </message>
+    <message>
+      <source>Downloads the installer from this app's GitHub release, checks the release's signature and SHA-256 checksums, then asks before installing.</source>
+      <translation>Lataa asennusohjelman tämän sovelluksen GitHub-julkaisusta, tarkistaa julkaisun allekirjoituksen ja SHA-256-tarkistussummat ja kysyy ennen asennusta.</translation>
     </message>
     <message>
       <source>Drag curve points or tune the selected band below.</source>
@@ -1846,6 +1862,10 @@ Haluatko silti poistaa sen?</translation>
       <translation>Asenna Windowsin äänireitti ääniohjaimen asennustoiminnolla ja avaa sitten sovellus uudelleen.</translation>
     </message>
     <message>
+      <source>Install update</source>
+      <translation>Asenna päivitys</translation>
+    </message>
+    <message>
       <source>Installed version: %1</source>
       <translation>Asennettu versio: %1</translation>
     </message>
@@ -2071,6 +2091,10 @@ Haluatko silti poistaa sen?</translation>
     <message>
       <source>Keep current EQ</source>
       <translation>Säilytä nykyinen taajuuskorjaus</translation>
+    </message>
+    <message>
+      <source>Kept the previous playback source.</source>
+      <translation>Edellinen toistolähde säilytettiin.</translation>
     </message>
     <message>
       <source>Known component responses</source>
@@ -2783,6 +2807,14 @@ Haluatko silti poistaa sen?</translation>
       <translation>Toiston tarkkailu</translation>
     </message>
     <message>
+      <source>Playback source</source>
+      <translation>Toistolähde</translation>
+    </message>
+    <message>
+      <source>Playback source device</source>
+      <translation>Toistolähteen laite</translation>
+    </message>
+    <message>
       <source>Playing a logarithmic sweep from 20 Hz to 25 kHz</source>
       <translation>Toistetaan logaritminen pyyhkäisy 20 Hz:stä 25 kHz:iin</translation>
       <extracomment>Calibration worker progress while playing a logarithmic frequency sweep. Preserve the physical 20 Hz and 25 kHz bounds; do not change synthesis or sample rate.</extracomment>
@@ -2905,6 +2937,10 @@ Haluatko silti poistaa sen?</translation>
     <message>
       <source>Published update %1 is available. Open release downloads, then install over this version and reopen.</source>
       <translation>Julkaistu päivitys %1 on saatavilla. Avaa versiolataukset, asenna tämän version päälle ja avaa uudelleen.</translation>
+    </message>
+    <message>
+      <source>Published update %1 is available. Use Install update to download, verify and install it.</source>
+      <translation>Julkaistu päivitys %1 on saatavilla. Lataa, tarkista ja asenna se valinnalla Asenna päivitys.</translation>
     </message>
     <message>
       <source>Punchy Bass</source>
@@ -3902,6 +3938,18 @@ Haluatko silti poistaa sen?</translation>
       <translation>Oma kirjasto sisältää enintään 256 profiilia.</translation>
     </message>
     <message>
+      <source>The downloaded installer changed after it was verified. Nothing was installed.</source>
+      <translation>Ladattu asennusohjelma muuttui tarkistuksen jälkeen. Mitään ei asennettu.</translation>
+    </message>
+    <message>
+      <source>The downloaded installer does not match the release's published checksum and was deleted. Nothing was installed.</source>
+      <translation>Ladattu asennusohjelma ei vastaa julkaisun julkaistua tarkistussummaa, ja se poistettiin. Mitään ei asennettu.</translation>
+    </message>
+    <message>
+      <source>The downloaded installer has an invalid digital signature and was deleted. Nothing was installed.</source>
+      <translation>Ladatun asennusohjelman digitaalinen allekirjoitus on virheellinen, ja se poistettiin. Mitään ei asennettu.</translation>
+    </message>
+    <message>
       <source>The driver manager is not signed. Install a signed SoundCurrent release.</source>
       <translation>Ohjainten hallintaohjelmaa ei ole allekirjoitettu. Asenna allekirjoitettu SoundCurrent-julkaisu.</translation>
     </message>
@@ -3914,6 +3962,10 @@ Haluatko silti poistaa sen?</translation>
       <translation>Puutteellinen VB-CABLE-asennus poistettiin. Käynnistä Windows uudelleen, avaa %1 uudelleen, napsauta Install Driver ja käynnistä sitten uudelleen vielä kerran.</translation>
     </message>
     <message>
+      <source>The installer could not be started. Open the update folder and run it after you quit.</source>
+      <translation>Asennusohjelmaa ei voitu käynnistää. Avaa päivityskansio ja suorita se, kun olet sulkenut sovelluksen.</translation>
+    </message>
+    <message>
       <source>The route-preserving setup helper is missing.</source>
       <translation>Äänireitityksen säilyttävä asennusapuri puuttuu.</translation>
       <extracomment>The installed executable that preserves prior default audio routing while launching driver setup is missing. Route refers to audio endpoints, not navigation/network routing.</extracomment>
@@ -3923,8 +3975,24 @@ Haluatko silti poistaa sen?</translation>
       <translation>Jaettu ohjainten hallintaohjelma puuttuu. Korjaa sovelluksen asennus.</translation>
     </message>
     <message>
+      <source>The update could not be saved in the update folder. Nothing was installed.</source>
+      <translation>Päivitystä ei voitu tallentaa päivityskansioon. Mitään ei asennettu.</translation>
+    </message>
+    <message>
+      <source>The update could not be verified because its published checksum is missing. Nothing was installed.</source>
+      <translation>Päivitystä ei voitu tarkistaa, koska julkaistu tarkistussumma puuttuu. Mitään ei asennettu.</translation>
+    </message>
+    <message>
+      <source>The update download did not finish. Nothing was installed.</source>
+      <translation>Päivityksen lataus ei valmistunut. Mitään ei asennettu.</translation>
+    </message>
+    <message>
       <source>The update response was invalid. No installer was opened.</source>
       <translation>Päivitysvastaus oli virheellinen. Asennusohjelmaa ei avattu.</translation>
+    </message>
+    <message>
+      <source>The update's release signature is missing or invalid. Nothing was installed.</source>
+      <translation>Päivityksen julkaisuallekirjoitus puuttuu tai on virheellinen. Mitään ei asennettu.</translation>
     </message>
     <message>
       <source>This Studio layout has more channels than the output device. Use offline editing or select a compatible device.</source>
@@ -4138,8 +4206,20 @@ Haluatko silti poistaa sen?</translation>
       <extracomment>Button opening the official software-release downloads. Does not refresh audio data or install automatically.</extracomment>
     </message>
     <message>
+      <source>Update %1 is downloaded and verified: %2.</source>
+      <translation>Päivitys %1 on ladattu ja tarkistettu: %2.</translation>
+    </message>
+    <message>
       <source>Update %1 is downloaded: %2. Quit, install over the existing app, then reopen.</source>
       <translation>Päivitys %1 on ladattu: %2. Lopeta, asenna nykyisen sovelluksen päälle ja avaa uudelleen.</translation>
+    </message>
+    <message>
+      <source>Update %1 is signed with the SoundCurrent release key and matches its published checksums.
+
+%2 will quit and the installer will open. Install now?</source>
+      <translation>Päivitys %1 on allekirjoitettu SoundCurrentin julkaisuavaimella ja vastaa julkaistuja tarkistussummia.
+
+%2 suljetaan ja asennusohjelma avataan. Asennetaanko nyt?</translation>
     </message>
     <message>
       <source>Update download folder</source>
@@ -4313,6 +4393,10 @@ Haluatko silti poistaa sen?</translation>
     <message>
       <source>Waveform</source>
       <translation>Aaltomuoto</translation>
+    </message>
+    <message>
+      <source>Where Windows sends sound for processing: SoundCurrent Audio or another virtual audio driver. It must use 48 kHz and is hidden from the output list while selected.</source>
+      <translation>Minne Windows lähettää äänen käsiteltäväksi: SoundCurrent Audio tai jokin muu virtuaalinen ääniohjain. Sen on käytettävä 48 kHz:ä, ja se piilotetaan lähtöluettelosta valittuna ollessaan.</translation>
     </message>
     <message>
       <source>White noise</source>

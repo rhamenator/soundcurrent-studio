@@ -851,6 +851,10 @@ Vil du slette den likevel?</translation>
       <translation>Velg et navn som ikke tilhører en innebygd forhåndsinnstilling.</translation>
     </message>
     <message>
+      <source>Choose a playback source</source>
+      <translation>Velg en avspillingskilde</translation>
+    </message>
+    <message>
       <source>Choose one audio setup action.</source>
       <translation>Velg nøyaktig én handling for lydoppsett.</translation>
       <extracomment>Exactly one helper action switch must be selected; this is action validation, not an audio-device choice.</extracomment>
@@ -1215,6 +1219,18 @@ Vil du slette den likevel?</translation>
       <source>Display sensitivity</source>
       <translation>Visningsfølsomhet</translation>
       <extracomment>Displayed dynamic range in dB. Does not change hardware microphone gain.</extracomment>
+    </message>
+    <message>
+      <source>Downloading update %1…</source>
+      <translation>Laster ned oppdatering %1…</translation>
+    </message>
+    <message>
+      <source>Downloading update %1… %2%</source>
+      <translation>Laster ned oppdatering %1… %2 %</translation>
+    </message>
+    <message>
+      <source>Downloads the installer from this app's GitHub release, checks the release's signature and SHA-256 checksums, then asks before installing.</source>
+      <translation>Laster ned installasjonsprogrammet fra appens GitHub-utgivelse, kontrollerer utgivelsens signatur og SHA-256-kontrollsummer, og spør før installering.</translation>
     </message>
     <message>
       <source>Drag curve points or tune the selected band below.</source>
@@ -1846,6 +1862,10 @@ Vil du slette den likevel?</translation>
       <translation>Installer Windows-lydruten via oppsettet av lyddriveren, og åpne deretter appen på nytt.</translation>
     </message>
     <message>
+      <source>Install update</source>
+      <translation>Installer oppdatering</translation>
+    </message>
+    <message>
       <source>Installed version: %1</source>
       <translation>Installert versjon: %1</translation>
     </message>
@@ -2071,6 +2091,10 @@ Vil du slette den likevel?</translation>
     <message>
       <source>Keep current EQ</source>
       <translation>Behold gjeldende EQ</translation>
+    </message>
+    <message>
+      <source>Kept the previous playback source.</source>
+      <translation>Den forrige avspillingskilden ble beholdt.</translation>
     </message>
     <message>
       <source>Known component responses</source>
@@ -2783,6 +2807,14 @@ Vil du slette den likevel?</translation>
       <translation>Avspillingsmonitor</translation>
     </message>
     <message>
+      <source>Playback source</source>
+      <translation>Avspillingskilde</translation>
+    </message>
+    <message>
+      <source>Playback source device</source>
+      <translation>Enhet for avspillingskilde</translation>
+    </message>
+    <message>
       <source>Playing a logarithmic sweep from 20 Hz to 25 kHz</source>
       <translation>Spiller av et logaritmisk sveip fra 20 Hz til 25 kHz</translation>
       <extracomment>Calibration worker progress while playing a logarithmic frequency sweep. Preserve the physical 20 Hz and 25 kHz bounds; do not change synthesis or sample rate.</extracomment>
@@ -2905,6 +2937,10 @@ Vil du slette den likevel?</translation>
     <message>
       <source>Published update %1 is available. Open release downloads, then install over this version and reopen.</source>
       <translation>Publisert oppdatering %1 er tilgjengelig. Åpne utgivelsesnedlastinger, installer over denne versjonen og åpne igjen.</translation>
+    </message>
+    <message>
+      <source>Published update %1 is available. Use Install update to download, verify and install it.</source>
+      <translation>Den publiserte oppdateringen %1 er tilgjengelig. Bruk Installer oppdatering for å laste ned, kontrollere og installere den.</translation>
     </message>
     <message>
       <source>Punchy Bass</source>
@@ -3902,6 +3938,18 @@ Vil du slette den likevel?</translation>
       <translation>Det egendefinerte biblioteket rommer opptil 256 profiler.</translation>
     </message>
     <message>
+      <source>The downloaded installer changed after it was verified. Nothing was installed.</source>
+      <translation>Det nedlastede installasjonsprogrammet ble endret etter at det ble kontrollert. Ingenting ble installert.</translation>
+    </message>
+    <message>
+      <source>The downloaded installer does not match the release's published checksum and was deleted. Nothing was installed.</source>
+      <translation>Det nedlastede installasjonsprogrammet samsvarer ikke med utgivelsens publiserte kontrollsum og ble slettet. Ingenting ble installert.</translation>
+    </message>
+    <message>
+      <source>The downloaded installer has an invalid digital signature and was deleted. Nothing was installed.</source>
+      <translation>Det nedlastede installasjonsprogrammet har en ugyldig digital signatur og ble slettet. Ingenting ble installert.</translation>
+    </message>
+    <message>
       <source>The driver manager is not signed. Install a signed SoundCurrent release.</source>
       <translation>Driverbehandleren er ikke signert. Installer en signert versjon av SoundCurrent.</translation>
     </message>
@@ -3914,6 +3962,10 @@ Vil du slette den likevel?</translation>
       <translation>Den ufullstendige VB-CABLE-installasjonen ble fjernet. Start Windows på nytt, åpne %1 igjen, klikk på Install Driver og start så på nytt en gang til.</translation>
     </message>
     <message>
+      <source>The installer could not be started. Open the update folder and run it after you quit.</source>
+      <translation>Installasjonsprogrammet kunne ikke startes. Åpne oppdateringsmappen og kjør det etter at du har avsluttet.</translation>
+    </message>
+    <message>
       <source>The route-preserving setup helper is missing.</source>
       <translation>Oppsettshjelperen som bevarer lydrutingen, mangler.</translation>
       <extracomment>The installed executable that preserves prior default audio routing while launching driver setup is missing. Route refers to audio endpoints, not navigation/network routing.</extracomment>
@@ -3923,8 +3975,24 @@ Vil du slette den likevel?</translation>
       <translation>Den delte driverbehandleren mangler. Reparer appinstallasjonen.</translation>
     </message>
     <message>
+      <source>The update could not be saved in the update folder. Nothing was installed.</source>
+      <translation>Oppdateringen kunne ikke lagres i oppdateringsmappen. Ingenting ble installert.</translation>
+    </message>
+    <message>
+      <source>The update could not be verified because its published checksum is missing. Nothing was installed.</source>
+      <translation>Oppdateringen kunne ikke kontrolleres fordi den publiserte kontrollsummen mangler. Ingenting ble installert.</translation>
+    </message>
+    <message>
+      <source>The update download did not finish. Nothing was installed.</source>
+      <translation>Nedlastingen av oppdateringen ble ikke fullført. Ingenting ble installert.</translation>
+    </message>
+    <message>
       <source>The update response was invalid. No installer was opened.</source>
       <translation>Oppdateringssvaret var ugyldig. Ingen installasjonsprogrammer ble åpnet.</translation>
+    </message>
+    <message>
+      <source>The update's release signature is missing or invalid. Nothing was installed.</source>
+      <translation>Utgivelsessignaturen for oppdateringen mangler eller er ugyldig. Ingenting ble installert.</translation>
     </message>
     <message>
       <source>This Studio layout has more channels than the output device. Use offline editing or select a compatible device.</source>
@@ -4138,8 +4206,20 @@ Vil du slette den likevel?</translation>
       <extracomment>Button opening the official software-release downloads. Does not refresh audio data or install automatically.</extracomment>
     </message>
     <message>
+      <source>Update %1 is downloaded and verified: %2.</source>
+      <translation>Oppdatering %1 er lastet ned og kontrollert: %2.</translation>
+    </message>
+    <message>
       <source>Update %1 is downloaded: %2. Quit, install over the existing app, then reopen.</source>
       <translation>Oppdatering %1 er lastet ned: %2. Avslutt, installer over den eksisterende appen og åpne igjen.</translation>
+    </message>
+    <message>
+      <source>Update %1 is signed with the SoundCurrent release key and matches its published checksums.
+
+%2 will quit and the installer will open. Install now?</source>
+      <translation>Oppdatering %1 er signert med SoundCurrent-utgivelsesnøkkelen og samsvarer med de publiserte kontrollsummene.
+
+%2 avsluttes, og installasjonsprogrammet åpnes. Installere nå?</translation>
     </message>
     <message>
       <source>Update download folder</source>
@@ -4313,6 +4393,10 @@ Vil du slette den likevel?</translation>
     <message>
       <source>Waveform</source>
       <translation>Bølgeform</translation>
+    </message>
+    <message>
+      <source>Where Windows sends sound for processing: SoundCurrent Audio or another virtual audio driver. It must use 48 kHz and is hidden from the output list while selected.</source>
+      <translation>Hvor Windows sender lyd for behandling: SoundCurrent Audio eller en annen virtuell lyddriver. Den må bruke 48 kHz og skjules fra utgangslisten mens den er valgt.</translation>
     </message>
     <message>
       <source>White noise</source>

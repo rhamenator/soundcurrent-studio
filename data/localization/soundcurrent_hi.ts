@@ -851,6 +851,10 @@ Do you want to delete it anyway?</source>
       <translation>ऐसा नाम चुनें जो पहले से उपलब्ध प्रीसेट का न हो।</translation>
     </message>
     <message>
+      <source>Choose a playback source</source>
+      <translation>प्लेबैक स्रोत चुनें</translation>
+    </message>
+    <message>
       <source>Choose one audio setup action.</source>
       <translation>ऑडियो सेटअप के लिए केवल एक कार्रवाई चुनें।</translation>
       <extracomment>Exactly one helper action switch must be selected; this is action validation, not an audio-device choice.</extracomment>
@@ -1215,6 +1219,18 @@ Do you want to delete it anyway?</source>
       <source>Display sensitivity</source>
       <translation>दृश्य संवेदनशीलता</translation>
       <extracomment>Displayed dynamic range in dB. Does not change hardware microphone gain.</extracomment>
+    </message>
+    <message>
+      <source>Downloading update %1…</source>
+      <translation>अपडेट %1 डाउनलोड हो रहा है…</translation>
+    </message>
+    <message>
+      <source>Downloading update %1… %2%</source>
+      <translation>अपडेट %1 डाउनलोड हो रहा है… %2%</translation>
+    </message>
+    <message>
+      <source>Downloads the installer from this app's GitHub release, checks the release's signature and SHA-256 checksums, then asks before installing.</source>
+      <translation>इस ऐप की GitHub रिलीज़ से इंस्टॉलर डाउनलोड करता है, रिलीज़ का हस्ताक्षर और SHA-256 चेकसम जाँचता है, फिर इंस्टॉल करने से पहले पूछता है।</translation>
     </message>
     <message>
       <source>Drag curve points or tune the selected band below.</source>
@@ -1846,6 +1862,10 @@ Do you want to delete it anyway?</source>
       <translation>ऑडियो ड्राइवर सेटअप से Windows ऑडियो रूट इंस्टॉल करें, फिर ऐप दोबारा खोलें।</translation>
     </message>
     <message>
+      <source>Install update</source>
+      <translation>अपडेट इंस्टॉल करें</translation>
+    </message>
+    <message>
       <source>Installed version: %1</source>
       <translation>इंस्टॉल किया गया संस्करण: %1</translation>
     </message>
@@ -2071,6 +2091,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Keep current EQ</source>
       <translation>वर्तमान EQ बनाए रखें</translation>
+    </message>
+    <message>
+      <source>Kept the previous playback source.</source>
+      <translation>पिछला प्लेबैक स्रोत बनाए रखा गया।</translation>
     </message>
     <message>
       <source>Known component responses</source>
@@ -2783,6 +2807,14 @@ Do you want to delete it anyway?</source>
       <translation>प्लेबैक मॉनिटर</translation>
     </message>
     <message>
+      <source>Playback source</source>
+      <translation>प्लेबैक स्रोत</translation>
+    </message>
+    <message>
+      <source>Playback source device</source>
+      <translation>प्लेबैक स्रोत डिवाइस</translation>
+    </message>
+    <message>
       <source>Playing a logarithmic sweep from 20 Hz to 25 kHz</source>
       <translation>20 Hz से 25 kHz तक लघुगणकीय स्वीप चल रहा है</translation>
       <extracomment>Calibration worker progress while playing a logarithmic frequency sweep. Preserve the physical 20 Hz and 25 kHz bounds; do not change synthesis or sample rate.</extracomment>
@@ -2905,6 +2937,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Published update %1 is available. Open release downloads, then install over this version and reopen.</source>
       <translation>प्रकाशित अपडेट %1 उपलब्ध है। रिलीज़ डाउनलोड पृष्ठ खोलें, फिर इस संस्करण के ऊपर इंस्टॉल करके दोबारा खोलें।</translation>
+    </message>
+    <message>
+      <source>Published update %1 is available. Use Install update to download, verify and install it.</source>
+      <translation>प्रकाशित अपडेट %1 उपलब्ध है। इसे डाउनलोड, सत्यापित और इंस्टॉल करने के लिए अपडेट इंस्टॉल करें का उपयोग करें।</translation>
     </message>
     <message>
       <source>Punchy Bass</source>
@@ -3902,6 +3938,18 @@ Do you want to delete it anyway?</source>
       <translation>कस्टम लाइब्रेरी में अधिकतम 256 प्रोफ़ाइल रखी जा सकती हैं।</translation>
     </message>
     <message>
+      <source>The downloaded installer changed after it was verified. Nothing was installed.</source>
+      <translation>डाउनलोड किया गया इंस्टॉलर सत्यापन के बाद बदल गया। कुछ भी इंस्टॉल नहीं किया गया।</translation>
+    </message>
+    <message>
+      <source>The downloaded installer does not match the release's published checksum and was deleted. Nothing was installed.</source>
+      <translation>डाउनलोड किया गया इंस्टॉलर रिलीज़ के प्रकाशित चेकसम से मेल नहीं खाता और उसे हटा दिया गया। कुछ भी इंस्टॉल नहीं किया गया।</translation>
+    </message>
+    <message>
+      <source>The downloaded installer has an invalid digital signature and was deleted. Nothing was installed.</source>
+      <translation>डाउनलोड किए गए इंस्टॉलर का डिजिटल हस्ताक्षर अमान्य है और उसे हटा दिया गया। कुछ भी इंस्टॉल नहीं किया गया।</translation>
+    </message>
+    <message>
       <source>The driver manager is not signed. Install a signed SoundCurrent release.</source>
       <translation>ड्राइवर प्रबंधक पर हस्ताक्षर नहीं हैं। SoundCurrent का हस्ताक्षरित संस्करण स्थापित करें।</translation>
     </message>
@@ -3914,6 +3962,10 @@ Do you want to delete it anyway?</source>
       <translation>अधूरी VB-CABLE स्थापना हटा दी गई। Windows को पुनरारंभ करें, %1 फिर से खोलें, Install Driver पर क्लिक करें और फिर एक बार और पुनरारंभ करें।</translation>
     </message>
     <message>
+      <source>The installer could not be started. Open the update folder and run it after you quit.</source>
+      <translation>इंस्टॉलर शुरू नहीं हो सका। अपडेट फ़ोल्डर खोलें और ऐप से बाहर निकलने के बाद उसे चलाएँ।</translation>
+    </message>
+    <message>
       <source>The route-preserving setup helper is missing.</source>
       <translation>ऑडियो रूटिंग सुरक्षित रखने वाला सेटअप सहायक उपलब्ध नहीं है।</translation>
       <extracomment>The installed executable that preserves prior default audio routing while launching driver setup is missing. Route refers to audio endpoints, not navigation/network routing.</extracomment>
@@ -3923,8 +3975,24 @@ Do you want to delete it anyway?</source>
       <translation>साझा ड्राइवर प्रबंधक मौजूद नहीं है। ऐप की स्थापना की मरम्मत करें।</translation>
     </message>
     <message>
+      <source>The update could not be saved in the update folder. Nothing was installed.</source>
+      <translation>अपडेट को अपडेट फ़ोल्डर में सहेजा नहीं जा सका। कुछ भी इंस्टॉल नहीं किया गया।</translation>
+    </message>
+    <message>
+      <source>The update could not be verified because its published checksum is missing. Nothing was installed.</source>
+      <translation>अपडेट सत्यापित नहीं हो सका क्योंकि उसका प्रकाशित चेकसम मौजूद नहीं है। कुछ भी इंस्टॉल नहीं किया गया।</translation>
+    </message>
+    <message>
+      <source>The update download did not finish. Nothing was installed.</source>
+      <translation>अपडेट का डाउनलोड पूरा नहीं हुआ। कुछ भी इंस्टॉल नहीं किया गया।</translation>
+    </message>
+    <message>
       <source>The update response was invalid. No installer was opened.</source>
       <translation>अपडेट का उत्तर अमान्य था। कोई इंस्टॉलर नहीं खोला गया।</translation>
+    </message>
+    <message>
+      <source>The update's release signature is missing or invalid. Nothing was installed.</source>
+      <translation>अपडेट का रिलीज़ हस्ताक्षर मौजूद नहीं है या अमान्य है। कुछ भी इंस्टॉल नहीं किया गया।</translation>
     </message>
     <message>
       <source>This Studio layout has more channels than the output device. Use offline editing or select a compatible device.</source>
@@ -4138,8 +4206,20 @@ Do you want to delete it anyway?</source>
       <extracomment>Button opening the official software-release downloads. Does not refresh audio data or install automatically.</extracomment>
     </message>
     <message>
+      <source>Update %1 is downloaded and verified: %2.</source>
+      <translation>अपडेट %1 डाउनलोड और सत्यापित हो गया: %2.</translation>
+    </message>
+    <message>
       <source>Update %1 is downloaded: %2. Quit, install over the existing app, then reopen.</source>
       <translation>अपडेट %1 डाउनलोड हो गया है: %2। ऐप से बाहर निकलें, मौजूदा ऐप के ऊपर इंस्टॉल करें और दोबारा खोलें।</translation>
+    </message>
+    <message>
+      <source>Update %1 is signed with the SoundCurrent release key and matches its published checksums.
+
+%2 will quit and the installer will open. Install now?</source>
+      <translation>अपडेट %1 SoundCurrent रिलीज़ कुंजी से हस्ताक्षरित है और अपने प्रकाशित चेकसम से मेल खाता है।
+
+%2 बंद हो जाएगा और इंस्टॉलर खुलेगा। अभी इंस्टॉल करें?</translation>
     </message>
     <message>
       <source>Update download folder</source>
@@ -4313,6 +4393,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Waveform</source>
       <translation>तरंगरूप</translation>
+    </message>
+    <message>
+      <source>Where Windows sends sound for processing: SoundCurrent Audio or another virtual audio driver. It must use 48 kHz and is hidden from the output list while selected.</source>
+      <translation>Windows प्रोसेसिंग के लिए ध्वनि कहाँ भेजता है: SoundCurrent Audio या कोई दूसरा वर्चुअल ऑडियो ड्राइवर। इसे 48 kHz का उपयोग करना होगा और चुने रहने तक यह आउटपुट सूची से छिपा रहता है।</translation>
     </message>
     <message>
       <source>White noise</source>

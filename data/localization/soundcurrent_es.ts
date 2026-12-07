@@ -851,6 +851,10 @@ Do you want to delete it anyway?</source>
       <translation>Elija un nombre que no corresponda a un preajuste integrado.</translation>
     </message>
     <message>
+      <source>Choose a playback source</source>
+      <translation>Elija una fuente de reproducción</translation>
+    </message>
+    <message>
       <source>Choose one audio setup action.</source>
       <translation>Elija una sola acción de configuración de audio.</translation>
       <extracomment>Exactly one helper action switch must be selected; this is action validation, not an audio-device choice.</extracomment>
@@ -1215,6 +1219,18 @@ Do you want to delete it anyway?</source>
       <source>Display sensitivity</source>
       <translation>Sensibilidad de visualización</translation>
       <extracomment>Displayed dynamic range in dB. Does not change hardware microphone gain.</extracomment>
+    </message>
+    <message>
+      <source>Downloading update %1…</source>
+      <translation>Descargando la actualización %1…</translation>
+    </message>
+    <message>
+      <source>Downloading update %1… %2%</source>
+      <translation>Descargando la actualización %1… %2%</translation>
+    </message>
+    <message>
+      <source>Downloads the installer from this app's GitHub release, checks the release's signature and SHA-256 checksums, then asks before installing.</source>
+      <translation>Descarga el instalador de la versión de GitHub de esta aplicación, comprueba la firma de la versión y las sumas SHA-256 y pregunta antes de instalar.</translation>
     </message>
     <message>
       <source>Drag curve points or tune the selected band below.</source>
@@ -1846,6 +1862,10 @@ Do you want to delete it anyway?</source>
       <translation>Instala la ruta de audio de Windows mediante la configuración del controlador de audio y vuelve a abrir la aplicación.</translation>
     </message>
     <message>
+      <source>Install update</source>
+      <translation>Instalar actualización</translation>
+    </message>
+    <message>
       <source>Installed version: %1</source>
       <translation>Versión instalada: %1</translation>
     </message>
@@ -2071,6 +2091,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Keep current EQ</source>
       <translation>Conservar la ecualización actual</translation>
+    </message>
+    <message>
+      <source>Kept the previous playback source.</source>
+      <translation>Se mantuvo la fuente de reproducción anterior.</translation>
     </message>
     <message>
       <source>Known component responses</source>
@@ -2783,6 +2807,14 @@ Do you want to delete it anyway?</source>
       <translation>Monitor de reproducción</translation>
     </message>
     <message>
+      <source>Playback source</source>
+      <translation>Fuente de reproducción</translation>
+    </message>
+    <message>
+      <source>Playback source device</source>
+      <translation>Dispositivo de fuente de reproducción</translation>
+    </message>
+    <message>
       <source>Playing a logarithmic sweep from 20 Hz to 25 kHz</source>
       <translation>Reproduciendo un barrido logarítmico de 20 Hz a 25 kHz</translation>
       <extracomment>Calibration worker progress while playing a logarithmic frequency sweep. Preserve the physical 20 Hz and 25 kHz bounds; do not change synthesis or sample rate.</extracomment>
@@ -2905,6 +2937,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Published update %1 is available. Open release downloads, then install over this version and reopen.</source>
       <translation>Está disponible la actualización publicada %1. Abra las descargas de versiones, instálela sobre esta versión y vuelva a abrir la aplicación.</translation>
+    </message>
+    <message>
+      <source>Published update %1 is available. Use Install update to download, verify and install it.</source>
+      <translation>La actualización publicada %1 está disponible. Use Instalar actualización para descargarla, verificarla e instalarla.</translation>
     </message>
     <message>
       <source>Punchy Bass</source>
@@ -3902,6 +3938,18 @@ Do you want to delete it anyway?</source>
       <translation>La biblioteca personalizada admite hasta 256 perfiles.</translation>
     </message>
     <message>
+      <source>The downloaded installer changed after it was verified. Nothing was installed.</source>
+      <translation>El instalador descargado cambió después de verificarse. No se instaló nada.</translation>
+    </message>
+    <message>
+      <source>The downloaded installer does not match the release's published checksum and was deleted. Nothing was installed.</source>
+      <translation>El instalador descargado no coincide con la suma de comprobación publicada de la versión y se eliminó. No se instaló nada.</translation>
+    </message>
+    <message>
+      <source>The downloaded installer has an invalid digital signature and was deleted. Nothing was installed.</source>
+      <translation>El instalador descargado tiene una firma digital no válida y se eliminó. No se instaló nada.</translation>
+    </message>
+    <message>
       <source>The driver manager is not signed. Install a signed SoundCurrent release.</source>
       <translation>El gestor de controladores no está firmado. Instale una versión firmada de SoundCurrent.</translation>
     </message>
@@ -3914,6 +3962,10 @@ Do you want to delete it anyway?</source>
       <translation>Se eliminó la instalación incompleta de VB-CABLE. Reinicie Windows, abra %1 de nuevo, haga clic en Install Driver y reinicie una vez más.</translation>
     </message>
     <message>
+      <source>The installer could not be started. Open the update folder and run it after you quit.</source>
+      <translation>No se pudo iniciar el instalador. Abra la carpeta de actualizaciones y ejecútelo después de salir.</translation>
+    </message>
+    <message>
       <source>The route-preserving setup helper is missing.</source>
       <translation>Falta el asistente de configuración que conserva las rutas de audio.</translation>
       <extracomment>The installed executable that preserves prior default audio routing while launching driver setup is missing. Route refers to audio endpoints, not navigation/network routing.</extracomment>
@@ -3923,8 +3975,24 @@ Do you want to delete it anyway?</source>
       <translation>Falta el gestor de controladores compartido. Repare la instalación de la aplicación.</translation>
     </message>
     <message>
+      <source>The update could not be saved in the update folder. Nothing was installed.</source>
+      <translation>No se pudo guardar la actualización en la carpeta de actualizaciones. No se instaló nada.</translation>
+    </message>
+    <message>
+      <source>The update could not be verified because its published checksum is missing. Nothing was installed.</source>
+      <translation>No se pudo verificar la actualización porque falta la suma de comprobación publicada. No se instaló nada.</translation>
+    </message>
+    <message>
+      <source>The update download did not finish. Nothing was installed.</source>
+      <translation>La descarga de la actualización no terminó. No se instaló nada.</translation>
+    </message>
+    <message>
       <source>The update response was invalid. No installer was opened.</source>
       <translation>La respuesta de actualización no era válida. No se ha abierto ningún instalador.</translation>
+    </message>
+    <message>
+      <source>The update's release signature is missing or invalid. Nothing was installed.</source>
+      <translation>La firma de la versión de la actualización falta o no es válida. No se instaló nada.</translation>
     </message>
     <message>
       <source>This Studio layout has more channels than the output device. Use offline editing or select a compatible device.</source>
@@ -4138,8 +4206,20 @@ Do you want to delete it anyway?</source>
       <extracomment>Button opening the official software-release downloads. Does not refresh audio data or install automatically.</extracomment>
     </message>
     <message>
+      <source>Update %1 is downloaded and verified: %2.</source>
+      <translation>La actualización %1 se descargó y verificó: %2.</translation>
+    </message>
+    <message>
       <source>Update %1 is downloaded: %2. Quit, install over the existing app, then reopen.</source>
       <translation>La actualización %1 está descargada: %2. Salga, instálela sobre la aplicación existente y vuelva a abrirla.</translation>
+    </message>
+    <message>
+      <source>Update %1 is signed with the SoundCurrent release key and matches its published checksums.
+
+%2 will quit and the installer will open. Install now?</source>
+      <translation>La actualización %1 está firmada con la clave de versiones de SoundCurrent y coincide con sus sumas de comprobación publicadas.
+
+%2 se cerrará y se abrirá el instalador. ¿Instalar ahora?</translation>
     </message>
     <message>
       <source>Update download folder</source>
@@ -4313,6 +4393,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Waveform</source>
       <translation>Forma de onda</translation>
+    </message>
+    <message>
+      <source>Where Windows sends sound for processing: SoundCurrent Audio or another virtual audio driver. It must use 48 kHz and is hidden from the output list while selected.</source>
+      <translation>Adónde envía Windows el sonido para procesarlo: SoundCurrent Audio u otro controlador de audio virtual. Debe usar 48 kHz y se oculta de la lista de salidas mientras está seleccionado.</translation>
     </message>
     <message>
       <source>White noise</source>

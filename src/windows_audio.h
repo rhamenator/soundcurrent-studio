@@ -27,6 +27,8 @@ struct AudioEndpoint {
     bool soundCurrent = false;
     bool soundCurrentMicFeed = false;
     bool soundCurrentMicCapture = false;
+    // Root- or software-enumerated driver (a virtual audio device, not hardware).
+    bool softwareDevice = false;
 };
 
 std::vector<AudioEndpoint> windowsAudioEndpoints(bool capture);
@@ -85,7 +87,7 @@ public:
     WindowsBridge(const WindowsBridge &) = delete;
     WindowsBridge &operator=(const WindowsBridge &) = delete;
 
-    bool start(std::wstring captureId, std::wstring outputId, bool microphone = false, bool renderLoopback = false, int bufferMs = 0);
+    bool start(std::wstring captureId, std::wstring outputId, bool microphone = false, bool renderLoopback = false, int bufferMs = 0, bool fillControl = false);
     std::vector<std::int16_t> takeMeterPcm();
     std::string error() const;
     void stop();
@@ -109,7 +111,7 @@ private:
         bool automaticHeadroom = true;
     };
 
-    void run(std::wstring captureId, std::wstring outputId, bool microphone, bool renderLoopback, int bufferMs);
+    void run(std::wstring captureId, std::wstring outputId, bool microphone, bool renderLoopback, int bufferMs, bool fillControl);
     std::atomic<bool> stopRequested_{false};
     std::atomic<bool> running_{false};
     std::atomic<float> peak_{0.0f};

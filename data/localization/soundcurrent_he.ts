@@ -851,6 +851,10 @@ Do you want to delete it anyway?</source>
       <translation>יש לבחור שם שאינו שם של קביעה מוגדרת מראש מובנית.</translation>
     </message>
     <message>
+      <source>Choose a playback source</source>
+      <translation>בחר מקור הפעלה</translation>
+    </message>
+    <message>
       <source>Choose one audio setup action.</source>
       <translation>יש לבחור פעולה אחת בלבד להגדרת שמע.</translation>
       <extracomment>Exactly one helper action switch must be selected; this is action validation, not an audio-device choice.</extracomment>
@@ -1215,6 +1219,18 @@ Do you want to delete it anyway?</source>
       <source>Display sensitivity</source>
       <translation>רגישות תצוגה</translation>
       <extracomment>Displayed dynamic range in dB. Does not change hardware microphone gain.</extracomment>
+    </message>
+    <message>
+      <source>Downloading update %1…</source>
+      <translation>מוריד את העדכון %1…</translation>
+    </message>
+    <message>
+      <source>Downloading update %1… %2%</source>
+      <translation>מוריד את העדכון %1… %2%</translation>
+    </message>
+    <message>
+      <source>Downloads the installer from this app's GitHub release, checks the release's signature and SHA-256 checksums, then asks before installing.</source>
+      <translation>מוריד את תוכנית ההתקנה מגרסת ה-GitHub של האפליקציה, בודק את חתימת הגרסה ואת סכומי SHA-256, ושואל לפני ההתקנה.</translation>
     </message>
     <message>
       <source>Drag curve points or tune the selected band below.</source>
@@ -1846,6 +1862,10 @@ Do you want to delete it anyway?</source>
       <translation>יש להתקין את נתיב השמע של Windows באמצעות הגדרת מנהל התקן השמע, ולאחר מכן לפתוח את היישום מחדש.</translation>
     </message>
     <message>
+      <source>Install update</source>
+      <translation>התקן עדכון</translation>
+    </message>
+    <message>
       <source>Installed version: %1</source>
       <translation>הגרסה המותקנת: %1</translation>
     </message>
@@ -2071,6 +2091,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Keep current EQ</source>
       <translation>שמירת הגדרות האקולייזר הנוכחיות</translation>
+    </message>
+    <message>
+      <source>Kept the previous playback source.</source>
+      <translation>מקור ההפעלה הקודם נשמר.</translation>
     </message>
     <message>
       <source>Known component responses</source>
@@ -2783,6 +2807,14 @@ Do you want to delete it anyway?</source>
       <translation>ניטור השמעה</translation>
     </message>
     <message>
+      <source>Playback source</source>
+      <translation>מקור הפעלה</translation>
+    </message>
+    <message>
+      <source>Playback source device</source>
+      <translation>התקן מקור ההפעלה</translation>
+    </message>
+    <message>
       <source>Playing a logarithmic sweep from 20 Hz to 25 kHz</source>
       <translation>השמעת סריקה לוגריתמית מ־20 Hz עד 25 kHz</translation>
       <extracomment>Calibration worker progress while playing a logarithmic frequency sweep. Preserve the physical 20 Hz and 25 kHz bounds; do not change synthesis or sample rate.</extracomment>
@@ -2905,6 +2937,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Published update %1 is available. Open release downloads, then install over this version and reopen.</source>
       <translation>עדכון %1 שפורסם זמין. יש לפתוח את הורדות הגרסאות, להתקין על גרסה זו ולפתוח מחדש.</translation>
+    </message>
+    <message>
+      <source>Published update %1 is available. Use Install update to download, verify and install it.</source>
+      <translation>העדכון שפורסם %1 זמין. השתמש בהתקן עדכון כדי להוריד, לאמת ולהתקין אותו.</translation>
     </message>
     <message>
       <source>Punchy Bass</source>
@@ -3902,6 +3938,18 @@ Do you want to delete it anyway?</source>
       <translation>הספרייה המותאמת אישית מכילה עד 256 פרופילים.</translation>
     </message>
     <message>
+      <source>The downloaded installer changed after it was verified. Nothing was installed.</source>
+      <translation>תוכנית ההתקנה שהורדה השתנתה לאחר שאומתה. דבר לא הותקן.</translation>
+    </message>
+    <message>
+      <source>The downloaded installer does not match the release's published checksum and was deleted. Nothing was installed.</source>
+      <translation>תוכנית ההתקנה שהורדה אינה תואמת לסכום הביקורת שפורסם עם הגרסה ונמחקה. דבר לא הותקן.</translation>
+    </message>
+    <message>
+      <source>The downloaded installer has an invalid digital signature and was deleted. Nothing was installed.</source>
+      <translation>לתוכנית ההתקנה שהורדה יש חתימה דיגיטלית לא חוקית והיא נמחקה. דבר לא הותקן.</translation>
+    </message>
+    <message>
       <source>The driver manager is not signed. Install a signed SoundCurrent release.</source>
       <translation>כלי ניהול מנהלי ההתקנים אינו חתום. התקינו גרסה חתומה של SoundCurrent.</translation>
     </message>
@@ -3914,6 +3962,10 @@ Do you want to delete it anyway?</source>
       <translation>התקנת VB-CABLE שלא הושלמה הוסרה. הפעילו מחדש את Windows, פתחו שוב את %1, לחצו על Install Driver ואז הפעילו מחדש פעם נוספת.</translation>
     </message>
     <message>
+      <source>The installer could not be started. Open the update folder and run it after you quit.</source>
+      <translation>לא ניתן היה להפעיל את תוכנית ההתקנה. פתח את תיקיית העדכונים והפעל אותה לאחר היציאה.</translation>
+    </message>
+    <message>
       <source>The route-preserving setup helper is missing.</source>
       <translation>תוכנית העזר להגדרה ששומרת על ניתוב השמע חסרה.</translation>
       <extracomment>The installed executable that preserves prior default audio routing while launching driver setup is missing. Route refers to audio endpoints, not navigation/network routing.</extracomment>
@@ -3923,8 +3975,24 @@ Do you want to delete it anyway?</source>
       <translation>כלי ניהול מנהלי ההתקנים המשותף חסר. תקנו את התקנת האפליקציה.</translation>
     </message>
     <message>
+      <source>The update could not be saved in the update folder. Nothing was installed.</source>
+      <translation>לא ניתן היה לשמור את העדכון בתיקיית העדכונים. דבר לא הותקן.</translation>
+    </message>
+    <message>
+      <source>The update could not be verified because its published checksum is missing. Nothing was installed.</source>
+      <translation>לא ניתן היה לאמת את העדכון כי סכום הביקורת שפורסם חסר. דבר לא הותקן.</translation>
+    </message>
+    <message>
+      <source>The update download did not finish. Nothing was installed.</source>
+      <translation>הורדת העדכון לא הסתיימה. דבר לא הותקן.</translation>
+    </message>
+    <message>
       <source>The update response was invalid. No installer was opened.</source>
       <translation>תגובת העדכון לא הייתה תקינה. לא נפתחה תוכנת התקנה.</translation>
+    </message>
+    <message>
+      <source>The update's release signature is missing or invalid. Nothing was installed.</source>
+      <translation>חתימת הגרסה של העדכון חסרה או לא חוקית. דבר לא הותקן.</translation>
     </message>
     <message>
       <source>This Studio layout has more channels than the output device. Use offline editing or select a compatible device.</source>
@@ -4138,8 +4206,20 @@ Do you want to delete it anyway?</source>
       <extracomment>Button opening the official software-release downloads. Does not refresh audio data or install automatically.</extracomment>
     </message>
     <message>
+      <source>Update %1 is downloaded and verified: %2.</source>
+      <translation>העדכון %1 הורד ואומת: %2.</translation>
+    </message>
+    <message>
       <source>Update %1 is downloaded: %2. Quit, install over the existing app, then reopen.</source>
       <translation>עדכון %1 הורד: %2. יש לצאת, להתקין על האפליקציה הקיימת ולפתוח מחדש.</translation>
+    </message>
+    <message>
+      <source>Update %1 is signed with the SoundCurrent release key and matches its published checksums.
+
+%2 will quit and the installer will open. Install now?</source>
+      <translation>העדכון %1 חתום במפתח הגרסאות של SoundCurrent ותואם לסכומי הביקורת שפורסמו.
+
+%2 ייסגר ותוכנית ההתקנה תיפתח. להתקין עכשיו?</translation>
     </message>
     <message>
       <source>Update download folder</source>
@@ -4313,6 +4393,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Waveform</source>
       <translation>צורת גל</translation>
+    </message>
+    <message>
+      <source>Where Windows sends sound for processing: SoundCurrent Audio or another virtual audio driver. It must use 48 kHz and is hidden from the output list while selected.</source>
+      <translation>לאן Windows שולח את הצליל לעיבוד: SoundCurrent Audio או מנהל התקן שמע וירטואלי אחר. עליו להשתמש ב-48 kHz והוא מוסתר מרשימת הפלט כל עוד הוא נבחר.</translation>
     </message>
     <message>
       <source>White noise</source>

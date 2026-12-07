@@ -851,6 +851,10 @@ Bạn vẫn muốn xóa không?</translation>
       <translation>Chọn tên khác với tên thiết lập sẵn tích hợp.</translation>
     </message>
     <message>
+      <source>Choose a playback source</source>
+      <translation>Chọn nguồn phát</translation>
+    </message>
+    <message>
       <source>Choose one audio setup action.</source>
       <translation>Chọn đúng một thao tác thiết lập âm thanh.</translation>
       <extracomment>Exactly one helper action switch must be selected; this is action validation, not an audio-device choice.</extracomment>
@@ -1215,6 +1219,18 @@ Bạn vẫn muốn xóa không?</translation>
       <source>Display sensitivity</source>
       <translation>Độ nhạy hiển thị</translation>
       <extracomment>Displayed dynamic range in dB. Does not change hardware microphone gain.</extracomment>
+    </message>
+    <message>
+      <source>Downloading update %1…</source>
+      <translation>Đang tải bản cập nhật %1…</translation>
+    </message>
+    <message>
+      <source>Downloading update %1… %2%</source>
+      <translation>Đang tải bản cập nhật %1… %2%</translation>
+    </message>
+    <message>
+      <source>Downloads the installer from this app's GitHub release, checks the release's signature and SHA-256 checksums, then asks before installing.</source>
+      <translation>Tải trình cài đặt từ bản phát hành GitHub của ứng dụng này, kiểm tra chữ ký bản phát hành và tổng kiểm SHA-256, rồi hỏi trước khi cài đặt.</translation>
     </message>
     <message>
       <source>Drag curve points or tune the selected band below.</source>
@@ -1846,6 +1862,10 @@ Bạn vẫn muốn xóa không?</translation>
       <translation>Cài đặt tuyến âm thanh Windows bằng chức năng thiết lập trình điều khiển âm thanh, rồi mở lại ứng dụng.</translation>
     </message>
     <message>
+      <source>Install update</source>
+      <translation>Cài đặt bản cập nhật</translation>
+    </message>
+    <message>
       <source>Installed version: %1</source>
       <translation>Phiên bản đã cài: %1</translation>
     </message>
@@ -2071,6 +2091,10 @@ Bạn vẫn muốn xóa không?</translation>
     <message>
       <source>Keep current EQ</source>
       <translation>Giữ EQ hiện tại</translation>
+    </message>
+    <message>
+      <source>Kept the previous playback source.</source>
+      <translation>Đã giữ nguồn phát trước đó.</translation>
     </message>
     <message>
       <source>Known component responses</source>
@@ -2783,6 +2807,14 @@ Bạn vẫn muốn xóa không?</translation>
       <translation>Giám sát phát lại</translation>
     </message>
     <message>
+      <source>Playback source</source>
+      <translation>Nguồn phát</translation>
+    </message>
+    <message>
+      <source>Playback source device</source>
+      <translation>Thiết bị nguồn phát</translation>
+    </message>
+    <message>
       <source>Playing a logarithmic sweep from 20 Hz to 25 kHz</source>
       <translation>Đang phát quét tần số lôgarit từ 20 Hz đến 25 kHz</translation>
       <extracomment>Calibration worker progress while playing a logarithmic frequency sweep. Preserve the physical 20 Hz and 25 kHz bounds; do not change synthesis or sample rate.</extracomment>
@@ -2905,6 +2937,10 @@ Bạn vẫn muốn xóa không?</translation>
     <message>
       <source>Published update %1 is available. Open release downloads, then install over this version and reopen.</source>
       <translation>Có bản cập nhật %1 đã công bố. Mở trang tải bản phát hành, cài đè lên phiên bản này rồi mở lại.</translation>
+    </message>
+    <message>
+      <source>Published update %1 is available. Use Install update to download, verify and install it.</source>
+      <translation>Đã có bản cập nhật được phát hành %1. Dùng Cài đặt bản cập nhật để tải xuống, xác minh và cài đặt.</translation>
     </message>
     <message>
       <source>Punchy Bass</source>
@@ -3902,6 +3938,18 @@ Bạn vẫn muốn xóa không?</translation>
       <translation>Thư viện tùy chỉnh chứa tối đa 256 cấu hình.</translation>
     </message>
     <message>
+      <source>The downloaded installer changed after it was verified. Nothing was installed.</source>
+      <translation>Trình cài đặt đã tải đã thay đổi sau khi được xác minh. Không có gì được cài đặt.</translation>
+    </message>
+    <message>
+      <source>The downloaded installer does not match the release's published checksum and was deleted. Nothing was installed.</source>
+      <translation>Trình cài đặt đã tải không khớp với tổng kiểm đã công bố của bản phát hành và đã bị xóa. Không có gì được cài đặt.</translation>
+    </message>
+    <message>
+      <source>The downloaded installer has an invalid digital signature and was deleted. Nothing was installed.</source>
+      <translation>Trình cài đặt đã tải có chữ ký số không hợp lệ và đã bị xóa. Không có gì được cài đặt.</translation>
+    </message>
+    <message>
       <source>The driver manager is not signed. Install a signed SoundCurrent release.</source>
       <translation>Trình quản lý trình điều khiển chưa được ký. Hãy cài đặt bản phát hành SoundCurrent đã được ký.</translation>
     </message>
@@ -3914,6 +3962,10 @@ Bạn vẫn muốn xóa không?</translation>
       <translation>Bản cài đặt VB-CABLE không đầy đủ đã được gỡ. Khởi động lại Windows, mở lại %1, nhấp vào Install Driver, rồi khởi động lại một lần nữa.</translation>
     </message>
     <message>
+      <source>The installer could not be started. Open the update folder and run it after you quit.</source>
+      <translation>Không thể khởi động trình cài đặt. Mở thư mục cập nhật và chạy nó sau khi bạn thoát.</translation>
+    </message>
+    <message>
       <source>The route-preserving setup helper is missing.</source>
       <translation>Thiếu chương trình hỗ trợ thiết lập giữ nguyên định tuyến âm thanh.</translation>
       <extracomment>The installed executable that preserves prior default audio routing while launching driver setup is missing. Route refers to audio endpoints, not navigation/network routing.</extracomment>
@@ -3923,8 +3975,24 @@ Bạn vẫn muốn xóa không?</translation>
       <translation>Thiếu trình quản lý trình điều khiển dùng chung. Hãy sửa chữa bản cài đặt ứng dụng.</translation>
     </message>
     <message>
+      <source>The update could not be saved in the update folder. Nothing was installed.</source>
+      <translation>Không thể lưu bản cập nhật vào thư mục cập nhật. Không có gì được cài đặt.</translation>
+    </message>
+    <message>
+      <source>The update could not be verified because its published checksum is missing. Nothing was installed.</source>
+      <translation>Không thể xác minh bản cập nhật vì thiếu tổng kiểm đã công bố. Không có gì được cài đặt.</translation>
+    </message>
+    <message>
+      <source>The update download did not finish. Nothing was installed.</source>
+      <translation>Quá trình tải bản cập nhật chưa hoàn tất. Không có gì được cài đặt.</translation>
+    </message>
+    <message>
       <source>The update response was invalid. No installer was opened.</source>
       <translation>Phản hồi cập nhật không hợp lệ. Không có trình cài đặt nào được mở.</translation>
+    </message>
+    <message>
+      <source>The update's release signature is missing or invalid. Nothing was installed.</source>
+      <translation>Chữ ký bản phát hành của bản cập nhật bị thiếu hoặc không hợp lệ. Không có gì được cài đặt.</translation>
     </message>
     <message>
       <source>This Studio layout has more channels than the output device. Use offline editing or select a compatible device.</source>
@@ -4138,8 +4206,20 @@ Bạn vẫn muốn xóa không?</translation>
       <extracomment>Button opening the official software-release downloads. Does not refresh audio data or install automatically.</extracomment>
     </message>
     <message>
+      <source>Update %1 is downloaded and verified: %2.</source>
+      <translation>Bản cập nhật %1 đã được tải xuống và xác minh: %2.</translation>
+    </message>
+    <message>
       <source>Update %1 is downloaded: %2. Quit, install over the existing app, then reopen.</source>
       <translation>Đã tải bản cập nhật %1: %2. Thoát, cài đè lên ứng dụng hiện có, rồi mở lại.</translation>
+    </message>
+    <message>
+      <source>Update %1 is signed with the SoundCurrent release key and matches its published checksums.
+
+%2 will quit and the installer will open. Install now?</source>
+      <translation>Bản cập nhật %1 được ký bằng khóa phát hành SoundCurrent và khớp với tổng kiểm đã công bố.
+
+%2 sẽ thoát và trình cài đặt sẽ mở. Cài đặt ngay?</translation>
     </message>
     <message>
       <source>Update download folder</source>
@@ -4313,6 +4393,10 @@ Bạn vẫn muốn xóa không?</translation>
     <message>
       <source>Waveform</source>
       <translation>Dạng sóng</translation>
+    </message>
+    <message>
+      <source>Where Windows sends sound for processing: SoundCurrent Audio or another virtual audio driver. It must use 48 kHz and is hidden from the output list while selected.</source>
+      <translation>Nơi Windows gửi âm thanh để xử lý: SoundCurrent Audio hoặc một trình điều khiển âm thanh ảo khác. Trình điều khiển đó phải dùng 48 kHz và bị ẩn khỏi danh sách đầu ra khi đang được chọn.</translation>
     </message>
     <message>
       <source>White noise</source>

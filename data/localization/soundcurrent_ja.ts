@@ -851,6 +851,10 @@ Do you want to delete it anyway?</source>
       <translation>組み込みプリセットとは異なる名前を選んでください。</translation>
     </message>
     <message>
+      <source>Choose a playback source</source>
+      <translation>再生ソースを選択してください</translation>
+    </message>
+    <message>
       <source>Choose one audio setup action.</source>
       <translation>音声セットアップの操作を1つだけ選択してください。</translation>
       <extracomment>Exactly one helper action switch must be selected; this is action validation, not an audio-device choice.</extracomment>
@@ -1215,6 +1219,18 @@ Do you want to delete it anyway?</source>
       <source>Display sensitivity</source>
       <translation>表示感度</translation>
       <extracomment>Displayed dynamic range in dB. Does not change hardware microphone gain.</extracomment>
+    </message>
+    <message>
+      <source>Downloading update %1…</source>
+      <translation>更新 %1 をダウンロードしています…</translation>
+    </message>
+    <message>
+      <source>Downloading update %1… %2%</source>
+      <translation>更新 %1 をダウンロードしています… %2%</translation>
+    </message>
+    <message>
+      <source>Downloads the installer from this app's GitHub release, checks the release's signature and SHA-256 checksums, then asks before installing.</source>
+      <translation>このアプリの GitHub リリースからインストーラーをダウンロードし、リリースの署名と SHA-256 チェックサムを確認してから、インストール前に確認します。</translation>
     </message>
     <message>
       <source>Drag curve points or tune the selected band below.</source>
@@ -1846,6 +1862,10 @@ Do you want to delete it anyway?</source>
       <translation>オーディオドライバーのセットアップから Windows の音声経路をインストールし、アプリを開き直してください。</translation>
     </message>
     <message>
+      <source>Install update</source>
+      <translation>更新をインストール</translation>
+    </message>
+    <message>
       <source>Installed version: %1</source>
       <translation>インストール済みのバージョン: %1</translation>
     </message>
@@ -2071,6 +2091,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Keep current EQ</source>
       <translation>現在の EQ を保持</translation>
+    </message>
+    <message>
+      <source>Kept the previous playback source.</source>
+      <translation>以前の再生ソースを維持しました。</translation>
     </message>
     <message>
       <source>Known component responses</source>
@@ -2783,6 +2807,14 @@ Do you want to delete it anyway?</source>
       <translation>再生モニター</translation>
     </message>
     <message>
+      <source>Playback source</source>
+      <translation>再生ソース</translation>
+    </message>
+    <message>
+      <source>Playback source device</source>
+      <translation>再生ソースデバイス</translation>
+    </message>
+    <message>
       <source>Playing a logarithmic sweep from 20 Hz to 25 kHz</source>
       <translation>20 Hz から 25 kHz までの対数スイープを再生中</translation>
       <extracomment>Calibration worker progress while playing a logarithmic frequency sweep. Preserve the physical 20 Hz and 25 kHz bounds; do not change synthesis or sample rate.</extracomment>
@@ -2905,6 +2937,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Published update %1 is available. Open release downloads, then install over this version and reopen.</source>
       <translation>公開された更新 %1 が利用できます。リリースのダウンロードページを開き、このバージョンに上書きインストールしてから開き直してください。</translation>
+    </message>
+    <message>
+      <source>Published update %1 is available. Use Install update to download, verify and install it.</source>
+      <translation>公開された更新 %1 を利用できます。[更新をインストール] でダウンロード、検証、インストールを行えます。</translation>
     </message>
     <message>
       <source>Punchy Bass</source>
@@ -3902,6 +3938,18 @@ Do you want to delete it anyway?</source>
       <translation>カスタムライブラリには最大 256 個のプロファイルを保存できます。</translation>
     </message>
     <message>
+      <source>The downloaded installer changed after it was verified. Nothing was installed.</source>
+      <translation>ダウンロードしたインストーラーが検証後に変更されました。何もインストールされていません。</translation>
+    </message>
+    <message>
+      <source>The downloaded installer does not match the release's published checksum and was deleted. Nothing was installed.</source>
+      <translation>ダウンロードしたインストーラーがリリースの公開チェックサムと一致しないため、削除しました。何もインストールされていません。</translation>
+    </message>
+    <message>
+      <source>The downloaded installer has an invalid digital signature and was deleted. Nothing was installed.</source>
+      <translation>ダウンロードしたインストーラーのデジタル署名が無効なため、削除しました。何もインストールされていません。</translation>
+    </message>
+    <message>
       <source>The driver manager is not signed. Install a signed SoundCurrent release.</source>
       <translation>ドライバーマネージャーが署名されていません。署名済みの SoundCurrent リリースをインストールしてください。</translation>
     </message>
@@ -3914,6 +3962,10 @@ Do you want to delete it anyway?</source>
       <translation>不完全な VB-CABLE のインストールが削除されました。Windows を再起動し、%1 を再度開いて Install Driver をクリックしてから、もう一度再起動してください。</translation>
     </message>
     <message>
+      <source>The installer could not be started. Open the update folder and run it after you quit.</source>
+      <translation>インストーラーを起動できませんでした。更新フォルダーを開き、終了後に実行してください。</translation>
+    </message>
+    <message>
       <source>The route-preserving setup helper is missing.</source>
       <translation>音声ルーティングを保持するセットアップ補助プログラムが見つかりません。</translation>
       <extracomment>The installed executable that preserves prior default audio routing while launching driver setup is missing. Route refers to audio endpoints, not navigation/network routing.</extracomment>
@@ -3923,8 +3975,24 @@ Do you want to delete it anyway?</source>
       <translation>共有のドライバーマネージャーが見つかりません。アプリのインストールを修復してください。</translation>
     </message>
     <message>
+      <source>The update could not be saved in the update folder. Nothing was installed.</source>
+      <translation>更新を更新フォルダーに保存できませんでした。何もインストールされていません。</translation>
+    </message>
+    <message>
+      <source>The update could not be verified because its published checksum is missing. Nothing was installed.</source>
+      <translation>公開されたチェックサムがないため、更新を検証できませんでした。何もインストールされていません。</translation>
+    </message>
+    <message>
+      <source>The update download did not finish. Nothing was installed.</source>
+      <translation>更新のダウンロードが完了しませんでした。何もインストールされていません。</translation>
+    </message>
+    <message>
       <source>The update response was invalid. No installer was opened.</source>
       <translation>更新の応答が無効でした。インストーラーは開いていません。</translation>
+    </message>
+    <message>
+      <source>The update's release signature is missing or invalid. Nothing was installed.</source>
+      <translation>更新のリリース署名がないか、無効です。何もインストールされていません。</translation>
     </message>
     <message>
       <source>This Studio layout has more channels than the output device. Use offline editing or select a compatible device.</source>
@@ -4138,8 +4206,20 @@ Do you want to delete it anyway?</source>
       <extracomment>Button opening the official software-release downloads. Does not refresh audio data or install automatically.</extracomment>
     </message>
     <message>
+      <source>Update %1 is downloaded and verified: %2.</source>
+      <translation>更新 %1 をダウンロードして検証しました: %2。</translation>
+    </message>
+    <message>
       <source>Update %1 is downloaded: %2. Quit, install over the existing app, then reopen.</source>
       <translation>更新 %1 をダウンロード済みです: %2。終了し、既存のアプリに上書きインストールしてから開き直してください。</translation>
+    </message>
+    <message>
+      <source>Update %1 is signed with the SoundCurrent release key and matches its published checksums.
+
+%2 will quit and the installer will open. Install now?</source>
+      <translation>更新 %1 は SoundCurrent のリリース キーで署名されており、公開されたチェックサムと一致します。
+
+%2 を終了してインストーラーを開きます。今すぐインストールしますか?</translation>
     </message>
     <message>
       <source>Update download folder</source>
@@ -4313,6 +4393,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Waveform</source>
       <translation>波形</translation>
+    </message>
+    <message>
+      <source>Where Windows sends sound for processing: SoundCurrent Audio or another virtual audio driver. It must use 48 kHz and is hidden from the output list while selected.</source>
+      <translation>Windows が処理のためにサウンドを送る先です: SoundCurrent Audio または別の仮想オーディオ ドライバー。48 kHz を使用する必要があり、選択中は出力一覧に表示されません。</translation>
     </message>
     <message>
       <source>White noise</source>

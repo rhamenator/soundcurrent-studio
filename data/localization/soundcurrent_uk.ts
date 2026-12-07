@@ -851,6 +851,10 @@ Do you want to delete it anyway?</source>
       <translation>Виберіть назву, яка не належить вбудованому пресету.</translation>
     </message>
     <message>
+      <source>Choose a playback source</source>
+      <translation>Виберіть джерело відтворення</translation>
+    </message>
+    <message>
       <source>Choose one audio setup action.</source>
       <translation>Виберіть лише одну дію налаштування аудіо.</translation>
       <extracomment>Exactly one helper action switch must be selected; this is action validation, not an audio-device choice.</extracomment>
@@ -1215,6 +1219,18 @@ Do you want to delete it anyway?</source>
       <source>Display sensitivity</source>
       <translation>Чутливість відображення</translation>
       <extracomment>Displayed dynamic range in dB. Does not change hardware microphone gain.</extracomment>
+    </message>
+    <message>
+      <source>Downloading update %1…</source>
+      <translation>Завантаження оновлення %1…</translation>
+    </message>
+    <message>
+      <source>Downloading update %1… %2%</source>
+      <translation>Завантаження оновлення %1… %2%</translation>
+    </message>
+    <message>
+      <source>Downloads the installer from this app's GitHub release, checks the release's signature and SHA-256 checksums, then asks before installing.</source>
+      <translation>Завантажує інсталятор із випуску цього застосунку на GitHub, перевіряє підпис випуску й контрольні суми SHA-256 і запитує перед установленням.</translation>
     </message>
     <message>
       <source>Drag curve points or tune the selected band below.</source>
@@ -1846,6 +1862,10 @@ Do you want to delete it anyway?</source>
       <translation>Установіть аудіомаршрут Windows через налаштування аудіодрайвера, а потім знову відкрийте застосунок.</translation>
     </message>
     <message>
+      <source>Install update</source>
+      <translation>Установити оновлення</translation>
+    </message>
+    <message>
       <source>Installed version: %1</source>
       <translation>Установлена версія: %1</translation>
     </message>
@@ -2071,6 +2091,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Keep current EQ</source>
       <translation>Зберегти поточні налаштування EQ</translation>
+    </message>
+    <message>
+      <source>Kept the previous playback source.</source>
+      <translation>Збережено попереднє джерело відтворення.</translation>
     </message>
     <message>
       <source>Known component responses</source>
@@ -2783,6 +2807,14 @@ Do you want to delete it anyway?</source>
       <translation>Монітор відтворення</translation>
     </message>
     <message>
+      <source>Playback source</source>
+      <translation>Джерело відтворення</translation>
+    </message>
+    <message>
+      <source>Playback source device</source>
+      <translation>Пристрій джерела відтворення</translation>
+    </message>
+    <message>
       <source>Playing a logarithmic sweep from 20 Hz to 25 kHz</source>
       <translation>Відтворення логарифмічного свіпу від 20 Hz до 25 kHz</translation>
       <extracomment>Calibration worker progress while playing a logarithmic frequency sweep. Preserve the physical 20 Hz and 25 kHz bounds; do not change synthesis or sample rate.</extracomment>
@@ -2905,6 +2937,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Published update %1 is available. Open release downloads, then install over this version and reopen.</source>
       <translation>Доступне опубліковане оновлення %1. Відкрийте завантаження версій, установіть поверх цієї версії та відкрийте програму знову.</translation>
+    </message>
+    <message>
+      <source>Published update %1 is available. Use Install update to download, verify and install it.</source>
+      <translation>Доступне опубліковане оновлення %1. Скористайтеся «Установити оновлення», щоб завантажити, перевірити й установити його.</translation>
     </message>
     <message>
       <source>Punchy Bass</source>
@@ -3902,6 +3938,18 @@ Do you want to delete it anyway?</source>
       <translation>Власна бібліотека вміщує до 256 профілів.</translation>
     </message>
     <message>
+      <source>The downloaded installer changed after it was verified. Nothing was installed.</source>
+      <translation>Завантажений інсталятор змінився після перевірки. Нічого не встановлено.</translation>
+    </message>
+    <message>
+      <source>The downloaded installer does not match the release's published checksum and was deleted. Nothing was installed.</source>
+      <translation>Завантажений інсталятор не збігається з опублікованою контрольною сумою випуску й був видалений. Нічого не встановлено.</translation>
+    </message>
+    <message>
+      <source>The downloaded installer has an invalid digital signature and was deleted. Nothing was installed.</source>
+      <translation>Завантажений інсталятор має недійсний цифровий підпис і був видалений. Нічого не встановлено.</translation>
+    </message>
+    <message>
       <source>The driver manager is not signed. Install a signed SoundCurrent release.</source>
       <translation>Диспетчер драйверів не підписаний. Установіть підписаний випуск SoundCurrent.</translation>
     </message>
@@ -3914,6 +3962,10 @@ Do you want to delete it anyway?</source>
       <translation>Неповну інсталяцію VB-CABLE видалено. Перезапустіть Windows, знову відкрийте %1, натисніть Install Driver, а потім перезапустіть систему ще раз.</translation>
     </message>
     <message>
+      <source>The installer could not be started. Open the update folder and run it after you quit.</source>
+      <translation>Не вдалося запустити інсталятор. Відкрийте папку оновлень і запустіть його після виходу.</translation>
+    </message>
+    <message>
       <source>The route-preserving setup helper is missing.</source>
       <translation>Відсутній допоміжний засіб налаштування, що зберігає маршрути аудіо.</translation>
       <extracomment>The installed executable that preserves prior default audio routing while launching driver setup is missing. Route refers to audio endpoints, not navigation/network routing.</extracomment>
@@ -3923,8 +3975,24 @@ Do you want to delete it anyway?</source>
       <translation>Спільний диспетчер драйверів відсутній. Відновіть інсталяцію застосунку.</translation>
     </message>
     <message>
+      <source>The update could not be saved in the update folder. Nothing was installed.</source>
+      <translation>Не вдалося зберегти оновлення в папці оновлень. Нічого не встановлено.</translation>
+    </message>
+    <message>
+      <source>The update could not be verified because its published checksum is missing. Nothing was installed.</source>
+      <translation>Не вдалося перевірити оновлення: відсутня опублікована контрольна сума. Нічого не встановлено.</translation>
+    </message>
+    <message>
+      <source>The update download did not finish. Nothing was installed.</source>
+      <translation>Завантаження оновлення не завершилося. Нічого не встановлено.</translation>
+    </message>
+    <message>
       <source>The update response was invalid. No installer was opened.</source>
       <translation>Відповідь служби оновлень була неприпустимою. Інсталятор не відкривався.</translation>
+    </message>
+    <message>
+      <source>The update's release signature is missing or invalid. Nothing was installed.</source>
+      <translation>Підпис випуску оновлення відсутній або недійсний. Нічого не встановлено.</translation>
     </message>
     <message>
       <source>This Studio layout has more channels than the output device. Use offline editing or select a compatible device.</source>
@@ -4138,8 +4206,20 @@ Do you want to delete it anyway?</source>
       <extracomment>Button opening the official software-release downloads. Does not refresh audio data or install automatically.</extracomment>
     </message>
     <message>
+      <source>Update %1 is downloaded and verified: %2.</source>
+      <translation>Оновлення %1 завантажено й перевірено: %2.</translation>
+    </message>
+    <message>
       <source>Update %1 is downloaded: %2. Quit, install over the existing app, then reopen.</source>
       <translation>Оновлення %1 завантажено: %2. Завершіть роботу, установіть поверх наявної програми та відкрийте знову.</translation>
+    </message>
+    <message>
+      <source>Update %1 is signed with the SoundCurrent release key and matches its published checksums.
+
+%2 will quit and the installer will open. Install now?</source>
+      <translation>Оновлення %1 підписано ключем випусків SoundCurrent, і воно збігається з опублікованими контрольними сумами.
+
+%2 закриється, і відкриється інсталятор. Установити зараз?</translation>
     </message>
     <message>
       <source>Update download folder</source>
@@ -4313,6 +4393,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Waveform</source>
       <translation>Форма хвилі</translation>
+    </message>
+    <message>
+      <source>Where Windows sends sound for processing: SoundCurrent Audio or another virtual audio driver. It must use 48 kHz and is hidden from the output list while selected.</source>
+      <translation>Куди Windows надсилає звук для обробки: SoundCurrent Audio або інший віртуальний аудіодрайвер. Він має працювати на 48 kHz і приховується зі списку виходів, поки вибраний.</translation>
     </message>
     <message>
       <source>White noise</source>

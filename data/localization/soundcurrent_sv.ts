@@ -851,6 +851,10 @@ Vill du ta bort den ändå?</translation>
       <translation>Välj ett namn som inte tillhör en inbyggd förinställning.</translation>
     </message>
     <message>
+      <source>Choose a playback source</source>
+      <translation>Välj en uppspelningskälla</translation>
+    </message>
+    <message>
       <source>Choose one audio setup action.</source>
       <translation>Välj exakt en åtgärd för ljudinställning.</translation>
       <extracomment>Exactly one helper action switch must be selected; this is action validation, not an audio-device choice.</extracomment>
@@ -1215,6 +1219,18 @@ Vill du ta bort den ändå?</translation>
       <source>Display sensitivity</source>
       <translation>Visningskänslighet</translation>
       <extracomment>Displayed dynamic range in dB. Does not change hardware microphone gain.</extracomment>
+    </message>
+    <message>
+      <source>Downloading update %1…</source>
+      <translation>Hämtar uppdatering %1…</translation>
+    </message>
+    <message>
+      <source>Downloading update %1… %2%</source>
+      <translation>Hämtar uppdatering %1… %2 %</translation>
+    </message>
+    <message>
+      <source>Downloads the installer from this app's GitHub release, checks the release's signature and SHA-256 checksums, then asks before installing.</source>
+      <translation>Hämtar installationsprogrammet från appens GitHub-version, kontrollerar versionens signatur och SHA-256-kontrollsummor och frågar före installationen.</translation>
     </message>
     <message>
       <source>Drag curve points or tune the selected band below.</source>
@@ -1846,6 +1862,10 @@ Vill du ta bort den ändå?</translation>
       <translation>Installera Windows-ljudvägen via inställningen av ljuddrivrutinen och öppna sedan appen igen.</translation>
     </message>
     <message>
+      <source>Install update</source>
+      <translation>Installera uppdatering</translation>
+    </message>
+    <message>
       <source>Installed version: %1</source>
       <translation>Installerad version: %1</translation>
     </message>
@@ -2071,6 +2091,10 @@ Vill du ta bort den ändå?</translation>
     <message>
       <source>Keep current EQ</source>
       <translation>Behåll aktuell EQ</translation>
+    </message>
+    <message>
+      <source>Kept the previous playback source.</source>
+      <translation>Den tidigare uppspelningskällan behölls.</translation>
     </message>
     <message>
       <source>Known component responses</source>
@@ -2783,6 +2807,14 @@ Vill du ta bort den ändå?</translation>
       <translation>Uppspelningsmonitor</translation>
     </message>
     <message>
+      <source>Playback source</source>
+      <translation>Uppspelningskälla</translation>
+    </message>
+    <message>
+      <source>Playback source device</source>
+      <translation>Enhet för uppspelningskälla</translation>
+    </message>
+    <message>
       <source>Playing a logarithmic sweep from 20 Hz to 25 kHz</source>
       <translation>Spelar en logaritmisk svepning från 20 Hz till 25 kHz</translation>
       <extracomment>Calibration worker progress while playing a logarithmic frequency sweep. Preserve the physical 20 Hz and 25 kHz bounds; do not change synthesis or sample rate.</extracomment>
@@ -2905,6 +2937,10 @@ Vill du ta bort den ändå?</translation>
     <message>
       <source>Published update %1 is available. Open release downloads, then install over this version and reopen.</source>
       <translation>Publicerad uppdatering %1 är tillgänglig. Öppna versionshämtningar, installera över denna version och öppna igen.</translation>
+    </message>
+    <message>
+      <source>Published update %1 is available. Use Install update to download, verify and install it.</source>
+      <translation>Den publicerade uppdateringen %1 är tillgänglig. Använd Installera uppdatering för att hämta, kontrollera och installera den.</translation>
     </message>
     <message>
       <source>Punchy Bass</source>
@@ -3902,6 +3938,18 @@ Vill du ta bort den ändå?</translation>
       <translation>Det anpassade biblioteket rymmer upp till 256 profiler.</translation>
     </message>
     <message>
+      <source>The downloaded installer changed after it was verified. Nothing was installed.</source>
+      <translation>Det hämtade installationsprogrammet ändrades efter att det kontrollerats. Ingenting installerades.</translation>
+    </message>
+    <message>
+      <source>The downloaded installer does not match the release's published checksum and was deleted. Nothing was installed.</source>
+      <translation>Det hämtade installationsprogrammet stämmer inte med versionens publicerade kontrollsumma och togs bort. Ingenting installerades.</translation>
+    </message>
+    <message>
+      <source>The downloaded installer has an invalid digital signature and was deleted. Nothing was installed.</source>
+      <translation>Det hämtade installationsprogrammet har en ogiltig digital signatur och togs bort. Ingenting installerades.</translation>
+    </message>
+    <message>
       <source>The driver manager is not signed. Install a signed SoundCurrent release.</source>
       <translation>Drivrutinshanteraren är inte signerad. Installera en signerad version av SoundCurrent.</translation>
     </message>
@@ -3914,6 +3962,10 @@ Vill du ta bort den ändå?</translation>
       <translation>Den ofullständiga VB-CABLE-installationen togs bort. Starta om Windows, öppna %1 igen, klicka på Install Driver och starta sedan om ännu en gång.</translation>
     </message>
     <message>
+      <source>The installer could not be started. Open the update folder and run it after you quit.</source>
+      <translation>Installationsprogrammet kunde inte startas. Öppna uppdateringsmappen och kör det när du har avslutat.</translation>
+    </message>
+    <message>
       <source>The route-preserving setup helper is missing.</source>
       <translation>Installationshjälpen som bevarar ljudroutningen saknas.</translation>
       <extracomment>The installed executable that preserves prior default audio routing while launching driver setup is missing. Route refers to audio endpoints, not navigation/network routing.</extracomment>
@@ -3923,8 +3975,24 @@ Vill du ta bort den ändå?</translation>
       <translation>Den delade drivrutinshanteraren saknas. Reparera appinstallationen.</translation>
     </message>
     <message>
+      <source>The update could not be saved in the update folder. Nothing was installed.</source>
+      <translation>Uppdateringen kunde inte sparas i uppdateringsmappen. Ingenting installerades.</translation>
+    </message>
+    <message>
+      <source>The update could not be verified because its published checksum is missing. Nothing was installed.</source>
+      <translation>Uppdateringen kunde inte kontrolleras eftersom den publicerade kontrollsumman saknas. Ingenting installerades.</translation>
+    </message>
+    <message>
+      <source>The update download did not finish. Nothing was installed.</source>
+      <translation>Hämtningen av uppdateringen slutfördes inte. Ingenting installerades.</translation>
+    </message>
+    <message>
       <source>The update response was invalid. No installer was opened.</source>
       <translation>Uppdateringssvaret var ogiltigt. Inget installationsprogram öppnades.</translation>
+    </message>
+    <message>
+      <source>The update's release signature is missing or invalid. Nothing was installed.</source>
+      <translation>Versionssignaturen för uppdateringen saknas eller är ogiltig. Ingenting installerades.</translation>
     </message>
     <message>
       <source>This Studio layout has more channels than the output device. Use offline editing or select a compatible device.</source>
@@ -4138,8 +4206,20 @@ Vill du ta bort den ändå?</translation>
       <extracomment>Button opening the official software-release downloads. Does not refresh audio data or install automatically.</extracomment>
     </message>
     <message>
+      <source>Update %1 is downloaded and verified: %2.</source>
+      <translation>Uppdatering %1 är hämtad och kontrollerad: %2.</translation>
+    </message>
+    <message>
       <source>Update %1 is downloaded: %2. Quit, install over the existing app, then reopen.</source>
       <translation>Uppdateringen %1 har hämtats: %2. Avsluta, installera över den befintliga appen och öppna sedan igen.</translation>
+    </message>
+    <message>
+      <source>Update %1 is signed with the SoundCurrent release key and matches its published checksums.
+
+%2 will quit and the installer will open. Install now?</source>
+      <translation>Uppdatering %1 är signerad med SoundCurrents versionsnyckel och stämmer med de publicerade kontrollsummorna.
+
+%2 avslutas och installationsprogrammet öppnas. Installera nu?</translation>
     </message>
     <message>
       <source>Update download folder</source>
@@ -4313,6 +4393,10 @@ Vill du ta bort den ändå?</translation>
     <message>
       <source>Waveform</source>
       <translation>Vågform</translation>
+    </message>
+    <message>
+      <source>Where Windows sends sound for processing: SoundCurrent Audio or another virtual audio driver. It must use 48 kHz and is hidden from the output list while selected.</source>
+      <translation>Dit Windows skickar ljud för bearbetning: SoundCurrent Audio eller en annan virtuell ljuddrivrutin. Den måste använda 48 kHz och döljs i utgångslistan medan den är vald.</translation>
     </message>
     <message>
       <source>White noise</source>
