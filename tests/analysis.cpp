@@ -32,6 +32,8 @@
 using namespace soundcurrent::analysis;
 static void check(bool okay,const char *message){if(!okay)throw std::runtime_error(message);}
 static void events(int ms=0){QElapsedTimer timer;timer.start();do{QApplication::processEvents();if(ms)QThread::msleep(2);}while(timer.elapsed()<ms);}
+// Waits for something that depends on a timer, so a slow machine is not a failure.
+template<class Done> static bool eventsUntil(Done done,int limit=15000){QElapsedTimer timer;timer.start();while(!done()&&timer.elapsed()<limit)events(20);return done();}
 static QByteArray tone(double hz,double level=.5,bool opposite=false,int frames=16384){QByteArray pcm(frames*4,0);for(int i=0;i<frames;++i){const auto sample=std::int16_t(std::lround(32767*level*std::sin(2*std::numbers::pi*hz*i/48000.)));for(int c=0;c<2;++c){const auto raw=std::uint16_t(opposite && c==1?-sample:sample);pcm[4*i+2*c]=char(raw&255);pcm[4*i+2*c+1]=char(raw>>8);}}return pcm;}
 static QByteArray noise(bool shaped=false){std::mt19937 random(42);std::uniform_real_distribution<double> value(-.2,.2);QByteArray pcm(16384*4,0);double low=0;for(int i=0;i<16384;++i){double x=value(random);low=.97*low+.03*x;if(shaped)x=.5*x+3*low;auto raw=std::uint16_t(std::int16_t(x*32767));for(int c=0;c<2;++c){pcm[4*i+2*c]=char(raw&255);pcm[4*i+2*c+1]=char(raw>>8);}}return pcm;}
 class Reply : public QNetworkReply {
@@ -262,7 +264,7 @@ int main(int argc,char **argv){soundcurrent::microphone::permit(true);QApplicati
  panel.hide();
  QSettings().setValue("updates/reminders",false);QSettings().setValue("updates/lastCheck",QDateTime::currentDateTimeUtc());
  soundcurrent::UpdatePanel updates("soundcurrent-eq","EQ","1.2.1",true);int requests=0;bool available=false;updates.onAvailabilityChanged=[&](bool on){available=on;};updates.requestSender=[&](const QNetworkRequest &request){check(request.attribute(QNetworkRequest::Http2AllowedAttribute).isValid() && !request.attribute(QNetworkRequest::Http2AllowedAttribute).toBool(),"update check must explicitly disable HTTP/2");++requests;return new Reply(request,"[{\"tag_name\":\"v1.2.2\",\"html_url\":\"https://github.com/rhamenator/soundcurrent-eq/releases/tag/v1.2.2\"}]",&updates);};
- events(1700);check(requests==1 && available && updates.updateAvailable(),"startup update check was blocked by daily cache or reminder preference");
+ eventsUntil([&]{return requests>0 && available;});check(requests==1 && available && updates.updateAvailable(),"startup update check was blocked by daily cache or reminder preference");
  QTemporaryDir download;QSettings().setValue("updates/folder",download.path());
  soundcurrent::UpdatePanel local("soundcurrent-eq","EQ","1.2.1",false);bool localAvailable=false;local.onAvailabilityChanged=[&](bool on){localAvailable=on;};
 #ifdef Q_OS_WIN
@@ -295,20 +297,23 @@ int main(int argc,char **argv){soundcurrent::microphone::permit(true);QApplicati
   auto attempt=[&](const QByteArray &signature,const QByteArray &installerBytes,bool preview,bool click,bool turnPreviewsOff=false,bool viaTopButton=false){
    QTemporaryDir folder;QSettings().setValue("updates/folder",folder.path());QSettings().setValue("updates/previews",true);
    soundcurrent::UpdatePanel panel("soundcurrent-eq","EQ","1.2.1",true);panel.releaseKey=testKey;Outcome out;
+   bool asked=false;
    panel.requestSender=[&](const QNetworkRequest &request){const auto url=request.url().toString();
+    if(url.startsWith("https://api.github.com/"))asked=true;
     const QByteArray payload=url.startsWith("https://api.github.com/")?releases(preview):url.endsWith(".sig")?signature:url.endsWith("/SHA256SUMS")?sums:installerBytes;
     return static_cast<QNetworkReply *>(new Reply(request,payload,&panel));};
    panel.confirmInstall=[](const QString &){return true;};
    panel.startInstaller=[&](const QString &path){out.started=true;QFile probe(path);out.lockedAtLaunch=!probe.open(QIODevice::WriteOnly|QIODevice::Append);return true;};
    panel.quitApp=[&]{out.quit=true;};
-   events(1700);
+   // The check starts on a timer; then let the signature and checksum replies finish.
+   check(eventsUntil([&]{return asked;}),"startup update check did not run");events(500);
    auto *install=panel.findChild<QPushButton *>("installUpdate");check(install,"install button missing");
    out.offered=!install->isHidden();
    if(turnPreviewsOff){panel.findChildren<QCheckBox *>().at(1)->setChecked(false);events(300);out.hiddenAfterPreviewOff=install->isHidden();}
    out.topButtonInstalls=panel.installReady() && panel.updateNowToolTip()==install->toolTip();
    auto *releasePage=panel.findChild<QPushButton *>("openReleaseDownloads");check(releasePage,"release page button missing");out.releasePageHidden=releasePage->isHidden();
    out.folderChooser=panel.findChildren<QPushButton *>().size()!=4; // Check, release page, update folder, Install update
-   if(click&&out.offered){if(viaTopButton)panel.updateNow();else install->click();events(300);}
+   if(click&&out.offered){if(viaTopButton)panel.updateNow();else install->click();events(1000);}
    out.kept=QFile::exists(QDir(folder.path()).filePath("SoundCurrent-EQ-1.2.2-windows-x64-setup.exe"));
    QSettings().setValue("updates/previews",true);
    return out;};
