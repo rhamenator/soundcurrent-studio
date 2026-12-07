@@ -8,6 +8,9 @@ Settings offers update reminders, preview-release selection, manual checking, an
 configurable download folder. Release checks use HTTPS GitHub metadata; they never
 automatically download or execute an installer. Private Studio releases require
 GitHub access in your browser. Local matching installers are detected independently.
+On Linux the x64 package matching the distribution is detected: `.deb` on Debian
+and Ubuntu, `.fc44` RPM on Fedora 44 or later, and `.el10` RPM on Enterprise Linux
+10 or later.
 A running app checks every 30 seconds for an installed-binary change and reminds you
 to Quit and reopen.
 

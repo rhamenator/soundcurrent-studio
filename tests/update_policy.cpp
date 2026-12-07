@@ -22,13 +22,30 @@ int main(int argc,char **argv){QApplication app(argc,argv);try{
  const QString prefix="soundcurrent-eq_",suffix="_amd64.deb";
 #endif
  for(const QString version:{QString("0.7.3"),QString("0.7.6"),QString("0.7.5")}){QFile f(folder.filePath(prefix+version+suffix));require(f.open(QIODevice::WriteOnly),"test file");f.write("fixture");}
- require(downloadedUpdate("soundcurrent-eq","0.7.4",folder.path()).first=="0.7.6","newest local update selection");
+ // Name the distribution so the result does not depend on the build machine.
+ const QString debian="ID=ubuntu\nID_LIKE=debian\nVERSION_ID=\"26.04\"\n";
+ require(downloadedUpdate("soundcurrent-eq","0.7.4",folder.path(),false,debian).first=="0.7.6","newest local update selection");
 #ifdef Q_OS_WIN
  QFile native(folder.filePath("SoundCurrent-EQ-0.7.8-windows-x64-native-setup.exe"));require(native.open(QIODevice::WriteOnly),"native test file");native.write("fixture");native.close();
  require(downloadedUpdate("soundcurrent-eq","0.7.4",folder.path(),true).first=="0.7.8","native update selection");
  require(downloadedUpdate("soundcurrent-eq","0.7.4",folder.path()).first=="0.7.6","cable route accepted native installer");
 #endif
- require(downloadedUpdate("soundcurrent-studio","0.8.3",folder.path()).second.isEmpty(),"other app installer suggested");
+ require(downloadedUpdate("soundcurrent-studio","0.8.3",folder.path(),false,debian).second.isEmpty(),"other app installer suggested");
+#ifndef Q_OS_WIN
+ {const QString fedora="ID=fedora\nVERSION_ID=44\n",rocky="ID=\"rocky\"\nID_LIKE=\"rhel centos fedora\"\nVERSION_ID=\"10.1\"\n";
+  QTemporaryDir packages;require(packages.isValid(),"package folder");
+  for(const QString name:{"soundcurrent-eq_0.8.0_amd64.deb","soundcurrent-eq-0.8.1-1.fc44.x86_64.rpm","soundcurrent-eq-0.8.2-1.el10.x86_64.rpm",
+                          "soundcurrent-eq-0.9.0-1.fc44.aarch64.rpm","soundcurrent-eq-0.9.1-1.el10.x86_64.rpm.sha256","soundcurrent-studio-0.9.2-1.fc44.x86_64.rpm"}){
+   QFile f(packages.filePath(name));require(f.open(QIODevice::WriteOnly),"package file");f.write("fixture");}
+  const auto found=[&](const QString &system){return downloadedUpdate("soundcurrent-eq","0.7.4",packages.path(),false,system);};
+  require(found(debian).second=="soundcurrent-eq_0.8.0_amd64.deb","Debian package selection");
+  require(found(fedora).second=="soundcurrent-eq-0.8.1-1.fc44.x86_64.rpm","Fedora package selection");
+  require(found("ID=fedora\nVERSION_ID=45\n").first=="0.8.1","newer Fedora package selection");
+  require(found(rocky).second=="soundcurrent-eq-0.8.2-1.el10.x86_64.rpm","Enterprise Linux package selection");
+  require(found("ID=rhel\nID_LIKE=\"fedora\"\nVERSION_ID=\"10.0\"\n").first=="0.8.2","RHEL package selection");
+  require(found("ID=fedora\nVERSION_ID=43\n").second.isEmpty(),"unsupported Fedora offered a package");
+  require(found("ID=\"almalinux\"\nID_LIKE=\"rhel centos fedora\"\nVERSION_ID=\"9.6\"\n").second.isEmpty(),"unsupported Enterprise Linux offered a package");}
+#endif
  auto release=[](const QString &tag,const QString &url,bool preview=false,bool draft=false){return QJsonObject{{"tag_name",tag},{"html_url",url},{"prerelease",preview},{"draft",draft}};};
  QJsonArray releases{release("0.7.5","https://github.com/rhamenator/soundcurrent-eq/releases/tag/0.7.5"),release("0.7.8","https://example.org/",false),release("0.7.9","https://github.com/rhamenator/soundcurrent-studio/releases/tag/0.7.9"),release("preview-0.7.7","https://github.com/rhamenator/soundcurrent-eq/releases/tag/preview-0.7.7",true),release("0.7.10","https://github.com/rhamenator/soundcurrent-eq/releases/tag/0.7.10",false,true)};
  require(publishedUpdate(releases,"soundcurrent-eq","0.7.4",false)=="0.7.5","stable/draft/source filtering");
