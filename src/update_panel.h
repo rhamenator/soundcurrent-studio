@@ -111,7 +111,7 @@ public:
         connect(preview_,&QCheckBox::toggled,this,[this](bool on){QSettings().setValue("updates/previews",on);
 #ifdef Q_OS_WIN
             // Drop an offer the new preference may exclude, then look again.
-            if(!downloading_){++offerGeneration_;installable_={};install_->hide();checkUpdates(false);}
+            if(!downloading_){++offerGeneration_;installable_={};install_->hide();refreshAvailability();checkUpdates(false);}
 #endif
         });
         const QFileInfo binary(QCoreApplication::applicationFilePath());size_=binary.size();modified_=binary.lastModified();
@@ -127,6 +127,29 @@ public:
     std::function<QNetworkReply *(const QNetworkRequest &)> requestSender;
     bool updateAvailable() const { return newerUpdate(localVersion_, version_) || newerUpdate(publishedVersion_, version_); }
     void refreshAvailability() { if (onAvailabilityChanged) onAvailabilityChanged(updateAvailable()); }
+    // True when a verified update can be installed from inside the app.
+    bool installReady() const {
+#ifdef Q_OS_WIN
+        return installable_.valid() && !install_->isHidden();
+#else
+        return false;
+#endif
+    }
+    // The app's own Update button: install a verified update here, otherwise
+    // open the release page.
+    void updateNow() {
+#ifdef Q_OS_WIN
+        if(downloading_)return;
+        if(installReady()){installUpdate();return;}
+#endif
+        openDownloads();
+    }
+    QString updateNowToolTip() const {
+#ifdef Q_OS_WIN
+        if(installReady())return install_->toolTip();
+#endif
+        return SC_TR("Open release downloads");
+    }
 #ifdef Q_OS_WIN
     // The pinned release key; tests substitute their own. The hooks default to
     // asking, starting the installer and quitting the app.
@@ -180,13 +203,13 @@ private:
             publishedVersion_ = newest; refreshAvailability();
 #ifdef Q_OS_WIN
             if(downloading_){reply->deleteLater();return;}
-            const auto generation=++offerGeneration_;installable_={};install_->hide();
+            const auto generation=++offerGeneration_;installable_={};install_->hide();refreshAvailability();
             const auto candidate=updates::installerAsset(document.array(),repo_,version_,preview_->isChecked(),nativeRoute_);
             if(!releaseKey.isEmpty() && candidate.valid() && candidate.version==newest){
                 // Offer Install update only once the release's signed checksums verify.
                 verifyRelease(candidate,[this,generation,candidate,newest](const QString &problem,const QByteArray &){
                     if(generation!=offerGeneration_ || downloading_)return;
-                    if(problem.isEmpty()){installable_=candidate;install_->show();
+                    if(problem.isEmpty()){installable_=candidate;install_->show();refreshAvailability();
                         remind(SC_TR("Published update %1 is available. Use Install update to download, verify and install it.").arg(newest));}
                     else remind(SC_TR("Published update %1 is available. Open release downloads, then install over this version and reopen.").arg(newest));});
                 reply->deleteLater();return;}

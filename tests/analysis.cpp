@@ -288,8 +288,8 @@ int main(int argc,char **argv){soundcurrent::microphone::permit(true);QApplicati
       "{\"name\":\"SoundCurrent-EQ-1.2.2-windows-x64-setup.exe\",\"size\":35,\"digest\":\"sha256:"+digest+"\",\"browser_download_url\":\""+base+"SoundCurrent-EQ-1.2.2-windows-x64-setup.exe\"},"
       "{\"name\":\"SHA256SUMS\",\"browser_download_url\":\""+base+"SHA256SUMS\"},"
       "{\"name\":\"SHA256SUMS.sig\",\"browser_download_url\":\""+base+"SHA256SUMS.sig\"}]}]";};
-  struct Outcome{bool offered=false,started=false,quit=false,lockedAtLaunch=false,kept=false,hiddenAfterPreviewOff=false;};
-  auto attempt=[&](const QByteArray &signature,const QByteArray &installerBytes,bool preview,bool click,bool turnPreviewsOff=false){
+  struct Outcome{bool offered=false,started=false,quit=false,lockedAtLaunch=false,kept=false,hiddenAfterPreviewOff=false,topButtonInstalls=false;};
+  auto attempt=[&](const QByteArray &signature,const QByteArray &installerBytes,bool preview,bool click,bool turnPreviewsOff=false,bool viaTopButton=false){
    QTemporaryDir folder;QSettings().setValue("updates/folder",folder.path());QSettings().setValue("updates/previews",true);
    soundcurrent::UpdatePanel panel("soundcurrent-eq","EQ","1.2.1",true);panel.releaseKey=testKey;Outcome out;
    panel.requestSender=[&](const QNetworkRequest &request){const auto url=request.url().toString();
@@ -302,14 +302,17 @@ int main(int argc,char **argv){soundcurrent::microphone::permit(true);QApplicati
    auto *install=panel.findChild<QPushButton *>("installUpdate");check(install,"install button missing");
    out.offered=!install->isHidden();
    if(turnPreviewsOff){panel.findChildren<QCheckBox *>().at(1)->setChecked(false);events(300);out.hiddenAfterPreviewOff=install->isHidden();}
-   if(click&&out.offered){install->click();events(300);}
+   out.topButtonInstalls=panel.installReady() && panel.updateNowToolTip()==install->toolTip();
+   if(click&&out.offered){if(viaTopButton)panel.updateNow();else install->click();events(300);}
    out.kept=QFile::exists(QDir(folder.path()).filePath("SoundCurrent-EQ-1.2.2-windows-x64-setup.exe"));
    QSettings().setValue("updates/previews",true);
    return out;};
-  const auto good=attempt(goodSignature,genuine,false,true);
+  const auto good=attempt(goodSignature,genuine,false,true,false,true);
   check(good.offered && good.started && good.quit && good.kept,"signed, matching update was not installed");
   check(good.lockedAtLaunch,"installer could be rewritten while it was being launched");
-  check(!attempt(otherKeySignature,genuine,false,false).offered,"update signed by another key was offered");
+  check(good.topButtonInstalls,"the app's Update button did not offer the verified install");
+  const auto otherKey=attempt(otherKeySignature,genuine,false,false);
+  check(!otherKey.offered && !otherKey.topButtonInstalls,"update signed by another key was offered");
   check(!attempt("",genuine,false,false).offered,"update without a signature was offered");
   check(!attempt("bm90IGEgc2lnbmF0dXJl\n",genuine,false,false).offered,"update with a malformed signature was offered");
   const auto forged=attempt(goodSignature,tampered,false,true);
