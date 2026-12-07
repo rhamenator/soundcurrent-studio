@@ -27,6 +27,14 @@
 #include <QVBoxLayout>
 #include <QVersionNumber>
 #include <functional>
+#ifdef Q_OS_WIN
+#include "update_install.h"
+#include "update_authenticode.h"
+#include <QCryptographicHash>
+#include <QFile>
+#include <QMessageBox>
+#include <QProcess>
+#endif
 namespace soundcurrent {
 // Conservative remote-check baseline for Cache-Control/NTLM/HTTP2 advisories.
 // Older distro versions may carry backports, but must be qualified separately;
@@ -83,7 +91,14 @@ public:
         enabled_=new QCheckBox(reminderText);enabled_->setAccessibleName(SC_TR("Remind me when updates are available or a restart is needed"));enabled_->setChecked(QSettings().value("updates/reminders",true).toBool());layout->addWidget(enabled_);
         preview_=new QCheckBox(SC_TR("Include preview releases"));preview_->setChecked(QSettings().value("updates/previews",true).toBool());layout->addWidget(preview_);
         status_=new QLabel(SC_TR("Checks published releases and downloaded installers. No update is installed automatically."));status_->setWordWrap(true);status_->setTextFormat(Qt::PlainText);layout->addWidget(status_);
-        auto *row=new QGridLayout;auto *check=new QPushButton(SC_TR("Check for updates"));auto *download=new QPushButton(SC_TR("Open release downloads"));auto *folder=new QPushButton(SC_TR("Open update folder"));auto *choose=new QPushButton(SC_TR("Choose update folder…"));row->addWidget(check,0,0);row->addWidget(download,0,1);row->addWidget(folder,1,0);row->addWidget(choose,1,1);layout->addLayout(row);
+        auto *row=new QGridLayout;auto *check=new QPushButton(SC_TR("Check for updates"));auto *download=new QPushButton(SC_TR("Open release downloads"));auto *folder=new QPushButton(SC_TR("Open update folder"));auto *choose=new QPushButton(SC_TR("Choose update folder…"));row->addWidget(check,0,0);row->addWidget(download,0,1);row->addWidget(folder,1,0);row->addWidget(choose,1,1);
+#ifdef Q_OS_WIN
+        install_=new QPushButton(SC_TR("Install update"));install_->setObjectName("installUpdate");
+        install_->setToolTip(SC_TR("Downloads the installer from this app's GitHub release, checks that it matches the release's published SHA-256 checksums, then asks before installing."));
+        install_->hide();row->addWidget(install_,2,0,1,2);
+        connect(install_,&QPushButton::clicked,this,[this]{installUpdate();});
+#endif
+        layout->addLayout(row);
         const auto downloads=QStandardPaths::writableLocation(QStandardPaths::DownloadLocation);
         const auto suggested=downloads+"/SoundCurrent-Updates";
         folder_=QSettings().value("updates/folder",QFileInfo::exists(suggested)?suggested:downloads).toString();
@@ -149,10 +164,82 @@ private:
             if(error.error!=QJsonParseError::NoError || !document.isArray()){if(manual)status_->setText(SC_TR("The update response was invalid. No installer was opened."));reply->deleteLater();return;}
             const auto newest=publishedUpdate(document.array(),repo_,version_,preview_->isChecked());
             publishedVersion_ = newest; refreshAvailability();
+#ifdef Q_OS_WIN
+            if(!downloading_){installable_=updates::installerAsset(document.array(),repo_,version_,preview_->isChecked(),nativeRoute_);
+                install_->setVisible(installable_.valid() && installable_.version==newest);}
+            if(!install_->isHidden() && !downloading_)remind(SC_TR("Published update %1 is available. Use Install update to download, verify and install it.").arg(newest));
+            else
+#endif
             if(newerUpdate(newest,version_))remind(SC_TR("Published update %1 is available. Open release downloads, then install over this version and reopen.").arg(newest));
             else if(manual){status_->setText(SC_TR("No newer published release found. Downloaded installers are also checked."));checkLocal();}
             reply->deleteLater();});
     }
+#ifdef Q_OS_WIN
+    QNetworkReply *fetch(const QUrl &url){
+        QNetworkRequest request(url);
+        request.setRawHeader("User-Agent","SoundCurrent-update-install");request.setTransferTimeout(60000);
+        request.setAttribute(QNetworkRequest::Http2AllowedAttribute,false);
+        // Follow GitHub's redirect to its asset storage only; anything else is refused.
+        request.setAttribute(QNetworkRequest::RedirectPolicyAttribute,QNetworkRequest::UserVerifiedRedirectPolicy);
+        auto *reply=requestSender?requestSender(request):network_.get(request);
+        connect(reply,&QNetworkReply::redirected,reply,[reply](const QUrl &next){if(updates::trustedRedirect(next))emit reply->redirectAllowed();else reply->abort();});
+        return reply;
+    }
+    void installFailed(const QString &message){downloading_=false;install_->setEnabled(true);status_->setText(message);}
+    void installUpdate(){
+        if(downloading_ || !installable_.valid())return;
+        const auto asset=installable_;
+        downloading_=true;install_->setEnabled(false);
+        status_->setText(SC_TR("Downloading update %1…").arg(asset.version));
+        auto *sumsReply=fetch(asset.sumsUrl);auto sums=std::make_shared<QByteArray>();
+        connect(sumsReply,&QNetworkReply::readyRead,this,[sumsReply,sums]{if(sumsReply->bytesAvailable()+sums->size()>65536){sumsReply->abort();return;}sums->append(sumsReply->readAll());});
+        connect(sumsReply,&QNetworkReply::finished,this,[this,sumsReply,sums,asset]{
+            sumsReply->deleteLater();sums->append(sumsReply->readAll());
+            if(sumsReply->error()!=QNetworkReply::NoError || sums->size()>65536 || updates::checksumFor(*sums,asset.name).isEmpty()){
+                installFailed(SC_TR("The update could not be verified because its published checksum is missing. Nothing was installed."));return;}
+            QDir().mkpath(folder_);
+            const auto target=QDir(folder_).filePath(asset.name),partial=target+".part";
+            auto file=std::make_shared<QFile>(partial);
+            if(!file->open(QIODevice::WriteOnly|QIODevice::Truncate)){installFailed(SC_TR("The update could not be saved in the update folder. Nothing was installed."));return;}
+            auto hash=std::make_shared<QCryptographicHash>(QCryptographicHash::Sha256);auto written=std::make_shared<qint64>(0);
+            auto *reply=fetch(asset.url);
+            connect(reply,&QNetworkReply::readyRead,this,[reply,file,hash,written,asset]{
+                const auto chunk=reply->readAll();*written+=chunk.size();
+                if(*written>asset.size || file->write(chunk)!=chunk.size()){reply->abort();return;}
+                hash->addData(chunk);});
+            connect(reply,&QNetworkReply::downloadProgress,this,[this,asset](qint64 got,qint64){
+                status_->setText(SC_TR("Downloading update %1… %2%").arg(asset.version).arg(asset.size>0?qBound<qint64>(0,got*100/asset.size,100):0));});
+            connect(reply,&QNetworkReply::finished,this,[this,reply,file,hash,written,asset,sums,target,partial]{
+                reply->deleteLater();
+                const auto tail=reply->readAll();*written+=tail.size();
+                if(*written<=asset.size && file->write(tail)==tail.size())hash->addData(tail);
+                file->close();
+                if(reply->error()!=QNetworkReply::NoError){QFile::remove(partial);installFailed(SC_TR("The update download did not finish. Nothing was installed."));return;}
+                const auto verdict=updates::verifyInstaller(asset,*written,hash->result().toHex(),*sums);
+                if(verdict!=updates::Verdict::Genuine){QFile::remove(partial);
+                    installFailed(SC_TR("The downloaded installer does not match the release's published checksum and was deleted. Nothing was installed."));return;}
+                if(updates::authenticode(partial)==updates::Signature::Invalid){QFile::remove(partial);
+                    installFailed(SC_TR("The downloaded installer has an invalid digital signature and was deleted. Nothing was installed."));return;}
+                QFile::remove(target);
+                if(!QFile::rename(partial,target)){QFile::remove(partial);installFailed(SC_TR("The update could not be saved in the update folder. Nothing was installed."));return;}
+                downloading_=false;install_->setEnabled(true);checkLocal();
+                status_->setText(SC_TR("Update %1 is downloaded and verified: %2.").arg(asset.version,asset.name));
+                const auto answer=QMessageBox::question(this,SC_TR("Install update"),
+                    SC_TR("Update %1 matches the checksums published with its GitHub release.\n\n%2 will quit and the installer will open. Install now?").arg(asset.version,title_),
+                    QMessageBox::Yes|QMessageBox::No,QMessageBox::Yes);
+                if(answer!=QMessageBox::Yes)return;
+                // Re-check the saved file right before running it.
+                QFile saved(target);QCryptographicHash again(QCryptographicHash::Sha256);
+                if(!saved.open(QIODevice::ReadOnly) || !again.addData(&saved) || updates::verifyInstaller(asset,saved.size(),again.result().toHex(),*sums)!=updates::Verdict::Genuine){
+                    status_->setText(SC_TR("The downloaded installer changed after it was verified. Nothing was installed."));return;}
+                saved.close();
+                if(!QProcess::startDetached(target,{},folder_)){status_->setText(SC_TR("The installer could not be started. Open the update folder and run it after you quit."));return;}
+                QCoreApplication::quit();
+            });
+        });
+    }
+    updates::InstallerAsset installable_;QPushButton *install_=nullptr;bool downloading_=false;
+#endif
     QString repo_,title_,version_,folder_,lastReminder_,localVersion_,publishedVersion_;QNetworkAccessManager network_;QTimer timer_;QLabel *status_;QCheckBox *enabled_,*preview_;qint64 size_=0;QDateTime modified_;bool busy_=false,nativeRoute_=false;
 };
 }

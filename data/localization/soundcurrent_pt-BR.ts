@@ -1217,6 +1217,18 @@ Deseja excluí-lo mesmo assim?</translation>
       <extracomment>Displayed dynamic range in dB. Does not change hardware microphone gain.</extracomment>
     </message>
     <message>
+      <source>Downloading update %1…</source>
+      <translation>Baixando a atualização %1…</translation>
+    </message>
+    <message>
+      <source>Downloading update %1… %2%</source>
+      <translation>Baixando a atualização %1… %2%</translation>
+    </message>
+    <message>
+      <source>Downloads the installer from this app's GitHub release, checks that it matches the release's published SHA-256 checksums, then asks before installing.</source>
+      <translation>Baixa o instalador da versão do GitHub deste app, verifica se ele corresponde às somas SHA-256 publicadas com a versão e pergunta antes de instalar.</translation>
+    </message>
+    <message>
       <source>Drag curve points or tune the selected band below.</source>
       <translation>Arraste os pontos da curva ou ajuste a banda selecionada abaixo.</translation>
     </message>
@@ -1844,6 +1856,10 @@ Deseja excluí-lo mesmo assim?</translation>
     <message>
       <source>Install the Windows audio route using Audio driver setup, then reopen the app.</source>
       <translation>Instale a rota de áudio do Windows pela configuração do driver de áudio e reabra o aplicativo.</translation>
+    </message>
+    <message>
+      <source>Install update</source>
+      <translation>Instalar atualização</translation>
     </message>
     <message>
       <source>Installed version: %1</source>
@@ -2907,6 +2923,10 @@ Deseja excluí-lo mesmo assim?</translation>
       <translation>Está disponível a atualização publicada %1. Abra os downloads de versões, instale sobre esta versão e abra novamente.</translation>
     </message>
     <message>
+      <source>Published update %1 is available. Use Install update to download, verify and install it.</source>
+      <translation>A atualização publicada %1 está disponível. Use Instalar atualização para baixá-la, verificá-la e instalá-la.</translation>
+    </message>
+    <message>
       <source>Punchy Bass</source>
       <translation>Graves incisivos</translation>
     </message>
@@ -3902,6 +3922,18 @@ Deseja excluí-lo mesmo assim?</translation>
       <translation>A biblioteca personalizada contém até 256 perfis.</translation>
     </message>
     <message>
+      <source>The downloaded installer changed after it was verified. Nothing was installed.</source>
+      <translation>O instalador baixado foi alterado depois de ser verificado. Nada foi instalado.</translation>
+    </message>
+    <message>
+      <source>The downloaded installer does not match the release's published checksum and was deleted. Nothing was installed.</source>
+      <translation>O instalador baixado não corresponde à soma de verificação publicada com a versão e foi excluído. Nada foi instalado.</translation>
+    </message>
+    <message>
+      <source>The downloaded installer has an invalid digital signature and was deleted. Nothing was installed.</source>
+      <translation>O instalador baixado tem uma assinatura digital inválida e foi excluído. Nada foi instalado.</translation>
+    </message>
+    <message>
       <source>The driver manager is not signed. Install a signed SoundCurrent release.</source>
       <translation>O gerenciador de drivers não está assinado. Instale uma versão assinada do SoundCurrent.</translation>
     </message>
@@ -3914,6 +3946,10 @@ Deseja excluí-lo mesmo assim?</translation>
       <translation>A instalação incompleta do VB-CABLE foi removida. Reinicie o Windows, abra %1 novamente, clique em Install Driver e reinicie mais uma vez.</translation>
     </message>
     <message>
+      <source>The installer could not be started. Open the update folder and run it after you quit.</source>
+      <translation>Não foi possível iniciar o instalador. Abra a pasta de atualizações e execute-o depois de sair.</translation>
+    </message>
+    <message>
       <source>The route-preserving setup helper is missing.</source>
       <translation>O assistente de configuração que preserva o roteamento de áudio está ausente.</translation>
       <extracomment>The installed executable that preserves prior default audio routing while launching driver setup is missing. Route refers to audio endpoints, not navigation/network routing.</extracomment>
@@ -3921,6 +3957,18 @@ Deseja excluí-lo mesmo assim?</translation>
     <message>
       <source>The shared driver manager is missing. Repair the app installation.</source>
       <translation>O gerenciador de drivers compartilhado está ausente. Repare a instalação do aplicativo.</translation>
+    </message>
+    <message>
+      <source>The update could not be saved in the update folder. Nothing was installed.</source>
+      <translation>Não foi possível salvar a atualização na pasta de atualizações. Nada foi instalado.</translation>
+    </message>
+    <message>
+      <source>The update could not be verified because its published checksum is missing. Nothing was installed.</source>
+      <translation>Não foi possível verificar a atualização porque a soma de verificação publicada está ausente. Nada foi instalado.</translation>
+    </message>
+    <message>
+      <source>The update download did not finish. Nothing was installed.</source>
+      <translation>O download da atualização não terminou. Nada foi instalado.</translation>
     </message>
     <message>
       <source>The update response was invalid. No installer was opened.</source>
@@ -4138,8 +4186,20 @@ Deseja excluí-lo mesmo assim?</translation>
       <extracomment>Button opening the official software-release downloads. Does not refresh audio data or install automatically.</extracomment>
     </message>
     <message>
+      <source>Update %1 is downloaded and verified: %2.</source>
+      <translation>A atualização %1 foi baixada e verificada: %2.</translation>
+    </message>
+    <message>
       <source>Update %1 is downloaded: %2. Quit, install over the existing app, then reopen.</source>
       <translation>A atualização %1 foi baixada: %2. Saia, instale sobre o aplicativo existente e abra novamente.</translation>
+    </message>
+    <message>
+      <source>Update %1 matches the checksums published with its GitHub release.
+
+%2 will quit and the installer will open. Install now?</source>
+      <translation>A atualização %1 corresponde às somas de verificação publicadas com sua versão do GitHub.
+
+%2 será fechado e o instalador será aberto. Instalar agora?</translation>
     </message>
     <message>
       <source>Update download folder</source>

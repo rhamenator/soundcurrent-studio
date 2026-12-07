@@ -1217,6 +1217,18 @@ Do you want to delete it anyway?</source>
       <extracomment>Displayed dynamic range in dB. Does not change hardware microphone gain.</extracomment>
     </message>
     <message>
+      <source>Downloading update %1…</source>
+      <translation>Загрузка обновления %1…</translation>
+    </message>
+    <message>
+      <source>Downloading update %1… %2%</source>
+      <translation>Загрузка обновления %1… %2%</translation>
+    </message>
+    <message>
+      <source>Downloads the installer from this app's GitHub release, checks that it matches the release's published SHA-256 checksums, then asks before installing.</source>
+      <translation>Загружает установщик из выпуска этого приложения на GitHub, проверяет, что он совпадает с контрольными суммами SHA-256, опубликованными с выпуском, и спрашивает перед установкой.</translation>
+    </message>
+    <message>
       <source>Drag curve points or tune the selected band below.</source>
       <translation>Перетаскивайте точки кривой или настраивайте выбранную полосу ниже.</translation>
     </message>
@@ -1844,6 +1856,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Install the Windows audio route using Audio driver setup, then reopen the app.</source>
       <translation>Установите аудиомаршрут Windows через настройку аудиодрайвера, затем снова откройте приложение.</translation>
+    </message>
+    <message>
+      <source>Install update</source>
+      <translation>Установить обновление</translation>
     </message>
     <message>
       <source>Installed version: %1</source>
@@ -2907,6 +2923,10 @@ Do you want to delete it anyway?</source>
       <translation>Доступно опубликованное обновление %1. Откройте загрузки версий, установите поверх этой версии и откройте приложение снова.</translation>
     </message>
     <message>
+      <source>Published update %1 is available. Use Install update to download, verify and install it.</source>
+      <translation>Доступно опубликованное обновление %1. Используйте «Установить обновление», чтобы загрузить, проверить и установить его.</translation>
+    </message>
+    <message>
       <source>Punchy Bass</source>
       <translation>Ударные басы</translation>
     </message>
@@ -3902,6 +3922,18 @@ Do you want to delete it anyway?</source>
       <translation>Собственная библиотека вмещает до 256 профилей.</translation>
     </message>
     <message>
+      <source>The downloaded installer changed after it was verified. Nothing was installed.</source>
+      <translation>Загруженный установщик изменился после проверки. Ничего не установлено.</translation>
+    </message>
+    <message>
+      <source>The downloaded installer does not match the release's published checksum and was deleted. Nothing was installed.</source>
+      <translation>Загруженный установщик не совпадает с опубликованной контрольной суммой выпуска и был удалён. Ничего не установлено.</translation>
+    </message>
+    <message>
+      <source>The downloaded installer has an invalid digital signature and was deleted. Nothing was installed.</source>
+      <translation>У загруженного установщика недействительная цифровая подпись, и он был удалён. Ничего не установлено.</translation>
+    </message>
+    <message>
       <source>The driver manager is not signed. Install a signed SoundCurrent release.</source>
       <translation>Диспетчер драйверов не подписан. Установите подписанную версию SoundCurrent.</translation>
     </message>
@@ -3914,6 +3946,10 @@ Do you want to delete it anyway?</source>
       <translation>Неполная установка VB-CABLE удалена. Перезапустите Windows, снова откройте %1, нажмите Install Driver, затем перезапустите систему ещё раз.</translation>
     </message>
     <message>
+      <source>The installer could not be started. Open the update folder and run it after you quit.</source>
+      <translation>Не удалось запустить установщик. Откройте папку обновлений и запустите его после выхода.</translation>
+    </message>
+    <message>
       <source>The route-preserving setup helper is missing.</source>
       <translation>Отсутствует вспомогательная программа настройки, сохраняющая маршрутизацию аудио.</translation>
       <extracomment>The installed executable that preserves prior default audio routing while launching driver setup is missing. Route refers to audio endpoints, not navigation/network routing.</extracomment>
@@ -3921,6 +3957,18 @@ Do you want to delete it anyway?</source>
     <message>
       <source>The shared driver manager is missing. Repair the app installation.</source>
       <translation>Общий диспетчер драйверов отсутствует. Восстановите установку приложения.</translation>
+    </message>
+    <message>
+      <source>The update could not be saved in the update folder. Nothing was installed.</source>
+      <translation>Не удалось сохранить обновление в папке обновлений. Ничего не установлено.</translation>
+    </message>
+    <message>
+      <source>The update could not be verified because its published checksum is missing. Nothing was installed.</source>
+      <translation>Не удалось проверить обновление: отсутствует опубликованная контрольная сумма. Ничего не установлено.</translation>
+    </message>
+    <message>
+      <source>The update download did not finish. Nothing was installed.</source>
+      <translation>Загрузка обновления не завершилась. Ничего не установлено.</translation>
     </message>
     <message>
       <source>The update response was invalid. No installer was opened.</source>
@@ -4138,8 +4186,20 @@ Do you want to delete it anyway?</source>
       <extracomment>Button opening the official software-release downloads. Does not refresh audio data or install automatically.</extracomment>
     </message>
     <message>
+      <source>Update %1 is downloaded and verified: %2.</source>
+      <translation>Обновление %1 загружено и проверено: %2.</translation>
+    </message>
+    <message>
       <source>Update %1 is downloaded: %2. Quit, install over the existing app, then reopen.</source>
       <translation>Обновление %1 загружено: %2. Завершите работу, установите поверх имеющегося приложения и откройте снова.</translation>
+    </message>
+    <message>
+      <source>Update %1 matches the checksums published with its GitHub release.
+
+%2 will quit and the installer will open. Install now?</source>
+      <translation>Обновление %1 совпадает с контрольными суммами, опубликованными с его выпуском на GitHub.
+
+%2 закроется, и откроется установщик. Установить сейчас?</translation>
     </message>
     <message>
       <source>Update download folder</source>

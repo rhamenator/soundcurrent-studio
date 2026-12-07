@@ -1217,6 +1217,18 @@ Do you want to delete it anyway?</source>
       <extracomment>Displayed dynamic range in dB. Does not change hardware microphone gain.</extracomment>
     </message>
     <message>
+      <source>Downloading update %1…</source>
+      <translation>กำลังดาวน์โหลดการอัปเดต %1…</translation>
+    </message>
+    <message>
+      <source>Downloading update %1… %2%</source>
+      <translation>กำลังดาวน์โหลดการอัปเดต %1… %2%</translation>
+    </message>
+    <message>
+      <source>Downloads the installer from this app's GitHub release, checks that it matches the release's published SHA-256 checksums, then asks before installing.</source>
+      <translation>ดาวน์โหลดตัวติดตั้งจากรีลีส GitHub ของแอปนี้ ตรวจสอบว่าตรงกับ checksum SHA-256 ที่เผยแพร่พร้อมรีลีส แล้วถามก่อนติดตั้ง</translation>
+    </message>
+    <message>
       <source>Drag curve points or tune the selected band below.</source>
       <translation>ลากจุดบนกราฟหรือปรับย่านที่เลือกด้านล่าง</translation>
     </message>
@@ -1844,6 +1856,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Install the Windows audio route using Audio driver setup, then reopen the app.</source>
       <translation>ติดตั้งเส้นทางเสียง Windows ผ่านการตั้งค่าไดรเวอร์เสียง แล้วเปิดแอปใหม่</translation>
+    </message>
+    <message>
+      <source>Install update</source>
+      <translation>ติดตั้งการอัปเดต</translation>
     </message>
     <message>
       <source>Installed version: %1</source>
@@ -2907,6 +2923,10 @@ Do you want to delete it anyway?</source>
       <translation>มีอัปเดต %1 ที่เผยแพร่แล้ว เปิดหน้าดาวน์โหลดรุ่นที่เผยแพร่ จากนั้นติดตั้งทับเวอร์ชันนี้และเปิดใหม่</translation>
     </message>
     <message>
+      <source>Published update %1 is available. Use Install update to download, verify and install it.</source>
+      <translation>มีการอัปเดตที่เผยแพร่แล้ว %1 ใช้ ติดตั้งการอัปเดต เพื่อดาวน์โหลด ตรวจสอบ และติดตั้ง</translation>
+    </message>
+    <message>
       <source>Punchy Bass</source>
       <translation>เบสกระชับหนักแน่น</translation>
     </message>
@@ -3902,6 +3922,18 @@ Do you want to delete it anyway?</source>
       <translation>คลังกำหนดเองรองรับสูงสุด 256 โปรไฟล์</translation>
     </message>
     <message>
+      <source>The downloaded installer changed after it was verified. Nothing was installed.</source>
+      <translation>ตัวติดตั้งที่ดาวน์โหลดเปลี่ยนแปลงหลังจากตรวจสอบแล้ว ไม่มีการติดตั้งใดๆ</translation>
+    </message>
+    <message>
+      <source>The downloaded installer does not match the release's published checksum and was deleted. Nothing was installed.</source>
+      <translation>ตัวติดตั้งที่ดาวน์โหลดไม่ตรงกับ checksum ที่เผยแพร่ของรีลีสและถูกลบแล้ว ไม่มีการติดตั้งใดๆ</translation>
+    </message>
+    <message>
+      <source>The downloaded installer has an invalid digital signature and was deleted. Nothing was installed.</source>
+      <translation>ตัวติดตั้งที่ดาวน์โหลดมีลายเซ็นดิจิทัลที่ไม่ถูกต้องและถูกลบแล้ว ไม่มีการติดตั้งใดๆ</translation>
+    </message>
+    <message>
       <source>The driver manager is not signed. Install a signed SoundCurrent release.</source>
       <translation>ตัวจัดการไดรเวอร์ไม่ได้ลงลายเซ็น โปรดติดตั้ง SoundCurrent รุ่นที่ลงลายเซ็นแล้ว</translation>
     </message>
@@ -3914,6 +3946,10 @@ Do you want to delete it anyway?</source>
       <translation>ลบการติดตั้ง VB-CABLE ที่ไม่สมบูรณ์แล้ว เริ่ม Windows ใหม่ เปิด %1 อีกครั้ง คลิก Install Driver แล้วเริ่มใหม่อีกครั้ง</translation>
     </message>
     <message>
+      <source>The installer could not be started. Open the update folder and run it after you quit.</source>
+      <translation>ไม่สามารถเริ่มตัวติดตั้งได้ เปิดโฟลเดอร์อัปเดตแล้วเรียกใช้หลังจากออกจากแอป</translation>
+    </message>
+    <message>
       <source>The route-preserving setup helper is missing.</source>
       <translation>ไม่พบโปรแกรมช่วยตั้งค่าที่คงการกำหนดเส้นทางเสียงไว้</translation>
       <extracomment>The installed executable that preserves prior default audio routing while launching driver setup is missing. Route refers to audio endpoints, not navigation/network routing.</extracomment>
@@ -3921,6 +3957,18 @@ Do you want to delete it anyway?</source>
     <message>
       <source>The shared driver manager is missing. Repair the app installation.</source>
       <translation>ไม่พบตัวจัดการไดรเวอร์ที่ใช้ร่วมกัน โปรดซ่อมแซมการติดตั้งแอป</translation>
+    </message>
+    <message>
+      <source>The update could not be saved in the update folder. Nothing was installed.</source>
+      <translation>ไม่สามารถบันทึกการอัปเดตลงในโฟลเดอร์อัปเดตได้ ไม่มีการติดตั้งใดๆ</translation>
+    </message>
+    <message>
+      <source>The update could not be verified because its published checksum is missing. Nothing was installed.</source>
+      <translation>ไม่สามารถตรวจสอบการอัปเดตได้เนื่องจากไม่มี checksum ที่เผยแพร่ ไม่มีการติดตั้งใดๆ</translation>
+    </message>
+    <message>
+      <source>The update download did not finish. Nothing was installed.</source>
+      <translation>การดาวน์โหลดการอัปเดตไม่เสร็จสมบูรณ์ ไม่มีการติดตั้งใดๆ</translation>
     </message>
     <message>
       <source>The update response was invalid. No installer was opened.</source>
@@ -4138,8 +4186,20 @@ Do you want to delete it anyway?</source>
       <extracomment>Button opening the official software-release downloads. Does not refresh audio data or install automatically.</extracomment>
     </message>
     <message>
+      <source>Update %1 is downloaded and verified: %2.</source>
+      <translation>ดาวน์โหลดและตรวจสอบการอัปเดต %1 แล้ว: %2</translation>
+    </message>
+    <message>
       <source>Update %1 is downloaded: %2. Quit, install over the existing app, then reopen.</source>
       <translation>ดาวน์โหลดอัปเดต %1 แล้ว: %2 ออกจากแอป ติดตั้งทับแอปเดิม แล้วเปิดใหม่</translation>
+    </message>
+    <message>
+      <source>Update %1 matches the checksums published with its GitHub release.
+
+%2 will quit and the installer will open. Install now?</source>
+      <translation>การอัปเดต %1 ตรงกับ checksum ที่เผยแพร่พร้อมรีลีส GitHub ของการอัปเดตนั้น
+
+%2 จะปิดและตัวติดตั้งจะเปิดขึ้น ติดตั้งตอนนี้หรือไม่</translation>
     </message>
     <message>
       <source>Update download folder</source>

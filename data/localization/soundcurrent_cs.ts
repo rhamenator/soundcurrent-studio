@@ -1217,6 +1217,18 @@ Přesto chcete soubor smazat?</translation>
       <extracomment>Displayed dynamic range in dB. Does not change hardware microphone gain.</extracomment>
     </message>
     <message>
+      <source>Downloading update %1…</source>
+      <translation>Stahování aktualizace %1…</translation>
+    </message>
+    <message>
+      <source>Downloading update %1… %2%</source>
+      <translation>Stahování aktualizace %1… %2%</translation>
+    </message>
+    <message>
+      <source>Downloads the installer from this app's GitHub release, checks that it matches the release's published SHA-256 checksums, then asks before installing.</source>
+      <translation>Stáhne instalační program z vydání této aplikace na GitHubu, ověří, že odpovídá kontrolním součtům SHA-256 zveřejněným u vydání, a před instalací se zeptá.</translation>
+    </message>
+    <message>
       <source>Drag curve points or tune the selected band below.</source>
       <translation>Přetahujte body křivky nebo dolaďte vybrané pásmo níže.</translation>
     </message>
@@ -1844,6 +1856,10 @@ Přesto chcete soubor smazat?</translation>
     <message>
       <source>Install the Windows audio route using Audio driver setup, then reopen the app.</source>
       <translation>Nainstalujte zvukovou cestu Windows pomocí nastavení zvukového ovladače a poté aplikaci znovu otevřete.</translation>
+    </message>
+    <message>
+      <source>Install update</source>
+      <translation>Nainstalovat aktualizaci</translation>
     </message>
     <message>
       <source>Installed version: %1</source>
@@ -2907,6 +2923,10 @@ Přesto chcete soubor smazat?</translation>
       <translation>Je k dispozici vydaná aktualizace %1. Otevřete stahování vydaných verzí, nainstalujte ji přes tuto verzi a aplikaci znovu otevřete.</translation>
     </message>
     <message>
+      <source>Published update %1 is available. Use Install update to download, verify and install it.</source>
+      <translation>Je k dispozici zveřejněná aktualizace %1. Pomocí Nainstalovat aktualizaci ji stáhnete, ověříte a nainstalujete.</translation>
+    </message>
+    <message>
       <source>Punchy Bass</source>
       <translation>Úderné basy</translation>
     </message>
@@ -3902,6 +3922,18 @@ Přesto chcete soubor smazat?</translation>
       <translation>Vlastní knihovna pojme nejvýše 256 profilů.</translation>
     </message>
     <message>
+      <source>The downloaded installer changed after it was verified. Nothing was installed.</source>
+      <translation>Stažený instalační program se po ověření změnil. Nic nebylo nainstalováno.</translation>
+    </message>
+    <message>
+      <source>The downloaded installer does not match the release's published checksum and was deleted. Nothing was installed.</source>
+      <translation>Stažený instalační program neodpovídá kontrolnímu součtu zveřejněnému u vydání a byl odstraněn. Nic nebylo nainstalováno.</translation>
+    </message>
+    <message>
+      <source>The downloaded installer has an invalid digital signature and was deleted. Nothing was installed.</source>
+      <translation>Stažený instalační program má neplatný digitální podpis a byl odstraněn. Nic nebylo nainstalováno.</translation>
+    </message>
+    <message>
       <source>The driver manager is not signed. Install a signed SoundCurrent release.</source>
       <translation>Správce ovladačů není podepsán. Nainstalujte podepsané vydání SoundCurrent.</translation>
     </message>
@@ -3914,6 +3946,10 @@ Přesto chcete soubor smazat?</translation>
       <translation>Neúplná instalace VB-CABLE byla odstraněna. Restartujte systém Windows, znovu otevřete %1, klikněte na Install Driver a pak znovu restartujte.</translation>
     </message>
     <message>
+      <source>The installer could not be started. Open the update folder and run it after you quit.</source>
+      <translation>Instalační program nelze spustit. Otevřete složku aktualizací a spusťte jej po ukončení aplikace.</translation>
+    </message>
+    <message>
       <source>The route-preserving setup helper is missing.</source>
       <translation>Chybí pomocný program nastavení zachovávající směrování zvuku.</translation>
       <extracomment>The installed executable that preserves prior default audio routing while launching driver setup is missing. Route refers to audio endpoints, not navigation/network routing.</extracomment>
@@ -3921,6 +3957,18 @@ Přesto chcete soubor smazat?</translation>
     <message>
       <source>The shared driver manager is missing. Repair the app installation.</source>
       <translation>Sdílený správce ovladačů chybí. Opravte instalaci aplikace.</translation>
+    </message>
+    <message>
+      <source>The update could not be saved in the update folder. Nothing was installed.</source>
+      <translation>Aktualizaci nelze uložit do složky aktualizací. Nic nebylo nainstalováno.</translation>
+    </message>
+    <message>
+      <source>The update could not be verified because its published checksum is missing. Nothing was installed.</source>
+      <translation>Aktualizaci nelze ověřit, protože chybí zveřejněný kontrolní součet. Nic nebylo nainstalováno.</translation>
+    </message>
+    <message>
+      <source>The update download did not finish. Nothing was installed.</source>
+      <translation>Stahování aktualizace nebylo dokončeno. Nic nebylo nainstalováno.</translation>
     </message>
     <message>
       <source>The update response was invalid. No installer was opened.</source>
@@ -4138,8 +4186,20 @@ Přesto chcete soubor smazat?</translation>
       <extracomment>Button opening the official software-release downloads. Does not refresh audio data or install automatically.</extracomment>
     </message>
     <message>
+      <source>Update %1 is downloaded and verified: %2.</source>
+      <translation>Aktualizace %1 je stažena a ověřena: %2.</translation>
+    </message>
+    <message>
       <source>Update %1 is downloaded: %2. Quit, install over the existing app, then reopen.</source>
       <translation>Aktualizace %1 je stažena: %2. Ukončete aplikaci, nainstalujte ji přes stávající aplikaci a znovu ji otevřete.</translation>
+    </message>
+    <message>
+      <source>Update %1 matches the checksums published with its GitHub release.
+
+%2 will quit and the installer will open. Install now?</source>
+      <translation>Aktualizace %1 odpovídá kontrolním součtům zveřejněným u jejího vydání na GitHubu.
+
+%2 se ukončí a otevře se instalační program. Nainstalovat nyní?</translation>
     </message>
     <message>
       <source>Update download folder</source>

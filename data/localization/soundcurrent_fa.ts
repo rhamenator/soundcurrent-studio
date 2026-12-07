@@ -1217,6 +1217,18 @@ Do you want to delete it anyway?</source>
       <extracomment>Displayed dynamic range in dB. Does not change hardware microphone gain.</extracomment>
     </message>
     <message>
+      <source>Downloading update %1…</source>
+      <translation>در حال دانلود به‌روزرسانی %1…</translation>
+    </message>
+    <message>
+      <source>Downloading update %1… %2%</source>
+      <translation>در حال دانلود به‌روزرسانی %1… %2%</translation>
+    </message>
+    <message>
+      <source>Downloads the installer from this app's GitHub release, checks that it matches the release's published SHA-256 checksums, then asks before installing.</source>
+      <translation>نصب‌کننده را از انتشار GitHub این برنامه دانلود می‌کند، بررسی می‌کند که با چک‌سام‌های SHA-256 منتشرشده همراه انتشار مطابقت دارد و پیش از نصب سؤال می‌کند.</translation>
+    </message>
+    <message>
       <source>Drag curve points or tune the selected band below.</source>
       <translation>نقاط منحنی را بکشید یا باند انتخاب‌شده را در پایین تنظیم کنید.</translation>
     </message>
@@ -1844,6 +1856,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Install the Windows audio route using Audio driver setup, then reopen the app.</source>
       <translation>مسیر صوتی Windows را از طریق تنظیم راه‌انداز صوتی نصب کنید، سپس برنامه را دوباره باز کنید.</translation>
+    </message>
+    <message>
+      <source>Install update</source>
+      <translation>نصب به‌روزرسانی</translation>
     </message>
     <message>
       <source>Installed version: %1</source>
@@ -2907,6 +2923,10 @@ Do you want to delete it anyway?</source>
       <translation>به‌روزرسانی منتشرشده %1 در دسترس است. دانلودهای نسخه‌ها را باز کنید، سپس روی این نسخه نصب کرده و دوباره باز کنید.</translation>
     </message>
     <message>
+      <source>Published update %1 is available. Use Install update to download, verify and install it.</source>
+      <translation>به‌روزرسانی منتشرشده %1 در دسترس است. برای دانلود، بررسی و نصب آن از نصب به‌روزرسانی استفاده کنید.</translation>
+    </message>
+    <message>
       <source>Punchy Bass</source>
       <translation>باس ضربه‌ای</translation>
     </message>
@@ -3902,6 +3922,18 @@ Do you want to delete it anyway?</source>
       <translation>کتابخانه سفارشی تا 256 پروفایل نگه می‌دارد.</translation>
     </message>
     <message>
+      <source>The downloaded installer changed after it was verified. Nothing was installed.</source>
+      <translation>نصب‌کننده دانلودشده پس از بررسی تغییر کرد. چیزی نصب نشد.</translation>
+    </message>
+    <message>
+      <source>The downloaded installer does not match the release's published checksum and was deleted. Nothing was installed.</source>
+      <translation>نصب‌کننده دانلودشده با چک‌سام منتشرشده انتشار مطابقت ندارد و حذف شد. چیزی نصب نشد.</translation>
+    </message>
+    <message>
+      <source>The downloaded installer has an invalid digital signature and was deleted. Nothing was installed.</source>
+      <translation>نصب‌کننده دانلودشده امضای دیجیتال نامعتبر دارد و حذف شد. چیزی نصب نشد.</translation>
+    </message>
+    <message>
       <source>The driver manager is not signed. Install a signed SoundCurrent release.</source>
       <translation>مدیر درایورها امضا نشده است. یک نسخهٔ امضاشدهٔ SoundCurrent نصب کنید.</translation>
     </message>
@@ -3914,6 +3946,10 @@ Do you want to delete it anyway?</source>
       <translation>نصب ناقص VB-CABLE حذف شد. Windows را دوباره راه‌اندازی کنید، %1 را دوباره باز کنید، روی Install Driver کلیک کنید و سپس یک بار دیگر سیستم را دوباره راه‌اندازی کنید.</translation>
     </message>
     <message>
+      <source>The installer could not be started. Open the update folder and run it after you quit.</source>
+      <translation>نصب‌کننده اجرا نشد. پوشه به‌روزرسانی را باز کنید و پس از خروج آن را اجرا کنید.</translation>
+    </message>
+    <message>
       <source>The route-preserving setup helper is missing.</source>
       <translation>ابزار کمکی راه‌اندازی که مسیریابی صدا را حفظ می‌کند موجود نیست.</translation>
       <extracomment>The installed executable that preserves prior default audio routing while launching driver setup is missing. Route refers to audio endpoints, not navigation/network routing.</extracomment>
@@ -3921,6 +3957,18 @@ Do you want to delete it anyway?</source>
     <message>
       <source>The shared driver manager is missing. Repair the app installation.</source>
       <translation>مدیر مشترک درایورها موجود نیست. نصب برنامه را تعمیر کنید.</translation>
+    </message>
+    <message>
+      <source>The update could not be saved in the update folder. Nothing was installed.</source>
+      <translation>به‌روزرسانی در پوشه به‌روزرسانی ذخیره نشد. چیزی نصب نشد.</translation>
+    </message>
+    <message>
+      <source>The update could not be verified because its published checksum is missing. Nothing was installed.</source>
+      <translation>به‌روزرسانی بررسی نشد زیرا چک‌سام منتشرشده آن موجود نیست. چیزی نصب نشد.</translation>
+    </message>
+    <message>
+      <source>The update download did not finish. Nothing was installed.</source>
+      <translation>دانلود به‌روزرسانی کامل نشد. چیزی نصب نشد.</translation>
     </message>
     <message>
       <source>The update response was invalid. No installer was opened.</source>
@@ -4138,8 +4186,20 @@ Do you want to delete it anyway?</source>
       <extracomment>Button opening the official software-release downloads. Does not refresh audio data or install automatically.</extracomment>
     </message>
     <message>
+      <source>Update %1 is downloaded and verified: %2.</source>
+      <translation>به‌روزرسانی %1 دانلود و بررسی شد: %2.</translation>
+    </message>
+    <message>
       <source>Update %1 is downloaded: %2. Quit, install over the existing app, then reopen.</source>
       <translation>به‌روزرسانی %1 دانلود شده است: %2. از برنامه خارج شوید، روی برنامه موجود نصب کنید و دوباره باز کنید.</translation>
+    </message>
+    <message>
+      <source>Update %1 matches the checksums published with its GitHub release.
+
+%2 will quit and the installer will open. Install now?</source>
+      <translation>به‌روزرسانی %1 با چک‌سام‌های منتشرشده همراه انتشار GitHub آن مطابقت دارد.
+
+%2 بسته می‌شود و نصب‌کننده باز می‌شود. اکنون نصب شود؟</translation>
     </message>
     <message>
       <source>Update download folder</source>

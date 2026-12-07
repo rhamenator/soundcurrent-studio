@@ -1217,6 +1217,18 @@ Bạn vẫn muốn xóa không?</translation>
       <extracomment>Displayed dynamic range in dB. Does not change hardware microphone gain.</extracomment>
     </message>
     <message>
+      <source>Downloading update %1…</source>
+      <translation>Đang tải bản cập nhật %1…</translation>
+    </message>
+    <message>
+      <source>Downloading update %1… %2%</source>
+      <translation>Đang tải bản cập nhật %1… %2%</translation>
+    </message>
+    <message>
+      <source>Downloads the installer from this app's GitHub release, checks that it matches the release's published SHA-256 checksums, then asks before installing.</source>
+      <translation>Tải trình cài đặt từ bản phát hành GitHub của ứng dụng này, kiểm tra xem nó có khớp với tổng kiểm SHA-256 được công bố cùng bản phát hành hay không, rồi hỏi trước khi cài đặt.</translation>
+    </message>
+    <message>
       <source>Drag curve points or tune the selected band below.</source>
       <translation>Kéo các điểm trên đường cong hoặc điều chỉnh dải đã chọn bên dưới.</translation>
     </message>
@@ -1844,6 +1856,10 @@ Bạn vẫn muốn xóa không?</translation>
     <message>
       <source>Install the Windows audio route using Audio driver setup, then reopen the app.</source>
       <translation>Cài đặt tuyến âm thanh Windows bằng chức năng thiết lập trình điều khiển âm thanh, rồi mở lại ứng dụng.</translation>
+    </message>
+    <message>
+      <source>Install update</source>
+      <translation>Cài đặt bản cập nhật</translation>
     </message>
     <message>
       <source>Installed version: %1</source>
@@ -2907,6 +2923,10 @@ Bạn vẫn muốn xóa không?</translation>
       <translation>Có bản cập nhật %1 đã công bố. Mở trang tải bản phát hành, cài đè lên phiên bản này rồi mở lại.</translation>
     </message>
     <message>
+      <source>Published update %1 is available. Use Install update to download, verify and install it.</source>
+      <translation>Đã có bản cập nhật được phát hành %1. Dùng Cài đặt bản cập nhật để tải xuống, xác minh và cài đặt.</translation>
+    </message>
+    <message>
       <source>Punchy Bass</source>
       <translation>Âm trầm mạnh</translation>
     </message>
@@ -3902,6 +3922,18 @@ Bạn vẫn muốn xóa không?</translation>
       <translation>Thư viện tùy chỉnh chứa tối đa 256 cấu hình.</translation>
     </message>
     <message>
+      <source>The downloaded installer changed after it was verified. Nothing was installed.</source>
+      <translation>Trình cài đặt đã tải đã thay đổi sau khi được xác minh. Không có gì được cài đặt.</translation>
+    </message>
+    <message>
+      <source>The downloaded installer does not match the release's published checksum and was deleted. Nothing was installed.</source>
+      <translation>Trình cài đặt đã tải không khớp với tổng kiểm đã công bố của bản phát hành và đã bị xóa. Không có gì được cài đặt.</translation>
+    </message>
+    <message>
+      <source>The downloaded installer has an invalid digital signature and was deleted. Nothing was installed.</source>
+      <translation>Trình cài đặt đã tải có chữ ký số không hợp lệ và đã bị xóa. Không có gì được cài đặt.</translation>
+    </message>
+    <message>
       <source>The driver manager is not signed. Install a signed SoundCurrent release.</source>
       <translation>Trình quản lý trình điều khiển chưa được ký. Hãy cài đặt bản phát hành SoundCurrent đã được ký.</translation>
     </message>
@@ -3914,6 +3946,10 @@ Bạn vẫn muốn xóa không?</translation>
       <translation>Bản cài đặt VB-CABLE không đầy đủ đã được gỡ. Khởi động lại Windows, mở lại %1, nhấp vào Install Driver, rồi khởi động lại một lần nữa.</translation>
     </message>
     <message>
+      <source>The installer could not be started. Open the update folder and run it after you quit.</source>
+      <translation>Không thể khởi động trình cài đặt. Mở thư mục cập nhật và chạy nó sau khi bạn thoát.</translation>
+    </message>
+    <message>
       <source>The route-preserving setup helper is missing.</source>
       <translation>Thiếu chương trình hỗ trợ thiết lập giữ nguyên định tuyến âm thanh.</translation>
       <extracomment>The installed executable that preserves prior default audio routing while launching driver setup is missing. Route refers to audio endpoints, not navigation/network routing.</extracomment>
@@ -3921,6 +3957,18 @@ Bạn vẫn muốn xóa không?</translation>
     <message>
       <source>The shared driver manager is missing. Repair the app installation.</source>
       <translation>Thiếu trình quản lý trình điều khiển dùng chung. Hãy sửa chữa bản cài đặt ứng dụng.</translation>
+    </message>
+    <message>
+      <source>The update could not be saved in the update folder. Nothing was installed.</source>
+      <translation>Không thể lưu bản cập nhật vào thư mục cập nhật. Không có gì được cài đặt.</translation>
+    </message>
+    <message>
+      <source>The update could not be verified because its published checksum is missing. Nothing was installed.</source>
+      <translation>Không thể xác minh bản cập nhật vì thiếu tổng kiểm đã công bố. Không có gì được cài đặt.</translation>
+    </message>
+    <message>
+      <source>The update download did not finish. Nothing was installed.</source>
+      <translation>Quá trình tải bản cập nhật chưa hoàn tất. Không có gì được cài đặt.</translation>
     </message>
     <message>
       <source>The update response was invalid. No installer was opened.</source>
@@ -4138,8 +4186,20 @@ Bạn vẫn muốn xóa không?</translation>
       <extracomment>Button opening the official software-release downloads. Does not refresh audio data or install automatically.</extracomment>
     </message>
     <message>
+      <source>Update %1 is downloaded and verified: %2.</source>
+      <translation>Bản cập nhật %1 đã được tải xuống và xác minh: %2.</translation>
+    </message>
+    <message>
       <source>Update %1 is downloaded: %2. Quit, install over the existing app, then reopen.</source>
       <translation>Đã tải bản cập nhật %1: %2. Thoát, cài đè lên ứng dụng hiện có, rồi mở lại.</translation>
+    </message>
+    <message>
+      <source>Update %1 matches the checksums published with its GitHub release.
+
+%2 will quit and the installer will open. Install now?</source>
+      <translation>Bản cập nhật %1 khớp với tổng kiểm được công bố cùng bản phát hành GitHub của nó.
+
+%2 sẽ thoát và trình cài đặt sẽ mở. Cài đặt ngay?</translation>
     </message>
     <message>
       <source>Update download folder</source>

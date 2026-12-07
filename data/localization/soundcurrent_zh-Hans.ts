@@ -1217,6 +1217,18 @@ Do you want to delete it anyway?</source>
       <extracomment>Displayed dynamic range in dB. Does not change hardware microphone gain.</extracomment>
     </message>
     <message>
+      <source>Downloading update %1…</source>
+      <translation>正在下载更新 %1…</translation>
+    </message>
+    <message>
+      <source>Downloading update %1… %2%</source>
+      <translation>正在下载更新 %1… %2%</translation>
+    </message>
+    <message>
+      <source>Downloads the installer from this app's GitHub release, checks that it matches the release's published SHA-256 checksums, then asks before installing.</source>
+      <translation>从此应用的 GitHub 发布版下载安装程序，检查其是否与随发布版公布的 SHA-256 校验和一致，然后在安装前询问。</translation>
+    </message>
+    <message>
       <source>Drag curve points or tune the selected band below.</source>
       <translation>拖动曲线上的点，或在下方调整所选频段。</translation>
     </message>
@@ -1844,6 +1856,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Install the Windows audio route using Audio driver setup, then reopen the app.</source>
       <translation>请通过音频驱动设置安装 Windows 音频路径，然后重新打开应用。</translation>
+    </message>
+    <message>
+      <source>Install update</source>
+      <translation>安装更新</translation>
     </message>
     <message>
       <source>Installed version: %1</source>
@@ -2907,6 +2923,10 @@ Do you want to delete it anyway?</source>
       <translation>已发布的更新 %1 可用。打开版本下载页面，然后在此版本上直接安装并重新打开。</translation>
     </message>
     <message>
+      <source>Published update %1 is available. Use Install update to download, verify and install it.</source>
+      <translation>已发布的更新 %1 可用。使用“安装更新”下载、验证并安装它。</translation>
+    </message>
+    <message>
       <source>Punchy Bass</source>
       <translation>有力低音</translation>
     </message>
@@ -3902,6 +3922,18 @@ Do you want to delete it anyway?</source>
       <translation>自定义资料库最多可保存 256 个配置。</translation>
     </message>
     <message>
+      <source>The downloaded installer changed after it was verified. Nothing was installed.</source>
+      <translation>下载的安装程序在验证后发生了变化。未安装任何内容。</translation>
+    </message>
+    <message>
+      <source>The downloaded installer does not match the release's published checksum and was deleted. Nothing was installed.</source>
+      <translation>下载的安装程序与发布版公布的校验和不一致，已被删除。未安装任何内容。</translation>
+    </message>
+    <message>
+      <source>The downloaded installer has an invalid digital signature and was deleted. Nothing was installed.</source>
+      <translation>下载的安装程序数字签名无效，已被删除。未安装任何内容。</translation>
+    </message>
+    <message>
       <source>The driver manager is not signed. Install a signed SoundCurrent release.</source>
       <translation>驱动程序管理器未签名。请安装已签名的 SoundCurrent 版本。</translation>
     </message>
@@ -3914,6 +3946,10 @@ Do you want to delete it anyway?</source>
       <translation>不完整的 VB-CABLE 安装已移除。请重启 Windows，再次打开 %1，点击 Install Driver，然后再重启一次。</translation>
     </message>
     <message>
+      <source>The installer could not be started. Open the update folder and run it after you quit.</source>
+      <translation>无法启动安装程序。请打开更新文件夹，并在退出后运行它。</translation>
+    </message>
+    <message>
       <source>The route-preserving setup helper is missing.</source>
       <translation>缺少用于保留音频路由的设置辅助程序。</translation>
       <extracomment>The installed executable that preserves prior default audio routing while launching driver setup is missing. Route refers to audio endpoints, not navigation/network routing.</extracomment>
@@ -3921,6 +3957,18 @@ Do you want to delete it anyway?</source>
     <message>
       <source>The shared driver manager is missing. Repair the app installation.</source>
       <translation>共享驱动程序管理器缺失。请修复应用安装。</translation>
+    </message>
+    <message>
+      <source>The update could not be saved in the update folder. Nothing was installed.</source>
+      <translation>无法将更新保存到更新文件夹。未安装任何内容。</translation>
+    </message>
+    <message>
+      <source>The update could not be verified because its published checksum is missing. Nothing was installed.</source>
+      <translation>由于缺少已公布的校验和，无法验证更新。未安装任何内容。</translation>
+    </message>
+    <message>
+      <source>The update download did not finish. Nothing was installed.</source>
+      <translation>更新下载未完成。未安装任何内容。</translation>
     </message>
     <message>
       <source>The update response was invalid. No installer was opened.</source>
@@ -4138,8 +4186,20 @@ Do you want to delete it anyway?</source>
       <extracomment>Button opening the official software-release downloads. Does not refresh audio data or install automatically.</extracomment>
     </message>
     <message>
+      <source>Update %1 is downloaded and verified: %2.</source>
+      <translation>更新 %1 已下载并验证：%2。</translation>
+    </message>
+    <message>
       <source>Update %1 is downloaded: %2. Quit, install over the existing app, then reopen.</source>
       <translation>更新 %1 已下载：%2。请退出，在现有应用上直接安装，然后重新打开。</translation>
+    </message>
+    <message>
+      <source>Update %1 matches the checksums published with its GitHub release.
+
+%2 will quit and the installer will open. Install now?</source>
+      <translation>更新 %1 与其 GitHub 发布版公布的校验和一致。
+
+%2 将退出并打开安装程序。现在安装吗？</translation>
     </message>
     <message>
       <source>Update download folder</source>

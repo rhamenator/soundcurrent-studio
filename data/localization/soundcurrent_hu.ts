@@ -1217,6 +1217,18 @@ Mindenképp törölni szeretné?</translation>
       <extracomment>Displayed dynamic range in dB. Does not change hardware microphone gain.</extracomment>
     </message>
     <message>
+      <source>Downloading update %1…</source>
+      <translation>A(z) %1 frissítés letöltése…</translation>
+    </message>
+    <message>
+      <source>Downloading update %1… %2%</source>
+      <translation>A(z) %1 frissítés letöltése… %2%</translation>
+    </message>
+    <message>
+      <source>Downloads the installer from this app's GitHub release, checks that it matches the release's published SHA-256 checksums, then asks before installing.</source>
+      <translation>Letölti a telepítőt az alkalmazás GitHub-kiadásából, ellenőrzi, hogy megfelel-e a kiadással közzétett SHA-256 ellenőrzőösszegeknek, majd telepítés előtt rákérdez.</translation>
+    </message>
+    <message>
       <source>Drag curve points or tune the selected band below.</source>
       <translation>Húzza a görbe pontjait, vagy állítsa a kiválasztott sávot alább.</translation>
     </message>
@@ -1844,6 +1856,10 @@ Mindenképp törölni szeretné?</translation>
     <message>
       <source>Install the Windows audio route using Audio driver setup, then reopen the app.</source>
       <translation>Telepítse a Windows hangútját a hangillesztőprogram beállításával, majd nyissa meg újra az alkalmazást.</translation>
+    </message>
+    <message>
+      <source>Install update</source>
+      <translation>Frissítés telepítése</translation>
     </message>
     <message>
       <source>Installed version: %1</source>
@@ -2907,6 +2923,10 @@ Mindenképp törölni szeretné?</translation>
       <translation>Elérhető a(z) %1 közzétett frissítés. Nyissa meg a kiadásletöltéseket, telepítse erre a verzióra, majd nyissa meg újra.</translation>
     </message>
     <message>
+      <source>Published update %1 is available. Use Install update to download, verify and install it.</source>
+      <translation>Elérhető a közzétett %1 frissítés. A Frissítés telepítése gombbal letöltheti, ellenőrizheti és telepítheti.</translation>
+    </message>
+    <message>
       <source>Punchy Bass</source>
       <translation>Ütős basszus</translation>
     </message>
@@ -3902,6 +3922,18 @@ Mindenképp törölni szeretné?</translation>
       <translation>Az egyéni könyvtár legfeljebb 256 profilt tárolhat.</translation>
     </message>
     <message>
+      <source>The downloaded installer changed after it was verified. Nothing was installed.</source>
+      <translation>A letöltött telepítő az ellenőrzés után megváltozott. Semmi sem lett telepítve.</translation>
+    </message>
+    <message>
+      <source>The downloaded installer does not match the release's published checksum and was deleted. Nothing was installed.</source>
+      <translation>A letöltött telepítő nem felel meg a kiadás közzétett ellenőrzőösszegének, ezért törölve lett. Semmi sem lett telepítve.</translation>
+    </message>
+    <message>
+      <source>The downloaded installer has an invalid digital signature and was deleted. Nothing was installed.</source>
+      <translation>A letöltött telepítő digitális aláírása érvénytelen, ezért törölve lett. Semmi sem lett telepítve.</translation>
+    </message>
+    <message>
       <source>The driver manager is not signed. Install a signed SoundCurrent release.</source>
       <translation>Az illesztőprogram-kezelő nincs aláírva. Telepítse a SoundCurrent aláírt kiadását.</translation>
     </message>
@@ -3914,6 +3946,10 @@ Mindenképp törölni szeretné?</translation>
       <translation>A hiányos VB-CABLE-telepítést eltávolították. Indítsa újra a Windowst, nyissa meg újra a %1 lehetőséget, kattintson az Install Driver gombra, majd indítsa újra még egyszer.</translation>
     </message>
     <message>
+      <source>The installer could not be started. Open the update folder and run it after you quit.</source>
+      <translation>A telepítőt nem sikerült elindítani. Nyissa meg a frissítési mappát, és a kilépés után futtassa.</translation>
+    </message>
+    <message>
       <source>The route-preserving setup helper is missing.</source>
       <translation>Hiányzik a hangútvonalakat megőrző beállítási segédprogram.</translation>
       <extracomment>The installed executable that preserves prior default audio routing while launching driver setup is missing. Route refers to audio endpoints, not navigation/network routing.</extracomment>
@@ -3921,6 +3957,18 @@ Mindenképp törölni szeretné?</translation>
     <message>
       <source>The shared driver manager is missing. Repair the app installation.</source>
       <translation>Hiányzik a közösen használt illesztőprogram-kezelő. Javítsa az alkalmazás telepítését.</translation>
+    </message>
+    <message>
+      <source>The update could not be saved in the update folder. Nothing was installed.</source>
+      <translation>A frissítést nem sikerült menteni a frissítési mappába. Semmi sem lett telepítve.</translation>
+    </message>
+    <message>
+      <source>The update could not be verified because its published checksum is missing. Nothing was installed.</source>
+      <translation>A frissítést nem sikerült ellenőrizni, mert hiányzik a közzétett ellenőrzőösszeg. Semmi sem lett telepítve.</translation>
+    </message>
+    <message>
+      <source>The update download did not finish. Nothing was installed.</source>
+      <translation>A frissítés letöltése nem fejeződött be. Semmi sem lett telepítve.</translation>
     </message>
     <message>
       <source>The update response was invalid. No installer was opened.</source>
@@ -4138,8 +4186,20 @@ Mindenképp törölni szeretné?</translation>
       <extracomment>Button opening the official software-release downloads. Does not refresh audio data or install automatically.</extracomment>
     </message>
     <message>
+      <source>Update %1 is downloaded and verified: %2.</source>
+      <translation>A(z) %1 frissítés letöltve és ellenőrizve: %2.</translation>
+    </message>
+    <message>
       <source>Update %1 is downloaded: %2. Quit, install over the existing app, then reopen.</source>
       <translation>A(z) %1 frissítés letöltve: %2. Lépjen ki, telepítse a meglévő alkalmazásra, majd nyissa meg újra.</translation>
+    </message>
+    <message>
+      <source>Update %1 matches the checksums published with its GitHub release.
+
+%2 will quit and the installer will open. Install now?</source>
+      <translation>A(z) %1 frissítés megfelel a GitHub-kiadásával közzétett ellenőrzőösszegeknek.
+
+A(z) %2 kilép, és megnyílik a telepítő. Telepíti most?</translation>
     </message>
     <message>
       <source>Update download folder</source>
