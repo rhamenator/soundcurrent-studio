@@ -4759,9 +4759,9 @@ private:
 
 // Printed before any Qt or audio start-up, so `soundcurrent-studio --help` works from a terminal without a display and never launches the window.
 static int printCommandLineHelp(bool versionOnly) {
-    if (versionOnly) { std::printf("SoundCurrent Studio %s\n", SOUNDCURRENT_VERSION); return 0; }
+    if (versionOnly) { std::printf("SoundCurrent Studio %s%s\n", SOUNDCURRENT_VERSION, qPrintable(soundcurrent::commitSuffix())); return 0; }
     std::printf(
-        "SoundCurrent Studio %s\n"
+        "SoundCurrent Studio %s%s\n"
         "Equalizer, channel effects and analysis for your system audio.\n\n"
         "Usage: soundcurrent-studio [options]\n\n"
         "Options:\n"
@@ -4778,7 +4778,7 @@ static int printCommandLineHelp(bool versionOnly) {
         "                      (read-only; used to record documentation videos).\n\n"
         "Developer tests: --ui-self-test and --localization-ui-test.\n"
         "Offline rendering of a WAVE file: soundcurrent-studio-render --help\n",
-        SOUNDCURRENT_VERSION);
+        SOUNDCURRENT_VERSION, qPrintable(soundcurrent::commitSuffix()));
     return 0;
 }
 

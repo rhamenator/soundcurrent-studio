@@ -15,6 +15,7 @@ int main(int argc,char **argv){QApplication app(argc,argv);try{
  require(updateNetworkRuntimeQualified("6.8.10") && updateNetworkRuntimeQualified("6.11.3") && updateNetworkRuntimeQualified("6.12.0"),"patched network runtime rejected");
  require(newerUpdate("parity-preview-0.7.5","0.7.4")&&newerUpdate("v1.0.0","0.9.9"),"version ordering");
  require(!newerUpdate("0.7.3","0.7.4")&&!newerUpdate("invalid","0.7.4")&&!newerUpdate("999999999.1.0","0.7.4"),"invalid/downgrade version");
+ require(commitSuffix("abc1234")==" (abc1234)"&&commitSuffix("").isEmpty(),"commit display suffix");
  QTemporaryDir folder;require(folder.isValid(),"temp folder");
 #ifdef Q_OS_WIN
  const QString prefix="SoundCurrent-EQ-",suffix="-windows-x64-setup.exe";
