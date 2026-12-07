@@ -6,6 +6,7 @@
 #include <QDateTime>
 #include <QCoreApplication>
 #include <QDir>
+#include <QFile>
 #include <memory>
 #include <QFileInfo>
 #include <QJsonArray>
@@ -52,7 +53,35 @@ inline QVersionNumber updateVersion(const QString &tag) {
 inline bool newerUpdate(const QString &candidate,const QString &current) {
     const auto a=updateVersion(candidate),b=updateVersion(current);return !a.isNull()&&!b.isNull()&&QVersionNumber::compare(a,b)>0;
 }
-inline QPair<QString,QString> downloadedUpdate(const QString &repo,const QString &current,const QString &folder,bool nativeRoute=false) {
+#ifndef Q_OS_WIN
+// The os-release text of this system, or empty when it cannot be read.
+inline QString hostOsRelease() {
+    for(const auto *path:{"/etc/os-release","/usr/lib/os-release"}) {
+        QFile file(path);
+        if(file.open(QIODevice::ReadOnly))return QString::fromUtf8(file.read(65536));
+    }
+    return {};
+}
+// Pattern for the x64 package this distribution installs, capturing the version;
+// empty when no package is published for it. Follows scripts/install-linux.run.
+// RHEL-like systems also list fedora in ID_LIKE, so they are matched first.
+inline QString linuxPackagePattern(const QString &repo,const QString &osRelease) {
+    QStringList ids;int major=0;
+    for(const auto &line:osRelease.split('\n')) {
+        const auto key=line.section('=',0,0).trimmed();
+        const auto value=line.section('=',1).trimmed().remove('"').remove('\'');
+        if(key=="ID"||key=="ID_LIKE")ids+=value.split(' ',Qt::SkipEmptyParts);
+        else if(key=="VERSION_ID")major=value.section('.',0,0).toInt();
+    }
+    const QString deb="^"+repo+"_(\\d+\\.\\d+\\.\\d+)_amd64\\.deb$";
+    const auto rpm=[&repo](const char *dist){return "^"+repo+"-(\\d+\\.\\d+\\.\\d+)-1\\."+dist+"\\.x86_64\\.rpm$";};
+    if(ids.contains("debian")||ids.contains("ubuntu"))return deb;
+    if(ids.contains("rhel")||ids.contains("centos")||ids.contains("rocky")||ids.contains("almalinux"))return major>=10?rpm("el10"):QString();
+    if(ids.contains("fedora"))return major>=44?rpm("fc44"):QString();
+    return deb;
+}
+#endif
+inline QPair<QString,QString> downloadedUpdate(const QString &repo,const QString &current,const QString &folder,bool nativeRoute=false,[[maybe_unused]] const QString &osRelease={}) {
     QString newest=current,file;
 #ifdef Q_OS_WIN
     const QString prefix="SoundCurrent-"+(repo=="soundcurrent-eq"?QString("EQ"):QString("Studio"))+"-";
@@ -60,8 +89,10 @@ inline QPair<QString,QString> downloadedUpdate(const QString &repo,const QString
     const QRegularExpression pattern("^"+prefix+"(\\d+\\.\\d+\\.\\d+)"+QRegularExpression::escape(suffix)+"$");
     const QStringList glob{prefix+"*"+suffix};
 #else
-    const QRegularExpression pattern("^"+repo+"_(\\d+\\.\\d+\\.\\d+)_amd64\\.deb$");
-    const QStringList glob{repo+"_*_amd64.deb"};
+    const auto expression=linuxPackagePattern(repo,osRelease.isEmpty()?hostOsRelease():osRelease);
+    if(expression.isEmpty())return {newest,file};
+    const QRegularExpression pattern(expression);
+    const QStringList glob{repo+"*"};
 #endif
     for(const auto &entry:QDir(folder).entryInfoList(glob,QDir::Files|QDir::Readable)) {
         const auto match=pattern.match(entry.fileName());

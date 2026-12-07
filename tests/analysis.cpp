@@ -268,7 +268,10 @@ int main(int argc,char **argv){soundcurrent::microphone::permit(true);QApplicati
 #ifdef Q_OS_WIN
  const auto installer=download.filePath("SoundCurrent-EQ-1.2.2-windows-x64-setup.exe");
 #else
- const auto installer=download.filePath("soundcurrent-eq_1.2.2_amd64.deb");
+ // Name the package this system looks for; RPM builds run this test too.
+ const auto wanted=soundcurrent::linuxPackagePattern("soundcurrent-eq",soundcurrent::hostOsRelease());
+ const auto installer=download.filePath(wanted.contains("fc44")?"soundcurrent-eq-1.2.2-1.fc44.x86_64.rpm":
+     wanted.contains("el10")?"soundcurrent-eq-1.2.2-1.el10.x86_64.rpm":"soundcurrent-eq_1.2.2_amd64.deb");
 #endif
  QFile package(installer);check(package.open(QIODevice::WriteOnly),"local update fixture");package.write("fixture only");package.close();local.checkDownloadedUpdates();check(localAvailable,"downloaded update did not reveal shortcut");QFile::remove(installer);local.checkDownloadedUpdates();check(!localAvailable,"stale downloaded update kept shortcut visible");
 #ifdef Q_OS_WIN
