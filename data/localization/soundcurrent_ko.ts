@@ -851,6 +851,10 @@ Do you want to delete it anyway?</source>
       <translation>기본 제공 프리셋과 다른 이름을 선택하세요.</translation>
     </message>
     <message>
+      <source>Choose a playback source</source>
+      <translation>재생 소스를 선택하세요</translation>
+    </message>
+    <message>
       <source>Choose one audio setup action.</source>
       <translation>오디오 설정 작업을 하나만 선택하세요.</translation>
       <extracomment>Exactly one helper action switch must be selected; this is action validation, not an audio-device choice.</extracomment>
@@ -2073,6 +2077,10 @@ Do you want to delete it anyway?</source>
       <translation>현재 EQ 유지</translation>
     </message>
     <message>
+      <source>Kept the previous playback source.</source>
+      <translation>이전 재생 소스를 유지했습니다.</translation>
+    </message>
+    <message>
       <source>Known component responses</source>
       <translation>알려진 구성 요소 응답</translation>
     </message>
@@ -2781,6 +2789,14 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Playback monitor</source>
       <translation>재생 모니터</translation>
+    </message>
+    <message>
+      <source>Playback source</source>
+      <translation>재생 소스</translation>
+    </message>
+    <message>
+      <source>Playback source device</source>
+      <translation>재생 소스 장치</translation>
     </message>
     <message>
       <source>Playing a logarithmic sweep from 20 Hz to 25 kHz</source>
@@ -4313,6 +4329,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Waveform</source>
       <translation>파형</translation>
+    </message>
+    <message>
+      <source>Where Windows sends sound for processing: SoundCurrent Audio or another virtual audio driver. It must use 48 kHz and is hidden from the output list while selected.</source>
+      <translation>Windows가 처리할 소리를 보내는 곳: SoundCurrent Audio 또는 다른 가상 오디오 드라이버입니다. 48 kHz를 사용해야 하며 선택되어 있는 동안 출력 목록에서 숨겨집니다.</translation>
     </message>
     <message>
       <source>White noise</source>

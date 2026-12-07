@@ -851,6 +851,10 @@ Do you want to delete it anyway?</source>
       <translation>組み込みプリセットとは異なる名前を選んでください。</translation>
     </message>
     <message>
+      <source>Choose a playback source</source>
+      <translation>再生ソースを選択してください</translation>
+    </message>
+    <message>
       <source>Choose one audio setup action.</source>
       <translation>音声セットアップの操作を1つだけ選択してください。</translation>
       <extracomment>Exactly one helper action switch must be selected; this is action validation, not an audio-device choice.</extracomment>
@@ -2073,6 +2077,10 @@ Do you want to delete it anyway?</source>
       <translation>現在の EQ を保持</translation>
     </message>
     <message>
+      <source>Kept the previous playback source.</source>
+      <translation>以前の再生ソースを維持しました。</translation>
+    </message>
+    <message>
       <source>Known component responses</source>
       <translation>既知の構成機器の応答</translation>
     </message>
@@ -2781,6 +2789,14 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Playback monitor</source>
       <translation>再生モニター</translation>
+    </message>
+    <message>
+      <source>Playback source</source>
+      <translation>再生ソース</translation>
+    </message>
+    <message>
+      <source>Playback source device</source>
+      <translation>再生ソースデバイス</translation>
     </message>
     <message>
       <source>Playing a logarithmic sweep from 20 Hz to 25 kHz</source>
@@ -4313,6 +4329,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Waveform</source>
       <translation>波形</translation>
+    </message>
+    <message>
+      <source>Where Windows sends sound for processing: SoundCurrent Audio or another virtual audio driver. It must use 48 kHz and is hidden from the output list while selected.</source>
+      <translation>Windows が処理のためにサウンドを送る先です: SoundCurrent Audio または別の仮想オーディオ ドライバー。48 kHz を使用する必要があり、選択中は出力一覧に表示されません。</translation>
     </message>
     <message>
       <source>White noise</source>

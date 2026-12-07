@@ -851,6 +851,10 @@ Haluatko silti poistaa sen?</translation>
       <translation>Valitse nimi, joka ei kuulu sisäänrakennetulle esiasetukselle.</translation>
     </message>
     <message>
+      <source>Choose a playback source</source>
+      <translation>Valitse toistolähde</translation>
+    </message>
+    <message>
       <source>Choose one audio setup action.</source>
       <translation>Valitse vain yksi ääniasetustoiminto.</translation>
       <extracomment>Exactly one helper action switch must be selected; this is action validation, not an audio-device choice.</extracomment>
@@ -2073,6 +2077,10 @@ Haluatko silti poistaa sen?</translation>
       <translation>Säilytä nykyinen taajuuskorjaus</translation>
     </message>
     <message>
+      <source>Kept the previous playback source.</source>
+      <translation>Edellinen toistolähde säilytettiin.</translation>
+    </message>
+    <message>
       <source>Known component responses</source>
       <translation>Tunnetut komponenttivasteet</translation>
     </message>
@@ -2781,6 +2789,14 @@ Haluatko silti poistaa sen?</translation>
     <message>
       <source>Playback monitor</source>
       <translation>Toiston tarkkailu</translation>
+    </message>
+    <message>
+      <source>Playback source</source>
+      <translation>Toistolähde</translation>
+    </message>
+    <message>
+      <source>Playback source device</source>
+      <translation>Toistolähteen laite</translation>
     </message>
     <message>
       <source>Playing a logarithmic sweep from 20 Hz to 25 kHz</source>
@@ -4313,6 +4329,10 @@ Haluatko silti poistaa sen?</translation>
     <message>
       <source>Waveform</source>
       <translation>Aaltomuoto</translation>
+    </message>
+    <message>
+      <source>Where Windows sends sound for processing: SoundCurrent Audio or another virtual audio driver. It must use 48 kHz and is hidden from the output list while selected.</source>
+      <translation>Minne Windows lähettää äänen käsiteltäväksi: SoundCurrent Audio tai jokin muu virtuaalinen ääniohjain. Sen on käytettävä 48 kHz:ä, ja se piilotetaan lähtöluettelosta valittuna ollessaan.</translation>
     </message>
     <message>
       <source>White noise</source>

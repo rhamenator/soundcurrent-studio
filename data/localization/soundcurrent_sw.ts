@@ -851,6 +851,10 @@ Unataka kuifuta hata hivyo?</translation>
       <translation>Chagua jina ambalo si la mpangilio uliowekwa tayari ndani ya programu.</translation>
     </message>
     <message>
+      <source>Choose a playback source</source>
+      <translation>Chagua chanzo cha uchezaji</translation>
+    </message>
+    <message>
       <source>Choose one audio setup action.</source>
       <translation>Chagua kitendo kimoja tu cha kusanidi sauti.</translation>
       <extracomment>Exactly one helper action switch must be selected; this is action validation, not an audio-device choice.</extracomment>
@@ -2073,6 +2077,10 @@ Unataka kuifuta hata hivyo?</translation>
       <translation>Weka EQ ya sasa</translation>
     </message>
     <message>
+      <source>Kept the previous playback source.</source>
+      <translation>Chanzo cha awali cha uchezaji kimebakizwa.</translation>
+    </message>
+    <message>
       <source>Known component responses</source>
       <translation>Miitikio inayojulikana ya vipengele</translation>
     </message>
@@ -2781,6 +2789,14 @@ Unataka kuifuta hata hivyo?</translation>
     <message>
       <source>Playback monitor</source>
       <translation>Kichunguzi cha uchezaji</translation>
+    </message>
+    <message>
+      <source>Playback source</source>
+      <translation>Chanzo cha uchezaji</translation>
+    </message>
+    <message>
+      <source>Playback source device</source>
+      <translation>Kifaa cha chanzo cha uchezaji</translation>
     </message>
     <message>
       <source>Playing a logarithmic sweep from 20 Hz to 25 kHz</source>
@@ -4313,6 +4329,10 @@ Unataka kuifuta hata hivyo?</translation>
     <message>
       <source>Waveform</source>
       <translation>Umbo la wimbi</translation>
+    </message>
+    <message>
+      <source>Where Windows sends sound for processing: SoundCurrent Audio or another virtual audio driver. It must use 48 kHz and is hidden from the output list while selected.</source>
+      <translation>Mahali ambapo Windows hutuma sauti ili ichakatwe: SoundCurrent Audio au kiendeshi kingine cha sauti pepe. Lazima kitumie 48 kHz na hufichwa kwenye orodha ya vifaa vya kutoa sauti kikiwa kimechaguliwa.</translation>
     </message>
     <message>
       <source>White noise</source>

@@ -851,6 +851,10 @@ Deseja excluí-lo mesmo assim?</translation>
       <translation>Escolha um nome diferente dos nomes dos presets integrados.</translation>
     </message>
     <message>
+      <source>Choose a playback source</source>
+      <translation>Escolha uma fonte de reprodução</translation>
+    </message>
+    <message>
       <source>Choose one audio setup action.</source>
       <translation>Escolha uma única ação de configuração de áudio.</translation>
       <extracomment>Exactly one helper action switch must be selected; this is action validation, not an audio-device choice.</extracomment>
@@ -2073,6 +2077,10 @@ Deseja excluí-lo mesmo assim?</translation>
       <translation>Manter equalização atual</translation>
     </message>
     <message>
+      <source>Kept the previous playback source.</source>
+      <translation>A fonte de reprodução anterior foi mantida.</translation>
+    </message>
+    <message>
       <source>Known component responses</source>
       <translation>Respostas conhecidas dos componentes</translation>
     </message>
@@ -2781,6 +2789,14 @@ Deseja excluí-lo mesmo assim?</translation>
     <message>
       <source>Playback monitor</source>
       <translation>Monitor de reprodução</translation>
+    </message>
+    <message>
+      <source>Playback source</source>
+      <translation>Fonte de reprodução</translation>
+    </message>
+    <message>
+      <source>Playback source device</source>
+      <translation>Dispositivo de fonte de reprodução</translation>
     </message>
     <message>
       <source>Playing a logarithmic sweep from 20 Hz to 25 kHz</source>
@@ -4313,6 +4329,10 @@ Deseja excluí-lo mesmo assim?</translation>
     <message>
       <source>Waveform</source>
       <translation>Forma de onda</translation>
+    </message>
+    <message>
+      <source>Where Windows sends sound for processing: SoundCurrent Audio or another virtual audio driver. It must use 48 kHz and is hidden from the output list while selected.</source>
+      <translation>Para onde o Windows envia o som para processamento: SoundCurrent Audio ou outro driver de áudio virtual. Ele precisa usar 48 kHz e fica oculto na lista de saídas enquanto estiver selecionado.</translation>
     </message>
     <message>
       <source>White noise</source>

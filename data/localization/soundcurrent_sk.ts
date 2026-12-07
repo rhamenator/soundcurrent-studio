@@ -851,6 +851,10 @@ Chcete ho aj tak zmazať?</translation>
       <translation>Zvoľte názov, ktorý nepatrí vstavanej predvoľbe.</translation>
     </message>
     <message>
+      <source>Choose a playback source</source>
+      <translation>Vyberte zdroj prehrávania</translation>
+    </message>
+    <message>
       <source>Choose one audio setup action.</source>
       <translation>Vyberte práve jednu akciu nastavenia zvuku.</translation>
       <extracomment>Exactly one helper action switch must be selected; this is action validation, not an audio-device choice.</extracomment>
@@ -2073,6 +2077,10 @@ Chcete ho aj tak zmazať?</translation>
       <translation>Zachovať súčasné nastavenie EQ</translation>
     </message>
     <message>
+      <source>Kept the previous playback source.</source>
+      <translation>Ponechal sa predchádzajúci zdroj prehrávania.</translation>
+    </message>
+    <message>
       <source>Known component responses</source>
       <translation>Známe charakteristiky súčastí</translation>
     </message>
@@ -2781,6 +2789,14 @@ Chcete ho aj tak zmazať?</translation>
     <message>
       <source>Playback monitor</source>
       <translation>Monitor prehrávania</translation>
+    </message>
+    <message>
+      <source>Playback source</source>
+      <translation>Zdroj prehrávania</translation>
+    </message>
+    <message>
+      <source>Playback source device</source>
+      <translation>Zariadenie zdroja prehrávania</translation>
     </message>
     <message>
       <source>Playing a logarithmic sweep from 20 Hz to 25 kHz</source>
@@ -4313,6 +4329,10 @@ Chcete ho aj tak zmazať?</translation>
     <message>
       <source>Waveform</source>
       <translation>Priebeh vlny</translation>
+    </message>
+    <message>
+      <source>Where Windows sends sound for processing: SoundCurrent Audio or another virtual audio driver. It must use 48 kHz and is hidden from the output list while selected.</source>
+      <translation>Kam Windows posiela zvuk na spracovanie: SoundCurrent Audio alebo iný virtuálny zvukový ovládač. Musí používať 48 kHz a počas výberu je skrytý zo zoznamu výstupov.</translation>
     </message>
     <message>
       <source>White noise</source>

@@ -851,6 +851,10 @@ Do you want to delete it anyway?</translation>
       <translation>Choose a name that is not a built-in preset.</translation>
     </message>
     <message>
+      <source>Choose a playback source</source>
+      <translation>Choose a playback source</translation>
+    </message>
+    <message>
       <source>Choose one audio setup action.</source>
       <translation>Choose one audio setup action.</translation>
       <extracomment>Exactly one helper action switch must be selected; this is action validation, not an audio-device choice.</extracomment>
@@ -2073,6 +2077,10 @@ Do you want to delete it anyway?</translation>
       <translation>Keep current EQ</translation>
     </message>
     <message>
+      <source>Kept the previous playback source.</source>
+      <translation>Kept the previous playback source.</translation>
+    </message>
+    <message>
       <source>Known component responses</source>
       <translation>Known component responses</translation>
     </message>
@@ -2781,6 +2789,14 @@ Do you want to delete it anyway?</translation>
     <message>
       <source>Playback monitor</source>
       <translation>Playback monitor</translation>
+    </message>
+    <message>
+      <source>Playback source</source>
+      <translation>Playback source</translation>
+    </message>
+    <message>
+      <source>Playback source device</source>
+      <translation>Playback source device</translation>
     </message>
     <message>
       <source>Playing a logarithmic sweep from 20 Hz to 25 kHz</source>
@@ -4313,6 +4329,10 @@ Do you want to delete it anyway?</translation>
     <message>
       <source>Waveform</source>
       <translation>Waveform</translation>
+    </message>
+    <message>
+      <source>Where Windows sends sound for processing: SoundCurrent Audio or another virtual audio driver. It must use 48 kHz and is hidden from the output list while selected.</source>
+      <translation>Where Windows sends sound for processing: SoundCurrent Audio or another virtual audio driver. It must use 48 kHz and is hidden from the output list while selected.</translation>
     </message>
     <message>
       <source>White noise</source>

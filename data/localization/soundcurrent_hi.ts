@@ -851,6 +851,10 @@ Do you want to delete it anyway?</source>
       <translation>ऐसा नाम चुनें जो पहले से उपलब्ध प्रीसेट का न हो।</translation>
     </message>
     <message>
+      <source>Choose a playback source</source>
+      <translation>प्लेबैक स्रोत चुनें</translation>
+    </message>
+    <message>
       <source>Choose one audio setup action.</source>
       <translation>ऑडियो सेटअप के लिए केवल एक कार्रवाई चुनें।</translation>
       <extracomment>Exactly one helper action switch must be selected; this is action validation, not an audio-device choice.</extracomment>
@@ -2073,6 +2077,10 @@ Do you want to delete it anyway?</source>
       <translation>वर्तमान EQ बनाए रखें</translation>
     </message>
     <message>
+      <source>Kept the previous playback source.</source>
+      <translation>पिछला प्लेबैक स्रोत बनाए रखा गया।</translation>
+    </message>
+    <message>
       <source>Known component responses</source>
       <translation>घटकों की ज्ञात प्रतिक्रियाएँ</translation>
     </message>
@@ -2781,6 +2789,14 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Playback monitor</source>
       <translation>प्लेबैक मॉनिटर</translation>
+    </message>
+    <message>
+      <source>Playback source</source>
+      <translation>प्लेबैक स्रोत</translation>
+    </message>
+    <message>
+      <source>Playback source device</source>
+      <translation>प्लेबैक स्रोत डिवाइस</translation>
     </message>
     <message>
       <source>Playing a logarithmic sweep from 20 Hz to 25 kHz</source>
@@ -4313,6 +4329,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Waveform</source>
       <translation>तरंगरूप</translation>
+    </message>
+    <message>
+      <source>Where Windows sends sound for processing: SoundCurrent Audio or another virtual audio driver. It must use 48 kHz and is hidden from the output list while selected.</source>
+      <translation>Windows प्रोसेसिंग के लिए ध्वनि कहाँ भेजता है: SoundCurrent Audio या कोई दूसरा वर्चुअल ऑडियो ड्राइवर। इसे 48 kHz का उपयोग करना होगा और चुने रहने तक यह आउटपुट सूची से छिपा रहता है।</translation>
     </message>
     <message>
       <source>White noise</source>

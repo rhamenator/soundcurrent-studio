@@ -851,6 +851,10 @@ Möchten Sie die Datei trotzdem löschen?</translation>
       <translation>Wählen Sie einen Namen, der keinem integrierten Preset entspricht.</translation>
     </message>
     <message>
+      <source>Choose a playback source</source>
+      <translation>Wiedergabequelle auswählen</translation>
+    </message>
+    <message>
       <source>Choose one audio setup action.</source>
       <translation>Wählen Sie genau eine Aktion für die Audioeinrichtung.</translation>
       <extracomment>Exactly one helper action switch must be selected; this is action validation, not an audio-device choice.</extracomment>
@@ -2073,6 +2077,10 @@ Möchten Sie die Datei trotzdem löschen?</translation>
       <translation>Aktuellen EQ beibehalten</translation>
     </message>
     <message>
+      <source>Kept the previous playback source.</source>
+      <translation>Die vorherige Wiedergabequelle wurde beibehalten.</translation>
+    </message>
+    <message>
       <source>Known component responses</source>
       <translation>Bekannte Komponentenfrequenzgänge</translation>
     </message>
@@ -2781,6 +2789,14 @@ Möchten Sie die Datei trotzdem löschen?</translation>
     <message>
       <source>Playback monitor</source>
       <translation>Wiedergabemonitor</translation>
+    </message>
+    <message>
+      <source>Playback source</source>
+      <translation>Wiedergabequelle</translation>
+    </message>
+    <message>
+      <source>Playback source device</source>
+      <translation>Gerät für die Wiedergabequelle</translation>
     </message>
     <message>
       <source>Playing a logarithmic sweep from 20 Hz to 25 kHz</source>
@@ -4313,6 +4329,10 @@ Möchten Sie die Datei trotzdem löschen?</translation>
     <message>
       <source>Waveform</source>
       <translation>Wellenform</translation>
+    </message>
+    <message>
+      <source>Where Windows sends sound for processing: SoundCurrent Audio or another virtual audio driver. It must use 48 kHz and is hidden from the output list while selected.</source>
+      <translation>Wohin Windows den Ton zur Verarbeitung sendet: SoundCurrent Audio oder ein anderer virtueller Audiotreiber. Er muss 48 kHz verwenden und wird bei Auswahl in der Ausgabeliste ausgeblendet.</translation>
     </message>
     <message>
       <source>White noise</source>

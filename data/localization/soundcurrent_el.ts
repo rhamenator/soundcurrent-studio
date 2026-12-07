@@ -851,6 +851,10 @@ Do you want to delete it anyway?</source>
       <translation>Επιλέξτε όνομα που δεν ανήκει σε ενσωματωμένη προρύθμιση.</translation>
     </message>
     <message>
+      <source>Choose a playback source</source>
+      <translation>Επιλέξτε πηγή αναπαραγωγής</translation>
+    </message>
+    <message>
       <source>Choose one audio setup action.</source>
       <translation>Επιλέξτε μία μόνο ενέργεια ρύθμισης ήχου.</translation>
       <extracomment>Exactly one helper action switch must be selected; this is action validation, not an audio-device choice.</extracomment>
@@ -2073,6 +2077,10 @@ Do you want to delete it anyway?</source>
       <translation>Διατήρηση τρέχοντος EQ</translation>
     </message>
     <message>
+      <source>Kept the previous playback source.</source>
+      <translation>Διατηρήθηκε η προηγούμενη πηγή αναπαραγωγής.</translation>
+    </message>
+    <message>
       <source>Known component responses</source>
       <translation>Γνωστές αποκρίσεις εξαρτημάτων</translation>
     </message>
@@ -2781,6 +2789,14 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Playback monitor</source>
       <translation>Παρακολούθηση αναπαραγωγής</translation>
+    </message>
+    <message>
+      <source>Playback source</source>
+      <translation>Πηγή αναπαραγωγής</translation>
+    </message>
+    <message>
+      <source>Playback source device</source>
+      <translation>Συσκευή πηγής αναπαραγωγής</translation>
     </message>
     <message>
       <source>Playing a logarithmic sweep from 20 Hz to 25 kHz</source>
@@ -4313,6 +4329,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Waveform</source>
       <translation>Κυματομορφή</translation>
+    </message>
+    <message>
+      <source>Where Windows sends sound for processing: SoundCurrent Audio or another virtual audio driver. It must use 48 kHz and is hidden from the output list while selected.</source>
+      <translation>Πού στέλνουν τα Windows τον ήχο για επεξεργασία: SoundCurrent Audio ή άλλο εικονικό πρόγραμμα οδήγησης ήχου. Πρέπει να χρησιμοποιεί 48 kHz και κρύβεται από τη λίστα εξόδων όσο είναι επιλεγμένο.</translation>
     </message>
     <message>
       <source>White noise</source>
