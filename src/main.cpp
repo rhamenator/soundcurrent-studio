@@ -2188,7 +2188,9 @@ public:
         loopbackRow_->addWidget(loopbackCombo_, 1);
         deviceLayout->addWidget(loopbackRow_);
         refreshLoopbackSources();
-        connect(loopbackCombo_, &QComboBox::currentIndexChanged, this, [this] { applyLoopbackSource(); });
+        // activated, not currentIndexChanged: choosing the item already shown
+        // (the fallback while a saved source is unplugged) must still commit it.
+        connect(loopbackCombo_, &QComboBox::activated, this, [this] { applyLoopbackSource(); });
 #endif
         power_ = new QCheckBox(SC_TR("Equalizer off"));
         power_->setObjectName("powerToggle");
@@ -4243,6 +4245,9 @@ private:
             micCableIds_ = ids;
         }
         microphone_.setCable(micCableCombo_->currentData().toString());
+        // Playback may have taken the cable this route uses; stop it so the
+        // caller restarts it on the cable it should use now.
+        if (microphone_.active() && microphone_.cable() != microphone_.resolvedCable()) microphone_.stop();
     }
     QComboBox *micCableCombo_ = nullptr;
     QStringList micCableIds_;
@@ -4458,6 +4463,9 @@ private:
         const auto chosen = loopbackCombo_->currentData().toString();
         if (chosen == previous) return;
         const bool wasOn = power_->isChecked();
+        // The new source may be the pinned output, which then leaves the
+        // output list; a rollback must put that choice back.
+        const auto output = outputCombo_->currentData().toString();
         if (wasOn) {
             const QSignalBlocker block(power_);
             meter_.stop();
@@ -4466,12 +4474,19 @@ private:
         }
         settings.setValue(kLoopbackSourceKey, chosen);
         refreshDevices();
+        // Move a microphone route off a cable that playback now uses.
+        refreshInputs();
         if (!wasOn) return;
         power_->setChecked(true);
         if (power_->isChecked()) return;
         const auto failure = status_->text();
         settings.setValue(kLoopbackSourceKey, previous);
         refreshDevices();
+        if (const int index = outputCombo_->findData(output); index >= 0) {
+            const QSignalBlocker block(outputCombo_);
+            outputCombo_->setCurrentIndex(index);
+        }
+        refreshInputs();
         power_->setChecked(true);
         status_->setText(failure + ' ' + SC_TR("Kept the previous playback source."));
     }
@@ -4507,15 +4522,19 @@ private:
             }
             power_->setEnabled(!devices_.isEmpty());
             if (!power_->isChecked()) return;
-            bool reconnectDisconnectedOutput = false;
+            bool reconnectDisconnectedOutput = false, sourceChanged = false;
 #ifdef Q_OS_WIN
             // Device invalidation may stop WASAPI before this refresh observes
             // the unplug. Keep the user's enabled state while choosing a new
             // physical output, provided crash recovery is still available.
             reconnectDisconnectedOutput = audio_.routeHealthy() &&
                 !audio_.target().isEmpty() && findDevice(audio_.target()).name.isEmpty();
+            // The playback source is resolved again on every refresh: a saved
+            // source that returns replaces the fallback, and one that goes away
+            // falls back to the built-in route instead of turning processing off.
+            sourceChanged = !audio_.source().isEmpty() && audio_.source() != playbackCapture();
 #endif
-            if (!audio_.active() && !reconnectDisconnectedOutput) {
+            if (!audio_.active() && !reconnectDisconnectedOutput && !sourceChanged) {
                 power_->setChecked(false);
                 showError(SC_TR("The audio processor stopped unexpectedly."));
                 return;
@@ -4528,7 +4547,7 @@ private:
             const bool pinnedOutputBypassed = !selectedName.isEmpty() && index >= 0 &&
                 !findDevice(audio_.target()).name.isEmpty() &&
                 !findDevice(windowsOutput).name.isEmpty();
-            if (windowsOutput == audio_.target() || pinnedOutputBypassed) {
+            if (!sourceChanged && (windowsOutput == audio_.target() || pinnedOutputBypassed)) {
                 power_->setChecked(false);
                 status_->setText(SC_TR("Equalizer is off. Windows selected the physical output directly."));
                 return;
@@ -4553,7 +4572,11 @@ private:
                 const auto current = defaultSink();
                 if (current != kSink && !findDevice(current).name.isEmpty()) desired = findDevice(current);
             } else desired = bestDevice(devices_);
-            if (desired.name != audio_.target()) {
+            if (desired.name != audio_.target() || (sourceChanged && !desired.name.isEmpty())) {
+#ifdef Q_OS_WIN
+                // Free any microphone cable the new source takes before playback starts.
+                if (sourceChanged) refreshInputs();
+#endif
                 if (desired.name.isEmpty()) {
                     meter_.stop();
                     audio_.stop();
@@ -4561,7 +4584,8 @@ private:
                     status_->setText(SC_TR("No output device is connected."));
                 } else {
                     meter_.stop();
-                    audio_.start(desired, processingBands(), outputGainDb(), balance_->value());
+                    try { audio_.start(desired, processingBands(), outputGainDb(), balance_->value()); }
+                    catch (...) { if (sourceChanged) power_->setChecked(false); throw; }
                     if (isVisible()) meter_.start();
                     showPlaybackStatus(desired);
                 }
