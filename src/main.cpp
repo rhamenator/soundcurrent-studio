@@ -26,6 +26,7 @@
 #include "system_volume_control.h"
 #include <QFontDatabase>
 #include "update_panel.h"
+#include "automatic_output.h"
 #include "startup_controls.h"
 #include "audio_buffering_panel.h"
 #include "equipment_display_text.h"
@@ -263,6 +264,7 @@ struct Device {
     QString description;
     int index = -1;
     int priority = 0;
+    bool software = false; // Windows virtual audio device; Automatic avoids it.
 };
 
 struct InputDevice : Device { int channels = 1; };
@@ -4389,9 +4391,14 @@ private:
 
     Device bestDevice(const QList<Device> &candidates) const {
         if (candidates.isEmpty()) return {};
-        return *std::max_element(candidates.begin(), candidates.end(), [](const Device &a, const Device &b) {
-            return a.priority < b.priority;
-        });
+        return *std::max_element(candidates.begin(), candidates.end(), soundcurrent::lessPreferredOutput<Device>);
+    }
+
+    QList<Device> automaticChoices(const QList<Device> &candidates) const {
+        QList<Device> result;
+        for (const auto &device : candidates)
+            if (soundcurrent::automaticEligible(devices_, device)) result.append(device);
+        return result;
     }
 
     Device findDevice(const QString &name) const {
@@ -4406,7 +4413,7 @@ private:
             const auto current = defaultSink();
             if (current != kSink) {
                 const auto device = findDevice(current);
-                if (!device.name.isEmpty()) return device;
+                if (!device.name.isEmpty() && soundcurrent::automaticEligible(devices_, device)) return device;
             }
         } catch (const std::exception &) {}
         return bestDevice(devices_);
@@ -4552,6 +4559,15 @@ private:
                 status_->setText(SC_TR("Equalizer is off. Windows selected the physical output directly."));
                 return;
             }
+            // Automatic does not follow Windows into a virtual device, which
+            // may play nothing. Leave that choice in place and show Off.
+            const auto chosen = findDevice(windowsOutput);
+            if (!sourceChanged && selectedName.isEmpty() && !findDevice(audio_.target()).name.isEmpty() &&
+                !chosen.name.isEmpty() && !soundcurrent::automaticEligible(devices_, chosen)) {
+                power_->setChecked(false);
+                status_->setText(SC_TR("Equalizer is off. Your audio uses its normal output."));
+                return;
+            }
 #endif
             if (audio_.legacyVolumeManaged() && defaultSink() != kSink) {
                 power_->setChecked(false);
@@ -4566,11 +4582,13 @@ private:
             else if (!selectedName.isEmpty() && index < 0) {
                 desired = bestDevice(devices_);
                 status_->setText(SC_TR("Selected output was unplugged. Switched to automatic output."));
-            } else if (!initial && !added.isEmpty()) desired = bestDevice(added);
-            else if (!findDevice(audio_.target()).name.isEmpty()) {
+            } else if (const auto arrived = initial ? QList<Device>() : automaticChoices(added); !arrived.isEmpty()) {
+                desired = bestDevice(arrived);
+            } else if (!findDevice(audio_.target()).name.isEmpty()) {
                 desired = findDevice(audio_.target());
                 const auto current = defaultSink();
-                if (current != kSink && !findDevice(current).name.isEmpty()) desired = findDevice(current);
+                const auto followed = current != kSink ? findDevice(current) : Device();
+                if (!followed.name.isEmpty() && soundcurrent::automaticEligible(devices_, followed)) desired = followed;
             } else desired = bestDevice(devices_);
             if (desired.name != audio_.target() || (sourceChanged && !desired.name.isEmpty())) {
 #ifdef Q_OS_WIN

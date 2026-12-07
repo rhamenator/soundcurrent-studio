@@ -87,7 +87,7 @@ QList<Device> devices() {
     for (const auto &d : soundcurrent::windowsAudioEndpoints(false)) {
         if (d.virtualCable || d.channels < 2 || (!source.empty() && d.id == source)) continue;
         result.append({QString::fromStdWString(d.id), QString::fromStdWString(d.name), -1,
-                       d.id == current ? 100 : 0});
+                       d.id == current ? 100 : 0, d.softwareDevice});
     }
     return result;
 }
