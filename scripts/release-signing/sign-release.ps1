@@ -42,9 +42,10 @@ $header = Get-Content -LiteralPath (Join-Path $root 'src' 'release_signing_key.h
 if ($header -notmatch 'releaseSigningKey\[\] = "([^"]+)";') { throw 'src/release_signing_key.h pins no key yet. Run new-release-key.ps1 first.' }
 $pinned = $Matches[1]
 
-$release = gh release view $Tag --repo $Repository --json tagName,isDraft,assets | ConvertFrom-Json
-if ($LASTEXITCODE -ne 0) { throw "Release $Tag was not found in $Repository." }
-if ($release.isDraft) { throw "Release $Tag is still a draft. Publish it first." }
+# The REST API reports each asset's digest even where an older gh's "release view" does not.
+$release = gh api "repos/$Repository/releases/tags/$Tag" | ConvertFrom-Json
+if ($LASTEXITCODE -ne 0) { throw "Release $Tag was not found in $Repository (drafts must be published first)." }
+if ($release.draft) { throw "Release $Tag is still a draft. Publish it first." }
 $commit = gh api "repos/$Repository/commits/$Tag" -q .sha
 if ($LASTEXITCODE -ne 0) { throw "Could not read the commit for $Tag." }
 
