@@ -4560,10 +4560,13 @@ private:
                 return;
             }
             // Automatic does not follow Windows into a virtual device, which
-            // may play nothing. Leave that choice in place and show Off.
+            // may play nothing, and an unlisted one bypasses the route for any
+            // output choice. Leave Windows' choice in place and show Off.
             const auto chosen = findDevice(windowsOutput);
-            if (!sourceChanged && selectedName.isEmpty() && !findDevice(audio_.target()).name.isEmpty() &&
-                !chosen.name.isEmpty() && !soundcurrent::automaticEligible(devices_, chosen)) {
+            const bool virtualBypass = windowsOutput != kSink &&
+                (chosen.name.isEmpty() ? softwareOutput(windowsOutput)
+                    : selectedName.isEmpty() && !soundcurrent::automaticEligible(devices_, chosen));
+            if (!sourceChanged && virtualBypass && !findDevice(audio_.target()).name.isEmpty()) {
                 power_->setChecked(false);
                 status_->setText(SC_TR("Equalizer is off. Your audio uses its normal output."));
                 return;
