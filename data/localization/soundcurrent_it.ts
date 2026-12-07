@@ -851,6 +851,10 @@ Vuoi eliminarlo comunque?</translation>
       <translation>Scegli un nome diverso da quello di un preset integrato.</translation>
     </message>
     <message>
+      <source>Choose a playback source</source>
+      <translation>Scegli una sorgente di riproduzione</translation>
+    </message>
+    <message>
       <source>Choose one audio setup action.</source>
       <translation>Scegli una sola azione di configurazione audio.</translation>
       <extracomment>Exactly one helper action switch must be selected; this is action validation, not an audio-device choice.</extracomment>
@@ -2089,6 +2093,10 @@ Vuoi eliminarlo comunque?</translation>
       <translation>Mantieni equalizzazione attuale</translation>
     </message>
     <message>
+      <source>Kept the previous playback source.</source>
+      <translation>È stata mantenuta la sorgente di riproduzione precedente.</translation>
+    </message>
+    <message>
       <source>Known component responses</source>
       <translation>Risposte note dei componenti</translation>
     </message>
@@ -2797,6 +2805,14 @@ Vuoi eliminarlo comunque?</translation>
     <message>
       <source>Playback monitor</source>
       <translation>Monitor di riproduzione</translation>
+    </message>
+    <message>
+      <source>Playback source</source>
+      <translation>Sorgente di riproduzione</translation>
+    </message>
+    <message>
+      <source>Playback source device</source>
+      <translation>Dispositivo sorgente di riproduzione</translation>
     </message>
     <message>
       <source>Playing a logarithmic sweep from 20 Hz to 25 kHz</source>
@@ -4377,6 +4393,10 @@ Vuoi eliminarlo comunque?</translation>
     <message>
       <source>Waveform</source>
       <translation>Forma d’onda</translation>
+    </message>
+    <message>
+      <source>Where Windows sends sound for processing: SoundCurrent Audio or another virtual audio driver. It must use 48 kHz and is hidden from the output list while selected.</source>
+      <translation>Dove Windows invia l'audio da elaborare: SoundCurrent Audio o un altro driver audio virtuale. Deve usare 48 kHz e resta nascosto dall'elenco delle uscite finché è selezionato.</translation>
     </message>
     <message>
       <source>White noise</source>

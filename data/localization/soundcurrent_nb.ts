@@ -851,6 +851,10 @@ Vil du slette den likevel?</translation>
       <translation>Velg et navn som ikke tilhører en innebygd forhåndsinnstilling.</translation>
     </message>
     <message>
+      <source>Choose a playback source</source>
+      <translation>Velg en avspillingskilde</translation>
+    </message>
+    <message>
       <source>Choose one audio setup action.</source>
       <translation>Velg nøyaktig én handling for lydoppsett.</translation>
       <extracomment>Exactly one helper action switch must be selected; this is action validation, not an audio-device choice.</extracomment>
@@ -2089,6 +2093,10 @@ Vil du slette den likevel?</translation>
       <translation>Behold gjeldende EQ</translation>
     </message>
     <message>
+      <source>Kept the previous playback source.</source>
+      <translation>Den forrige avspillingskilden ble beholdt.</translation>
+    </message>
+    <message>
       <source>Known component responses</source>
       <translation>Kjente komponentresponser</translation>
     </message>
@@ -2797,6 +2805,14 @@ Vil du slette den likevel?</translation>
     <message>
       <source>Playback monitor</source>
       <translation>Avspillingsmonitor</translation>
+    </message>
+    <message>
+      <source>Playback source</source>
+      <translation>Avspillingskilde</translation>
+    </message>
+    <message>
+      <source>Playback source device</source>
+      <translation>Enhet for avspillingskilde</translation>
     </message>
     <message>
       <source>Playing a logarithmic sweep from 20 Hz to 25 kHz</source>
@@ -4377,6 +4393,10 @@ Vil du slette den likevel?</translation>
     <message>
       <source>Waveform</source>
       <translation>Bølgeform</translation>
+    </message>
+    <message>
+      <source>Where Windows sends sound for processing: SoundCurrent Audio or another virtual audio driver. It must use 48 kHz and is hidden from the output list while selected.</source>
+      <translation>Hvor Windows sender lyd for behandling: SoundCurrent Audio eller en annen virtuell lyddriver. Den må bruke 48 kHz og skjules fra utgangslisten mens den er valgt.</translation>
     </message>
     <message>
       <source>White noise</source>

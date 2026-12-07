@@ -851,6 +851,10 @@ Do you want to delete it anyway?</source>
       <translation>請選擇與內建預設名稱不同的名稱。</translation>
     </message>
     <message>
+      <source>Choose a playback source</source>
+      <translation>選擇播放來源</translation>
+    </message>
+    <message>
       <source>Choose one audio setup action.</source>
       <translation>請選擇一項音訊設定操作。</translation>
       <extracomment>Exactly one helper action switch must be selected; this is action validation, not an audio-device choice.</extracomment>
@@ -2089,6 +2093,10 @@ Do you want to delete it anyway?</source>
       <translation>保留目前的等化設定</translation>
     </message>
     <message>
+      <source>Kept the previous playback source.</source>
+      <translation>已保留先前的播放來源。</translation>
+    </message>
+    <message>
       <source>Known component responses</source>
       <translation>已知元件響應</translation>
     </message>
@@ -2797,6 +2805,14 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Playback monitor</source>
       <translation>播放監聽</translation>
+    </message>
+    <message>
+      <source>Playback source</source>
+      <translation>播放來源</translation>
+    </message>
+    <message>
+      <source>Playback source device</source>
+      <translation>播放來源裝置</translation>
     </message>
     <message>
       <source>Playing a logarithmic sweep from 20 Hz to 25 kHz</source>
@@ -4377,6 +4393,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Waveform</source>
       <translation>波形</translation>
+    </message>
+    <message>
+      <source>Where Windows sends sound for processing: SoundCurrent Audio or another virtual audio driver. It must use 48 kHz and is hidden from the output list while selected.</source>
+      <translation>Windows 將聲音傳送到此處進行處理：SoundCurrent Audio 或其他虛擬音訊驅動程式。它必須使用 48 kHz，且在選取期間會從輸出清單中隱藏。</translation>
     </message>
     <message>
       <source>White noise</source>

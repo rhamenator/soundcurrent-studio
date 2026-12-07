@@ -851,6 +851,10 @@ Apakah Anda tetap ingin menghapusnya?</translation>
       <translation>Pilih nama yang berbeda dari preset bawaan.</translation>
     </message>
     <message>
+      <source>Choose a playback source</source>
+      <translation>Pilih sumber pemutaran</translation>
+    </message>
+    <message>
       <source>Choose one audio setup action.</source>
       <translation>Pilih tepat satu tindakan pengaturan audio.</translation>
       <extracomment>Exactly one helper action switch must be selected; this is action validation, not an audio-device choice.</extracomment>
@@ -2089,6 +2093,10 @@ Apakah Anda tetap ingin menghapusnya?</translation>
       <translation>Pertahankan EQ saat ini</translation>
     </message>
     <message>
+      <source>Kept the previous playback source.</source>
+      <translation>Sumber pemutaran sebelumnya tetap digunakan.</translation>
+    </message>
+    <message>
       <source>Known component responses</source>
       <translation>Respons komponen yang diketahui</translation>
     </message>
@@ -2797,6 +2805,14 @@ Apakah Anda tetap ingin menghapusnya?</translation>
     <message>
       <source>Playback monitor</source>
       <translation>Monitor pemutaran</translation>
+    </message>
+    <message>
+      <source>Playback source</source>
+      <translation>Sumber pemutaran</translation>
+    </message>
+    <message>
+      <source>Playback source device</source>
+      <translation>Perangkat sumber pemutaran</translation>
     </message>
     <message>
       <source>Playing a logarithmic sweep from 20 Hz to 25 kHz</source>
@@ -4377,6 +4393,10 @@ Apakah Anda tetap ingin menghapusnya?</translation>
     <message>
       <source>Waveform</source>
       <translation>Bentuk gelombang</translation>
+    </message>
+    <message>
+      <source>Where Windows sends sound for processing: SoundCurrent Audio or another virtual audio driver. It must use 48 kHz and is hidden from the output list while selected.</source>
+      <translation>Tempat Windows mengirim suara untuk diproses: SoundCurrent Audio atau driver audio virtual lain. Driver itu harus memakai 48 kHz dan disembunyikan dari daftar output selama dipilih.</translation>
     </message>
     <message>
       <source>White noise</source>

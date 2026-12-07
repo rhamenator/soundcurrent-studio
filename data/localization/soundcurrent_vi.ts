@@ -851,6 +851,10 @@ Bạn vẫn muốn xóa không?</translation>
       <translation>Chọn tên khác với tên thiết lập sẵn tích hợp.</translation>
     </message>
     <message>
+      <source>Choose a playback source</source>
+      <translation>Chọn nguồn phát</translation>
+    </message>
+    <message>
       <source>Choose one audio setup action.</source>
       <translation>Chọn đúng một thao tác thiết lập âm thanh.</translation>
       <extracomment>Exactly one helper action switch must be selected; this is action validation, not an audio-device choice.</extracomment>
@@ -2089,6 +2093,10 @@ Bạn vẫn muốn xóa không?</translation>
       <translation>Giữ EQ hiện tại</translation>
     </message>
     <message>
+      <source>Kept the previous playback source.</source>
+      <translation>Đã giữ nguồn phát trước đó.</translation>
+    </message>
+    <message>
       <source>Known component responses</source>
       <translation>Đáp ứng thành phần đã biết</translation>
     </message>
@@ -2797,6 +2805,14 @@ Bạn vẫn muốn xóa không?</translation>
     <message>
       <source>Playback monitor</source>
       <translation>Giám sát phát lại</translation>
+    </message>
+    <message>
+      <source>Playback source</source>
+      <translation>Nguồn phát</translation>
+    </message>
+    <message>
+      <source>Playback source device</source>
+      <translation>Thiết bị nguồn phát</translation>
     </message>
     <message>
       <source>Playing a logarithmic sweep from 20 Hz to 25 kHz</source>
@@ -4377,6 +4393,10 @@ Bạn vẫn muốn xóa không?</translation>
     <message>
       <source>Waveform</source>
       <translation>Dạng sóng</translation>
+    </message>
+    <message>
+      <source>Where Windows sends sound for processing: SoundCurrent Audio or another virtual audio driver. It must use 48 kHz and is hidden from the output list while selected.</source>
+      <translation>Nơi Windows gửi âm thanh để xử lý: SoundCurrent Audio hoặc một trình điều khiển âm thanh ảo khác. Trình điều khiển đó phải dùng 48 kHz và bị ẩn khỏi danh sách đầu ra khi đang được chọn.</translation>
     </message>
     <message>
       <source>White noise</source>

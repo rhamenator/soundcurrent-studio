@@ -851,6 +851,10 @@ Do you want to delete it anyway?</source>
       <translation>เลือกชื่อที่ไม่ซ้ำกับพรีเซ็ตที่มีมาให้</translation>
     </message>
     <message>
+      <source>Choose a playback source</source>
+      <translation>เลือกแหล่งเล่นเสียง</translation>
+    </message>
+    <message>
       <source>Choose one audio setup action.</source>
       <translation>เลือกการดำเนินการตั้งค่าเสียงเพียงหนึ่งรายการ</translation>
       <extracomment>Exactly one helper action switch must be selected; this is action validation, not an audio-device choice.</extracomment>
@@ -2089,6 +2093,10 @@ Do you want to delete it anyway?</source>
       <translation>คง EQ ปัจจุบัน</translation>
     </message>
     <message>
+      <source>Kept the previous playback source.</source>
+      <translation>คงแหล่งเล่นเสียงก่อนหน้าไว้</translation>
+    </message>
+    <message>
       <source>Known component responses</source>
       <translation>การตอบสนองของส่วนประกอบที่ทราบ</translation>
     </message>
@@ -2797,6 +2805,14 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Playback monitor</source>
       <translation>มอนิเตอร์การเล่น</translation>
+    </message>
+    <message>
+      <source>Playback source</source>
+      <translation>แหล่งเล่นเสียง</translation>
+    </message>
+    <message>
+      <source>Playback source device</source>
+      <translation>อุปกรณ์แหล่งเล่นเสียง</translation>
     </message>
     <message>
       <source>Playing a logarithmic sweep from 20 Hz to 25 kHz</source>
@@ -4377,6 +4393,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Waveform</source>
       <translation>รูปคลื่น</translation>
+    </message>
+    <message>
+      <source>Where Windows sends sound for processing: SoundCurrent Audio or another virtual audio driver. It must use 48 kHz and is hidden from the output list while selected.</source>
+      <translation>ตำแหน่งที่ Windows ส่งเสียงไปประมวลผล: SoundCurrent Audio หรือไดรเวอร์เสียงเสมือนตัวอื่น ต้องใช้ 48 kHz และจะถูกซ่อนจากรายการเอาต์พุตขณะที่เลือกอยู่</translation>
     </message>
     <message>
       <source>White noise</source>

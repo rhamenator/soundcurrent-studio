@@ -851,6 +851,10 @@ Do you want to delete it anyway?</source>
       <translation>نامی انتخاب کنید که با نام یک پیش‌تنظیم داخلی یکسان نباشد.</translation>
     </message>
     <message>
+      <source>Choose a playback source</source>
+      <translation>یک منبع پخش انتخاب کنید</translation>
+    </message>
+    <message>
       <source>Choose one audio setup action.</source>
       <translation>فقط یک اقدام برای راه‌اندازی صدا انتخاب کنید.</translation>
       <extracomment>Exactly one helper action switch must be selected; this is action validation, not an audio-device choice.</extracomment>
@@ -2089,6 +2093,10 @@ Do you want to delete it anyway?</source>
       <translation>حفظ تنظیمات فعلی اکولایزر</translation>
     </message>
     <message>
+      <source>Kept the previous playback source.</source>
+      <translation>منبع پخش قبلی حفظ شد.</translation>
+    </message>
+    <message>
       <source>Known component responses</source>
       <translation>پاسخ‌های شناخته‌شدهٔ اجزا</translation>
     </message>
@@ -2797,6 +2805,14 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Playback monitor</source>
       <translation>پایش پخش</translation>
+    </message>
+    <message>
+      <source>Playback source</source>
+      <translation>منبع پخش</translation>
+    </message>
+    <message>
+      <source>Playback source device</source>
+      <translation>دستگاه منبع پخش</translation>
     </message>
     <message>
       <source>Playing a logarithmic sweep from 20 Hz to 25 kHz</source>
@@ -4377,6 +4393,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Waveform</source>
       <translation>شکل موج</translation>
+    </message>
+    <message>
+      <source>Where Windows sends sound for processing: SoundCurrent Audio or another virtual audio driver. It must use 48 kHz and is hidden from the output list while selected.</source>
+      <translation>جایی که Windows صدا را برای پردازش به آن می‌فرستد: SoundCurrent Audio یا یک درایور صوتی مجازی دیگر. باید از 48 kHz استفاده کند و تا زمانی که انتخاب شده از فهرست خروجی پنهان می‌ماند.</translation>
     </message>
     <message>
       <source>White noise</source>

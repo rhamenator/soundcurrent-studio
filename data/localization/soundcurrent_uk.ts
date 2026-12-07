@@ -851,6 +851,10 @@ Do you want to delete it anyway?</source>
       <translation>Виберіть назву, яка не належить вбудованому пресету.</translation>
     </message>
     <message>
+      <source>Choose a playback source</source>
+      <translation>Виберіть джерело відтворення</translation>
+    </message>
+    <message>
       <source>Choose one audio setup action.</source>
       <translation>Виберіть лише одну дію налаштування аудіо.</translation>
       <extracomment>Exactly one helper action switch must be selected; this is action validation, not an audio-device choice.</extracomment>
@@ -2089,6 +2093,10 @@ Do you want to delete it anyway?</source>
       <translation>Зберегти поточні налаштування EQ</translation>
     </message>
     <message>
+      <source>Kept the previous playback source.</source>
+      <translation>Збережено попереднє джерело відтворення.</translation>
+    </message>
+    <message>
       <source>Known component responses</source>
       <translation>Відомі характеристики компонентів</translation>
     </message>
@@ -2797,6 +2805,14 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Playback monitor</source>
       <translation>Монітор відтворення</translation>
+    </message>
+    <message>
+      <source>Playback source</source>
+      <translation>Джерело відтворення</translation>
+    </message>
+    <message>
+      <source>Playback source device</source>
+      <translation>Пристрій джерела відтворення</translation>
     </message>
     <message>
       <source>Playing a logarithmic sweep from 20 Hz to 25 kHz</source>
@@ -4377,6 +4393,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Waveform</source>
       <translation>Форма хвилі</translation>
+    </message>
+    <message>
+      <source>Where Windows sends sound for processing: SoundCurrent Audio or another virtual audio driver. It must use 48 kHz and is hidden from the output list while selected.</source>
+      <translation>Куди Windows надсилає звук для обробки: SoundCurrent Audio або інший віртуальний аудіодрайвер. Він має працювати на 48 kHz і приховується зі списку виходів, поки вибраний.</translation>
     </message>
     <message>
       <source>White noise</source>

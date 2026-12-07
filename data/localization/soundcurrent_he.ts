@@ -851,6 +851,10 @@ Do you want to delete it anyway?</source>
       <translation>יש לבחור שם שאינו שם של קביעה מוגדרת מראש מובנית.</translation>
     </message>
     <message>
+      <source>Choose a playback source</source>
+      <translation>בחר מקור הפעלה</translation>
+    </message>
+    <message>
       <source>Choose one audio setup action.</source>
       <translation>יש לבחור פעולה אחת בלבד להגדרת שמע.</translation>
       <extracomment>Exactly one helper action switch must be selected; this is action validation, not an audio-device choice.</extracomment>
@@ -2089,6 +2093,10 @@ Do you want to delete it anyway?</source>
       <translation>שמירת הגדרות האקולייזר הנוכחיות</translation>
     </message>
     <message>
+      <source>Kept the previous playback source.</source>
+      <translation>מקור ההפעלה הקודם נשמר.</translation>
+    </message>
+    <message>
       <source>Known component responses</source>
       <translation>תגובות רכיבים ידועות</translation>
     </message>
@@ -2797,6 +2805,14 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Playback monitor</source>
       <translation>ניטור השמעה</translation>
+    </message>
+    <message>
+      <source>Playback source</source>
+      <translation>מקור הפעלה</translation>
+    </message>
+    <message>
+      <source>Playback source device</source>
+      <translation>התקן מקור ההפעלה</translation>
     </message>
     <message>
       <source>Playing a logarithmic sweep from 20 Hz to 25 kHz</source>
@@ -4377,6 +4393,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Waveform</source>
       <translation>צורת גל</translation>
+    </message>
+    <message>
+      <source>Where Windows sends sound for processing: SoundCurrent Audio or another virtual audio driver. It must use 48 kHz and is hidden from the output list while selected.</source>
+      <translation>לאן Windows שולח את הצליל לעיבוד: SoundCurrent Audio או מנהל התקן שמע וירטואלי אחר. עליו להשתמש ב-48 kHz והוא מוסתר מרשימת הפלט כל עוד הוא נבחר.</translation>
     </message>
     <message>
       <source>White noise</source>

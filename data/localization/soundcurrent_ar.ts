@@ -851,6 +851,10 @@ Do you want to delete it anyway?</source>
       <translation>اختر اسمًا لا يطابق اسم إعداد مسبق مدمج.</translation>
     </message>
     <message>
+      <source>Choose a playback source</source>
+      <translation>اختر مصدر التشغيل</translation>
+    </message>
+    <message>
       <source>Choose one audio setup action.</source>
       <translation>اختر إجراء واحدًا فقط لإعداد الصوت.</translation>
       <extracomment>Exactly one helper action switch must be selected; this is action validation, not an audio-device choice.</extracomment>
@@ -2089,6 +2093,10 @@ Do you want to delete it anyway?</source>
       <translation>الاحتفاظ بإعدادات معادل الصوت الحالية</translation>
     </message>
     <message>
+      <source>Kept the previous playback source.</source>
+      <translation>تم الإبقاء على مصدر التشغيل السابق.</translation>
+    </message>
+    <message>
       <source>Known component responses</source>
       <translation>استجابات المكونات المعروفة</translation>
     </message>
@@ -2797,6 +2805,14 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Playback monitor</source>
       <translation>مراقبة التشغيل</translation>
+    </message>
+    <message>
+      <source>Playback source</source>
+      <translation>مصدر التشغيل</translation>
+    </message>
+    <message>
+      <source>Playback source device</source>
+      <translation>جهاز مصدر التشغيل</translation>
     </message>
     <message>
       <source>Playing a logarithmic sweep from 20 Hz to 25 kHz</source>
@@ -4377,6 +4393,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Waveform</source>
       <translation>شكل الموجة</translation>
+    </message>
+    <message>
+      <source>Where Windows sends sound for processing: SoundCurrent Audio or another virtual audio driver. It must use 48 kHz and is hidden from the output list while selected.</source>
+      <translation>الجهاز الذي يرسل إليه Windows الصوت للمعالجة: SoundCurrent Audio أو برنامج تشغيل صوت افتراضي آخر. يجب أن يعمل بتردد 48 kHz ويُخفى من قائمة الإخراج أثناء تحديده.</translation>
     </message>
     <message>
       <source>White noise</source>

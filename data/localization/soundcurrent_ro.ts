@@ -851,6 +851,10 @@ Doriți să îl ștergeți totuși?</translation>
       <translation>Alegeți un nume care nu aparține unei presetări încorporate.</translation>
     </message>
     <message>
+      <source>Choose a playback source</source>
+      <translation>Alegeți o sursă de redare</translation>
+    </message>
+    <message>
       <source>Choose one audio setup action.</source>
       <translation>Alegeți o singură acțiune de configurare audio.</translation>
       <extracomment>Exactly one helper action switch must be selected; this is action validation, not an audio-device choice.</extracomment>
@@ -2089,6 +2093,10 @@ Doriți să îl ștergeți totuși?</translation>
       <translation>Păstrați EQ-ul curent</translation>
     </message>
     <message>
+      <source>Kept the previous playback source.</source>
+      <translation>S-a păstrat sursa de redare anterioară.</translation>
+    </message>
+    <message>
       <source>Known component responses</source>
       <translation>Răspunsuri cunoscute ale componentelor</translation>
     </message>
@@ -2797,6 +2805,14 @@ Doriți să îl ștergeți totuși?</translation>
     <message>
       <source>Playback monitor</source>
       <translation>Monitor de redare</translation>
+    </message>
+    <message>
+      <source>Playback source</source>
+      <translation>Sursă de redare</translation>
+    </message>
+    <message>
+      <source>Playback source device</source>
+      <translation>Dispozitiv sursă de redare</translation>
     </message>
     <message>
       <source>Playing a logarithmic sweep from 20 Hz to 25 kHz</source>
@@ -4377,6 +4393,10 @@ Doriți să îl ștergeți totuși?</translation>
     <message>
       <source>Waveform</source>
       <translation>Formă de undă</translation>
+    </message>
+    <message>
+      <source>Where Windows sends sound for processing: SoundCurrent Audio or another virtual audio driver. It must use 48 kHz and is hidden from the output list while selected.</source>
+      <translation>Unde trimite Windows sunetul pentru procesare: SoundCurrent Audio sau alt driver audio virtual. Trebuie să folosească 48 kHz și este ascuns din lista de ieșiri cât timp este selectat.</translation>
     </message>
     <message>
       <source>White noise</source>

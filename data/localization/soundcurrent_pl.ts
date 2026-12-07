@@ -851,6 +851,10 @@ Czy na pewno chcesz go usunąć?</translation>
       <translation>Wybierz nazwę inną niż nazwa wbudowanego ustawienia.</translation>
     </message>
     <message>
+      <source>Choose a playback source</source>
+      <translation>Wybierz źródło odtwarzania</translation>
+    </message>
+    <message>
       <source>Choose one audio setup action.</source>
       <translation>Wybierz dokładnie jedną czynność konfiguracji audio.</translation>
       <extracomment>Exactly one helper action switch must be selected; this is action validation, not an audio-device choice.</extracomment>
@@ -2089,6 +2093,10 @@ Czy na pewno chcesz go usunąć?</translation>
       <translation>Zachowaj bieżącą korekcję</translation>
     </message>
     <message>
+      <source>Kept the previous playback source.</source>
+      <translation>Zachowano poprzednie źródło odtwarzania.</translation>
+    </message>
+    <message>
       <source>Known component responses</source>
       <translation>Znane charakterystyki elementów</translation>
     </message>
@@ -2797,6 +2805,14 @@ Czy na pewno chcesz go usunąć?</translation>
     <message>
       <source>Playback monitor</source>
       <translation>Monitor odtwarzania</translation>
+    </message>
+    <message>
+      <source>Playback source</source>
+      <translation>Źródło odtwarzania</translation>
+    </message>
+    <message>
+      <source>Playback source device</source>
+      <translation>Urządzenie źródła odtwarzania</translation>
     </message>
     <message>
       <source>Playing a logarithmic sweep from 20 Hz to 25 kHz</source>
@@ -4377,6 +4393,10 @@ Czy na pewno chcesz go usunąć?</translation>
     <message>
       <source>Waveform</source>
       <translation>Przebieg fali</translation>
+    </message>
+    <message>
+      <source>Where Windows sends sound for processing: SoundCurrent Audio or another virtual audio driver. It must use 48 kHz and is hidden from the output list while selected.</source>
+      <translation>Miejsce, do którego Windows wysyła dźwięk do przetworzenia: SoundCurrent Audio lub inny wirtualny sterownik audio. Musi używać 48 kHz i jest ukryty na liście wyjść, dopóki jest wybrany.</translation>
     </message>
     <message>
       <source>White noise</source>

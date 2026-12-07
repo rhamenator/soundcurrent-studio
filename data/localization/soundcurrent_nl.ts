@@ -851,6 +851,10 @@ Wilt u het toch verwijderen?</translation>
       <translation>Kies een naam die geen ingebouwde preset is.</translation>
     </message>
     <message>
+      <source>Choose a playback source</source>
+      <translation>Kies een afspeelbron</translation>
+    </message>
+    <message>
       <source>Choose one audio setup action.</source>
       <translation>Kies precies één actie voor audio-instellingen.</translation>
       <extracomment>Exactly one helper action switch must be selected; this is action validation, not an audio-device choice.</extracomment>
@@ -2089,6 +2093,10 @@ Wilt u het toch verwijderen?</translation>
       <translation>Huidige EQ behouden</translation>
     </message>
     <message>
+      <source>Kept the previous playback source.</source>
+      <translation>De vorige afspeelbron is behouden.</translation>
+    </message>
+    <message>
       <source>Known component responses</source>
       <translation>Bekende componentresponsen</translation>
     </message>
@@ -2797,6 +2805,14 @@ Wilt u het toch verwijderen?</translation>
     <message>
       <source>Playback monitor</source>
       <translation>Afspeelmonitor</translation>
+    </message>
+    <message>
+      <source>Playback source</source>
+      <translation>Afspeelbron</translation>
+    </message>
+    <message>
+      <source>Playback source device</source>
+      <translation>Apparaat voor afspeelbron</translation>
     </message>
     <message>
       <source>Playing a logarithmic sweep from 20 Hz to 25 kHz</source>
@@ -4377,6 +4393,10 @@ Wilt u het toch verwijderen?</translation>
     <message>
       <source>Waveform</source>
       <translation>Golfvorm</translation>
+    </message>
+    <message>
+      <source>Where Windows sends sound for processing: SoundCurrent Audio or another virtual audio driver. It must use 48 kHz and is hidden from the output list while selected.</source>
+      <translation>Waar Windows geluid naartoe stuurt voor verwerking: SoundCurrent Audio of een ander virtueel audiostuurprogramma. Het moet 48 kHz gebruiken en wordt verborgen in de uitvoerlijst zolang het is geselecteerd.</translation>
     </message>
     <message>
       <source>White noise</source>

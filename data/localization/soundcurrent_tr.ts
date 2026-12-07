@@ -851,6 +851,10 @@ Yine de silmek istiyor musunuz?</translation>
       <translation>Yerleşik bir hazır ayara ait olmayan bir ad seçin.</translation>
     </message>
     <message>
+      <source>Choose a playback source</source>
+      <translation>Bir oynatma kaynağı seçin</translation>
+    </message>
+    <message>
       <source>Choose one audio setup action.</source>
       <translation>Yalnızca bir ses kurulum işlemi seçin.</translation>
       <extracomment>Exactly one helper action switch must be selected; this is action validation, not an audio-device choice.</extracomment>
@@ -2089,6 +2093,10 @@ Yine de silmek istiyor musunuz?</translation>
       <translation>Geçerli EQ'yu koru</translation>
     </message>
     <message>
+      <source>Kept the previous playback source.</source>
+      <translation>Önceki oynatma kaynağı korundu.</translation>
+    </message>
+    <message>
       <source>Known component responses</source>
       <translation>Bilinen bileşen yanıtları</translation>
     </message>
@@ -2797,6 +2805,14 @@ Yine de silmek istiyor musunuz?</translation>
     <message>
       <source>Playback monitor</source>
       <translation>Çalma monitörü</translation>
+    </message>
+    <message>
+      <source>Playback source</source>
+      <translation>Oynatma kaynağı</translation>
+    </message>
+    <message>
+      <source>Playback source device</source>
+      <translation>Oynatma kaynağı aygıtı</translation>
     </message>
     <message>
       <source>Playing a logarithmic sweep from 20 Hz to 25 kHz</source>
@@ -4377,6 +4393,10 @@ Yine de silmek istiyor musunuz?</translation>
     <message>
       <source>Waveform</source>
       <translation>Dalga biçimi</translation>
+    </message>
+    <message>
+      <source>Where Windows sends sound for processing: SoundCurrent Audio or another virtual audio driver. It must use 48 kHz and is hidden from the output list while selected.</source>
+      <translation>Windows'un sesi işlenmek üzere gönderdiği yer: SoundCurrent Audio veya başka bir sanal ses sürücüsü. 48 kHz kullanmalıdır ve seçili olduğu sürece çıkış listesinde gizlenir.</translation>
     </message>
     <message>
       <source>White noise</source>
