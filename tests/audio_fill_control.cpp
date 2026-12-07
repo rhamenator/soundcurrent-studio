@@ -1,8 +1,10 @@
 // SPDX-License-Identifier: GPL-3.0-only
 #include "../src/audio_fill_control.h"
+#include "../src/source_volume.h"
 #include <cmath>
 #include <cstdlib>
 #include <iostream>
+#include <vector>
 using namespace soundcurrent::buffering;
 static void check(bool ok, const char *what) {
     if (!ok) { std::cerr << "FAILED: " << what << '\n'; std::abort(); }
@@ -56,6 +58,26 @@ int main() {
     check(fast < 2 * target, "fast source clock stays bounded");
     check(slow > target / 4 && slow < 2 * target, "slow source clock does not starve");
     check(worst <= FillControl::maximumCorrection, "rate never exceeds its cap");
+    // Third-party source volume: the bridge follows the Windows level when the
+    // source's driver applies volume itself.
+    {
+        using soundcurrent::loopback::sourceVolumeGain;
+        using soundcurrent::loopback::rampGain;
+        check(sourceVolumeGain(0.0f, -96.0f) == 0.0f, "volume at zero is silent");
+        check(sourceVolumeGain(1.0f, 0.0f) == 1.0f, "full volume leaves audio unchanged");
+        check(std::abs(sourceVolumeGain(0.5f, -6.0206f) - 0.5f) < 1e-4f, "level follows the endpoint's decibels");
+        check(sourceVolumeGain(std::nanf(""), -10.0f) == 0.0f && sourceVolumeGain(0.3f, std::nanf("")) == 1.0f, "unreadable levels are safe");
+        std::vector<float> unchanged(8, 0.25f);
+        rampGain(unchanged.data(), 4, 2, 1.0f, 1.0f);
+        check(unchanged == std::vector<float>(8, 0.25f), "unity gain leaves samples untouched");
+        std::vector<float> fade(200, 1.0f);
+        rampGain(fade.data(), 100, 2, 1.0f, 0.0f);
+        bool smooth = fade[198] == 0.0f && fade[199] == 0.0f;
+        for (std::size_t frame = 1; frame < 100; ++frame)
+            smooth = smooth && fade[frame * 2] <= fade[(frame - 1) * 2] && fade[frame * 2] == fade[frame * 2 + 1] &&
+                     fade[(frame - 1) * 2] - fade[frame * 2] < 0.011f;
+        check(smooth, "volume changes ramp across the block on every channel");
+    }
     std::cout << "Fill control: backlog " << backlog << ", fast " << fast << ", slow " << slow
               << " frames (target " << target << "); worst rate offset " << worst << '\n';
 }

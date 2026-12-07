@@ -1,5 +1,6 @@
 #include "microphone_access.h"
 #include "audio_fill_control.h"
+#include "source_volume.h"
 #include "windows_endpoint_identity.h"
 // SPDX-License-Identifier: GPL-3.0-only
 #ifdef _WIN32
@@ -434,13 +435,26 @@ void WindowsBridge::run(std::wstring captureId, std::wstring outputId, bool micr
             throw std::runtime_error("Unsupported speaker channel layout or sample rate");
         const auto sampleType = outputSampleType(outputFormat.get());
         OutputVolumeLease volume(outputDevice.Get());
-        // Loopback samples can continue while the source endpoint is muted.
-        // Honor the user's endpoint mute explicitly without applying its volume
-        // a second time (loopback samples already contain that attenuation).
+        // Loopback samples can continue while the source endpoint is muted, so
+        // honor its mute explicitly. Its volume depends on the driver: with
+        // software volume (SoundCurrent Audio) Windows has already applied it,
+        // but a driver that applies volume itself hands loopback full-level
+        // audio, so the user's level is applied here.
         ComPtr<IAudioEndpointVolume> loopbackVolume;
         if (renderLoopback)
             check(captureDevice->Activate(__uuidof(IAudioEndpointVolume), CLSCTX_ALL, nullptr,
                 reinterpret_cast<void **>(loopbackVolume.GetAddressOf())), "Read loopback mute control");
+        DWORD sourceHardware = 0;
+        const bool applySourceVolume = loopbackVolume &&
+            SUCCEEDED(loopbackVolume->QueryHardwareSupport(&sourceHardware)) &&
+            (sourceHardware & ENDPOINT_HARDWARE_SUPPORT_VOLUME);
+        auto readSourceGain = [&](float fallback) {
+            float scalar = 1.0f, decibels = 0.0f;
+            return SUCCEEDED(loopbackVolume->GetMasterVolumeLevelScalar(&scalar)) &&
+                   SUCCEEDED(loopbackVolume->GetMasterVolumeLevel(&decibels))
+                ? loopback::sourceVolumeGain(scalar, decibels) : fallback;
+        };
+        float sourceGain = applySourceVolume ? readSourceGain(1.0f) : 1.0f;
         const REFERENCE_TIME bufferTime = buffering::windowsDuration(bufferMs);
         check(captureAudio->Initialize(AUDCLNT_SHAREMODE_SHARED,
                                         renderLoopback ? AUDCLNT_STREAMFLAGS_LOOPBACK :
@@ -488,6 +502,7 @@ void WindowsBridge::run(std::wstring captureId, std::wstring outputId, bool micr
         while (!stopRequested_ && (!microphone || soundcurrent::microphone::allowed())) {
             BOOL sourceMuted = FALSE;
             if (loopbackVolume) check(loopbackVolume->GetMute(&sourceMuted), "Read loopback mute");
+            const float targetGain = applySourceVolume ? readSourceGain(sourceGain) : 1.0f;
             Profile pending;
             bool changed = false;
             if (profileMutex_.try_lock()) {
@@ -534,6 +549,11 @@ void WindowsBridge::run(std::wstring captureId, std::wstring outputId, bool micr
                     std::copy(destination.begin(), destination.end(), block.begin()); peak_ = float(report.peakBeforeClip);
                 } else peak_ = eq.process(scratch.data(), packetFrames);
                 if (sourceMuted) { std::fill_n(scratch.data(), samples, 0.0f); peak_ = 0.0f; }
+                else if (sourceGain != 1.0f || targetGain != 1.0f) {
+                    loopback::rampGain(scratch.data(), packetFrames, processingChannels, sourceGain, targetGain);
+                    peak_ = peak_ * targetGain;
+                }
+                sourceGain = targetGain;
                 if (!microphone && meterMutex_.try_lock()) {
                     if (studioEngine) for (std::size_t c = 0; c < processingChannels; ++c)
                             channelPeaks_[c] = sourceMuted ? 0.0f : std::max(channelPeaks_[c], studioEngine->channelPeaks()[c]);
