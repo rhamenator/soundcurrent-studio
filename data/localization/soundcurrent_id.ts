@@ -1221,6 +1221,10 @@ Apakah Anda tetap ingin menghapusnya?</translation>
       <extracomment>Displayed dynamic range in dB. Does not change hardware microphone gain.</extracomment>
     </message>
     <message>
+      <source>Double-click an empty spot on the graph to add a band there.</source>
+      <translation>Klik dua kali tempat kosong pada grafik untuk menambahkan band di sana.</translation>
+    </message>
+    <message>
       <source>Downloading update %1…</source>
       <translation>Mengunduh pembaruan %1…</translation>
     </message>
@@ -3933,6 +3937,10 @@ Apakah Anda tetap ingin menghapusnya?</translation>
       <translation>Mode uji</translation>
     </message>
     <message>
+      <source>That spot is too close to an existing band. Drag that band instead.</source>
+      <translation>Tempat itu terlalu dekat dengan band yang ada. Seret band itu sebagai gantinya.</translation>
+    </message>
+    <message>
       <source>The VB-CABLE package is missing. Repair the SoundCurrent installation.</source>
       <translation>Paket VB-CABLE tidak ditemukan. Perbaiki instalasi SoundCurrent.</translation>
       <extracomment>The bundled official VB-CABLE ZIP is absent. Repair the SoundCurrent app installation; do not change speakers or cable hardware.</extracomment>
@@ -3968,6 +3976,10 @@ Apakah Anda tetap ingin menghapusnya?</translation>
     <message>
       <source>The driver package is incomplete or Windows cannot verify its signature.</source>
       <translation>Paket driver tidak lengkap atau Windows tidak dapat memverifikasi tanda tangannya.</translation>
+    </message>
+    <message>
+      <source>The equalizer already has the most bands (%1).</source>
+      <translation>Equalizer sudah memiliki jumlah band terbanyak (%1).</translation>
     </message>
     <message>
       <source>The incomplete VB-CABLE installation was removed. Restart Windows, open %1 again, click Install Driver, then restart once more.</source>

@@ -1221,6 +1221,10 @@ Do you want to delete it anyway?</source>
       <extracomment>Displayed dynamic range in dB. Does not change hardware microphone gain.</extracomment>
     </message>
     <message>
+      <source>Double-click an empty spot on the graph to add a band there.</source>
+      <translation>按兩下圖表上的空白處，即可在該位置新增一個頻段。</translation>
+    </message>
+    <message>
       <source>Downloading update %1…</source>
       <translation>正在下載更新 %1…</translation>
     </message>
@@ -3933,6 +3937,10 @@ Do you want to delete it anyway?</source>
       <translation>測試模式</translation>
     </message>
     <message>
+      <source>That spot is too close to an existing band. Drag that band instead.</source>
+      <translation>該位置離現有頻段太近。請改為拖曳該頻段。</translation>
+    </message>
+    <message>
       <source>The VB-CABLE package is missing. Repair the SoundCurrent installation.</source>
       <translation>缺少 VB-CABLE 套件。請修復 SoundCurrent 安裝。</translation>
       <extracomment>The bundled official VB-CABLE ZIP is absent. Repair the SoundCurrent app installation; do not change speakers or cable hardware.</extracomment>
@@ -3968,6 +3976,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>The driver package is incomplete or Windows cannot verify its signature.</source>
       <translation>驅動程式套件不完整，或 Windows 無法驗證其簽章。</translation>
+    </message>
+    <message>
+      <source>The equalizer already has the most bands (%1).</source>
+      <translation>等化器的頻段數已達上限（%1）。</translation>
     </message>
     <message>
       <source>The incomplete VB-CABLE installation was removed. Restart Windows, open %1 again, click Install Driver, then restart once more.</source>

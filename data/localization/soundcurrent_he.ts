@@ -1221,6 +1221,10 @@ Do you want to delete it anyway?</source>
       <extracomment>Displayed dynamic range in dB. Does not change hardware microphone gain.</extracomment>
     </message>
     <message>
+      <source>Double-click an empty spot on the graph to add a band there.</source>
+      <translation>לחצו פעמיים על מקום ריק בגרף כדי להוסיף שם רצועה.</translation>
+    </message>
+    <message>
       <source>Downloading update %1…</source>
       <translation>מוריד את העדכון %1…</translation>
     </message>
@@ -3933,6 +3937,10 @@ Do you want to delete it anyway?</source>
       <translation>מצב בדיקה</translation>
     </message>
     <message>
+      <source>That spot is too close to an existing band. Drag that band instead.</source>
+      <translation>המקום הזה קרוב מדי לרצועה קיימת. גררו את הרצועה הזו במקום זאת.</translation>
+    </message>
+    <message>
       <source>The VB-CABLE package is missing. Repair the SoundCurrent installation.</source>
       <translation>חבילת VB-CABLE חסרה. יש לתקן את התקנת SoundCurrent.</translation>
       <extracomment>The bundled official VB-CABLE ZIP is absent. Repair the SoundCurrent app installation; do not change speakers or cable hardware.</extracomment>
@@ -3968,6 +3976,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>The driver package is incomplete or Windows cannot verify its signature.</source>
       <translation>חבילת מנהל ההתקן אינה שלמה או ש-Windows אינו יכול לאמת את חתימתה.</translation>
+    </message>
+    <message>
+      <source>The equalizer already has the most bands (%1).</source>
+      <translation>לאקולייזר כבר יש את מספר הרצועות המרבי (%1).</translation>
     </message>
     <message>
       <source>The incomplete VB-CABLE installation was removed. Restart Windows, open %1 again, click Install Driver, then restart once more.</source>

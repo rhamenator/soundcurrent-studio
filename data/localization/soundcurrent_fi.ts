@@ -1221,6 +1221,10 @@ Haluatko silti poistaa sen?</translation>
       <extracomment>Displayed dynamic range in dB. Does not change hardware microphone gain.</extracomment>
     </message>
     <message>
+      <source>Double-click an empty spot on the graph to add a band there.</source>
+      <translation>Lisää kaista kaksoisnapsauttamalla kaavion tyhjää kohtaa.</translation>
+    </message>
+    <message>
       <source>Downloading update %1…</source>
       <translation>Ladataan päivitystä %1…</translation>
     </message>
@@ -3933,6 +3937,10 @@ Haluatko silti poistaa sen?</translation>
       <translation>Testitila</translation>
     </message>
     <message>
+      <source>That spot is too close to an existing band. Drag that band instead.</source>
+      <translation>Kohta on liian lähellä olemassa olevaa kaistaa. Vedä sen sijaan sitä kaistaa.</translation>
+    </message>
+    <message>
       <source>The VB-CABLE package is missing. Repair the SoundCurrent installation.</source>
       <translation>VB-CABLE-paketti puuttuu. Korjaa SoundCurrent-asennus.</translation>
       <extracomment>The bundled official VB-CABLE ZIP is absent. Repair the SoundCurrent app installation; do not change speakers or cable hardware.</extracomment>
@@ -3968,6 +3976,10 @@ Haluatko silti poistaa sen?</translation>
     <message>
       <source>The driver package is incomplete or Windows cannot verify its signature.</source>
       <translation>Ohjainpaketti on puutteellinen tai Windows ei voi vahvistaa sen allekirjoitusta.</translation>
+    </message>
+    <message>
+      <source>The equalizer already has the most bands (%1).</source>
+      <translation>Taajuuskorjaimessa on jo enimmäismäärä kaistoja (%1).</translation>
     </message>
     <message>
       <source>The incomplete VB-CABLE installation was removed. Restart Windows, open %1 again, click Install Driver, then restart once more.</source>

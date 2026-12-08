@@ -1221,6 +1221,10 @@ Do you want to delete it anyway?</source>
       <extracomment>Displayed dynamic range in dB. Does not change hardware microphone gain.</extracomment>
     </message>
     <message>
+      <source>Double-click an empty spot on the graph to add a band there.</source>
+      <translation>그래프의 빈 곳을 두 번 클릭하면 그 위치에 밴드를 추가합니다.</translation>
+    </message>
+    <message>
       <source>Downloading update %1…</source>
       <translation>업데이트 %1 다운로드 중…</translation>
     </message>
@@ -3933,6 +3937,10 @@ Do you want to delete it anyway?</source>
       <translation>테스트 모드</translation>
     </message>
     <message>
+      <source>That spot is too close to an existing band. Drag that band instead.</source>
+      <translation>기존 밴드와 너무 가깝습니다. 대신 그 밴드를 끌어 옮기세요.</translation>
+    </message>
+    <message>
       <source>The VB-CABLE package is missing. Repair the SoundCurrent installation.</source>
       <translation>VB-CABLE 패키지가 없습니다. SoundCurrent 설치를 복구하세요.</translation>
       <extracomment>The bundled official VB-CABLE ZIP is absent. Repair the SoundCurrent app installation; do not change speakers or cable hardware.</extracomment>
@@ -3968,6 +3976,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>The driver package is incomplete or Windows cannot verify its signature.</source>
       <translation>드라이버 패키지가 불완전하거나 Windows에서 서명을 확인할 수 없습니다.</translation>
+    </message>
+    <message>
+      <source>The equalizer already has the most bands (%1).</source>
+      <translation>이퀄라이저의 밴드 수가 이미 최대입니다(%1).</translation>
     </message>
     <message>
       <source>The incomplete VB-CABLE installation was removed. Restart Windows, open %1 again, click Install Driver, then restart once more.</source>

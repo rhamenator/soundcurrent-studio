@@ -1221,6 +1221,10 @@ Do you want to delete it anyway?</source>
       <extracomment>Displayed dynamic range in dB. Does not change hardware microphone gain.</extracomment>
     </message>
     <message>
+      <source>Double-click an empty spot on the graph to add a band there.</source>
+      <translation>Κάντε διπλό κλικ σε ένα κενό σημείο του γραφήματος για να προσθέσετε μια ζώνη εκεί.</translation>
+    </message>
+    <message>
       <source>Downloading update %1…</source>
       <translation>Λήψη ενημέρωσης %1…</translation>
     </message>
@@ -3933,6 +3937,10 @@ Do you want to delete it anyway?</source>
       <translation>Λειτουργία δοκιμής</translation>
     </message>
     <message>
+      <source>That spot is too close to an existing band. Drag that band instead.</source>
+      <translation>Αυτό το σημείο είναι πολύ κοντά σε μια υπάρχουσα ζώνη. Σύρετε καλύτερα εκείνη τη ζώνη.</translation>
+    </message>
+    <message>
       <source>The VB-CABLE package is missing. Repair the SoundCurrent installation.</source>
       <translation>Λείπει το πακέτο VB-CABLE. Επιδιορθώστε την εγκατάσταση του SoundCurrent.</translation>
       <extracomment>The bundled official VB-CABLE ZIP is absent. Repair the SoundCurrent app installation; do not change speakers or cable hardware.</extracomment>
@@ -3968,6 +3976,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>The driver package is incomplete or Windows cannot verify its signature.</source>
       <translation>Το πακέτο του προγράμματος οδήγησης είναι ελλιπές ή τα Windows δεν μπορούν να επαληθεύσουν την υπογραφή του.</translation>
+    </message>
+    <message>
+      <source>The equalizer already has the most bands (%1).</source>
+      <translation>Ο ισοσταθμιστής έχει ήδη τον μέγιστο αριθμό ζωνών (%1).</translation>
     </message>
     <message>
       <source>The incomplete VB-CABLE installation was removed. Restart Windows, open %1 again, click Install Driver, then restart once more.</source>

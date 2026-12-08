@@ -1221,6 +1221,10 @@ Unataka kuifuta hata hivyo?</translation>
       <extracomment>Displayed dynamic range in dB. Does not change hardware microphone gain.</extracomment>
     </message>
     <message>
+      <source>Double-click an empty spot on the graph to add a band there.</source>
+      <translation>Bofya mara mbili sehemu tupu kwenye grafu ili kuongeza bendi hapo.</translation>
+    </message>
+    <message>
       <source>Downloading update %1…</source>
       <translation>Inapakua sasisho %1…</translation>
     </message>
@@ -3933,6 +3937,10 @@ Unataka kuifuta hata hivyo?</translation>
       <translation>Hali ya majaribio</translation>
     </message>
     <message>
+      <source>That spot is too close to an existing band. Drag that band instead.</source>
+      <translation>Sehemu hiyo iko karibu mno na bendi iliyopo. Buruta bendi hiyo badala yake.</translation>
+    </message>
+    <message>
       <source>The VB-CABLE package is missing. Repair the SoundCurrent installation.</source>
       <translation>Kifurushi cha VB-CABLE hakipo. Rekebisha usakinishaji wa SoundCurrent.</translation>
       <extracomment>The bundled official VB-CABLE ZIP is absent. Repair the SoundCurrent app installation; do not change speakers or cable hardware.</extracomment>
@@ -3968,6 +3976,10 @@ Unataka kuifuta hata hivyo?</translation>
     <message>
       <source>The driver package is incomplete or Windows cannot verify its signature.</source>
       <translation>Kifurushi cha kiendeshi hakijakamilika au Windows haiwezi kuthibitisha sahihi yake.</translation>
+    </message>
+    <message>
+      <source>The equalizer already has the most bands (%1).</source>
+      <translation>Kisawazishi tayari kina idadi kubwa zaidi ya bendi (%1).</translation>
     </message>
     <message>
       <source>The incomplete VB-CABLE installation was removed. Restart Windows, open %1 again, click Install Driver, then restart once more.</source>

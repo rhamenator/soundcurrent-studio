@@ -1221,6 +1221,10 @@ Bạn vẫn muốn xóa không?</translation>
       <extracomment>Displayed dynamic range in dB. Does not change hardware microphone gain.</extracomment>
     </message>
     <message>
+      <source>Double-click an empty spot on the graph to add a band there.</source>
+      <translation>Nhấp đúp vào chỗ trống trên biểu đồ để thêm một dải tại đó.</translation>
+    </message>
+    <message>
       <source>Downloading update %1…</source>
       <translation>Đang tải bản cập nhật %1…</translation>
     </message>
@@ -3933,6 +3937,10 @@ Bạn vẫn muốn xóa không?</translation>
       <translation>Chế độ thử nghiệm</translation>
     </message>
     <message>
+      <source>That spot is too close to an existing band. Drag that band instead.</source>
+      <translation>Vị trí đó quá gần một dải hiện có. Hãy kéo dải đó thay vì thêm mới.</translation>
+    </message>
+    <message>
       <source>The VB-CABLE package is missing. Repair the SoundCurrent installation.</source>
       <translation>Thiếu gói VB-CABLE. Hãy sửa chữa bản cài đặt SoundCurrent.</translation>
       <extracomment>The bundled official VB-CABLE ZIP is absent. Repair the SoundCurrent app installation; do not change speakers or cable hardware.</extracomment>
@@ -3968,6 +3976,10 @@ Bạn vẫn muốn xóa không?</translation>
     <message>
       <source>The driver package is incomplete or Windows cannot verify its signature.</source>
       <translation>Gói trình điều khiển không đầy đủ hoặc Windows không thể xác minh chữ ký của gói.</translation>
+    </message>
+    <message>
+      <source>The equalizer already has the most bands (%1).</source>
+      <translation>Bộ cân bằng âm đã có số dải tối đa (%1).</translation>
     </message>
     <message>
       <source>The incomplete VB-CABLE installation was removed. Restart Windows, open %1 again, click Install Driver, then restart once more.</source>
