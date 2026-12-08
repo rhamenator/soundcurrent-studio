@@ -2275,7 +2275,7 @@ public:
         shortcut(QKeySequence::Quit,[]{qApp->quit();});shortcut(QKeySequence::Close,[this]{close();});
         studio_->onUndoAvailable=[this](bool){updateContextualUndo();};
         const auto updateProcessingHeader=[this]{studio_->automaticHeadroomControl()->show();studio_->bypassControl()->setVisible(tabs_->currentIndex()==1);};
-        connect(tabs_,&QTabWidget::currentChanged,this,[this,updateProcessingHeader]{updateContextualUndo();updateProcessingHeader();});updateProcessingHeader();
+        connect(tabs_,&QTabWidget::currentChanged,this,[this,updateProcessingHeader]{updateContextualUndo();updateProcessingHeader();});updateProcessingHeader();updateContextualUndo();
         outputCombo_->setLayoutDirection(Qt::LeftToRight);
         systemVolume_ = new soundcurrent::SystemVolumeControl(startEnabled);
         outputRow->addWidget(systemVolume_,1);
@@ -3457,8 +3457,8 @@ private:
     void contextualUndo(){if(tabs_->currentIndex()==1)studio_->undo();else if(tabs_->currentIndex()==0)undoChange();updateContextualUndo();}
     void contextualRedo(){if(tabs_->currentIndex()==1)studio_->redo();else if(tabs_->currentIndex()==0)redoChange();updateContextualUndo();}
     void updateContextualUndo(){
-        if(undoActionButton_)undoActionButton_->setEnabled(tabs_&&((tabs_->currentIndex()==0&&!equalizerLocked()&&!undoStack_.isEmpty())||(tabs_->currentIndex()==1&&studio_&&studio_->canUndo())));
-        if(redoActionButton_)redoActionButton_->setEnabled(tabs_&&((tabs_->currentIndex()==0&&!equalizerLocked()&&!redoStack_.isEmpty())||(tabs_->currentIndex()==1&&studio_&&studio_->canRedo())));
+        if(undoActionButton_)soundcurrent::setHistoryButtonEnabled(undoActionButton_,tabs_&&((tabs_->currentIndex()==0&&!equalizerLocked()&&!undoStack_.isEmpty())||(tabs_->currentIndex()==1&&studio_&&studio_->canUndo())));
+        if(redoActionButton_)soundcurrent::setHistoryButtonEnabled(redoActionButton_,tabs_&&((tabs_->currentIndex()==0&&!equalizerLocked()&&!redoStack_.isEmpty())||(tabs_->currentIndex()==1&&studio_&&studio_->canRedo())));
     }
     void resetApplication() {
         QMessageBox box(QMessageBox::Warning,SC_TR("Reset all"),SC_TR("Reset all application settings and quit? Custom equipment profiles and files you saved will be kept. This cannot be undone."),QMessageBox::Cancel,this);auto *reset=box.addButton(SC_TR("Reset all"),QMessageBox::DestructiveRole);box.setDefaultButton(QMessageBox::Cancel);box.exec();if(box.clickedButton()!=reset)return;
@@ -3499,8 +3499,8 @@ private:
     bool equalizerLocked() const { return lockButton_ && lockButton_->isChecked(); }
 
     void updateUndoButtons() {
-        undoButton_->setEnabled(!equalizerLocked() && !undoStack_.isEmpty());
-        redoButton_->setEnabled(!equalizerLocked() && !redoStack_.isEmpty());
+        soundcurrent::setHistoryButtonEnabled(undoButton_, !equalizerLocked() && !undoStack_.isEmpty());
+        soundcurrent::setHistoryButtonEnabled(redoButton_, !equalizerLocked() && !redoStack_.isEmpty());
         updateContextualUndo();
     }
 
@@ -5128,8 +5128,9 @@ int main(int argc, char **argv) {
                                 border-radius: 7px; padding: 7px 10px; }
         QPushButton:hover, QComboBox:hover { background: #385572; }
         QPushButton:checked { background: #1f746e; border-color: #55d7c3; }
-        QPushButton#showChannelMeters:disabled, QPushButton#studioShowMeters:disabled { background: #1b2736; color: #7b8798;
-                                               border-color: #334357; }
+        QPushButton:disabled, QComboBox:disabled { background: #1b2736; color: #7b8798;
+                                                  border-color: #334357; }
+        QPushButton:checked:disabled { background: #1d3f44; color: #9db4b2; border-color: #3d7a72; }
         QComboBox QAbstractItemView { background: #26374d; selection-background-color: #2c9d91; }
         QSlider::groove:vertical { background: #344762; width: 7px; border-radius: 3px; }
         QSlider::handle:vertical { background: #eafbf7; height: 16px; margin: 0 -6px; border-radius: 8px; }
@@ -5156,6 +5157,10 @@ int main(int argc, char **argv) {
         qInfo("UI self-test: constructing window");
         MainWindow testWindow(false,true);
         qInfo("UI self-test: window constructed");
+        for (const auto *name : {"contextualUndo", "contextualRedo"}) {
+            const auto *button = testWindow.findChild<QPushButton *>(name);
+            if (!button || button->isEnabled()) qFatal("Toolbar Undo or Redo is enabled with no history");
+        }
         testWindow.selfTestMicrophonePrivacy();
         qInfo("UI self-test: microphone privacy and saved choice checks passed");
         testWindow.testEquipmentSelection();
@@ -5753,10 +5758,38 @@ int main(int argc, char **argv) {
             if (firstBandSlider()->value() != 2) qFatal("Locked shortcuts disturbed the Undo history");
             undo->click();
         }
+        {   // Running out of history must not send focus to a field that would
+            // take Ctrl+Z, and a disabled button must look disabled.
+            int redone = 0, undone = 0;
+            redo->setFocus();
+            while (redo->isEnabled() && redone < 100) { redo->click(); ++redone; }
+            if (!redone || testWindow.focusWidget() != redo->parentWidget())
+                qFatal("Running out of Redo moved focus to another control");
+            const auto disabledLook = redo->grab().toImage();
+            undo->setFocus();
+            while (undo->isEnabled() && undone < 100) { undo->click(); ++undone; }
+            if (testWindow.focusWidget() != undo->parentWidget())
+                qFatal("Running out of Undo moved focus to another control");
+            if (redo->grab().toImage() == disabledLook) qFatal("Disabled buttons look enabled");
+            for (; undone > redone; --undone) redo->click();
+        }
         lock->click();
         if (!lock->isChecked() || firstBandSlider()->isEnabled() || presets->isEnabled() ||
             outputGain->isEnabled() || balance->isEnabled() || speakers->isEnabled())
             qFatal("Lock did not protect playback EQ controls");
+        {   // Whichever editing mode is selected must look held while locked.
+            const auto *live = testWindow.findChild<QPushButton *>("studioLiveEditing");
+            const auto *offline = testWindow.findChild<QPushButton *>("studioOfflineEditing");
+            if (!live || !offline) qFatal("Studio mode buttons are missing");
+            auto *mode = const_cast<QPushButton *>(live->isChecked() ? live : offline);
+            const QColor active(live->isChecked() ? "#55d7c3" : "#f4c46a");
+            const auto image = mode->grab().toImage();
+            int bright = 0;
+            for (int y = 0; y < image.height(); ++y)
+                for (int x = 0; x < image.width(); ++x) bright += image.pixelColor(x, y) == active;
+            if (!mode->isChecked() || mode->isEnabled() || bright > image.width() * image.height() / 4)
+                qFatal("Locked Studio mode button still looks active");
+        }
         lock->click();
         if (!firstBandSlider()->isEnabled()) qFatal("Unlock did not restore editing");
         testWindow.show();

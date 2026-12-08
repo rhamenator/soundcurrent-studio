@@ -47,6 +47,8 @@ int main(int argc,char **argv) {
         command("pactl",{"set-sink-volume","soundcurrent_studio_test","100%"});
         EngineSettings settings;settings.channels.resize(8);std::vector<double> matrix(64);for(int c=0;c<8;++c)matrix[c*8+c]=1;
         LinuxBridge bridge;bridge.start("soundcurrent_studio_test","soundcurrent_studio_test_input","soundcurrent_studio_test_output",settings,matrix);QThread::msleep(500);
+        // A new sink takes the session's default volume; measure at unity.
+        command("pactl",{"set-sink-volume","soundcurrent_studio_test_input","100%"});QThread::msleep(100);
         const double flat=runTone(bridge,settings,matrix,8,5,true);settings.channels[5].bands.push_back({1000,-12,1});const double cut=runTone(bridge,settings,matrix,8,5,true);
         require(std::abs(20*std::log10(cut/flat)+12)<.7,"Live channel EQ did not apply immediately");settings.channels[5].bands.clear();settings.postGainDb=6;
         const double gain=runTone(bridge,settings,matrix,8,5,true);require(std::abs(20*std::log10(gain/flat)-6)<.7,"Live gain did not apply immediately");
