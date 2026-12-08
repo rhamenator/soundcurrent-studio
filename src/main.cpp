@@ -1711,7 +1711,24 @@ protected:
         onMove(dragging_, std::round(frequency), gain);
     }
 
-    void mouseReleaseEvent(QMouseEvent *) override { dragging_ = -1; updateRange(); update(); }
+    void mouseReleaseEvent(QMouseEvent *event) override {
+        dragging_ = -1;
+        updateRange();
+        update();
+        if (!pendingTip_.isEmpty()) {
+            QToolTip::showText(event->globalPosition().toPoint(), pendingTip_, this);
+            pendingTip_.clear();
+        }
+    }
+
+public:
+    // Qt hides a tooltip on the release that ends a double-click, so wait for that release.
+    void explain(const QString &text) {
+        if (QApplication::mouseButtons() & Qt::LeftButton) pendingTip_ = text;
+        else QToolTip::showText(QCursor::pos(), text, this);
+    }
+
+protected:
 
     // Double-clicking an empty spot adds a band there; a double-click on a point only selects it.
     void mouseDoubleClickEvent(QMouseEvent *event) override {
@@ -1755,6 +1772,7 @@ private:
     int selected_ = 0;
     int dragging_ = -1;
     bool locked_ = false;
+    QString pendingTip_;
 };
 
 class BandLevelMeter : public QWidget {
@@ -4023,7 +4041,7 @@ private:
 
     // The graph is on the Equalizer page, so say why beside the pointer rather than in the Settings status line.
     void explainNoBand(const QString &reason) {
-        QToolTip::showText(QCursor::pos(), reason, curve_);
+        curve_->explain(reason);
         status_->setText(reason);
     }
 
