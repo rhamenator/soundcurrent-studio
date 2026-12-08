@@ -2275,7 +2275,7 @@ public:
         shortcut(QKeySequence::Quit,[]{qApp->quit();});shortcut(QKeySequence::Close,[this]{close();});
         studio_->onUndoAvailable=[this](bool){updateContextualUndo();};
         const auto updateProcessingHeader=[this]{studio_->automaticHeadroomControl()->show();studio_->bypassControl()->setVisible(tabs_->currentIndex()==1);};
-        connect(tabs_,&QTabWidget::currentChanged,this,[this,updateProcessingHeader]{updateContextualUndo();updateProcessingHeader();});updateProcessingHeader();
+        connect(tabs_,&QTabWidget::currentChanged,this,[this,updateProcessingHeader]{updateContextualUndo();updateProcessingHeader();});updateProcessingHeader();updateContextualUndo();
         outputCombo_->setLayoutDirection(Qt::LeftToRight);
         systemVolume_ = new soundcurrent::SystemVolumeControl(startEnabled);
         outputRow->addWidget(systemVolume_,1);
@@ -5157,6 +5157,10 @@ int main(int argc, char **argv) {
         qInfo("UI self-test: constructing window");
         MainWindow testWindow(false,true);
         qInfo("UI self-test: window constructed");
+        for (const auto *name : {"contextualUndo", "contextualRedo"}) {
+            const auto *button = testWindow.findChild<QPushButton *>(name);
+            if (!button || button->isEnabled()) qFatal("Toolbar Undo or Redo is enabled with no history");
+        }
         testWindow.selfTestMicrophonePrivacy();
         qInfo("UI self-test: microphone privacy and saved choice checks passed");
         testWindow.testEquipmentSelection();
