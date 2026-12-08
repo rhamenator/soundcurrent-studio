@@ -81,7 +81,7 @@ def main():
             config = run(str(binary), "--dump-filter-config", sink,
                          capture_output=True, text=True,
                          env={**os.environ, "QT_QPA_PLATFORM": "offscreen"}).stdout
-            (directory / "filter.conf").write_text(config.replace("soundcurrent_eq", EQ_SINK))
+            (directory / "filter.conf").write_text(config.replace("soundcurrent_studio", EQ_SINK))
             pipewire = subprocess.Popen(["pipewire", "-c", str(directory / "filter.conf")],
                                         stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
             for _ in range(40):
