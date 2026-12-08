@@ -31,7 +31,7 @@ Unicode true
 !endif
 
 !ifndef APP_VERSION
-  !define APP_VERSION "1.3.12"
+  !define APP_VERSION "1.3.13"
 !endif
 
 Var DriverCheck
