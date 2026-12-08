@@ -3201,7 +3201,16 @@ public:
         if(!processing||!headroom||!bypass||!processing->isAncestorOf(headroom)||!processing->isAncestorOf(bypass)||!headroom->isVisible()||bypass->isVisible())qFatal("Global processing header is incorrect outside Studio");
         const int page=tabs_->currentIndex();tabs_->setCurrentIndex(1);QCoreApplication::processEvents();if(!headroom->isVisible()||!bypass->isVisible())qFatal("Studio processing controls are not visible on the Studio page");tabs_->setCurrentIndex(page);QCoreApplication::processEvents();
         const auto setup=completeSetupObject();if(setup.value("schema").toInt()!=1||setup.value("equalizer").toObject().value("bands").toArray().isEmpty()||setup.value("studio").toObject().isEmpty()||setup.value("analysis").toObject().isEmpty())qFatal("Complete setup omitted a page");
-        QString error;if(!applyCompleteSetup(setup,&error)||!error.isEmpty())qFatal("Complete setup did not round trip");auto invalid=setup;invalid["schema"]=99;if(applyCompleteSetup(invalid,&error)||error.isEmpty())qFatal("Invalid complete setup was accepted silently");
+        QString error;if(!applyCompleteSetup(setup,&error)||!error.isEmpty())qFatal("Complete setup did not round trip");
+        {   // Opening a setup can be undone and redone on the Equalizer page.
+            const double original=bands_[0].gain;auto altered=bands_;altered[0].gain=original==3.0?-3.0:3.0;
+            auto equalizer=setup.value("equalizer").toObject();equalizer["bands"]=serializeBands(altered);auto changed=setup;changed["equalizer"]=equalizer;
+            if(!applyCompleteSetup(changed,&error)||bands_[0].gain!=altered[0].gain||undoStack_.isEmpty()||!redoStack_.isEmpty())qFatal("Opening a setup was not recorded for Undo");
+            undoChange();if(bands_[0].gain!=original)qFatal("Undo did not restore the EQ from before the setup was opened");
+            redoChange();if(bands_[0].gain!=altered[0].gain)qFatal("Redo did not reapply the opened setup");
+            undoChange();
+        }
+        auto invalid=setup;invalid["schema"]=99;if(applyCompleteSetup(invalid,&error)||error.isEmpty())qFatal("Invalid complete setup was accepted silently");
         const QList<QKeySequence> required={QKeySequence::Open,QKeySequence::Save,QKeySequence(Qt::CTRL|Qt::SHIFT|Qt::Key_S),QKeySequence::Undo,QKeySequence::Redo,QKeySequence::Quit,QKeySequence::Close};
         for(const auto &key:required){bool found=false;for(auto *shortcut:findChildren<QShortcut *>())if(shortcut->key()==key){found=true;break;}if(!found)qFatal("Application shortcut is missing: %s",qPrintable(key.toString()));}
     }
@@ -3383,6 +3392,8 @@ private:
         return {{"schema",1},{"product","SoundCurrent Studio"},{"equalizer",equalizer},{"studio",studio_->session().json()},{"analysis",analysis_?analysis_->engine().settings.json():QJsonObject{}},{"settings",values}};
     }
     bool applyCompleteSetup(const QJsonObject &root,QString *error=nullptr) {
+        // Opening a setup is one undoable step, so an unsaved EQ can be brought back.
+        const auto history=undoStack_;const auto before=snapshot();
         try {
             if(root.value("schema").toInt()!=1||root.value("product").toString()!="SoundCurrent Studio")throw std::runtime_error(SC_TR("Setup cannot be read or exceeds 8 MiB").toStdString());
             const auto equalizer=root.value("equalizer").toObject();const auto parsedBands=parseBands(equalizer);if(!parsedBands)throw std::runtime_error(SC_TR("Setup cannot be read or exceeds 8 MiB").toStdString());
@@ -3394,7 +3405,7 @@ private:
             micPower_->setChecked(settings.value("microphoneEnabled",false).toBool());micGain_->setValue(std::clamp(settings.value("micGain",0).toInt(),-24,24));for(int i=0;i<4;++i)micSliders_[i]->setValue(std::clamp(settings.value(QString("micBand%1").arg(i),0).toInt(),-24,24));
             levelRefresh_->setValue(std::clamp(settings.value("levelRefreshMs",16).toInt(),1,100));peakMarkers_->setChecked(settings.value("showPeakMarkers",false).toBool());if(auto *show=findChild<QCheckBox *>("showResponseGraph"))show->setChecked(settings.value("view/responseGraph",true).toBool());
             if(!analysis_->applySettings(*nextAnalysis)||!studio_->loadSession(nextStudio,true))throw std::runtime_error(SC_TR("Setup cannot be read or exceeds 8 MiB").toStdString());
-            applyChanges();refreshEquipmentStatus();status_->setText(SC_TR("Studio setup loaded for offline review. Uncheck offline editing to use it live."));currentSnapshot_=snapshot();undoStack_.clear();redoStack_.clear();updateUndoButtons();return true;
+            applyChanges();refreshEquipmentStatus();status_->setText(SC_TR("Studio setup loaded for offline review. Uncheck offline editing to use it live."));currentSnapshot_=snapshot();undoStack_=history;undoStack_.append(before);if(undoStack_.size()>50)undoStack_.removeFirst();redoStack_.clear();updateUndoButtons();return true;
         } catch(const std::exception &exception){if(error)*error=soundcurrent::i18n::audioErrorText(QString::fromUtf8(exception.what()));return false;}
     }
     void saveCompleteSetup(bool choosePath) {
