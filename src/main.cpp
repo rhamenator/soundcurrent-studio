@@ -5728,20 +5728,30 @@ int main(int argc, char **argv) {
         manufacturer->setCurrentText("KEF");undo->click();if(speakers->currentData().toString()!="Kali LP-6v2")qFatal("Undo lost filtered speaker");
         undo->click();manufacturer->setCurrentIndex(0);speakerType->setCurrentIndex(0);
         {   // Lock EQ also stops Undo and Redo, by button or shortcut.
-            firstBandSlider()->setValue(6);
-            firstBandSlider()->setValue(4);
+            // Space the edits so they stay separate history entries: the Undo
+            // target, current value and Redo target must all differ.
+            for (const int value : {2, 4, 6}) {
+                firstBandSlider()->setValue(value);
+                QThread::msleep(500);
+            }
             undo->click();
             const int held = firstBandSlider()->value();
+            if (held != 4) qFatal("Lock test did not get separate history entries");
             QList<QShortcut *> keys;
             for (auto *shortcut : testWindow.findChildren<QShortcut *>())
                 if (shortcut->key() == QKeySequence(QKeySequence::Undo) || shortcut->key() == QKeySequence(QKeySequence::Redo))
                     keys.append(shortcut);
+            if (keys.size() < 2) qFatal("Undo or Redo shortcut is missing");
             lock->click();
             if (undo->isEnabled() || redo->isEnabled()) qFatal("Lock left Undo or Redo enabled");
-            for (auto *shortcut : keys) emit shortcut->activated();
-            if (firstBandSlider()->value() != held) qFatal("Undo or Redo changed a locked equalizer");
+            for (auto *shortcut : keys) {
+                emit shortcut->activated();
+                if (firstBandSlider()->value() != held) qFatal("Undo or Redo changed a locked equalizer");
+            }
             lock->click();
             if (!undo->isEnabled() || !redo->isEnabled()) qFatal("Unlock did not restore Undo and Redo");
+            undo->click();
+            if (firstBandSlider()->value() != 2) qFatal("Locked shortcuts disturbed the Undo history");
             undo->click();
         }
         lock->click();
