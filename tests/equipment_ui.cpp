@@ -103,11 +103,13 @@ int main(int argc,char **argv) {
                 send(QEvent::MouseButtonRelease,point(2000,2),Qt::LeftButton,Qt::NoButton);
                 require(previewed && std::abs(previewed->filters[1].frequency-2000)<.01 && std::abs(previewed->filters[1].gainDb-2)<.01,"Graph drag did not update preview immediately");
                 button(editor,"Undo")->click();require(std::abs(previewed->filters[1].frequency-oldFrequency)<.0001 && previewed->filters[1].gainDb==3,"One drag did not undo as one action");
+                require(button(editor,"Redo")->isEnabled(),"Undo did not make Redo available");button(editor,"Redo")->click();require(std::abs(previewed->filters[1].frequency-2000)<.01 && std::abs(previewed->filters[1].gainDb-2)<.01 && !button(editor,"Redo")->isEnabled(),"Redo did not restore the undone drag");
+                button(editor,"Undo")->click();require(std::abs(previewed->filters[1].frequency-oldFrequency)<.0001 && previewed->filters[1].gainDb==3,"Undo after Redo did not restore the drag");
                 const auto beforeKey=previewed->filters[1].gainDb;
                 QKeyEvent key(QEvent::KeyPress,Qt::Key_Down,Qt::NoModifier);QCoreApplication::sendEvent(graph,&key);
                 require(previewed->filters[1].gainDb<beforeKey,"Keyboard graph edit did not update preview");button(editor,"Undo")->click();
                 send(QEvent::MouseButtonDblClick,point(5000,1),Qt::LeftButton,Qt::LeftButton);
-                require(table->rowCount()==3 && previewed->filters.size()==3,"Double-click did not add a curve point");
+                require(table->rowCount()==3 && previewed->filters.size()==3,"Double-click did not add a curve point");require(!button(editor,"Redo")->isEnabled(),"A new curve edit did not clear Redo");
                 QKeyEvent erase(QEvent::KeyPress,Qt::Key_Delete,Qt::NoModifier);QCoreApplication::sendEvent(graph,&erase);
                 require(table->rowCount()==2,"Keyboard Delete did not remove a point");
                 while(table->rowCount()<32)button(editor,"Add point")->click();

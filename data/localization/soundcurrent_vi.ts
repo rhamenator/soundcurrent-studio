@@ -3123,6 +3123,14 @@ Bạn vẫn muốn xóa không?</translation>
       <extracomment>Reapply the last undone text edit; does not reset the audio profile.</extracomment>
     </message>
     <message>
+      <source>Redo last undone equalizer change</source>
+      <translation>Làm lại thay đổi bộ cân bằng âm vừa hoàn tác</translation>
+    </message>
+    <message>
+      <source>Redo the last undone change on the selected page (%1)</source>
+      <translation>Làm lại thay đổi vừa hoàn tác trên trang đã chọn (%1)</translation>
+    </message>
+    <message>
       <source>Reference comparisons include the source, room and reference microphone. They are not an isolated or certified microphone measurement.</source>
       <translation>So sánh tham chiếu bao gồm ảnh hưởng của nguồn âm, căn phòng và micrô tham chiếu. Đây không phải phép đo riêng biệt hay được chứng nhận của micrô.</translation>
     </message>
@@ -3280,6 +3288,10 @@ Bạn vẫn muốn xóa không?</translation>
     <message>
       <source>Restore Defaults</source>
       <translation>Khôi phục mặc định</translation>
+    </message>
+    <message>
+      <source>Restore the EQ setting you undid (%1)</source>
+      <translation>Khôi phục thiết lập EQ bạn đã hoàn tác (%1)</translation>
     </message>
     <message>
       <source>Restore the previous EQ setting (Ctrl+Z)</source>

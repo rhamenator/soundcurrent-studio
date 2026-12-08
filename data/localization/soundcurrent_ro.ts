@@ -3123,6 +3123,14 @@ Doriți să îl ștergeți totuși?</translation>
       <extracomment>Reapply the last undone text edit; does not reset the audio profile.</extracomment>
     </message>
     <message>
+      <source>Redo last undone equalizer change</source>
+      <translation>Refaceți ultima modificare anulată a egalizatorului</translation>
+    </message>
+    <message>
+      <source>Redo the last undone change on the selected page (%1)</source>
+      <translation>Refă ultima modificare anulată de pe pagina selectată (%1)</translation>
+    </message>
+    <message>
       <source>Reference comparisons include the source, room and reference microphone. They are not an isolated or certified microphone measurement.</source>
       <translation>Comparațiile cu referința includ sursa sonoră, camera și microfonul de referință. Nu reprezintă o măsurare izolată sau certificată a microfonului.</translation>
     </message>
@@ -3280,6 +3288,10 @@ Doriți să îl ștergeți totuși?</translation>
     <message>
       <source>Restore Defaults</source>
       <translation>Restaurați valorile implicite</translation>
+    </message>
+    <message>
+      <source>Restore the EQ setting you undid (%1)</source>
+      <translation>Restaurați setarea EQ pe care ați anulat-o (%1)</translation>
     </message>
     <message>
       <source>Restore the previous EQ setting (Ctrl+Z)</source>

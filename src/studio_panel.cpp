@@ -288,14 +288,16 @@ void StudioPanel::change(const std::function<void(Session &)> &fn) {
 }
 void StudioPanel::commit(const Session &before) {
     if(session_.json()==before.json())return;
-    if(history_.size()==64)history_.erase(history_.begin());history_.push_back(before);if(onUndoAvailable)onUndoAvailable(canUndo());
+    if(history_.size()==64)history_.erase(history_.begin());history_.push_back(before);redo_.clear();if(onUndoAvailable)onUndoAvailable(canUndo());
     if(persist_)QSettings().setValue("studioSession",QJsonDocument(session_.json()).toJson(QJsonDocument::Compact));
     if(preview_->isChecked())startPreview();
     if(onChanged)onChanged();
     updateApplyState();syncMixer();
 }
 void StudioPanel::setLocked(bool locked) { locked_=locked;for(int i=0;i<3;++i)pages_->widget(i)->setEnabled(!locked);roomBalanceBox_->setEnabled(!locked);updateApplyState();count_->setEnabled(!locked);layout_->setEnabled(!locked);offline_->setEnabled(!locked);live_->setEnabled(!locked);if(onUndoAvailable)onUndoAvailable(canUndo()); }
-void StudioPanel::undo() { if(locked_||history_.empty())return;const bool wasOffline=session_.offline;session_=history_.back();history_.pop_back();rebuild();if(persist_){QSettings().setValue("studioSession",QJsonDocument(session_.json()).toJson(QJsonDocument::Compact));if(wasOffline!=session_.offline)QSettings().setValue("studioOfflineEditing",session_.offline);}if(preview_->isChecked())startPreview();if(onChanged)onChanged();if(onUndoAvailable)onUndoAvailable(canUndo()); }
+void StudioPanel::undo() { if(locked_||history_.empty())return;redo_.push_back(session_);auto previous=std::move(history_.back());history_.pop_back();restore(std::move(previous)); }
+void StudioPanel::redo() { if(locked_||redo_.empty())return;if(history_.size()==64)history_.erase(history_.begin());history_.push_back(session_);auto next=std::move(redo_.back());redo_.pop_back();restore(std::move(next)); }
+void StudioPanel::restore(Session target) { const bool wasOffline=session_.offline;session_=std::move(target);rebuild();if(persist_){QSettings().setValue("studioSession",QJsonDocument(session_.json()).toJson(QJsonDocument::Compact));if(wasOffline!=session_.offline)QSettings().setValue("studioOfflineEditing",session_.offline);}if(preview_->isChecked())startPreview();if(onChanged)onChanged();if(onUndoAvailable)onUndoAvailable(canUndo()); }
 void StudioPanel::rebuild() {
     rebuilding_=true;const int selected=std::clamp(channel_->currentIndex(),0,int(session_.engine.channels.size())-1);
     count_->setValue(int(session_.engine.channels.size()));layout_->setCurrentIndex(count_->value()==2?0:count_->value()==1?1:count_->value()==6?2:count_->value()==8?3:count_->value()==16?4:5);
@@ -493,6 +495,7 @@ void StudioPanel::selfTestRenderErrors() {
 void StudioPanel::selfTestChannelNames() {
     const auto original = session_;
     const auto history = history_;
+    const auto redoHistory = redo_;
     for (const auto count : {1,2,6,8,16,256}) {
         session_ = Session(count); rebuild();
         const auto snapshot = session_.json();
@@ -517,11 +520,12 @@ void StudioPanel::selfTestChannelNames() {
     undo();
     if (session_.defaultNameRole(0)!="left" || name_->text()!=SC_TR("Left"))
         qFatal("Undo failed to restore localized generated name");
-    session_ = original; history_ = history; rebuild();
+    session_ = original; history_ = history; redo_ = redoHistory; rebuild();
 }
 void StudioPanel::selfTestFormatting() {
     const auto original = session_;
     const auto history = history_;
+    const auto redoHistory = redo_;
     session_ = Session(2);
     session_.engine.channels[0].gainDb = -1.5;
     session_.engine.channels[0].bands = {{1234.5,-2.5,.707}};
@@ -550,7 +554,7 @@ void StudioPanel::selfTestFormatting() {
         reverbLabel->text() != SC_TR("Reverb wet mix · %1%").arg(locale.toString(42)) ||
         session_.engine.delay.mix != .37 || session_.engine.reverb.mix != .42)
         qFatal("Studio regional wet mix label or processing value failed");
-    session_ = original; history_ = history; rebuild();
+    session_ = original; history_ = history; redo_ = redoHistory; rebuild();
 }
 void StudioPanel::selfTest() {
     Session lowGain(2);
@@ -613,6 +617,7 @@ void StudioPanel::selfTest() {
     }
     const auto provenanceSession = session_;
     const auto provenanceHistory = history_;
+    const auto provenanceRedo = redo_;
     session_ = Session(2); rebuild();
     if(!testControls_)qFatal("Studio self-test requires explicit test controls");
     showMonitoring();QCoreApplication::processEvents();
@@ -655,9 +660,17 @@ void StudioPanel::selfTest() {
     count_->setValue(8);
     if (session_.names[0] != "Custom %1 / 音声" || session_.defaultNameRole(1) != "front-right" ||
         session_.defaultNameRole(7) != "side-right") qFatal("Channel resize lost name provenance");
+    const auto edited = session_.json();
+    if (canRedo()) qFatal("Studio edits did not clear Redo");
     undo(); undo();
     if (session_.json() != noEdit) qFatal("Channel name/resize undo lost provenance");
-    session_ = provenanceSession; history_ = provenanceHistory; rebuild();
+    if (!canRedo()) qFatal("Studio Undo did not make Redo available");
+    redo(); redo();
+    if (session_.json() != edited || canRedo() || session_.names[0] != "Custom %1 / 音声")
+        qFatal("Studio Redo did not restore the undone edits");
+    undo();
+    if (!canRedo()) qFatal("Studio Undo after Redo did not offer Redo");
+    session_ = provenanceSession; history_ = provenanceHistory; redo_ = provenanceRedo; rebuild();
     // The mixer and the selected-channel editor share the same immediate state.
     auto *mixGain=mixerGainSpin(mixer_,0);
     const auto gainBeforeWheel=mixGain->value();
@@ -724,6 +737,6 @@ void StudioPanel::selfTest() {
         if(reader.format().channels!=256||std::abs(audio[255]-.1f)>1e-5||std::abs(audio[1]-.3f)>1e-5)qFatal("UI renderer lost channel routing");}
     renderFiles(input,output);const auto duplicate=renderJob_.get();if(!duplicate.contains("already exists"))qFatal("UI renderer replaced existing output");
     render_->setEnabled(true);cancel_->setEnabled(false);tail_->setValue(3);status_->clear();
-    session_=Session::parse(initial);history_.clear();rebuild();
+    session_=Session::parse(initial);history_.clear();redo_.clear();rebuild();
 }
 }

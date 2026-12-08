@@ -26,6 +26,7 @@
 #include "system_volume_control.h"
 #include <QFontDatabase>
 #include "update_panel.h"
+#include "undo_redo.h"
 #include "automatic_output.h"
 #include "startup_controls.h"
 #include "audio_buffering_panel.h"
@@ -2120,6 +2121,7 @@ public:
         scroll_->setLayoutDirection(Qt::LeftToRight);
         scroll_->setWidgetResizable(true);
         tabs_ = new QTabWidget;
+        tabs_->setObjectName("mainPages");
         tabs_->setUsesScrollButtons(true);
         tabs_->setElideMode(Qt::ElideRight);
         tabs_->setAccessibleName(SC_TR("Equalizer and configuration pages"));
@@ -2209,6 +2211,7 @@ public:
         auto *saveAll = new QPushButton(SC_TR("Save All"));saveAll->setObjectName("saveCompleteSetup");saveAll->setToolTip(SC_TR("Save All"));
         auto *saveAllAs = new QPushButton(SC_TR("Save all as…"));saveAllAs->setObjectName("saveCompleteSetupAs");saveAllAs->setToolTip(SC_TR("Save all as…"));
         auto *undoAll = new QPushButton(SC_TR("Undo"));undoAll->setObjectName("contextualUndo");undoAll->setToolTip(SC_TR("Undo the last change on the selected page (Ctrl+Z)"));undoActionButton_=undoAll;
+        auto *redoAll = new QPushButton(SC_TR("Redo"));redoAll->setObjectName("contextualRedo");redoAll->setToolTip(SC_TR("Redo the last undone change on the selected page (%1)").arg(soundcurrent::redoShortcutText()));redoActionButton_=redoAll;
         auto *resetAll = new QPushButton(SC_TR("Reset all"));resetAll->setObjectName("resetApplication");resetAll->setToolTip(SC_TR("Reset all"));
         auto *quit = new QPushButton(SC_TR("Quit"));
         quit->setAccessibleName(SC_TR("Quit SoundCurrent Studio"));
@@ -2219,7 +2222,7 @@ public:
         auto *appActionLayout = new QVBoxLayout(appActions);appActionLayout->setContentsMargins(12,6,12,6);appActionLayout->setSpacing(4);
         auto *commandRow=new QHBoxLayout;
         auto *commands=new QToolBar;commands->setObjectName("applicationCommands");commands->setMovable(false);commands->setFloatable(false);commands->setToolButtonStyle(Qt::ToolButtonTextOnly);
-        for(auto *button:{openStudio,saveStudio,openAll,saveAll,saveAllAs,undoAll,resetAll})commands->addWidget(button);
+        for(auto *button:{openStudio,saveStudio,openAll,saveAll,saveAllAs,undoAll,redoAll,resetAll})commands->addWidget(button);
         commandRow->addWidget(commands,1);commandRow->addWidget(updateNow);commandRow->addWidget(quit);appActionLayout->addLayout(commandRow);
         auto *processingHeader=new QWidget;processingHeader->setObjectName("processingHeader");auto *processingHeaderLayout=new QHBoxLayout(processingHeader);processingHeaderLayout->setContentsMargins(6,0,6,0);
         processingHeaderLayout->addWidget(studio_->automaticHeadroomControl());processingHeaderLayout->addWidget(studio_->bypassControl());processingHeaderLayout->addStretch(1);appActionLayout->addWidget(processingHeader);
@@ -2227,7 +2230,7 @@ public:
         connect(openStudio,&QPushButton::clicked,studio_,&soundcurrent::studio::StudioPanel::openProfile);
         connect(saveStudio,&QPushButton::clicked,studio_,&soundcurrent::studio::StudioPanel::saveProfile);
         connect(openAll,&QPushButton::clicked,this,[this]{openCompleteSetup();});connect(saveAll,&QPushButton::clicked,this,[this]{saveCompleteSetup(false);});connect(saveAllAs,&QPushButton::clicked,this,[this]{saveCompleteSetup(true);});
-        connect(undoAll,&QPushButton::clicked,this,[this]{contextualUndo();});connect(resetAll,&QPushButton::clicked,this,[this]{resetApplication();});
+        connect(undoAll,&QPushButton::clicked,this,[this]{contextualUndo();});connect(redoAll,&QPushButton::clicked,this,[this]{contextualRedo();});connect(resetAll,&QPushButton::clicked,this,[this]{resetApplication();});
         auto shortcut=[this](const QKeySequence &key,const std::function<void()> &fn){auto *s=new QShortcut(key,this);s->setContext(Qt::WindowShortcut);connect(s,&QShortcut::activated,this,fn);};
         shortcut(QKeySequence::Open,[this]{openCompleteSetup();});shortcut(QKeySequence::Save,[this]{saveCompleteSetup(false);});shortcut(QKeySequence(Qt::CTRL|Qt::SHIFT|Qt::Key_S),[this]{saveCompleteSetup(true);});
         shortcut(QKeySequence(Qt::CTRL|Qt::ALT|Qt::Key_O),[this]{studio_->openProfile();});shortcut(QKeySequence(Qt::CTRL|Qt::ALT|Qt::Key_S),[this]{studio_->saveProfile();});
@@ -2687,6 +2690,11 @@ public:
         undoButton_->setToolTip(SC_TR("Restore the previous EQ setting (Ctrl+Z)"));
         undoButton_->setEnabled(false);
         presetRow->addWidget(undoButton_);
+        redoButton_ = new QPushButton(SC_TR("Redo"));
+        redoButton_->setAccessibleName(SC_TR("Redo last undone equalizer change"));
+        redoButton_->setToolTip(SC_TR("Restore the EQ setting you undid (%1)").arg(soundcurrent::redoShortcutText()));
+        redoButton_->setEnabled(false);
+        presetRow->addWidget(redoButton_);
         presetLayout->addWidget(presetRow);
         root->addWidget(presetBox);
 
@@ -2877,7 +2885,11 @@ public:
         });
         connect(undoButton_, &QPushButton::clicked, this, [this] { undoChange(); });
         auto *undoShortcut = new QShortcut(QKeySequence::Undo, this);
-        connect(undoShortcut, &QShortcut::activated, this, [this] { if(tabs_->currentIndex()==1)studio_->undo();else undoChange(); });
+        // Like the command bar, act only on the Equalizer or Studio page.
+        connect(undoShortcut, &QShortcut::activated, this, [this] { contextualUndo(); });
+        connect(redoButton_, &QPushButton::clicked, this, [this] { redoChange(); });
+        auto *redoShortcut = new QShortcut(QKeySequence::Redo, this);
+        connect(redoShortcut, &QShortcut::activated, this, [this] { contextualRedo(); });
         studio_->onChanged=[this,monitorChannels]{
             monitorChannels->setEnabled(studio_->monitoringAvailable());
             balanceControls_->setVisible(studio_->session().engine.channels.size()==2);
@@ -3190,7 +3202,7 @@ public:
         const int page=tabs_->currentIndex();tabs_->setCurrentIndex(1);QCoreApplication::processEvents();if(!headroom->isVisible()||!bypass->isVisible())qFatal("Studio processing controls are not visible on the Studio page");tabs_->setCurrentIndex(page);QCoreApplication::processEvents();
         const auto setup=completeSetupObject();if(setup.value("schema").toInt()!=1||setup.value("equalizer").toObject().value("bands").toArray().isEmpty()||setup.value("studio").toObject().isEmpty()||setup.value("analysis").toObject().isEmpty())qFatal("Complete setup omitted a page");
         QString error;if(!applyCompleteSetup(setup,&error)||!error.isEmpty())qFatal("Complete setup did not round trip");auto invalid=setup;invalid["schema"]=99;if(applyCompleteSetup(invalid,&error)||error.isEmpty())qFatal("Invalid complete setup was accepted silently");
-        const QList<QKeySequence> required={QKeySequence::Open,QKeySequence::Save,QKeySequence(Qt::CTRL|Qt::SHIFT|Qt::Key_S),QKeySequence::Undo,QKeySequence::Quit,QKeySequence::Close};
+        const QList<QKeySequence> required={QKeySequence::Open,QKeySequence::Save,QKeySequence(Qt::CTRL|Qt::SHIFT|Qt::Key_S),QKeySequence::Undo,QKeySequence::Redo,QKeySequence::Quit,QKeySequence::Close};
         for(const auto &key:required){bool found=false;for(auto *shortcut:findChildren<QShortcut *>())if(shortcut->key()==key){found=true;break;}if(!found)qFatal("Application shortcut is missing: %s",qPrintable(key.toString()));}
     }
     void selfTestAnalysisIdle() {
@@ -3382,7 +3394,7 @@ private:
             micPower_->setChecked(settings.value("microphoneEnabled",false).toBool());micGain_->setValue(std::clamp(settings.value("micGain",0).toInt(),-24,24));for(int i=0;i<4;++i)micSliders_[i]->setValue(std::clamp(settings.value(QString("micBand%1").arg(i),0).toInt(),-24,24));
             levelRefresh_->setValue(std::clamp(settings.value("levelRefreshMs",16).toInt(),1,100));peakMarkers_->setChecked(settings.value("showPeakMarkers",false).toBool());if(auto *show=findChild<QCheckBox *>("showResponseGraph"))show->setChecked(settings.value("view/responseGraph",true).toBool());
             if(!analysis_->applySettings(*nextAnalysis)||!studio_->loadSession(nextStudio,true))throw std::runtime_error(SC_TR("Setup cannot be read or exceeds 8 MiB").toStdString());
-            applyChanges();refreshEquipmentStatus();status_->setText(SC_TR("Studio setup loaded for offline review. Uncheck offline editing to use it live."));currentSnapshot_=snapshot();undoStack_.clear();updateContextualUndo();return true;
+            applyChanges();refreshEquipmentStatus();status_->setText(SC_TR("Studio setup loaded for offline review. Uncheck offline editing to use it live."));currentSnapshot_=snapshot();undoStack_.clear();redoStack_.clear();updateUndoButtons();return true;
         } catch(const std::exception &exception){if(error)*error=soundcurrent::i18n::audioErrorText(QString::fromUtf8(exception.what()));return false;}
     }
     void saveCompleteSetup(bool choosePath) {
@@ -3393,7 +3405,11 @@ private:
         const auto path=soundcurrent::i18n::FileDialogs::getOpenFileName(this,SC_TR("Open all"),completeSetupPath_,SC_TR("SoundCurrent complete setup (*.scall)"));if(path.isEmpty())return;QFile file(path);if(!file.open(QIODevice::ReadOnly)||file.size()>8*1024*1024){QMessageBox::warning(this,SC_TR("Open all"),SC_TR("Setup cannot be read or exceeds 8 MiB"));return;}QJsonParseError parse;const auto document=QJsonDocument::fromJson(file.readAll(),&parse);QString error;if(parse.error!=QJsonParseError::NoError||!document.isObject()||!applyCompleteSetup(document.object(),&error)){QMessageBox::warning(this,SC_TR("Open all"),error.isEmpty()?SC_TR("Setup cannot be read or exceeds 8 MiB"):error);return;}completeSetupPath_=path;
     }
     void contextualUndo(){if(tabs_->currentIndex()==1)studio_->undo();else if(tabs_->currentIndex()==0)undoChange();updateContextualUndo();}
-    void updateContextualUndo(){if(undoActionButton_)undoActionButton_->setEnabled(tabs_&&((tabs_->currentIndex()==0&&!undoStack_.isEmpty())||(tabs_->currentIndex()==1&&studio_&&studio_->canUndo())));}
+    void contextualRedo(){if(tabs_->currentIndex()==1)studio_->redo();else if(tabs_->currentIndex()==0)redoChange();updateContextualUndo();}
+    void updateContextualUndo(){
+        if(undoActionButton_)undoActionButton_->setEnabled(tabs_&&((tabs_->currentIndex()==0&&!undoStack_.isEmpty())||(tabs_->currentIndex()==1&&studio_&&studio_->canUndo())));
+        if(redoActionButton_)redoActionButton_->setEnabled(tabs_&&((tabs_->currentIndex()==0&&!redoStack_.isEmpty())||(tabs_->currentIndex()==1&&studio_&&studio_->canRedo())));
+    }
     void resetApplication() {
         QMessageBox box(QMessageBox::Warning,SC_TR("Reset all"),SC_TR("Reset all application settings and quit? Custom equipment profiles and files you saved will be kept. This cannot be undone."),QMessageBox::Cancel,this);auto *reset=box.addButton(SC_TR("Reset all"),QMessageBox::DestructiveRole);box.setDefaultButton(QMessageBox::Cancel);box.exec();if(box.clickedButton()!=reset)return;
         soundcurrent::StartupRegistration(QCoreApplication::applicationFilePath()).setEnabled(false);QSettings settings;settings.clear();settings.sync();QMessageBox::information(this,SC_TR("Reset all"),SC_TR("Settings were reset."));qApp->quit();
@@ -3422,9 +3438,16 @@ private:
             undoStack_.append(currentSnapshot_);
             if (undoStack_.size() > 50) undoStack_.removeFirst();
         }
+        // A new edit replaces whatever was undone.
+        redoStack_.clear();
         lastChangeSource_ = source;
         changeClock_.restart();
-        undoButton_->setEnabled(true);
+        updateUndoButtons();
+    }
+
+    void updateUndoButtons() {
+        undoButton_->setEnabled(!undoStack_.isEmpty());
+        redoButton_->setEnabled(!redoStack_.isEmpty());
         updateContextualUndo();
     }
 
@@ -3434,7 +3457,18 @@ private:
 
     void undoChange() {
         if (undoStack_.isEmpty()) return;
-        const auto previous = undoStack_.takeLast();
+        redoStack_.append(snapshot());
+        restoreSnapshot(undoStack_.takeLast());
+    }
+
+    void redoChange() {
+        if (redoStack_.isEmpty()) return;
+        undoStack_.append(snapshot());
+        if (undoStack_.size() > 50) undoStack_.removeFirst();
+        restoreSnapshot(redoStack_.takeLast());
+    }
+
+    void restoreSnapshot(const EqSnapshot &previous) {
         restoring_ = true;
         {
             const QSignalBlocker presetBlock(presetCombo_);
@@ -3471,8 +3505,7 @@ private:
         currentSnapshot_ = snapshot();
         lastChangeSource_ = nullptr;
         changeClock_.invalidate();
-        undoButton_->setEnabled(!undoStack_.isEmpty());
-        updateContextualUndo();
+        updateUndoButtons();
     }
 
     void updateControlsLock() {
@@ -4731,6 +4764,8 @@ private:
     QPushButton *lockButton_ = nullptr;
     QPushButton *undoButton_ = nullptr;
     QPushButton *undoActionButton_ = nullptr;
+    QPushButton *redoButton_ = nullptr;
+    QPushButton *redoActionButton_ = nullptr;
     QCheckBox *power_ = nullptr;
     QWidget *balanceControls_ = nullptr;
     soundcurrent::SystemVolumeControl *systemVolume_ = nullptr;
@@ -4767,6 +4802,7 @@ private:
     int selected_ = 0;
     EqSnapshot currentSnapshot_;
     QVector<EqSnapshot> undoStack_;
+    QVector<EqSnapshot> redoStack_;
     QElapsedTimer changeClock_;
     QObject *lastChangeSource_ = nullptr;
     bool snapshotReady_ = false;
@@ -5448,12 +5484,13 @@ int main(int argc, char **argv) {
             qFatal("Selected-band editing failed");
         count->setValue(15);
         if (bandSliderCount() != 15) qFatal("Band-count change failed");
-        QPushButton *lock = nullptr, *undo = nullptr;
+        QPushButton *lock = nullptr, *undo = nullptr, *redo = nullptr;
         for (auto *button : testWindow.findChildren<QPushButton *>()) {
             if (button->accessibleName() == "Lock equalizer settings") lock = button;
             if (button->accessibleName() == "Undo last equalizer change") undo = button;
+            if (button->accessibleName() == "Redo last undone equalizer change") redo = button;
         }
-        if (!lock || !undo) qFatal("Lock or Undo control is missing");
+        if (!lock || !undo || !redo) qFatal("Lock, Undo or Redo control is missing");
         auto firstBandSlider = [&testWindow] {
             for (auto *slider : testWindow.findChildren<QSlider *>())
                 if (slider->accessibleName() == "Band 1 gain") return slider;
@@ -5470,12 +5507,40 @@ int main(int argc, char **argv) {
         band = firstBandSlider();
         if (!band || band->value() != 0 || presets->currentText() != "Flat")
             qFatal("Undo did not restore the previous band and preset");
+        if (!redo->isEnabled()) qFatal("Undo did not make Redo available");
+        redo->click();
+        if (firstBandSlider()->value() != 6 || redo->isEnabled() || !undo->isEnabled())
+            qFatal("Redo did not restore the undone band change");
+        undo->click();
+        if (firstBandSlider()->value() != 0 || presets->currentText() != "Flat")
+            qFatal("Undo after Redo did not restore the band");
+        {
+            auto *pages = testWindow.findChild<QTabWidget *>("mainPages");
+            QShortcut *redoKey = nullptr;
+            for (auto *shortcut : testWindow.findChildren<QShortcut *>())
+                if (shortcut->key() == QKeySequence(QKeySequence::Redo)) redoKey = shortcut;
+            if (!pages || !redoKey) qFatal("Pages or the Redo shortcut are missing");
+            pages->setCurrentIndex(2);
+            emit redoKey->activated();
+            pages->setCurrentIndex(0);
+            if (firstBandSlider()->value() != 0 || !redo->isEnabled())
+                qFatal("The Redo shortcut changed the Equalizer page while another page was shown");
+            emit redoKey->activated();
+            if (firstBandSlider()->value() != 6) qFatal("The Redo shortcut did not act on the Equalizer page");
+            undo->click();
+        }
         presets->setCurrentText("Deep Bass");
+        if (redo->isEnabled()) qFatal("A new EQ change did not clear Redo");
         undo->click();
         if (presets->currentText() != "Flat" || firstBandSlider()->value() != 0)
             qFatal("Undo did not restore the previous preset");
+        redo->click();
+        if (presets->currentText() != "Deep Bass") qFatal("Redo did not restore the undone preset");
+        undo->click();
+        if (presets->currentText() != "Flat") qFatal("Undo after preset Redo failed");
         const int originalOutputGain = outputGain->value();
         outputGain->setValue(-120);
+        if (redo->isEnabled()) qFatal("A post gain change did not clear Redo");
         if (QSettings().value("outputGainDb").toDouble() != -60.0)
             qFatal("Low post gain was not saved immediately");
         {

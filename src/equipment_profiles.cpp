@@ -6,6 +6,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 #include "accelerating_spinbox.h"
 #include "equipment_profiles.h"
+#include "undo_redo.h"
 #include <QApplication>
 #include <QDateTime>
 #include <QComboBox>
@@ -302,8 +303,9 @@ class Editor : public QDialog {
     QComboBox *selection = nullptr;
     QSlider *frequency = nullptr, *gain = nullptr, *bandwidth = nullptr;
     QLabel *value = nullptr;
-    QPushButton *undo = nullptr, *add = nullptr, *remove = nullptr, *previewButton = nullptr;
+    QPushButton *undo = nullptr, *redo = nullptr, *add = nullptr, *remove = nullptr, *previewButton = nullptr;
     QVector<QVector<EqBand>> history;
+    QVector<QVector<EqBand>> undone;
     std::function<bool(Profile)> save;
     Preview preview;
     Editor(Profile profile, QWidget *parent, std::function<bool(Profile)> writer,
@@ -384,8 +386,9 @@ class Editor : public QDialog {
         add = new QPushButton(SC_TR("Add point"));
         remove = new QPushButton(SC_TR("Remove point"));
         undo = new QPushButton(SC_TR("Undo"));
+        redo = new QPushButton(SC_TR("Redo"));
         auto *flat = new QPushButton(SC_TR("Reset to flat"));
-        const QVector<QPushButton *> actions{add, remove, undo, flat};
+        const QVector<QPushButton *> actions{add, remove, undo, redo, flat};
         int actionWidth = 1;
         for (auto *action : actions)
             actionWidth = std::max(actionWidth, action->sizeHint().width());
@@ -394,6 +397,8 @@ class Editor : public QDialog {
             tools->addWidget(actions[i], i / columns, i % columns);
         layout->addLayout(tools);
         undo->setToolTip(SC_TR("Restore the previous EQ setting (Ctrl+Z)"));
+        redo->setToolTip(SC_TR("Restore the EQ setting you undid (%1)").arg(soundcurrent::redoShortcutText()));
+        redo->setEnabled(false);
         auto *advanced = new QGroupBox(SC_TR("Advanced"));
         advanced->setCheckable(true);
         advanced->setChecked(false);
@@ -505,6 +510,7 @@ class Editor : public QDialog {
                 return;
             gesture = false;
             plot->dragging = -1;
+            undone.append(draft.filters);
             draft.filters = history.takeLast();
             dirty = true;
             rebuild();
@@ -512,6 +518,21 @@ class Editor : public QDialog {
         });
         auto *undoKey = new QShortcut(QKeySequence::Undo, this);
         connect(undoKey, &QShortcut::activated, undo, &QPushButton::click);
+        connect(redo, &QPushButton::clicked, this, [this] {
+            if (undone.isEmpty())
+                return;
+            gesture = false;
+            plot->dragging = -1;
+            history.append(draft.filters);
+            if (history.size() > 50)
+                history.removeFirst();
+            draft.filters = undone.takeLast();
+            dirty = true;
+            rebuild();
+            notifyPreview();
+        });
+        auto *redoKey = new QShortcut(QKeySequence::Redo, this);
+        connect(redoKey, &QShortcut::activated, redo, &QPushButton::click);
         auto *saveKey = new QShortcut(QKeySequence::Save, this);
         connect(saveKey, &QShortcut::activated, buttons->button(QDialogButtonBox::Save), &QPushButton::click);
         auto *closeKey = new QShortcut(QKeySequence::Close, this);
@@ -565,7 +586,10 @@ class Editor : public QDialog {
         history.append(draft.filters);
         if (history.size() > 50)
             history.removeFirst();
+        // A new edit replaces whatever was undone.
+        undone.clear();
         undo->setEnabled(true);
+        redo->setEnabled(false);
     }
     void beginGesture() {
         gesture = true;
@@ -648,6 +672,7 @@ class Editor : public QDialog {
         add->setEnabled(draft.filters.size() < 32);
         remove->setEnabled(draft.filters.size() > 1);
         undo->setEnabled(!history.isEmpty());
+        redo->setEnabled(!undone.isEmpty());
     }
     void addRow(int row, const EqBand &band) {
         auto *type = new QComboBox;

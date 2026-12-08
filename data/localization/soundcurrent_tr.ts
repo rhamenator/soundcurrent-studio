@@ -3123,6 +3123,14 @@ Yine de silmek istiyor musunuz?</translation>
       <extracomment>Reapply the last undone text edit; does not reset the audio profile.</extracomment>
     </message>
     <message>
+      <source>Redo last undone equalizer change</source>
+      <translation>Geri alınan son ekolayzır değişikliğini yinele</translation>
+    </message>
+    <message>
+      <source>Redo the last undone change on the selected page (%1)</source>
+      <translation>Seçili sayfada geri alınan son değişikliği yinele (%1)</translation>
+    </message>
+    <message>
       <source>Reference comparisons include the source, room and reference microphone. They are not an isolated or certified microphone measurement.</source>
       <translation>Referans karşılaştırmaları ses kaynağını, odayı ve referans mikrofonunu içerir. Bunlar bağımsız veya sertifikalı bir mikrofon ölçümü değildir.</translation>
     </message>
@@ -3280,6 +3288,10 @@ Yine de silmek istiyor musunuz?</translation>
     <message>
       <source>Restore Defaults</source>
       <translation>Varsayılanları geri yükle</translation>
+    </message>
+    <message>
+      <source>Restore the EQ setting you undid (%1)</source>
+      <translation>Geri aldığınız EQ ayarını geri yükle (%1)</translation>
     </message>
     <message>
       <source>Restore the previous EQ setting (Ctrl+Z)</source>

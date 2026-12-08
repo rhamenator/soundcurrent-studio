@@ -3123,6 +3123,14 @@ Haluatko silti poistaa sen?</translation>
       <extracomment>Reapply the last undone text edit; does not reset the audio profile.</extracomment>
     </message>
     <message>
+      <source>Redo last undone equalizer change</source>
+      <translation>Tee uudelleen viimeisin kumottu taajuuskorjausmuutos</translation>
+    </message>
+    <message>
+      <source>Redo the last undone change on the selected page (%1)</source>
+      <translation>Tee uudelleen valitun sivun viimeisin kumottu muutos (%1)</translation>
+    </message>
+    <message>
       <source>Reference comparisons include the source, room and reference microphone. They are not an isolated or certified microphone measurement.</source>
       <translation>Vertailut sisältävät äänilähteen, huoneen ja vertailumikrofonin vaikutukset. Ne eivät ole erillinen tai sertifioitu mikrofonimittaus.</translation>
     </message>
@@ -3280,6 +3288,10 @@ Haluatko silti poistaa sen?</translation>
     <message>
       <source>Restore Defaults</source>
       <translation>Palauta oletukset</translation>
+    </message>
+    <message>
+      <source>Restore the EQ setting you undid (%1)</source>
+      <translation>Palauta kumoamasi taajuuskorjausasetus (%1)</translation>
     </message>
     <message>
       <source>Restore the previous EQ setting (Ctrl+Z)</source>

@@ -3123,6 +3123,14 @@ Přesto chcete soubor smazat?</translation>
       <extracomment>Reapply the last undone text edit; does not reset the audio profile.</extracomment>
     </message>
     <message>
+      <source>Redo last undone equalizer change</source>
+      <translation>Znovu provést poslední vrácenou změnu ekvalizéru</translation>
+    </message>
+    <message>
+      <source>Redo the last undone change on the selected page (%1)</source>
+      <translation>Znovu provést poslední vrácenou změnu na vybrané stránce (%1)</translation>
+    </message>
+    <message>
       <source>Reference comparisons include the source, room and reference microphone. They are not an isolated or certified microphone measurement.</source>
       <translation>Referenční porovnání zahrnuje zdroj zvuku, místnost a referenční mikrofon. Nejde o izolované ani certifikované měření mikrofonu.</translation>
     </message>
@@ -3280,6 +3288,10 @@ Přesto chcete soubor smazat?</translation>
     <message>
       <source>Restore Defaults</source>
       <translation>Obnovit výchozí nastavení</translation>
+    </message>
+    <message>
+      <source>Restore the EQ setting you undid (%1)</source>
+      <translation>Obnovit nastavení EQ, které jste vrátili (%1)</translation>
     </message>
     <message>
       <source>Restore the previous EQ setting (Ctrl+Z)</source>
