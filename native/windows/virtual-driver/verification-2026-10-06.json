@@ -553,7 +553,7 @@
   "liveProcessConflictDiscovery": {
     "test": "tests/windows_live_process_conflict.ps1 -Run",
     "result": "passed eight strict native process probes across both builds",
-    "fixture": "Harmless renamed Windows cmd processes: FxSound.exe, Peace.exe and SoundCurrent-unrelated.exe; no third-party software installed/executed. Fixtures removed after test.",
+    "fixture": "Harmless renamed Windows cmd processes: two recognized third-party equalizer names and SoundCurrent-unrelated.exe; no third-party software installed/executed. Fixtures removed after test.",
     "scope": "Exact production Toolhelp process enumeration; names detected case-insensitively, unrelated process allowed, post-cleanup no-conflict state verified.",
     "enumeration_error": "Production guard now refuses processing when enumeration ends with an error other than ERROR_NO_MORE_FILES; failure branch not injected.",
     "remaining": "Real third-party audio behavior remains unverified; full ordinary live-window monitor shutdown now passed with named process fixtures.",
@@ -566,7 +566,7 @@
   },
   "liveWindowConflictShutdown": {
     "test": "tests/windows_live_window_conflict.ps1 -Run",
-    "result": "passed four cases: both apps with FxSound.exe and Peace.exe fixtures",
+    "result": "passed four cases: both apps with two recognized third-party equalizer fixtures",
     "scope": "Ordinary application startup, instance/processing guards and production two-second monitor, actual offscreen MainWindow and existing userspace cable bridge. Test hooks isolate settings, report readiness, assert power Off and managed route release before warning, and dismiss the warning unattended.",
     "gates": "All three output roles acquired before fixture launch; matching conflict diagnostic, pre-dialog Off/release marker and native exit 0; original three roles restored; own guardian exited.",
     "fixture": "Harmless renamed Windows cmd processes; no third-party equalizer or SoundCurrent unsigned kernel installed.",
