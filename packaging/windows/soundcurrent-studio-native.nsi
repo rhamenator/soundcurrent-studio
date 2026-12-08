@@ -207,7 +207,9 @@ Section "SoundCurrent Studio" main
     nsExec::ExecToStack '"$SYSDIR\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -ExecutionPolicy RemoteSigned -File "$INSTDIR\audio-setup.ps1" -Install -Quiet'
     Pop $0
     Pop $1
+    SetDetailsPrint listonly
     DetailPrint $1
+    SetDetailsPrint both
     ${If} $0 == 3010
       SetRebootFlag true
     ${ElseIf} $0 != 0
@@ -234,7 +236,9 @@ Section "SoundCurrent Studio" main
     nsExec::ExecToStack '"$SYSDIR\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -ExecutionPolicy RemoteSigned -File "$INSTDIR\vb-cable-removal\cable-setup.ps1" -Remove -SilentRemoval'
     Pop $0
     Pop $1
+    SetDetailsPrint listonly
     DetailPrint $1
+    SetDetailsPrint both
     ${If} $0 == 3010
       SetRebootFlag true
     ${EndIf}
@@ -263,7 +267,9 @@ Section "Uninstall"
   nsExec::ExecToStack '"$SYSDIR\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -ExecutionPolicy RemoteSigned -File "$INSTDIR\audio-setup.ps1" -Remove -Quiet'
   Pop $0
   Pop $1
+  SetDetailsPrint listonly
   DetailPrint $1
+  SetDetailsPrint both
   ${If} $0 == 3010
     SetRebootFlag true
   ${ElseIf} $0 != 0

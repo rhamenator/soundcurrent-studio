@@ -177,7 +177,9 @@ Section "SoundCurrent Studio" main
     nsExec::ExecToStack '"$SYSDIR\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -ExecutionPolicy RemoteSigned -File "$INSTDIR\audio-setup.ps1" -Install -Quiet'
     Pop $0
     Pop $1
+    SetDetailsPrint listonly
     DetailPrint $1
+    SetDetailsPrint both
     Goto volume_status
   ${EndIf}
   ; Reconcile shared volume configuration on EVERY app install/update, even
@@ -191,7 +193,9 @@ Section "SoundCurrent Studio" main
   volume_result:
   Pop $0
   Pop $1
+  SetDetailsPrint listonly
   DetailPrint $1
+  SetDetailsPrint both
   volume_status:
   ${If} $0 == "error"
   ${OrIf} $0 == "timeout"
@@ -224,7 +228,9 @@ Section "Uninstall"
   nsExec::ExecToStack '"$SYSDIR\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -ExecutionPolicy RemoteSigned -File "$INSTDIR\audio-setup.ps1" -Remove -Quiet'
   Pop $0
   Pop $1
+  SetDetailsPrint listonly
   DetailPrint $1
+  SetDetailsPrint both
   ${If} $0 == 3010
     SetRebootFlag true
   ${ElseIf} $0 != 0

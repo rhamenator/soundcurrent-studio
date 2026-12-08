@@ -398,7 +398,7 @@ class Editor : public QDialog {
         layout->addLayout(tools);
         undo->setToolTip(SC_TR("Restore the previous EQ setting (Ctrl+Z)"));
         redo->setToolTip(SC_TR("Restore the EQ setting you undid (%1)").arg(soundcurrent::redoShortcutText()));
-        redo->setEnabled(false);
+        soundcurrent::setHistoryButtonEnabled(redo, false);
         auto *advanced = new QGroupBox(SC_TR("Advanced"));
         advanced->setCheckable(true);
         advanced->setChecked(false);
@@ -588,8 +588,8 @@ class Editor : public QDialog {
             history.removeFirst();
         // A new edit replaces whatever was undone.
         undone.clear();
-        undo->setEnabled(true);
-        redo->setEnabled(false);
+        soundcurrent::setHistoryButtonEnabled(undo, true);
+        soundcurrent::setHistoryButtonEnabled(redo, false);
     }
     void beginGesture() {
         gesture = true;
@@ -671,8 +671,8 @@ class Editor : public QDialog {
         syncSimple();
         add->setEnabled(draft.filters.size() < 32);
         remove->setEnabled(draft.filters.size() > 1);
-        undo->setEnabled(!history.isEmpty());
-        redo->setEnabled(!undone.isEmpty());
+        soundcurrent::setHistoryButtonEnabled(undo, !history.isEmpty());
+        soundcurrent::setHistoryButtonEnabled(redo, !undone.isEmpty());
     }
     void addRow(int row, const EqBand &band) {
         auto *type = new QComboBox;
