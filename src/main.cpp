@@ -109,6 +109,7 @@
 #include <QThread>
 #include <QTextStream>
 #include <QTimer>
+#include <QToolTip>
 #include <QVBoxLayout>
 #include <QVector>
 #include <QWheelEvent>
@@ -4009,9 +4010,15 @@ private:
         commitChange();
     }
 
+    // The graph is on the Equalizer page, so say why beside the pointer rather than in the Settings status line.
+    void explainNoBand(const QString &reason) {
+        QToolTip::showText(QCursor::pos(), reason, curve_);
+        status_->setText(reason);
+    }
+
     bool addBand(double frequency, double gain) {
         if (bands_.size() >= kMaxBands) {
-            status_->setText(SC_TR("The equalizer already has the most bands (%1).").arg(kMaxBands));
+            explainNoBand(SC_TR("The equalizer already has the most bands (%1).").arg(kMaxBands));
             return false;
         }
         frequency = std::clamp(std::round(frequency), 20.0, 20000.0);
@@ -4020,7 +4027,7 @@ private:
         // Keep the same spacing a drag keeps between neighbouring bands.
         if ((index > 0 && frequency < bands_[index - 1].frequency * 1.02) ||
             (index < bands_.size() && frequency > bands_[index].frequency / 1.02)) {
-            status_->setText(SC_TR("That spot is too close to an existing band. Drag that band instead."));
+            explainNoBand(SC_TR("That spot is too close to an existing band. Drag that band instead."));
             return false;
         }
         changeClock_.invalidate(); // Each added band is its own Undo step.
