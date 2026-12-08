@@ -26,7 +26,7 @@ Windows automatically made a native endpoint the default playback device after
 installation. Restored all three playback roles to Realtek, with its existing
 volume unchanged. Disabled ONLY ROOT\MEDIA\0002 after the failing stream tests;
 the signed package remains installed for targeted debugging/removal. Realtek
-and VB-CABLE drivers were retained. FxSound and SoundCurrent startup remain off.
+and VB-CABLE drivers were retained. Third-party enhancer and SoundCurrent startup remain off.
 Test mode and certificate trust remain in place for the authorized test work.
 
 The first installer verification incorrectly matched InstanceId against the

@@ -4,7 +4,7 @@ Render: CABLE In 16ch (VB-Audio Virtual Cable)
   id={0.0.0.00000000}.{2ce43ffc-bf79-4b3b-9b3d-b7224fabd93b} playback=0 feed=0 microphone=0
 Render: CABLE Input (VB-Audio Virtual Cable)
   id={0.0.0.00000000}.{43e8ff42-5297-48f9-b325-4d5a91865431} playback=0 feed=0 microphone=0
-Render: FxSound Speakers (FxSound Audio Enhancer)
+Render: [redacted third-party enhancer endpoint]
   id={0.0.0.00000000}.{f7373c9e-fb11-4c24-8ca2-eaeaf5e9af8c} playback=0 feed=0 microphone=0
 Capture: CABLE Output (VB-Audio Virtual Cable)
   id={0.0.1.00000000}.{552625b7-5f10-48b7-8ad2-e3a768959dc9} playback=0 feed=0 microphone=0

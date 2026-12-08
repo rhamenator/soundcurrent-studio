@@ -181,7 +181,7 @@ endpoint APIs, not Windows Settings interaction or own-kernel verification.
 
 On an independent clone, build/deploy `soundcurrent-processing-guard-test`
 and run `tests/windows_live_process_conflict.ps1 -Run`. Harmless copies of
-Windows cmd hold open under FxSound.exe and Peace.exe names; the exact
+Windows cmd hold open under recognized third-party equalizer process names; the exact
 production Toolhelp discovery must return the matching conflict. An unrelated
 process and the state after fixture cleanup must remain allowed. Retained native
 process handles enforce exit codes. No third-party equalizer is installed or
@@ -195,7 +195,7 @@ with isolated settings and an offscreen Qt window. The opt-in
 `--windows-live-conflict-test` hooks report readiness only after processing
 acquires all three output roles and dismiss the warning dialog unattended.
 The production startup guard and two-second conflict monitor remain in use.
-A harmless FxSound.exe or Peace.exe process starts after readiness. Before
+A harmless process with a recognized third-party equalizer name starts after readiness. Before
 the dialog is dismissed, hooks require the power control to show Off and the
 managed route to be released. The coordinator requires the matching diagnostic,
 native exit zero, original output-role restoration and guardian exit.

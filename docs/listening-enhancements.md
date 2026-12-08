@@ -1,6 +1,6 @@
 # Listening enhancements
 
-Reference: FxSound documents Clarity, Ambience, Surround Sound, Dynamic Boost and Bass Boost: https://forum.fxsound.com/t/how-to-use-fxsound-effects/6332 (checked 2026-10-05). SoundCurrent implements its own algorithms, without claiming an identical sound or copying FxSound DSP.
+Effect names such as Clarity, Ambience, Surround Sound, Dynamic Boost and Bass Boost are common across audio enhancers. SoundCurrent implements its own algorithms, without claiming an identical sound or copying any third-party DSP.
 
 | Control | SoundCurrent behavior |
 |---|---|

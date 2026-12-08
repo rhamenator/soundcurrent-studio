@@ -67,7 +67,7 @@ This independently built kernel driver source, including SoundCurrent
 modifications within that directory, retains the Microsoft Public License
 (MS-PL); see `native/windows/virtual-driver/vendor/LICENSE-MS-PL.txt`.
 It is not linked into the GPL application binary. No demonstration Microsoft
-APOs or proprietary FxSound processing code are bundled by this work.
+APOs or proprietary third-party enhancer processing code are bundled by this work.
 SDK/WDK tools are build dependencies and are not application payloads.
 
 ## Audio Spectrogram C++ core
