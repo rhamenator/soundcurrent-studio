@@ -43,6 +43,7 @@ Icon "${SOURCE_ROOT}\data\soundcurrent-studio.ico"
 UninstallIcon "${SOURCE_ROOT}\data\soundcurrent-studio.ico"
 
 !define MUI_WELCOMEPAGE_TEXT "$(SCWelcome)"
+!define MUI_PAGE_CUSTOMFUNCTION_SHOW SCShowSetupWindow
 !insertmacro MUI_PAGE_WELCOME
 !insertmacro MUI_PAGE_LICENSE "${SOURCE_ROOT}\LICENSE"
 !insertmacro MUI_PAGE_DIRECTORY
@@ -172,6 +173,7 @@ Section "SoundCurrent Studio" main
   WriteRegDWORD HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\SoundCurrentStudio" "NoRepair" 1
   ${If} $InstallDriver == ${BST_CHECKED}
     DetailPrint "$(SCCableSetupProgress)"
+    BringToFront
     nsExec::ExecToStack '"$SYSDIR\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -ExecutionPolicy RemoteSigned -File "$INSTDIR\audio-setup.ps1" -Install -Quiet'
     Pop $0
     Pop $1
@@ -260,3 +262,10 @@ Section "Uninstall"
   RMDir "$INSTDIR"
   DeleteRegKey HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\SoundCurrentStudio"
 SectionEnd
+
+; The language prompt can leave the setup window minimized or behind other
+; windows, which also sends the VB-CABLE administrator prompt to the taskbar.
+Function SCShowSetupWindow
+  ShowWindow $HWNDPARENT ${SW_RESTORE}
+  BringToFront
+FunctionEnd
