@@ -202,7 +202,8 @@ sudo apt install build-essential cmake ninja-build qt6-base-dev libpipewire-0.3-
 ctest --test-dir build --output-on-failure
 ```
 
-Windows desktop builds use Visual Studio 2022 C++ tools, CMake, 7-Zip and NSIS:
+Windows desktop builds use Visual Studio 2022 C++ tools, CMake, 7-Zip and NSIS.
+Run the build script in PowerShell 7 (`pwsh`), not Windows PowerShell 5.1:
 
 ```powershell
 ./scripts/install-windows-qt.ps1

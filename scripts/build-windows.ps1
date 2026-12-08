@@ -1,4 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-only
+# Windows PowerShell 5.1 misreads this file's UTF-8 text; CI also uses PowerShell 7.
+#Requires -Version 7
 param([Parameter(Mandatory=$true)][string]$QtPrefix,
       [ValidateSet('Cable','Native')][string]$AudioRoute = 'Cable',
       [string]$CablePackage,

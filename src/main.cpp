@@ -4050,7 +4050,6 @@ private:
     // The graph is on the Equalizer page, so say why beside the pointer rather than in the Settings status line.
     void explainNoBand(const QString &reason) {
         curve_->explain(reason);
-        status_->setText(reason);
     }
 
     bool addBand(double frequency, double gain) {
