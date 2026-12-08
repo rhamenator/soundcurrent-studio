@@ -3123,6 +3123,14 @@ Apakah Anda tetap ingin menghapusnya?</translation>
       <extracomment>Reapply the last undone text edit; does not reset the audio profile.</extracomment>
     </message>
     <message>
+      <source>Redo last undone equalizer change</source>
+      <translation>Ulangi perubahan equalizer terakhir yang diurungkan</translation>
+    </message>
+    <message>
+      <source>Redo the last undone change on the selected page (%1)</source>
+      <translation>Ulangi perubahan terakhir yang diurungkan pada halaman yang dipilih (%1)</translation>
+    </message>
+    <message>
       <source>Reference comparisons include the source, room and reference microphone. They are not an isolated or certified microphone measurement.</source>
       <translation>Perbandingan referensi mencakup sumber suara, ruangan, dan mikrofon referensi. Ini bukan pengukuran mikrofon secara terpisah atau tersertifikasi.</translation>
     </message>
@@ -3280,6 +3288,10 @@ Apakah Anda tetap ingin menghapusnya?</translation>
     <message>
       <source>Restore Defaults</source>
       <translation>Pulihkan Default</translation>
+    </message>
+    <message>
+      <source>Restore the EQ setting you undid (%1)</source>
+      <translation>Pulihkan pengaturan EQ yang Anda urungkan (%1)</translation>
     </message>
     <message>
       <source>Restore the previous EQ setting (Ctrl+Z)</source>

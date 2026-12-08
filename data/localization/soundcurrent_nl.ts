@@ -3123,6 +3123,14 @@ Wilt u het toch verwijderen?</translation>
       <extracomment>Reapply the last undone text edit; does not reset the audio profile.</extracomment>
     </message>
     <message>
+      <source>Redo last undone equalizer change</source>
+      <translation>Laatste ongedaan gemaakte equalizerwijziging opnieuw uitvoeren</translation>
+    </message>
+    <message>
+      <source>Redo the last undone change on the selected page (%1)</source>
+      <translation>De laatste ongedaan gemaakte wijziging op de geselecteerde pagina opnieuw uitvoeren (%1)</translation>
+    </message>
+    <message>
       <source>Reference comparisons include the source, room and reference microphone. They are not an isolated or certified microphone measurement.</source>
       <translation>Referentievergelijkingen bevatten de invloeden van de geluidsbron, de ruimte en de referentiemicrofoon. Dit is geen geïsoleerde of gecertificeerde microfoonmeting.</translation>
     </message>
@@ -3280,6 +3288,10 @@ Wilt u het toch verwijderen?</translation>
     <message>
       <source>Restore Defaults</source>
       <translation>Standaardinstellingen herstellen</translation>
+    </message>
+    <message>
+      <source>Restore the EQ setting you undid (%1)</source>
+      <translation>De ongedaan gemaakte EQ-instelling herstellen (%1)</translation>
     </message>
     <message>
       <source>Restore the previous EQ setting (Ctrl+Z)</source>

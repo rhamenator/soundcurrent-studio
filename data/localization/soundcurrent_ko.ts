@@ -3123,6 +3123,14 @@ Do you want to delete it anyway?</source>
       <extracomment>Reapply the last undone text edit; does not reset the audio profile.</extracomment>
     </message>
     <message>
+      <source>Redo last undone equalizer change</source>
+      <translation>마지막으로 실행 취소한 이퀄라이저 변경 다시 실행</translation>
+    </message>
+    <message>
+      <source>Redo the last undone change on the selected page (%1)</source>
+      <translation>선택한 페이지에서 마지막으로 실행 취소한 변경 다시 실행 (%1)</translation>
+    </message>
+    <message>
       <source>Reference comparisons include the source, room and reference microphone. They are not an isolated or certified microphone measurement.</source>
       <translation>기준 비교에는 음원, 방, 기준 마이크의 영향이 포함됩니다. 마이크만 따로 측정한 결과나 인증된 측정이 아닙니다.</translation>
     </message>
@@ -3280,6 +3288,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Restore Defaults</source>
       <translation>기본값 복원</translation>
+    </message>
+    <message>
+      <source>Restore the EQ setting you undid (%1)</source>
+      <translation>실행 취소한 EQ 설정 복원 (%1)</translation>
     </message>
     <message>
       <source>Restore the previous EQ setting (Ctrl+Z)</source>

@@ -3123,6 +3123,14 @@ Do you want to delete it anyway?</source>
       <extracomment>Reapply the last undone text edit; does not reset the audio profile.</extracomment>
     </message>
     <message>
+      <source>Redo last undone equalizer change</source>
+      <translation>ביצוע מחדש של שינוי האקולייזר האחרון שבוטל</translation>
+    </message>
+    <message>
+      <source>Redo the last undone change on the selected page (%1)</source>
+      <translation>ביצוע מחדש של השינוי האחרון שבוטל בדף שנבחר (%1)</translation>
+    </message>
+    <message>
       <source>Reference comparisons include the source, room and reference microphone. They are not an isolated or certified microphone measurement.</source>
       <translation>השוואות הייחוס כוללות את מקור הקול, החדר ומיקרופון הייחוס. הן אינן מדידה מבודדת או מוסמכת של המיקרופון.</translation>
     </message>
@@ -3280,6 +3288,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Restore Defaults</source>
       <translation>שחזור ברירות המחדל</translation>
+    </message>
+    <message>
+      <source>Restore the EQ setting you undid (%1)</source>
+      <translation>שחזור הגדרת האקולייזר שביטלת (%1)</translation>
     </message>
     <message>
       <source>Restore the previous EQ setting (Ctrl+Z)</source>

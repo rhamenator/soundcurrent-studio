@@ -42,7 +42,9 @@ public:
     void setShared(std::span<const EqBand>, double gain, int balance);
     void setLocked(bool);
     void undo();
+    void redo();
     bool canUndo() const { return !locked_ && !history_.empty(); }
+    bool canRedo() const { return !locked_ && !redo_.empty(); }
     QCheckBox *bypassControl() const { return bypass_; }
     QCheckBox *automaticHeadroomControl() const { return headroom_; }
     void saveProfile();
@@ -67,6 +69,7 @@ private:
     void updateApplyState();
     void updateDisplayedLevels(std::span<const float>);
     void commit(const Session &before);
+    void restore(Session);
     void change(const std::function<void(Session &)> &);
     void effectPreset(int);
     void render();
@@ -76,6 +79,7 @@ private:
     soundcurrent::EnhancementControls *enhancements_;
     Session session_;
     std::vector<Session> history_;
+    std::vector<Session> redo_;
     std::vector<EqBand> shared_;
     double sharedGain_ = 0;
     int balance_ = 0;
