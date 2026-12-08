@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.20)
-project(soundcurrent-studio VERSION 1.3.12 LANGUAGES CXX)
+project(soundcurrent-studio VERSION 1.3.13 LANGUAGES CXX)
 
 # Short source commit shown beside the version. Packaging that builds without a
 # Git checkout passes it in the SOUNDCURRENT_COMMIT environment variable.
