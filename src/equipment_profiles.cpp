@@ -741,6 +741,16 @@ class Editor : public QDialog {
         }
         return false;
     }
+    // When history runs out, focus waits on the buttons' parent (see
+    // setHistoryButtonEnabled). A repeated Enter there must not reach Save.
+    void keyPressEvent(QKeyEvent *event) override {
+        if ((event->key() == Qt::Key_Return || event->key() == Qt::Key_Enter) &&
+            focusWidget() == undo->parentWidget()) {
+            event->accept();
+            return;
+        }
+        QDialog::keyPressEvent(event);
+    }
     void reject() override {
         if (dirty) {
             const auto answer =

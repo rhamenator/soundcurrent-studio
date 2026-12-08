@@ -333,7 +333,9 @@ void StudioPanel::loadChannel() {
 void StudioPanel::updateApplyState() {
     modePanel_->setStyleSheet(QStringLiteral("QPushButton { padding: 8px 20px; border-radius: 4px; } "
         "QPushButton#studioLiveEditing:checked { background-color: #55d7c3; color: #101820; font-weight: 700; } "
-        "QPushButton#studioOfflineEditing:checked { background-color: #f4c46a; color: #101820; font-weight: 700; }"));
+        "QPushButton#studioOfflineEditing:checked { background-color: #f4c46a; color: #101820; font-weight: 700; } "
+        "QPushButton#studioLiveEditing:checked:disabled { background-color: #1d3f44; color: #9db4b2; } "
+        "QPushButton#studioOfflineEditing:checked:disabled { background-color: #4d442f; color: #bdb196; }"));
     showMeters_->setEnabled(monitoringAvailable());
     apply_->setVisible(session_.offline);apply_->setEnabled(!locked_&&session_.offline);
     modeHint_->setText(session_.offline?SC_TR("Offline editing. Current playback keeps its last live Studio setup."):SC_TR("Changes apply immediately"));

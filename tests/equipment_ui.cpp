@@ -105,6 +105,13 @@ int main(int argc,char **argv) {
                 button(editor,"Undo")->click();require(std::abs(previewed->filters[1].frequency-oldFrequency)<.0001 && previewed->filters[1].gainDb==3,"One drag did not undo as one action");
                 require(button(editor,"Redo")->isEnabled(),"Undo did not make Redo available");button(editor,"Redo")->click();require(std::abs(previewed->filters[1].frequency-2000)<.01 && std::abs(previewed->filters[1].gainDb-2)<.01 && !button(editor,"Redo")->isEnabled(),"Redo did not restore the undone drag");
                 button(editor,"Undo")->click();require(std::abs(previewed->filters[1].frequency-oldFrequency)<.0001 && previewed->filters[1].gainDb==3,"Undo after Redo did not restore the drag");
+                {   // Enter once more after Redo runs out must not save and close.
+                    auto *redoButton=button(editor,"Redo");redoButton->setFocus();redoButton->click();
+                    require(!redoButton->isEnabled() && editor->focusWidget()==redoButton->parentWidget(),"Spent Redo did not keep focus nearby");
+                    for(const int code:{Qt::Key_Return,Qt::Key_Enter}){QKeyEvent enter(QEvent::KeyPress,code,Qt::NoModifier);QCoreApplication::sendEvent(editor->focusWidget(),&enter);}
+                    require(editor->isVisible(),"A repeated Enter saved and closed the editor");
+                    button(editor,"Undo")->click();
+                }
                 const auto beforeKey=previewed->filters[1].gainDb;
                 QKeyEvent key(QEvent::KeyPress,Qt::Key_Down,Qt::NoModifier);QCoreApplication::sendEvent(graph,&key);
                 require(previewed->filters[1].gainDb<beforeKey,"Keyboard graph edit did not update preview");button(editor,"Undo")->click();

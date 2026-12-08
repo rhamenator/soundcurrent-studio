@@ -5777,6 +5777,19 @@ int main(int argc, char **argv) {
         if (!lock->isChecked() || firstBandSlider()->isEnabled() || presets->isEnabled() ||
             outputGain->isEnabled() || balance->isEnabled() || speakers->isEnabled())
             qFatal("Lock did not protect playback EQ controls");
+        {   // Whichever editing mode is selected must look held while locked.
+            const auto *live = testWindow.findChild<QPushButton *>("studioLiveEditing");
+            const auto *offline = testWindow.findChild<QPushButton *>("studioOfflineEditing");
+            if (!live || !offline) qFatal("Studio mode buttons are missing");
+            auto *mode = const_cast<QPushButton *>(live->isChecked() ? live : offline);
+            const QColor active(live->isChecked() ? "#55d7c3" : "#f4c46a");
+            const auto image = mode->grab().toImage();
+            int bright = 0;
+            for (int y = 0; y < image.height(); ++y)
+                for (int x = 0; x < image.width(); ++x) bright += image.pixelColor(x, y) == active;
+            if (!mode->isChecked() || mode->isEnabled() || bright > image.width() * image.height() / 4)
+                qFatal("Locked Studio mode button still looks active");
+        }
         lock->click();
         if (!firstBandSlider()->isEnabled()) qFatal("Unlock did not restore editing");
         testWindow.show();
