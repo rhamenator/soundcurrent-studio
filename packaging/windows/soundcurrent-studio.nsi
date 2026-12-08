@@ -207,6 +207,8 @@ Section "SoundCurrent Studio" main
     SetRebootFlag true
     MessageBox MB_OK|MB_ICONINFORMATION "$(SCCableRestart)" /SD IDOK
   ${ElseIf} $0 != 0
+    ; Stay on this page: the message points at the setup details.
+    SetAutoClose false
     DetailPrint "$(SCSetupRetryProgress)"
     MessageBox MB_OK|MB_ICONINFORMATION "$(SCSetupFailedAppInstalled)" /SD IDOK
   ${EndIf}
