@@ -1713,6 +1713,7 @@ protected:
 
     void mouseReleaseEvent(QMouseEvent *event) override {
         dragging_ = -1;
+        awaitingRelease_ = false;
         updateRange();
         update();
         if (!pendingTip_.isEmpty()) {
@@ -1724,9 +1725,10 @@ protected:
 public:
     // Qt hides a tooltip on the release that ends a double-click, so wait for that release.
     void explain(const QString &text) {
-        if (QApplication::mouseButtons() & Qt::LeftButton) pendingTip_ = text;
+        if (awaitingRelease_) pendingTip_ = text;
         else QToolTip::showText(QCursor::pos(), text, this);
     }
+    QString pendingTip() const { return pendingTip_; }
 
 protected:
 
@@ -1740,6 +1742,7 @@ protected:
             if (std::hypot(event->position().x() - point.x(), event->position().y() - point.y()) < 22) return;
         }
         const auto gain = std::clamp(std::round(gainForY(event->position().y(), plot) * 2) / 2, -12.0, 12.0);
+        awaitingRelease_ = true;
         onAdd(std::round(frequencyForX(event->position().x(), plot)), gain);
     }
 
@@ -1773,6 +1776,7 @@ private:
     int dragging_ = -1;
     bool locked_ = false;
     QString pendingTip_;
+    bool awaitingRelease_ = false;
 };
 
 class BandLevelMeter : public QWidget {
@@ -5634,6 +5638,33 @@ int main(int argc, char **argv) {
             undo->click();
             if (count->value() != before || bandSliderCount() != before)
                 qFatal("Undo did not remove the added band");
+            // A refused band says why, once the release that ends the double-click has passed.
+            auto release = [graph](QPointF at) {
+                QMouseEvent event(QEvent::MouseButtonRelease, at, graph->mapToGlobal(at), Qt::LeftButton, Qt::NoButton, Qt::NoModifier);
+                QCoreApplication::sendEvent(graph, &event);
+            };
+            const QString tooClose = "That spot is too close to an existing band. Drag that band instead.";
+            const QPointF belowBand(xFor(1000), plot.center().y() + plot.height() / 4);
+            doubleClick(belowBand);
+            if (count->value() != before || graph->pendingTip() != tooClose)
+                qFatal("A spot too close to a band was not refused with a reason");
+            release(belowBand);
+            if (!graph->pendingTip().isEmpty() || QToolTip::text() != tooClose)
+                qFatal("The too-close tooltip was not shown after the release");
+            graph->explain("immediate");
+            if (QToolTip::text() != "immediate" || !graph->pendingTip().isEmpty())
+                qFatal("A reason given outside a double-click was not shown at once");
+            count->setValue(31);
+            const QPointF empty(xFor(3150), plot.center().y() - plot.height() / 4);
+            doubleClick(empty);
+            if (count->value() != 31 || graph->pendingTip() != "The equalizer already has the most bands (31).")
+                qFatal("A band above the limit was not refused with a reason");
+            release(empty);
+            if (QToolTip::text() != "The equalizer already has the most bands (31).")
+                qFatal("The band-limit tooltip was not shown after the release");
+            QToolTip::hideText();
+            undo->click();
+            if (count->value() != before) qFatal("Undo did not restore the band count");
         }
         presets->setCurrentText("Deep Bass");
         if (redo->isEnabled()) qFatal("A new EQ change did not clear Redo");
