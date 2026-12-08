@@ -1221,6 +1221,10 @@ Do you want to delete it anyway?</source>
       <extracomment>Displayed dynamic range in dB. Does not change hardware microphone gain.</extracomment>
     </message>
     <message>
+      <source>Double-click an empty spot on the graph to add a band there.</source>
+      <translation>वहाँ बैंड जोड़ने के लिए ग्राफ़ में किसी खाली जगह पर डबल-क्लिक करें।</translation>
+    </message>
+    <message>
       <source>Downloading update %1…</source>
       <translation>अपडेट %1 डाउनलोड हो रहा है…</translation>
     </message>
@@ -3933,6 +3937,10 @@ Do you want to delete it anyway?</source>
       <translation>परीक्षण मोड</translation>
     </message>
     <message>
+      <source>That spot is too close to an existing band. Drag that band instead.</source>
+      <translation>यह जगह किसी मौजूदा बैंड के बहुत पास है। इसके बजाय उस बैंड को खींचें।</translation>
+    </message>
+    <message>
       <source>The VB-CABLE package is missing. Repair the SoundCurrent installation.</source>
       <translation>VB-CABLE पैकेज उपलब्ध नहीं है। SoundCurrent की स्थापना की मरम्मत करें।</translation>
       <extracomment>The bundled official VB-CABLE ZIP is absent. Repair the SoundCurrent app installation; do not change speakers or cable hardware.</extracomment>
@@ -3968,6 +3976,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>The driver package is incomplete or Windows cannot verify its signature.</source>
       <translation>ड्राइवर पैकेज अधूरा है या Windows उसके हस्ताक्षर की पुष्टि नहीं कर सकता।</translation>
+    </message>
+    <message>
+      <source>The equalizer already has the most bands (%1).</source>
+      <translation>इक्वलाइज़र में पहले से ही सबसे अधिक बैंड हैं (%1)।</translation>
     </message>
     <message>
       <source>The incomplete VB-CABLE installation was removed. Restart Windows, open %1 again, click Install Driver, then restart once more.</source>

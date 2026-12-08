@@ -1617,11 +1617,13 @@ class CurveWidget : public QWidget {
 public:
     std::function<void(int)> onSelect;
     std::function<void(int, double, double)> onMove;
+    std::function<void(double, double)> onAdd;
 
     explicit CurveWidget(QWidget *parent = nullptr) : QWidget(parent) {
         setMinimumHeight(230);
         setAccessibleName(SC_TR("Equalizer curve. Select a point or drag it to adjust frequency and gain."));
         setMouseTracking(true);
+        setToolTip(SC_TR("Double-click an empty spot on the graph to add a band there."));
     }
 
     void setBands(const Bands &bands, int selected) {
@@ -1709,6 +1711,19 @@ protected:
     }
 
     void mouseReleaseEvent(QMouseEvent *) override { dragging_ = -1; updateRange(); update(); }
+
+    // Double-clicking an empty spot adds a band there; a double-click on a point only selects it.
+    void mouseDoubleClickEvent(QMouseEvent *event) override {
+        if (locked_ || !onAdd || event->button() != Qt::LeftButton) return;
+        const QRectF plot(50, 12, width() - 66, height() - 31);
+        if (!plot.contains(event->position())) return;
+        for (const auto &band : bands_) {
+            const QPointF point(xForFrequency(band.frequency, plot), yForGain(band.gain, plot));
+            if (std::hypot(event->position().x() - point.x(), event->position().y() - point.y()) < 22) return;
+        }
+        const auto gain = std::clamp(std::round(gainForY(event->position().y(), plot) * 2) / 2, -12.0, 12.0);
+        onAdd(std::round(frequencyForX(event->position().x(), plot)), gain);
+    }
 
 private:
     static double xForFrequency(double frequency, const QRectF &plot) {
@@ -2937,6 +2952,7 @@ public:
         connect(gainBox_, &QDoubleSpinBox::valueChanged, this, [this] { detailChanged(); });
         connect(qBox_, &QDoubleSpinBox::valueChanged, this, [this] { detailChanged(); });
         curve_->onSelect = [this](int index) { selectBand(index); };
+        curve_->onAdd = [this](double frequency, double gain) { addBand(frequency, gain); };
         curve_->onMove = [this](int index, double frequency, double gain) {
             if (index < 0 || index >= bands_.size()) return;
             recordChange(curve_);
@@ -3991,6 +4007,39 @@ private:
         selected_ = index;
         syncBandControls();
         commitChange();
+    }
+
+    bool addBand(double frequency, double gain) {
+        if (bands_.size() >= kMaxBands) {
+            status_->setText(SC_TR("The equalizer already has the most bands (%1).").arg(kMaxBands));
+            return false;
+        }
+        frequency = std::clamp(std::round(frequency), 20.0, 20000.0);
+        int index = 0;
+        while (index < bands_.size() && bands_[index].frequency < frequency) ++index;
+        // Keep the same spacing a drag keeps between neighbouring bands.
+        if ((index > 0 && frequency < bands_[index - 1].frequency * 1.02) ||
+            (index < bands_.size() && frequency > bands_[index].frequency / 1.02)) {
+            status_->setText(SC_TR("That spot is too close to an existing band. Drag that band instead."));
+            return false;
+        }
+        changeClock_.invalidate(); // Each added band is its own Undo step.
+        recordChange(curve_);
+        bands_.insert(index, Band{frequency, std::clamp(gain, -12.0, 12.0),
+                                  std::clamp(interpolate(bands_, frequency, true), 0.3, 10.0)});
+        selected_ = index;
+        {
+            const QSignalBlocker blocker(countBox_);
+            countBox_->setValue(int(bands_.size()));
+        }
+        rebuildBandControls();
+        markCustom();
+        syncBandControls();
+        applyChanges();
+        commitChange();
+        lastChangeSource_ = nullptr; // A drag right after adding gets its own Undo step.
+        changeClock_.invalidate();
+        return true;
     }
 
     void markCustom() {
@@ -5528,6 +5577,27 @@ int main(int argc, char **argv) {
             emit redoKey->activated();
             if (firstBandSlider()->value() != 6) qFatal("The Redo shortcut did not act on the Equalizer page");
             undo->click();
+        }
+        {   // Double-clicking the graph adds a band; a double-click on a point does not.
+            auto *graph = dynamic_cast<CurveWidget *>(testWindow.findChild<QWidget *>("responseGraph"));
+            if (!graph) qFatal("Response graph is missing");
+            const QRectF plot(50, 12, graph->width() - 66, graph->height() - 31);
+            auto doubleClick = [graph](QPointF at) {
+                QMouseEvent event(QEvent::MouseButtonDblClick, at, graph->mapToGlobal(at), Qt::LeftButton, Qt::LeftButton, Qt::NoModifier);
+                QCoreApplication::sendEvent(graph, &event);
+            };
+            auto xFor = [&plot](double hz) { return plot.left() + std::log(hz / 20.0) / std::log(1000.0) * plot.width(); };
+            const int before = count->value();
+            doubleClick(QPointF(xFor(1000), plot.center().y()));
+            if (count->value() != before) qFatal("Double-clicking a band point added a band");
+            doubleClick(QPointF(xFor(3150), plot.center().y() - plot.height() / 4));
+            if (count->value() != before + 1 || bandSliderCount() != before + 1 || !undo->isEnabled())
+                qFatal("Double-clicking the graph did not add a band");
+            if (gain->value() <= 0 || frequency->value() < 2600 || frequency->value() > 3800)
+                qFatal("The added band is not where the graph was double-clicked");
+            undo->click();
+            if (count->value() != before || bandSliderCount() != before)
+                qFatal("Undo did not remove the added band");
         }
         presets->setCurrentText("Deep Bass");
         if (redo->isEnabled()) qFatal("A new EQ change did not clear Redo");
