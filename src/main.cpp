@@ -3405,7 +3405,7 @@ private:
             micPower_->setChecked(settings.value("microphoneEnabled",false).toBool());micGain_->setValue(std::clamp(settings.value("micGain",0).toInt(),-24,24));for(int i=0;i<4;++i)micSliders_[i]->setValue(std::clamp(settings.value(QString("micBand%1").arg(i),0).toInt(),-24,24));
             levelRefresh_->setValue(std::clamp(settings.value("levelRefreshMs",16).toInt(),1,100));peakMarkers_->setChecked(settings.value("showPeakMarkers",false).toBool());if(auto *show=findChild<QCheckBox *>("showResponseGraph"))show->setChecked(settings.value("view/responseGraph",true).toBool());
             if(!analysis_->applySettings(*nextAnalysis)||!studio_->loadSession(nextStudio,true))throw std::runtime_error(SC_TR("Setup cannot be read or exceeds 8 MiB").toStdString());
-            applyChanges();refreshEquipmentStatus();status_->setText(SC_TR("Studio setup loaded for offline review. Uncheck offline editing to use it live."));currentSnapshot_=snapshot();undoStack_=history;undoStack_.append(before);if(undoStack_.size()>50)undoStack_.removeFirst();redoStack_.clear();updateUndoButtons();return true;
+            applyChanges();refreshEquipmentStatus();status_->setText(SC_TR("Studio setup loaded for offline review. Uncheck offline editing to use it live."));currentSnapshot_=snapshot();undoStack_=history;undoStack_.append(before);if(undoStack_.size()>50)undoStack_.removeFirst();redoStack_.clear();lastChangeSource_=nullptr;changeClock_.invalidate();updateUndoButtons();return true;
         } catch(const std::exception &exception){if(error)*error=soundcurrent::i18n::audioErrorText(QString::fromUtf8(exception.what()));return false;}
     }
     void saveCompleteSetup(bool choosePath) {
