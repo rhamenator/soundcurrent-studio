@@ -69,6 +69,12 @@ QString defaultSink() {
     try { if (id == standardCable(false)) return kSink; } catch (...) {}
     return id;
 }
+// Includes endpoints the output list leaves out, such as another virtual cable.
+bool softwareOutput(const QString &id) {
+    for (const auto &d : soundcurrent::windowsAudioEndpoints(false))
+        if (QString::fromStdWString(d.id) == id) return d.softwareDevice;
+    return false;
+}
 QString defaultSource() { return QString::fromStdWString(soundcurrent::windowsDefaultInputId()); }
 // The endpoint playback captures right now: the chosen source while present,
 // else SoundCurrent Audio, else VB-CABLE's recording side. Empty with none.
@@ -87,7 +93,7 @@ QList<Device> devices() {
     for (const auto &d : soundcurrent::windowsAudioEndpoints(false)) {
         if (d.virtualCable || d.channels < 2 || (!source.empty() && d.id == source)) continue;
         result.append({QString::fromStdWString(d.id), QString::fromStdWString(d.name), -1,
-                       d.id == current ? 100 : 0});
+                       d.id == current ? 100 : 0, d.softwareDevice});
     }
     return result;
 }
