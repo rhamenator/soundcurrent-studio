@@ -178,6 +178,7 @@ int configureCableVolume(bool allowElevation) {
         execute.lpFile = self.data();
         execute.lpParameters = L"--configure-volume-elevated";
         execute.nShow = SW_HIDE;
+        execute.hwnd = GetForegroundWindow(); // Keeps the prompt on screen.
         if (!ShellExecuteExW(&execute)) return GetLastError() == ERROR_CANCELLED ? ERROR_CANCELLED : 31;
         if (!execute.hProcess) return 31;
         DWORD code = 31;

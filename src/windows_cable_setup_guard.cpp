@@ -45,6 +45,9 @@ int main(int argc, char **argv) {
         execute.lpFile = path.c_str();
         execute.lpParameters = silentRemoval ? L"-u -h" : nullptr;
         execute.nShow = silentRemoval ? SW_HIDE : SW_SHOWNORMAL;
+        // Own the prompt by the window in front (the setup), so Windows shows
+        // the administrator prompt on screen instead of only flashing the taskbar.
+        execute.hwnd = GetForegroundWindow();
         if (!ShellExecuteExW(&execute) || !execute.hProcess) return 3;
         const DWORD wait = WaitForSingleObject(execute.hProcess, INFINITE);
         DWORD code = 1;
