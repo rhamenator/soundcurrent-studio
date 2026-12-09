@@ -282,7 +282,7 @@ Do you want to delete it anyway?</source>
     </message>
     <message>
       <source>Amber</source>
-      <translation>अंबर</translation>
+      <translation>एम्बर</translation>
     </message>
     <message>
       <source>Ambience</source>
@@ -523,6 +523,10 @@ Do you want to delete it anyway?</source>
       <extracomment>Qt fallback file chooser caption. Navigation refers to folders/files, never audio playback or signal routing. User filenames and paths must remain unchanged.</extracomment>
     </message>
     <message>
+      <source>Background color</source>
+      <translation>बैकग्राउंड रंग</translation>
+    </message>
+    <message>
       <source>Balance</source>
       <extracomment>Left/right audio channel balance. Not bank balance or physical equilibrium.</extracomment>
       <translation>बैलेंस</translation>
@@ -595,12 +599,20 @@ Do you want to delete it anyway?</source>
       <translation>उज्ज्वल ध्वनि</translation>
     </message>
     <message>
+      <source>Brown</source>
+      <translation>भूरा</translation>
+    </message>
+    <message>
       <source>Brown noise</source>
       <translation>ब्राउन नॉइज़</translation>
     </message>
     <message>
       <source>Browse all equipment profiles / editor</source>
       <translation>सभी उपकरण प्रोफ़ाइल देखें / संपादित करें</translation>
+    </message>
+    <message>
+      <source>Burgundy</source>
+      <translation>बरगंडी</translation>
     </message>
     <message>
       <source>Bypass Studio processing</source>
@@ -1144,6 +1156,14 @@ Do you want to delete it anyway?</source>
       <translation>कस्टम एक्सेंट रंग, #RRGGBB के रूप में</translation>
     </message>
     <message>
+      <source>Custom background</source>
+      <translation>कस्टम बैकग्राउंड</translation>
+    </message>
+    <message>
+      <source>Custom background color, as #RRGGBB</source>
+      <translation>कस्टम बैकग्राउंड रंग, #RRGGBB के रूप में</translation>
+    </message>
+    <message>
       <source>Custom color</source>
       <translation>कस्टम रंग</translation>
     </message>
@@ -1214,6 +1234,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Delete this saved custom profile.</source>
       <translation>इस सहेजी गई कस्टम प्रोफ़ाइल को हटाएँ।</translation>
+    </message>
+    <message>
+      <source>Denim</source>
+      <translation>डेनिम</translation>
     </message>
     <message>
       <source>Derivation metadata exceeds 32 KiB.</source>
@@ -1305,6 +1329,10 @@ Do you want to delete it anyway?</source>
       <source>Duplicate Studio route</source>
       <translation>Studio ऑडियो कनेक्शन दोहराया गया है</translation>
       <extracomment>Same input/output routing edge appears more than once; not duplicated media or road route.</extracomment>
+    </message>
+    <message>
+      <source>Dusk</source>
+      <translation>सांझ</translation>
     </message>
     <message>
       <source>Dynamic Boost</source>
@@ -1756,6 +1784,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Headphones</source>
       <translation>हेडफ़ोन</translation>
+    </message>
+    <message>
+      <source>Heather</source>
+      <translation>हीदर</translation>
     </message>
     <message>
       <source>Help</source>
@@ -2520,6 +2552,10 @@ Do you want to delete it anyway?</source>
       <extracomment>Generated audio channel display name only, backed by explicit saved role provenance. Direction is the loudspeaker/channel position from the listener perspective. Center is the center audio channel, not a UI alignment or political meaning. Mono is single-channel audio. Generic channel placeholder is a regional one-based index. Never translate arbitrary saved/custom names.</extracomment>
     </message>
     <message>
+      <source>Moss</source>
+      <translation>काई</translation>
+    </message>
+    <message>
       <source>Move right for a broader adjustment.</source>
       <translation>समायोजन को चौड़ा करने के लिए दाईं ओर ले जाएँ।</translation>
     </message>
@@ -2566,6 +2602,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Natural microphone equalizer on or off</source>
       <translation>स्वाभाविक माइक्रोफ़ोन इक्वलाइज़र चालू या बंद</translation>
+    </message>
+    <message>
+      <source>Navy</source>
+      <translation>नेवी</translation>
     </message>
     <message>
       <source>New folder</source>
@@ -2825,6 +2865,14 @@ Do you want to delete it anyway?</source>
       <translation>कुल आउटपुट</translation>
     </message>
     <message>
+      <source>Pale blue</source>
+      <translation>हल्का नीला</translation>
+    </message>
+    <message>
+      <source>Pale green</source>
+      <translation>हल्का हरा</translation>
+    </message>
+    <message>
       <source>Palette</source>
       <translation>रंग-पट्टी</translation>
     </message>
@@ -2876,6 +2924,10 @@ Do you want to delete it anyway?</source>
       <source>Peaking filter</source>
       <translation>बेल फ़िल्टर</translation>
       <extracomment>Bell-shaped parametric EQ filter centered at its frequency; this is not a peak/clipping indicator.</extracomment>
+    </message>
+    <message>
+      <source>Phosphor</source>
+      <translation>फ़ॉस्फ़र</translation>
     </message>
     <message>
       <source>Piano</source>
@@ -2942,6 +2994,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Plug in your microphone to select a microphone profile</source>
       <translation>माइक्रोफ़ोन प्रोफ़ाइल चुनने के लिए अपना माइक्रोफ़ोन कनेक्ट करें</translation>
+    </message>
+    <message>
+      <source>Plum</source>
+      <translation>प्लम</translation>
     </message>
     <message>
       <source>Podcast</source>
@@ -3472,6 +3528,14 @@ Do you want to delete it anyway?</source>
       <translation>चयनित आउटपुट चैनल में जाने वाले रूट</translation>
     </message>
     <message>
+      <source>Sage</source>
+      <translation>सेज</translation>
+    </message>
+    <message>
+      <source>Sand</source>
+      <translation>रेतीला</translation>
+    </message>
+    <message>
       <source>Save</source>
       <translation>सहेजें</translation>
     </message>
@@ -3768,6 +3832,10 @@ Do you want to delete it anyway?</source>
       <translation>स्लैपबैक इको</translation>
     </message>
     <message>
+      <source>Slate</source>
+      <translation>स्लेट</translation>
+    </message>
+    <message>
       <source>Small Speakers</source>
       <translation>छोटे स्पीकर</translation>
     </message>
@@ -3930,6 +3998,10 @@ Do you want to delete it anyway?</source>
       <translation>स्टार्टअप</translation>
     </message>
     <message>
+      <source>Steel</source>
+      <translation>स्टील</translation>
+    </message>
+    <message>
       <source>Step down</source>
       <translation>मान घटाएँ</translation>
       <extracomment>Decrease the numeric spin-box value by one step; not physical movement.</extracomment>
@@ -3942,6 +4014,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Stereo</source>
       <translation>स्टीरियो</translation>
+    </message>
+    <message>
+      <source>Stone</source>
+      <translation>पत्थर</translation>
     </message>
     <message>
       <source>Stop the microphone calibration before changing the audio driver.</source>

@@ -34,7 +34,8 @@ namespace soundcurrent::theme {
 
 // Values are stored in menus; add new themes at the end.
 enum class Mode { System, Dark, Light, HighContrast, Black, Graphite, Midnight, Paper,
-                  Ocean, Forest, Wine, Espresso, Sky, Mint, Rose, Lavender };
+                  Ocean, Forest, Wine, Espresso, Sky, Mint, Rose, Lavender,
+                  Steel, Denim, Moss, Heather, Stone, Sage, Dusk, Phosphor, Amber, Custom };
 enum class Accent { Default, System, Custom };
 
 struct Palette {
@@ -213,14 +214,65 @@ inline Palette lavenderPalette() {
     return derivedPalette("lavender", false, QColor("#efebfa"), QColor("#fbf9ff"), QColor("#1d1733"), QColor("#6c4fd0"));
 }
 
+// Green and amber text on black, like an old terminal.
+inline Palette phosphorPalette() {
+    return derivedPalette("phosphor", true, QColor("#020a04"), QColor("#06150a"), QColor("#7dff9a"), QColor("#39ff6a"));
+}
+inline Palette amberPalette() {
+    return derivedPalette("amber", true, QColor("#0c0700"), QColor("#191004"), QColor("#ffc35c"), QColor("#ffb000"));
+}
+
+// A theme built around any background color: light or dark text is chosen to
+// suit it, and the background is deepened or lightened only as far as text needs.
+inline Palette backgroundPalette(const char *name, const QColor &chosen, const QColor &accentWanted = {}) {
+    QColor background = chosen.isValid() ? chosen : QColor("#2f5487");
+    background.setAlpha(255);
+    const bool dark = readableOn(background) == QColor(Qt::white);
+    const QColor away = dark ? QColor(Qt::black) : QColor(Qt::white);
+    const QColor text = dark ? mix(QColor(Qt::white), background, 0.06) : mix(QColor(Qt::black), background, 0.10);
+    const QColor window = withContrast(background, text, 8.0, away);
+    // Panels sit a little lighter than the window, as in the built-in themes.
+    const QColor panel = withContrast(mix(window, QColor(Qt::white), dark ? 0.06 : 0.45), text, 8.0, away);
+    QColor accent = accentWanted;
+    if (!accent.isValid()) {
+        // An accent across the color wheel from the background; teal for grays.
+        const int hue = background.hslHue();
+        accent = hue < 0 || background.hslSaturation() < 30 ? (dark ? QColor("#55d7c3") : QColor("#0e8174"))
+                                                             : QColor::fromHsl((hue + 150) % 360, 200, dark ? 170 : 85);
+    }
+    return derivedPalette(name, dark, window, panel, text, accent);
+}
+// Medium tones, between the dark and light themes.
+inline Palette steelPalette() { return backgroundPalette("steel", QColor("#485a70"), QColor("#8fd3ff")); }
+inline Palette denimPalette() { return backgroundPalette("denim", QColor("#2f5487"), QColor("#ffd166")); }
+inline Palette mossPalette() { return backgroundPalette("moss", QColor("#3d5a45"), QColor("#c5e86c")); }
+inline Palette heatherPalette() { return backgroundPalette("heather", QColor("#5a4463"), QColor("#ffb3d9")); }
+inline Palette stonePalette() { return backgroundPalette("stone", QColor("#b4b8bd"), QColor("#1d5fa8")); }
+inline Palette sagePalette() { return backgroundPalette("sage", QColor("#b3c6b0"), QColor("#2f6b3a")); }
+inline Palette duskPalette() { return backgroundPalette("dusk", QColor("#a9b9d3"), QColor("#4a3fb0")); }
+// The default for a custom background before one is chosen.
+inline const char *const defaultCustomBackground = "#2f5487";
+
 // Every choosable theme, in menu order, with the name stored in settings.
-struct ThemeChoice { Mode mode; const char *key; };
+// The menu puts a divider between groups.
+enum class ThemeGroup { System, Dark, Medium, Light, Contrast, Custom };
+struct ThemeChoice { Mode mode; const char *key; ThemeGroup group; };
 inline constexpr ThemeChoice themeChoices[] = {
-    {Mode::System, "system"},     {Mode::Dark, "dark"},        {Mode::Black, "black"},   {Mode::Graphite, "graphite"},
-    {Mode::Midnight, "midnight"}, {Mode::Ocean, "ocean"},      {Mode::Forest, "forest"}, {Mode::Wine, "wine"},
-    {Mode::Espresso, "espresso"}, {Mode::Light, "light"},      {Mode::Paper, "paper"},   {Mode::Sky, "sky"},
-    {Mode::Mint, "mint"},         {Mode::Rose, "rose"},        {Mode::Lavender, "lavender"},
-    {Mode::HighContrast, "high-contrast"}};
+    {Mode::System, "system", ThemeGroup::System},
+    {Mode::Dark, "dark", ThemeGroup::Dark},           {Mode::Black, "black", ThemeGroup::Dark},
+    {Mode::Graphite, "graphite", ThemeGroup::Dark},   {Mode::Midnight, "midnight", ThemeGroup::Dark},
+    {Mode::Ocean, "ocean", ThemeGroup::Dark},         {Mode::Forest, "forest", ThemeGroup::Dark},
+    {Mode::Wine, "wine", ThemeGroup::Dark},           {Mode::Espresso, "espresso", ThemeGroup::Dark},
+    {Mode::Phosphor, "phosphor", ThemeGroup::Dark},   {Mode::Amber, "amber", ThemeGroup::Dark},
+    {Mode::Steel, "steel", ThemeGroup::Medium},       {Mode::Denim, "denim", ThemeGroup::Medium},
+    {Mode::Moss, "moss", ThemeGroup::Medium},         {Mode::Heather, "heather", ThemeGroup::Medium},
+    {Mode::Stone, "stone", ThemeGroup::Medium},       {Mode::Sage, "sage", ThemeGroup::Medium},
+    {Mode::Dusk, "dusk", ThemeGroup::Medium},
+    {Mode::Light, "light", ThemeGroup::Light},        {Mode::Paper, "paper", ThemeGroup::Light},
+    {Mode::Sky, "sky", ThemeGroup::Light},            {Mode::Mint, "mint", ThemeGroup::Light},
+    {Mode::Rose, "rose", ThemeGroup::Light},          {Mode::Lavender, "lavender", ThemeGroup::Light},
+    {Mode::HighContrast, "high-contrast", ThemeGroup::Contrast},
+    {Mode::Custom, "custom", ThemeGroup::Custom}};
 inline const char *modeKey(Mode mode) {
     for (const auto &choice : themeChoices) if (choice.mode == mode) return choice.key;
     return "system";
@@ -229,9 +281,19 @@ inline Mode modeFromKey(const QString &key) {
     for (const auto &choice : themeChoices) if (key == QLatin1String(choice.key)) return choice.mode;
     return Mode::System;
 }
-// The palette for a theme other than System.
-inline Palette paletteFor(Mode mode) {
+// The palette for a theme other than System; `background` is used by Custom.
+inline Palette paletteFor(Mode mode, const QColor &background = {}) {
     switch (mode) {
+    case Mode::Custom: return backgroundPalette("custom", background.isValid() ? background : QColor(defaultCustomBackground));
+    case Mode::Steel: return steelPalette();
+    case Mode::Denim: return denimPalette();
+    case Mode::Moss: return mossPalette();
+    case Mode::Heather: return heatherPalette();
+    case Mode::Stone: return stonePalette();
+    case Mode::Sage: return sagePalette();
+    case Mode::Dusk: return duskPalette();
+    case Mode::Phosphor: return phosphorPalette();
+    case Mode::Amber: return amberPalette();
     case Mode::Light: return lightPalette();
     case Mode::HighContrast: return highContrastPalette();
     case Mode::Black: return blackPalette();
@@ -284,6 +346,7 @@ public:
     Mode mode() const { return mode_; }
     Accent accent() const { return accent_; }
     QColor customAccent() const { return custom_; }
+    QColor customBackground() const { return background_; }
     // The accent the desktop reports, captured before SoundCurrent sets its own palette.
     QColor systemAccent() const { return systemAccent_; }
     bool systemAccentAvailable() const { return systemAccent_.isValid(); }
@@ -295,6 +358,9 @@ public:
         const auto saved = settings.value("appearance/customAccent").toString();
         static const QRegularExpression code(QStringLiteral("^#[0-9A-Fa-f]{6}$"));
         custom_ = code.match(saved).hasMatch() ? QColor(saved) : QColor();
+        const auto background = settings.value("appearance/customBackground").toString();
+        background_ = code.match(background).hasMatch() ? QColor(background) : QColor();
+        if (mode_ == Mode::Custom && !background_.isValid()) mode_ = Mode::System;
         accent_ = accent == "system" && systemAccentAvailable() ? Accent::System
                 : accent == "custom" && custom_.isValid() ? Accent::Custom : Accent::Default;
     }
@@ -307,6 +373,13 @@ public:
         settings.setValue("appearance/accent", accent == Accent::System ? "system" : accent == Accent::Custom ? "custom" : "default");
         if (custom_.isValid()) settings.setValue("appearance/customAccent", custom_.name());
         apply();
+    }
+    // Use a theme built around `background`.
+    void setBackground(const QColor &background) {
+        if (!background.isValid()) return;
+        background_ = background;
+        QSettings().setValue("appearance/customBackground", background_.name());
+        set(Mode::Custom, accent_);
     }
     // The theme that System mode resolves to now.
     Mode effectiveMode() const {
@@ -338,7 +411,7 @@ public:
     }
     void apply() {
         const auto effective = effectiveMode();
-        palette_ = paletteFor(effective);
+        palette_ = paletteFor(effective, background_);
         if (accent_ == Accent::System) useAccent(palette_, systemAccent_);
         else if (accent_ == Accent::Custom) useAccent(palette_, custom_);
         if (auto *app = qobject_cast<QApplication *>(QCoreApplication::instance())) {
@@ -500,7 +573,7 @@ private:
     Palette palette_ = darkPalette();
     Mode mode_ = Mode::System;
     Accent accent_ = Accent::Default;
-    QColor custom_, systemAccent_;
+    QColor custom_, systemAccent_, background_;
     bool started_ = false;
     QTimer refresh_;
     bool systemLightPalette_ = false;

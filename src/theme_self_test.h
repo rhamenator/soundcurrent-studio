@@ -49,7 +49,7 @@ inline void checkThemeContrast() {
     for (const auto *color : {"#ffffff", "#000000", "#ffff00", "#0000ff", "#808080", "#ff0000", "#00ff00"}) accents.append(QColor(color));
     QList<Palette> themes;
     for (const auto &choice : themeChoices)
-        if (choice.mode != Mode::System) themes.append(paletteFor(choice.mode));
+        if (choice.mode != Mode::System && choice.mode != Mode::Custom) themes.append(paletteFor(choice.mode));
     // Each theme looks different and is stored under its own name.
     for (int i = 0; i < themes.size(); ++i) {
         if (themes[i].name != QLatin1String(modeKey(modeFromKey(themes[i].name))))
@@ -58,7 +58,12 @@ inline void checkThemeContrast() {
             if (themes[i].window == themes[j].window && themes[i].panel == themes[j].panel)
                 qFatal("The %s and %s themes look the same", qPrintable(themes[i].name), qPrintable(themes[j].name));
     }
-    for (const auto &base : themes) {
+    // Custom backgrounds: the presets, and extremes a person could type, mid gray included.
+    auto backgrounds = themes;
+    for (const auto *color : backgroundSwatchColors) backgrounds.append(backgroundPalette("custom", QColor(color)));
+    for (const auto *color : {"#ffffff", "#000000", "#808080", "#767676", "#ff0000", "#00ff00", "#0000ff", "#ffff00", "#ff00ff", "#00ffff"})
+        backgrounds.append(backgroundPalette("custom", QColor(color)));
+    for (const auto &base : backgrounds) {
         for (const auto &accent : accents) {
             auto p = base;
             useAccent(p, accent);
@@ -87,7 +92,10 @@ inline void selfTestThemes(QWidget *root, QWidget *sample) {
     auto *reset = root->findChild<QPushButton *>("appearanceAccentReset");
     auto *hex = root->findChild<QLineEdit *>("appearanceAccentHex");
     const auto swatches = root->findChildren<QPushButton *>("accentSwatch");
-    if (!mode || !accent || !reset || !hex || swatches.size() != int(std::size(accentSwatchColors)))
+    const auto backgroundSwatches = root->findChildren<QPushButton *>("backgroundSwatch");
+    auto *backgroundHex = root->findChild<QLineEdit *>("appearanceBackgroundHex");
+    if (!mode || !accent || !reset || !hex || !backgroundHex || swatches.size() != int(std::size(accentSwatchColors)) ||
+        backgroundSwatches.size() != int(std::size(backgroundSwatchColors)))
         qFatal("Appearance controls are missing");
     if (manager.mode() != Mode::System || manager.accent() != Accent::Default)
         qFatal("Appearance does not start by following the system with the theme's accent");
@@ -106,10 +114,30 @@ inline void selfTestThemes(QWidget *root, QWidget *sample) {
         if (QSettings().value("appearance/theme").toString() != expected.name)
             qFatal("The %s theme was not remembered", qPrintable(expected.name));
     };
-    if (mode->count() != int(std::size(themeChoices))) qFatal("The theme menu does not list every theme");
     for (const auto &choice : themeChoices)
-        if (choice.mode != Mode::System && choice.mode != Mode::Dark) expectTheme(choice.mode, paletteFor(choice.mode));
+        if (mode->findData(int(choice.mode)) < 0) qFatal("The theme menu does not list the %s theme", choice.key);
+    for (const auto &choice : themeChoices)
+        if (choice.mode != Mode::System && choice.mode != Mode::Dark && choice.mode != Mode::Custom)
+            expectTheme(choice.mode, paletteFor(choice.mode));
+
+    // A background swatch builds and applies a custom theme around it.
+    const QColor navy(QString::fromLatin1(backgroundSwatchColors[0]));
+    backgroundSwatches[0]->click();
+    QApplication::processEvents();
+    expectTheme(Mode::Custom, backgroundPalette("custom", navy));
+    if (manager.customBackground() != navy || !backgroundSwatches[0]->isChecked() ||
+        QSettings().value("appearance/customBackground").toString() != navy.name())
+        qFatal("Choosing a background swatch did not apply and remember it");
+    // A typed background, including a hard mid gray, stays readable.
+    const auto typedGray = QStringLiteral("#808080");
+    backgroundHex->setText(typedGray);
+    emit backgroundHex->textEdited(backgroundHex->text());
+    QApplication::processEvents();
+    if (manager.mode() != Mode::Custom || manager.customBackground() != QColor(typedGray) ||
+        backgroundSwatches[0]->isChecked() || !contrastProblem(current()).isEmpty())
+        qFatal("A typed background color was not applied readably");
     expectTheme(Mode::Dark, darkPalette());
+    if (backgroundSwatches[0]->isChecked()) qFatal("A background swatch stayed selected after leaving the custom theme");
 
     // A swatch picks a custom accent straight away.
     const QColor blue(QString::fromLatin1(accentSwatchColors[1]));
@@ -148,8 +176,9 @@ inline void selfTestThemes(QWidget *root, QWidget *sample) {
                       : manager.systemPrefersLight() ? lightPalette() : darkPalette();
     if (current().name != system.name) qFatal("Follow system did not match the system color scheme");
     if (QSettings().value("appearance/theme").toString() != "system") qFatal("Follow system was not remembered");
-    qInfo("Theme self-test passed: %s by system, contrast checked for %d accents in %d themes",
-          qPrintable(current().name), int(std::size(accentSwatchColors)) + 8, int(std::size(themeChoices)) - 1);
+    qInfo("Theme self-test passed: %s by system, contrast checked for %d accents in %d themes and %d custom backgrounds",
+          qPrintable(current().name), int(std::size(accentSwatchColors)) + 8, int(std::size(themeChoices)) - 2,
+          int(std::size(backgroundSwatchColors)) + 10);
 }
 
 } // namespace soundcurrent::theme

@@ -523,6 +523,10 @@ Doriți să îl ștergeți totuși?</translation>
       <extracomment>Qt fallback file chooser caption. Navigation refers to folders/files, never audio playback or signal routing. User filenames and paths must remain unchanged.</extracomment>
     </message>
     <message>
+      <source>Background color</source>
+      <translation>Culoare de fundal</translation>
+    </message>
+    <message>
       <source>Balance</source>
       <extracomment>Left/right audio channel balance. Not bank balance or physical equilibrium.</extracomment>
       <translation>Balans</translation>
@@ -595,12 +599,20 @@ Doriți să îl ștergeți totuși?</translation>
       <translation>Strălucitor</translation>
     </message>
     <message>
+      <source>Brown</source>
+      <translation>Maro</translation>
+    </message>
+    <message>
       <source>Brown noise</source>
       <translation>Zgomot maro</translation>
     </message>
     <message>
       <source>Browse all equipment profiles / editor</source>
       <translation>Răsfoiți toate profilurile de echipament / editor</translation>
+    </message>
+    <message>
+      <source>Burgundy</source>
+      <translation>Vișiniu</translation>
     </message>
     <message>
       <source>Bypass Studio processing</source>
@@ -1144,6 +1156,14 @@ Doriți să îl ștergeți totuși?</translation>
       <translation>Culoare de accent personalizată, ca #RRGGBB</translation>
     </message>
     <message>
+      <source>Custom background</source>
+      <translation>Fundal personalizat</translation>
+    </message>
+    <message>
+      <source>Custom background color, as #RRGGBB</source>
+      <translation>Culoare de fundal personalizată, ca #RRGGBB</translation>
+    </message>
+    <message>
       <source>Custom color</source>
       <translation>Culoare personalizată</translation>
     </message>
@@ -1214,6 +1234,10 @@ Doriți să îl ștergeți totuși?</translation>
     <message>
       <source>Delete this saved custom profile.</source>
       <translation>Șterge acest profil personalizat salvat.</translation>
+    </message>
+    <message>
+      <source>Denim</source>
+      <translation>Denim</translation>
     </message>
     <message>
       <source>Derivation metadata exceeds 32 KiB.</source>
@@ -1305,6 +1329,10 @@ Doriți să îl ștergeți totuși?</translation>
       <source>Duplicate Studio route</source>
       <translation>Conexiune audio Studio duplicată</translation>
       <extracomment>Same input/output routing edge appears more than once; not duplicated media or road route.</extracomment>
+    </message>
+    <message>
+      <source>Dusk</source>
+      <translation>Amurg</translation>
     </message>
     <message>
       <source>Dynamic Boost</source>
@@ -1756,6 +1784,10 @@ Doriți să îl ștergeți totuși?</translation>
     <message>
       <source>Headphones</source>
       <translation>Căști</translation>
+    </message>
+    <message>
+      <source>Heather</source>
+      <translation>Iarbă-neagră</translation>
     </message>
     <message>
       <source>Help</source>
@@ -2520,6 +2552,10 @@ Doriți să îl ștergeți totuși?</translation>
       <extracomment>Generated audio channel display name only, backed by explicit saved role provenance. Direction is the loudspeaker/channel position from the listener perspective. Center is the center audio channel, not a UI alignment or political meaning. Mono is single-channel audio. Generic channel placeholder is a regional one-based index. Never translate arbitrary saved/custom names.</extracomment>
     </message>
     <message>
+      <source>Moss</source>
+      <translation>Mușchi</translation>
+    </message>
+    <message>
       <source>Move right for a broader adjustment.</source>
       <translation>Deplasează spre dreapta pentru o ajustare mai largă.</translation>
     </message>
@@ -2566,6 +2602,10 @@ Doriți să îl ștergeți totuși?</translation>
     <message>
       <source>Natural microphone equalizer on or off</source>
       <translation>Egalizator natural de microfon pornit sau oprit</translation>
+    </message>
+    <message>
+      <source>Navy</source>
+      <translation>Bleumarin</translation>
     </message>
     <message>
       <source>New folder</source>
@@ -2825,6 +2865,14 @@ Doriți să îl ștergeți totuși?</translation>
       <translation>Ieșire generală</translation>
     </message>
     <message>
+      <source>Pale blue</source>
+      <translation>Albastru pal</translation>
+    </message>
+    <message>
+      <source>Pale green</source>
+      <translation>Verde pal</translation>
+    </message>
+    <message>
       <source>Palette</source>
       <translation>Paletă</translation>
     </message>
@@ -2876,6 +2924,10 @@ Doriți să îl ștergeți totuși?</translation>
       <source>Peaking filter</source>
       <translation>Filtru de tip clopot</translation>
       <extracomment>Bell-shaped parametric EQ filter centered at its frequency; this is not a peak/clipping indicator.</extracomment>
+    </message>
+    <message>
+      <source>Phosphor</source>
+      <translation>Fosfor</translation>
     </message>
     <message>
       <source>Piano</source>
@@ -2942,6 +2994,10 @@ Doriți să îl ștergeți totuși?</translation>
     <message>
       <source>Plug in your microphone to select a microphone profile</source>
       <translation>Conectați microfonul pentru a selecta un profil de microfon</translation>
+    </message>
+    <message>
+      <source>Plum</source>
+      <translation>Prună</translation>
     </message>
     <message>
       <source>Podcast</source>
@@ -3472,6 +3528,14 @@ Doriți să îl ștergeți totuși?</translation>
       <translation>Rute către canalul de ieșire selectat</translation>
     </message>
     <message>
+      <source>Sage</source>
+      <translation>Salvie</translation>
+    </message>
+    <message>
+      <source>Sand</source>
+      <translation>Nisip</translation>
+    </message>
+    <message>
       <source>Save</source>
       <translation>Salvați</translation>
     </message>
@@ -3768,6 +3832,10 @@ Doriți să îl ștergeți totuși?</translation>
       <translation>Ecou slapback</translation>
     </message>
     <message>
+      <source>Slate</source>
+      <translation>Ardezie</translation>
+    </message>
+    <message>
       <source>Small Speakers</source>
       <translation>Boxe mici</translation>
     </message>
@@ -3930,6 +3998,10 @@ Doriți să îl ștergeți totuși?</translation>
       <translation>Pornire</translation>
     </message>
     <message>
+      <source>Steel</source>
+      <translation>Oțel</translation>
+    </message>
+    <message>
       <source>Step down</source>
       <translation>Micșorează valoarea</translation>
       <extracomment>Decrease the numeric spin-box value by one step; not physical movement.</extracomment>
@@ -3942,6 +4014,10 @@ Doriți să îl ștergeți totuși?</translation>
     <message>
       <source>Stereo</source>
       <translation>Stereo</translation>
+    </message>
+    <message>
+      <source>Stone</source>
+      <translation>Piatră</translation>
     </message>
     <message>
       <source>Stop the microphone calibration before changing the audio driver.</source>

@@ -523,6 +523,10 @@ Czy na pewno chcesz go usunąć?</translation>
       <extracomment>Qt fallback file chooser caption. Navigation refers to folders/files, never audio playback or signal routing. User filenames and paths must remain unchanged.</extracomment>
     </message>
     <message>
+      <source>Background color</source>
+      <translation>Kolor tła</translation>
+    </message>
+    <message>
       <source>Balance</source>
       <extracomment>Left/right audio channel balance. Not bank balance or physical equilibrium.</extracomment>
       <translation>Balans</translation>
@@ -595,12 +599,20 @@ Czy na pewno chcesz go usunąć?</translation>
       <translation>Jasne brzmienie</translation>
     </message>
     <message>
+      <source>Brown</source>
+      <translation>Brązowy</translation>
+    </message>
+    <message>
       <source>Brown noise</source>
       <translation>Szum brązowy</translation>
     </message>
     <message>
       <source>Browse all equipment profiles / editor</source>
       <translation>Przeglądaj wszystkie profile sprzętu / edytor</translation>
+    </message>
+    <message>
+      <source>Burgundy</source>
+      <translation>Bordowy</translation>
     </message>
     <message>
       <source>Bypass Studio processing</source>
@@ -1144,6 +1156,14 @@ Czy na pewno chcesz go usunąć?</translation>
       <translation>Własny kolor akcentu w formacie #RRGGBB</translation>
     </message>
     <message>
+      <source>Custom background</source>
+      <translation>Własne tło</translation>
+    </message>
+    <message>
+      <source>Custom background color, as #RRGGBB</source>
+      <translation>Własny kolor tła w postaci #RRGGBB</translation>
+    </message>
+    <message>
       <source>Custom color</source>
       <translation>Własny kolor</translation>
     </message>
@@ -1214,6 +1234,10 @@ Czy na pewno chcesz go usunąć?</translation>
     <message>
       <source>Delete this saved custom profile.</source>
       <translation>Usuń ten zapisany profil własny.</translation>
+    </message>
+    <message>
+      <source>Denim</source>
+      <translation>Dżinsowy</translation>
     </message>
     <message>
       <source>Derivation metadata exceeds 32 KiB.</source>
@@ -1305,6 +1329,10 @@ Czy na pewno chcesz go usunąć?</translation>
       <source>Duplicate Studio route</source>
       <translation>Powielone połączenie audio Studio</translation>
       <extracomment>Same input/output routing edge appears more than once; not duplicated media or road route.</extracomment>
+    </message>
+    <message>
+      <source>Dusk</source>
+      <translation>Zmierzch</translation>
     </message>
     <message>
       <source>Dynamic Boost</source>
@@ -1756,6 +1784,10 @@ Czy na pewno chcesz go usunąć?</translation>
     <message>
       <source>Headphones</source>
       <translation>Słuchawki</translation>
+    </message>
+    <message>
+      <source>Heather</source>
+      <translation>Wrzosowy</translation>
     </message>
     <message>
       <source>Help</source>
@@ -2520,6 +2552,10 @@ Czy na pewno chcesz go usunąć?</translation>
       <extracomment>Generated audio channel display name only, backed by explicit saved role provenance. Direction is the loudspeaker/channel position from the listener perspective. Center is the center audio channel, not a UI alignment or political meaning. Mono is single-channel audio. Generic channel placeholder is a regional one-based index. Never translate arbitrary saved/custom names.</extracomment>
     </message>
     <message>
+      <source>Moss</source>
+      <translation>Mchowy</translation>
+    </message>
+    <message>
       <source>Move right for a broader adjustment.</source>
       <translation>Przesuń w prawo, aby poszerzyć regulację.</translation>
     </message>
@@ -2566,6 +2602,10 @@ Czy na pewno chcesz go usunąć?</translation>
     <message>
       <source>Natural microphone equalizer on or off</source>
       <translation>Włącz lub wyłącz naturalną korekcję mikrofonu</translation>
+    </message>
+    <message>
+      <source>Navy</source>
+      <translation>Granatowy</translation>
     </message>
     <message>
       <source>New folder</source>
@@ -2825,6 +2865,14 @@ Czy na pewno chcesz go usunąć?</translation>
       <translation>Ogólny poziom wyjściowy</translation>
     </message>
     <message>
+      <source>Pale blue</source>
+      <translation>Bladoniebieski</translation>
+    </message>
+    <message>
+      <source>Pale green</source>
+      <translation>Bladozielony</translation>
+    </message>
+    <message>
       <source>Palette</source>
       <translation>Paleta</translation>
     </message>
@@ -2876,6 +2924,10 @@ Czy na pewno chcesz go usunąć?</translation>
       <source>Peaking filter</source>
       <translation>Filtr dzwonowy</translation>
       <extracomment>Bell-shaped parametric EQ filter centered at its frequency; this is not a peak/clipping indicator.</extracomment>
+    </message>
+    <message>
+      <source>Phosphor</source>
+      <translation>Fosforowy</translation>
     </message>
     <message>
       <source>Piano</source>
@@ -2942,6 +2994,10 @@ Czy na pewno chcesz go usunąć?</translation>
     <message>
       <source>Plug in your microphone to select a microphone profile</source>
       <translation>Podłącz mikrofon, aby wybrać profil mikrofonu</translation>
+    </message>
+    <message>
+      <source>Plum</source>
+      <translation>Śliwkowy</translation>
     </message>
     <message>
       <source>Podcast</source>
@@ -3472,6 +3528,14 @@ Czy na pewno chcesz go usunąć?</translation>
       <translation>Tory do wybranego kanału wyjściowego</translation>
     </message>
     <message>
+      <source>Sage</source>
+      <translation>Szałwiowy</translation>
+    </message>
+    <message>
+      <source>Sand</source>
+      <translation>Piaskowy</translation>
+    </message>
+    <message>
       <source>Save</source>
       <translation>Zapisz</translation>
     </message>
@@ -3768,6 +3832,10 @@ Czy na pewno chcesz go usunąć?</translation>
       <translation>Krótkie echo</translation>
     </message>
     <message>
+      <source>Slate</source>
+      <translation>Łupkowy</translation>
+    </message>
+    <message>
       <source>Small Speakers</source>
       <translation>Małe głośniki</translation>
     </message>
@@ -3930,6 +3998,10 @@ Czy na pewno chcesz go usunąć?</translation>
       <translation>Uruchamianie</translation>
     </message>
     <message>
+      <source>Steel</source>
+      <translation>Stalowy</translation>
+    </message>
+    <message>
       <source>Step down</source>
       <translation>Zmniejsz wartość</translation>
       <extracomment>Decrease the numeric spin-box value by one step; not physical movement.</extracomment>
@@ -3942,6 +4014,10 @@ Czy na pewno chcesz go usunąć?</translation>
     <message>
       <source>Stereo</source>
       <translation>Stereo</translation>
+    </message>
+    <message>
+      <source>Stone</source>
+      <translation>Kamienny</translation>
     </message>
     <message>
       <source>Stop the microphone calibration before changing the audio driver.</source>

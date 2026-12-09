@@ -523,6 +523,10 @@ Wilt u het toch verwijderen?</translation>
       <extracomment>Qt fallback file chooser caption. Navigation refers to folders/files, never audio playback or signal routing. User filenames and paths must remain unchanged.</extracomment>
     </message>
     <message>
+      <source>Background color</source>
+      <translation>Achtergrondkleur</translation>
+    </message>
+    <message>
       <source>Balance</source>
       <extracomment>Left/right audio channel balance. Not bank balance or physical equilibrium.</extracomment>
       <translation>Balans</translation>
@@ -595,12 +599,20 @@ Wilt u het toch verwijderen?</translation>
       <translation>Helder</translation>
     </message>
     <message>
+      <source>Brown</source>
+      <translation>Bruin</translation>
+    </message>
+    <message>
       <source>Brown noise</source>
       <translation>Bruine ruis</translation>
     </message>
     <message>
       <source>Browse all equipment profiles / editor</source>
       <translation>Alle apparatuurprofielen bekijken / bewerken</translation>
+    </message>
+    <message>
+      <source>Burgundy</source>
+      <translation>Bordeaux</translation>
     </message>
     <message>
       <source>Bypass Studio processing</source>
@@ -1144,6 +1156,14 @@ Wilt u het toch verwijderen?</translation>
       <translation>Aangepaste accentkleur, als #RRGGBB</translation>
     </message>
     <message>
+      <source>Custom background</source>
+      <translation>Eigen achtergrond</translation>
+    </message>
+    <message>
+      <source>Custom background color, as #RRGGBB</source>
+      <translation>Eigen achtergrondkleur, als #RRGGBB</translation>
+    </message>
+    <message>
       <source>Custom color</source>
       <translation>Aangepaste kleur</translation>
     </message>
@@ -1214,6 +1234,10 @@ Wilt u het toch verwijderen?</translation>
     <message>
       <source>Delete this saved custom profile.</source>
       <translation>Verwijder dit opgeslagen aangepaste profiel.</translation>
+    </message>
+    <message>
+      <source>Denim</source>
+      <translation>Denim</translation>
     </message>
     <message>
       <source>Derivation metadata exceeds 32 KiB.</source>
@@ -1305,6 +1329,10 @@ Wilt u het toch verwijderen?</translation>
       <source>Duplicate Studio route</source>
       <translation>Dubbele Studio-audioverbinding</translation>
       <extracomment>Same input/output routing edge appears more than once; not duplicated media or road route.</extracomment>
+    </message>
+    <message>
+      <source>Dusk</source>
+      <translation>Schemer</translation>
     </message>
     <message>
       <source>Dynamic Boost</source>
@@ -1756,6 +1784,10 @@ Wilt u het toch verwijderen?</translation>
     <message>
       <source>Headphones</source>
       <translation>Hoofdtelefoon</translation>
+    </message>
+    <message>
+      <source>Heather</source>
+      <translation>Heide</translation>
     </message>
     <message>
       <source>Help</source>
@@ -2520,6 +2552,10 @@ Wilt u het toch verwijderen?</translation>
       <extracomment>Generated audio channel display name only, backed by explicit saved role provenance. Direction is the loudspeaker/channel position from the listener perspective. Center is the center audio channel, not a UI alignment or political meaning. Mono is single-channel audio. Generic channel placeholder is a regional one-based index. Never translate arbitrary saved/custom names.</extracomment>
     </message>
     <message>
+      <source>Moss</source>
+      <translation>Mos</translation>
+    </message>
+    <message>
       <source>Move right for a broader adjustment.</source>
       <translation>Verplaats naar rechts voor een bredere aanpassing.</translation>
     </message>
@@ -2566,6 +2602,10 @@ Wilt u het toch verwijderen?</translation>
     <message>
       <source>Natural microphone equalizer on or off</source>
       <translation>Natuurlijke microfoonequalizer aan of uit</translation>
+    </message>
+    <message>
+      <source>Navy</source>
+      <translation>Marineblauw</translation>
     </message>
     <message>
       <source>New folder</source>
@@ -2825,6 +2865,14 @@ Wilt u het toch verwijderen?</translation>
       <translation>Totale uitgang</translation>
     </message>
     <message>
+      <source>Pale blue</source>
+      <translation>Lichtblauw</translation>
+    </message>
+    <message>
+      <source>Pale green</source>
+      <translation>Lichtgroen</translation>
+    </message>
+    <message>
       <source>Palette</source>
       <translation>Palet</translation>
     </message>
@@ -2876,6 +2924,10 @@ Wilt u het toch verwijderen?</translation>
       <source>Peaking filter</source>
       <translation>Klokfilter</translation>
       <extracomment>Bell-shaped parametric EQ filter centered at its frequency; this is not a peak/clipping indicator.</extracomment>
+    </message>
+    <message>
+      <source>Phosphor</source>
+      <translation>Fosfor</translation>
     </message>
     <message>
       <source>Piano</source>
@@ -2942,6 +2994,10 @@ Wilt u het toch verwijderen?</translation>
     <message>
       <source>Plug in your microphone to select a microphone profile</source>
       <translation>Sluit uw microfoon aan om een microfoonprofiel te selecteren</translation>
+    </message>
+    <message>
+      <source>Plum</source>
+      <translation>Pruim</translation>
     </message>
     <message>
       <source>Podcast</source>
@@ -3472,6 +3528,14 @@ Wilt u het toch verwijderen?</translation>
       <translation>Routes naar geselecteerd uitgangskanaal</translation>
     </message>
     <message>
+      <source>Sage</source>
+      <translation>Salie</translation>
+    </message>
+    <message>
+      <source>Sand</source>
+      <translation>Zand</translation>
+    </message>
+    <message>
       <source>Save</source>
       <translation>Opslaan</translation>
     </message>
@@ -3768,6 +3832,10 @@ Wilt u het toch verwijderen?</translation>
       <translation>Korte echo</translation>
     </message>
     <message>
+      <source>Slate</source>
+      <translation>Leisteen</translation>
+    </message>
+    <message>
       <source>Small Speakers</source>
       <translation>Kleine luidsprekers</translation>
     </message>
@@ -3930,6 +3998,10 @@ Wilt u het toch verwijderen?</translation>
       <translation>Opstarten</translation>
     </message>
     <message>
+      <source>Steel</source>
+      <translation>Staal</translation>
+    </message>
+    <message>
       <source>Step down</source>
       <translation>Waarde verlagen</translation>
       <extracomment>Decrease the numeric spin-box value by one step; not physical movement.</extracomment>
@@ -3942,6 +4014,10 @@ Wilt u het toch verwijderen?</translation>
     <message>
       <source>Stereo</source>
       <translation>Stereo</translation>
+    </message>
+    <message>
+      <source>Stone</source>
+      <translation>Steen</translation>
     </message>
     <message>
       <source>Stop the microphone calibration before changing the audio driver.</source>

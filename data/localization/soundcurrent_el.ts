@@ -523,6 +523,10 @@ Do you want to delete it anyway?</source>
       <extracomment>Qt fallback file chooser caption. Navigation refers to folders/files, never audio playback or signal routing. User filenames and paths must remain unchanged.</extracomment>
     </message>
     <message>
+      <source>Background color</source>
+      <translation>Χρώμα φόντου</translation>
+    </message>
+    <message>
       <source>Balance</source>
       <extracomment>Left/right audio channel balance. Not bank balance or physical equilibrium.</extracomment>
       <translation>Ισορροπία</translation>
@@ -595,12 +599,20 @@ Do you want to delete it anyway?</source>
       <translation>Φωτεινό</translation>
     </message>
     <message>
+      <source>Brown</source>
+      <translation>Καφέ</translation>
+    </message>
+    <message>
       <source>Brown noise</source>
       <translation>Καφέ θόρυβος</translation>
     </message>
     <message>
       <source>Browse all equipment profiles / editor</source>
       <translation>Περιήγηση σε όλα τα προφίλ εξοπλισμού / επεξεργασία</translation>
+    </message>
+    <message>
+      <source>Burgundy</source>
+      <translation>Μπορντό</translation>
     </message>
     <message>
       <source>Bypass Studio processing</source>
@@ -1144,6 +1156,14 @@ Do you want to delete it anyway?</source>
       <translation>Προσαρμοσμένο χρώμα έμφασης, ως #RRGGBB</translation>
     </message>
     <message>
+      <source>Custom background</source>
+      <translation>Προσαρμοσμένο φόντο</translation>
+    </message>
+    <message>
+      <source>Custom background color, as #RRGGBB</source>
+      <translation>Προσαρμοσμένο χρώμα φόντου, ως #RRGGBB</translation>
+    </message>
+    <message>
       <source>Custom color</source>
       <translation>Προσαρμοσμένο χρώμα</translation>
     </message>
@@ -1214,6 +1234,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Delete this saved custom profile.</source>
       <translation>Διαγραφή αυτού του αποθηκευμένου προσαρμοσμένου προφίλ.</translation>
+    </message>
+    <message>
+      <source>Denim</source>
+      <translation>Τζιν</translation>
     </message>
     <message>
       <source>Derivation metadata exceeds 32 KiB.</source>
@@ -1305,6 +1329,10 @@ Do you want to delete it anyway?</source>
       <source>Duplicate Studio route</source>
       <translation>Διπλότυπη σύνδεση ήχου Studio</translation>
       <extracomment>Same input/output routing edge appears more than once; not duplicated media or road route.</extracomment>
+    </message>
+    <message>
+      <source>Dusk</source>
+      <translation>Σούρουπο</translation>
     </message>
     <message>
       <source>Dynamic Boost</source>
@@ -1756,6 +1784,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Headphones</source>
       <translation>Ακουστικά</translation>
+    </message>
+    <message>
+      <source>Heather</source>
+      <translation>Ρείκι</translation>
     </message>
     <message>
       <source>Help</source>
@@ -2520,6 +2552,10 @@ Do you want to delete it anyway?</source>
       <extracomment>Generated audio channel display name only, backed by explicit saved role provenance. Direction is the loudspeaker/channel position from the listener perspective. Center is the center audio channel, not a UI alignment or political meaning. Mono is single-channel audio. Generic channel placeholder is a regional one-based index. Never translate arbitrary saved/custom names.</extracomment>
     </message>
     <message>
+      <source>Moss</source>
+      <translation>Βρύα</translation>
+    </message>
+    <message>
       <source>Move right for a broader adjustment.</source>
       <translation>Μετακινήστε δεξιά για ευρύτερη ρύθμιση.</translation>
     </message>
@@ -2566,6 +2602,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Natural microphone equalizer on or off</source>
       <translation>Ενεργοποίηση ή απενεργοποίηση ισοσταθμιστή φυσικής φωνής μικροφώνου</translation>
+    </message>
+    <message>
+      <source>Navy</source>
+      <translation>Ναυτικό μπλε</translation>
     </message>
     <message>
       <source>New folder</source>
@@ -2825,6 +2865,14 @@ Do you want to delete it anyway?</source>
       <translation>Συνολική έξοδος</translation>
     </message>
     <message>
+      <source>Pale blue</source>
+      <translation>Ανοιχτό μπλε</translation>
+    </message>
+    <message>
+      <source>Pale green</source>
+      <translation>Ανοιχτό πράσινο</translation>
+    </message>
+    <message>
       <source>Palette</source>
       <translation>Παλέτα</translation>
     </message>
@@ -2876,6 +2924,10 @@ Do you want to delete it anyway?</source>
       <source>Peaking filter</source>
       <translation>Φίλτρο καμπάνας</translation>
       <extracomment>Bell-shaped parametric EQ filter centered at its frequency; this is not a peak/clipping indicator.</extracomment>
+    </message>
+    <message>
+      <source>Phosphor</source>
+      <translation>Φώσφορος</translation>
     </message>
     <message>
       <source>Piano</source>
@@ -2942,6 +2994,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Plug in your microphone to select a microphone profile</source>
       <translation>Συνδέστε το μικρόφωνό σας για να επιλέξετε προφίλ μικροφώνου</translation>
+    </message>
+    <message>
+      <source>Plum</source>
+      <translation>Δαμασκηνί</translation>
     </message>
     <message>
       <source>Podcast</source>
@@ -3472,6 +3528,14 @@ Do you want to delete it anyway?</source>
       <translation>Διαδρομές προς το επιλεγμένο κανάλι εξόδου</translation>
     </message>
     <message>
+      <source>Sage</source>
+      <translation>Φασκόμηλο</translation>
+    </message>
+    <message>
+      <source>Sand</source>
+      <translation>Άμμος</translation>
+    </message>
+    <message>
       <source>Save</source>
       <translation>Αποθήκευση</translation>
     </message>
@@ -3768,6 +3832,10 @@ Do you want to delete it anyway?</source>
       <translation>Σύντομη ηχώ slapback</translation>
     </message>
     <message>
+      <source>Slate</source>
+      <translation>Σχιστόλιθος</translation>
+    </message>
+    <message>
       <source>Small Speakers</source>
       <translation>Μικρά ηχεία</translation>
     </message>
@@ -3930,6 +3998,10 @@ Do you want to delete it anyway?</source>
       <translation>Εκκίνηση</translation>
     </message>
     <message>
+      <source>Steel</source>
+      <translation>Ατσάλι</translation>
+    </message>
+    <message>
       <source>Step down</source>
       <translation>Μείωση τιμής</translation>
       <extracomment>Decrease the numeric spin-box value by one step; not physical movement.</extracomment>
@@ -3942,6 +4014,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Stereo</source>
       <translation>Στερεοφωνικό</translation>
+    </message>
+    <message>
+      <source>Stone</source>
+      <translation>Πέτρα</translation>
     </message>
     <message>
       <source>Stop the microphone calibration before changing the audio driver.</source>

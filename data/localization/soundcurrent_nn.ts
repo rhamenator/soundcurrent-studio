@@ -523,6 +523,10 @@ Vil du likevel sletta ho?</translation>
       <extracomment>Qt fallback file chooser caption. Navigation refers to folders/files, never audio playback or signal routing. User filenames and paths must remain unchanged.</extracomment>
     </message>
     <message>
+      <source>Background color</source>
+      <translation>Bakgrunnsfarge</translation>
+    </message>
+    <message>
       <source>Balance</source>
       <translation>Balanse</translation>
       <extracomment>Left/right audio channel balance. Not bank balance or physical equilibrium.</extracomment>
@@ -595,12 +599,20 @@ Vil du likevel sletta ho?</translation>
       <translation>Lys</translation>
     </message>
     <message>
+      <source>Brown</source>
+      <translation>Brun</translation>
+    </message>
+    <message>
       <source>Brown noise</source>
       <translation>Brun støy</translation>
     </message>
     <message>
       <source>Browse all equipment profiles / editor</source>
       <translation>Bla gjennom alle utstyrsprofilar / rediger</translation>
+    </message>
+    <message>
+      <source>Burgundy</source>
+      <translation>Burgunder</translation>
     </message>
     <message>
       <source>Bypass Studio processing</source>
@@ -1144,6 +1156,14 @@ Vil du likevel sletta ho?</translation>
       <translation>Eigendefinert uthevingsfarge som #RRGGBB</translation>
     </message>
     <message>
+      <source>Custom background</source>
+      <translation>Eigendefinert bakgrunn</translation>
+    </message>
+    <message>
+      <source>Custom background color, as #RRGGBB</source>
+      <translation>Eigendefinert bakgrunnsfarge, som #RRGGBB</translation>
+    </message>
+    <message>
       <source>Custom color</source>
       <translation>Eigendefinert farge</translation>
     </message>
@@ -1214,6 +1234,10 @@ Vil du likevel sletta ho?</translation>
     <message>
       <source>Delete this saved custom profile.</source>
       <translation>Slett denne lagra eigendefinerte profilen.</translation>
+    </message>
+    <message>
+      <source>Denim</source>
+      <translation>Denim</translation>
     </message>
     <message>
       <source>Derivation metadata exceeds 32 KiB.</source>
@@ -1305,6 +1329,10 @@ Vil du likevel sletta ho?</translation>
       <source>Duplicate Studio route</source>
       <translation>Duplisert Studio-lydsamband</translation>
       <extracomment>Same input/output routing edge appears more than once; not duplicated media or road route.</extracomment>
+    </message>
+    <message>
+      <source>Dusk</source>
+      <translation>Skumring</translation>
     </message>
     <message>
       <source>Dynamic Boost</source>
@@ -1756,6 +1784,10 @@ Vil du likevel sletta ho?</translation>
     <message>
       <source>Headphones</source>
       <translation>Hovudtelefonar</translation>
+    </message>
+    <message>
+      <source>Heather</source>
+      <translation>Lyng</translation>
     </message>
     <message>
       <source>Help</source>
@@ -2520,6 +2552,10 @@ Vil du likevel sletta ho?</translation>
       <extracomment>Generated audio channel display name only, backed by explicit saved role provenance. Direction is the loudspeaker/channel position from the listener perspective. Center is the center audio channel, not a UI alignment or political meaning. Mono is single-channel audio. Generic channel placeholder is a regional one-based index. Never translate arbitrary saved/custom names.</extracomment>
     </message>
     <message>
+      <source>Moss</source>
+      <translation>Mose</translation>
+    </message>
+    <message>
       <source>Move right for a broader adjustment.</source>
       <translation>Flytt mot høgre for ei breiare justering.</translation>
     </message>
@@ -2566,6 +2602,10 @@ Vil du likevel sletta ho?</translation>
     <message>
       <source>Natural microphone equalizer on or off</source>
       <translation>Naturleg mikrofonequalizer på eller av</translation>
+    </message>
+    <message>
+      <source>Navy</source>
+      <translation>Marineblå</translation>
     </message>
     <message>
       <source>New folder</source>
@@ -2825,6 +2865,14 @@ Vil du likevel sletta ho?</translation>
       <translation>Samla utgang</translation>
     </message>
     <message>
+      <source>Pale blue</source>
+      <translation>Lyseblå</translation>
+    </message>
+    <message>
+      <source>Pale green</source>
+      <translation>Lysegrøn</translation>
+    </message>
+    <message>
       <source>Palette</source>
       <translation>Palett</translation>
     </message>
@@ -2876,6 +2924,10 @@ Vil du likevel sletta ho?</translation>
       <source>Peaking filter</source>
       <translation>Klokkefilter</translation>
       <extracomment>Bell-shaped parametric EQ filter centered at its frequency; this is not a peak/clipping indicator.</extracomment>
+    </message>
+    <message>
+      <source>Phosphor</source>
+      <translation>Fosfor</translation>
     </message>
     <message>
       <source>Piano</source>
@@ -2942,6 +2994,10 @@ Vil du likevel sletta ho?</translation>
     <message>
       <source>Plug in your microphone to select a microphone profile</source>
       <translation>Kople til mikrofonen for å velje ein mikrofonprofil</translation>
+    </message>
+    <message>
+      <source>Plum</source>
+      <translation>Plomme</translation>
     </message>
     <message>
       <source>Podcast</source>
@@ -3472,6 +3528,14 @@ Vil du likevel sletta ho?</translation>
       <translation>Rutingar til vald utgangskanal</translation>
     </message>
     <message>
+      <source>Sage</source>
+      <translation>Salvie</translation>
+    </message>
+    <message>
+      <source>Sand</source>
+      <translation>Sand</translation>
+    </message>
+    <message>
       <source>Save</source>
       <translation>Lagre</translation>
     </message>
@@ -3768,6 +3832,10 @@ Vil du likevel sletta ho?</translation>
       <translation>Slapback-ekko</translation>
     </message>
     <message>
+      <source>Slate</source>
+      <translation>Skifer</translation>
+    </message>
+    <message>
       <source>Small Speakers</source>
       <translation>Små høgtalarar</translation>
     </message>
@@ -3930,6 +3998,10 @@ Vil du likevel sletta ho?</translation>
       <translation>Oppstart</translation>
     </message>
     <message>
+      <source>Steel</source>
+      <translation>Stål</translation>
+    </message>
+    <message>
       <source>Step down</source>
       <translation>Mink verdien</translation>
       <extracomment>Decrease the numeric spin-box value by one step; not physical movement.</extracomment>
@@ -3942,6 +4014,10 @@ Vil du likevel sletta ho?</translation>
     <message>
       <source>Stereo</source>
       <translation>Stereo</translation>
+    </message>
+    <message>
+      <source>Stone</source>
+      <translation>Stein</translation>
     </message>
     <message>
       <source>Stop the microphone calibration before changing the audio driver.</source>

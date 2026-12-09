@@ -282,7 +282,7 @@ Chcete ho aj tak zmazať?</translation>
     </message>
     <message>
       <source>Amber</source>
-      <translation>Jantárová</translation>
+      <translation>Jantárový</translation>
     </message>
     <message>
       <source>Ambience</source>
@@ -523,6 +523,10 @@ Chcete ho aj tak zmazať?</translation>
       <extracomment>Qt fallback file chooser caption. Navigation refers to folders/files, never audio playback or signal routing. User filenames and paths must remain unchanged.</extracomment>
     </message>
     <message>
+      <source>Background color</source>
+      <translation>Farba pozadia</translation>
+    </message>
+    <message>
       <source>Balance</source>
       <extracomment>Left/right audio channel balance. Not bank balance or physical equilibrium.</extracomment>
       <translation>Vyváženie</translation>
@@ -595,12 +599,20 @@ Chcete ho aj tak zmazať?</translation>
       <translation>Jasný</translation>
     </message>
     <message>
+      <source>Brown</source>
+      <translation>Hnedá</translation>
+    </message>
+    <message>
       <source>Brown noise</source>
       <translation>Hnedý šum</translation>
     </message>
     <message>
       <source>Browse all equipment profiles / editor</source>
       <translation>Prehliadať všetky profily zariadení / editor</translation>
+    </message>
+    <message>
+      <source>Burgundy</source>
+      <translation>Bordová</translation>
     </message>
     <message>
       <source>Bypass Studio processing</source>
@@ -1144,6 +1156,14 @@ Chcete ho aj tak zmazať?</translation>
       <translation>Vlastná farba zvýraznenia v tvare #RRGGBB</translation>
     </message>
     <message>
+      <source>Custom background</source>
+      <translation>Vlastné pozadie</translation>
+    </message>
+    <message>
+      <source>Custom background color, as #RRGGBB</source>
+      <translation>Vlastná farba pozadia v tvare #RRGGBB</translation>
+    </message>
+    <message>
       <source>Custom color</source>
       <translation>Vlastná farba</translation>
     </message>
@@ -1214,6 +1234,10 @@ Chcete ho aj tak zmazať?</translation>
     <message>
       <source>Delete this saved custom profile.</source>
       <translation>Odstrániť tento uložený vlastný profil.</translation>
+    </message>
+    <message>
+      <source>Denim</source>
+      <translation>Džínsový</translation>
     </message>
     <message>
       <source>Derivation metadata exceeds 32 KiB.</source>
@@ -1305,6 +1329,10 @@ Chcete ho aj tak zmazať?</translation>
       <source>Duplicate Studio route</source>
       <translation>Duplicitné zvukové prepojenie Studio</translation>
       <extracomment>Same input/output routing edge appears more than once; not duplicated media or road route.</extracomment>
+    </message>
+    <message>
+      <source>Dusk</source>
+      <translation>Súmrak</translation>
     </message>
     <message>
       <source>Dynamic Boost</source>
@@ -1756,6 +1784,10 @@ Chcete ho aj tak zmazať?</translation>
     <message>
       <source>Headphones</source>
       <translation>Slúchadlá</translation>
+    </message>
+    <message>
+      <source>Heather</source>
+      <translation>Vresový</translation>
     </message>
     <message>
       <source>Help</source>
@@ -2520,6 +2552,10 @@ Chcete ho aj tak zmazať?</translation>
       <extracomment>Generated audio channel display name only, backed by explicit saved role provenance. Direction is the loudspeaker/channel position from the listener perspective. Center is the center audio channel, not a UI alignment or political meaning. Mono is single-channel audio. Generic channel placeholder is a regional one-based index. Never translate arbitrary saved/custom names.</extracomment>
     </message>
     <message>
+      <source>Moss</source>
+      <translation>Machový</translation>
+    </message>
+    <message>
       <source>Move right for a broader adjustment.</source>
       <translation>Posunutím doprava rozšírite úpravu.</translation>
     </message>
@@ -2566,6 +2602,10 @@ Chcete ho aj tak zmazať?</translation>
     <message>
       <source>Natural microphone equalizer on or off</source>
       <translation>Zapnutie alebo vypnutie mikrofónového ekvalizéra pre prirodzený hlas</translation>
+    </message>
+    <message>
+      <source>Navy</source>
+      <translation>Námornícka modrá</translation>
     </message>
     <message>
       <source>New folder</source>
@@ -2825,6 +2865,14 @@ Chcete ho aj tak zmazať?</translation>
       <translation>Celkový výstup</translation>
     </message>
     <message>
+      <source>Pale blue</source>
+      <translation>Svetlomodrá</translation>
+    </message>
+    <message>
+      <source>Pale green</source>
+      <translation>Svetlozelená</translation>
+    </message>
+    <message>
       <source>Palette</source>
       <translation>Paleta</translation>
     </message>
@@ -2876,6 +2924,10 @@ Chcete ho aj tak zmazať?</translation>
       <source>Peaking filter</source>
       <translation>Zvonový filter</translation>
       <extracomment>Bell-shaped parametric EQ filter centered at its frequency; this is not a peak/clipping indicator.</extracomment>
+    </message>
+    <message>
+      <source>Phosphor</source>
+      <translation>Fosforový</translation>
     </message>
     <message>
       <source>Piano</source>
@@ -2942,6 +2994,10 @@ Chcete ho aj tak zmazať?</translation>
     <message>
       <source>Plug in your microphone to select a microphone profile</source>
       <translation>Pripojte mikrofón, aby ste mohli vybrať jeho profil</translation>
+    </message>
+    <message>
+      <source>Plum</source>
+      <translation>Slivková</translation>
     </message>
     <message>
       <source>Podcast</source>
@@ -3472,6 +3528,14 @@ Chcete ho aj tak zmazať?</translation>
       <translation>Signálové cesty do vybraného výstupného kanála</translation>
     </message>
     <message>
+      <source>Sage</source>
+      <translation>Šalviový</translation>
+    </message>
+    <message>
+      <source>Sand</source>
+      <translation>Piesková</translation>
+    </message>
+    <message>
       <source>Save</source>
       <translation>Uložiť</translation>
     </message>
@@ -3768,6 +3832,10 @@ Chcete ho aj tak zmazať?</translation>
       <translation>Krátke echo slapback</translation>
     </message>
     <message>
+      <source>Slate</source>
+      <translation>Bridlicová</translation>
+    </message>
+    <message>
       <source>Small Speakers</source>
       <translation>Malé reproduktory</translation>
     </message>
@@ -3930,6 +3998,10 @@ Chcete ho aj tak zmazať?</translation>
       <translation>Spúšťanie</translation>
     </message>
     <message>
+      <source>Steel</source>
+      <translation>Oceľový</translation>
+    </message>
+    <message>
       <source>Step down</source>
       <translation>Znížiť hodnotu</translation>
       <extracomment>Decrease the numeric spin-box value by one step; not physical movement.</extracomment>
@@ -3942,6 +4014,10 @@ Chcete ho aj tak zmazať?</translation>
     <message>
       <source>Stereo</source>
       <translation>Stereo</translation>
+    </message>
+    <message>
+      <source>Stone</source>
+      <translation>Kamenný</translation>
     </message>
     <message>
       <source>Stop the microphone calibration before changing the audio driver.</source>
