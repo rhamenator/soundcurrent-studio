@@ -566,6 +566,10 @@ Do you want to delete it anyway?</source>
       <extracomment>Instrument tuner preset for standard bass-guitar strings.</extracomment>
     </message>
     <message>
+      <source>Black</source>
+      <translation>Negro</translation>
+    </message>
+    <message>
       <source>Blue</source>
       <translation>Azul</translation>
     </message>
@@ -791,6 +795,10 @@ Do you want to delete it anyway?</source>
       <source>Changes apply immediately</source>
       <translation>Los cambios se aplican inmediatamente</translation>
       <extracomment>Studio is in live-editing mode. Effect/mixer changes update the configured engine immediately, audible when playback is enabled. The staged Apply settings button is hidden in this mode. Native review unverified.</extracomment>
+    </message>
+    <message>
+      <source>Changes take effect at once. Dark is SoundCurrent's original look. Follow system switches between Dark and Light with your system setting, and uses High contrast when it is turned on. Any accent color can go with any theme, and is adjusted where needed so text stays readable.</source>
+      <translation>Los cambios se aplican al instante. Oscuro es el aspecto original de SoundCurrent. Seguir al sistema cambia entre Oscuro y Claro según la configuración del sistema, y usa Contraste alto cuando está activado. Cualquier color de énfasis sirve con cualquier tema y se ajusta cuando hace falta para que el texto siga legible.</translation>
     </message>
     <message>
       <source>Channel</source>
@@ -1458,6 +1466,10 @@ Do you want to delete it anyway?</source>
       <translation>Tipo de equipo</translation>
     </message>
     <message>
+      <source>Espresso</source>
+      <translation>Expreso</translation>
+    </message>
+    <message>
       <source>Estimate profile</source>
       <translation>Estimar perfil</translation>
     </message>
@@ -1642,8 +1654,8 @@ Do you want to delete it anyway?</source>
       <translation>Seguir al sistema</translation>
     </message>
     <message>
-      <source>Follow system switches between light and dark with your system setting, and uses high contrast when it is turned on. Accent colors are adjusted where needed so text stays readable.</source>
-      <translation>Seguir al sistema cambia entre claro y oscuro según la configuración del sistema y usa contraste alto cuando está activado. Los colores de énfasis se ajustan cuando hace falta para que el texto siga siendo legible.</translation>
+      <source>Forest</source>
+      <translation>Bosque</translation>
     </message>
     <message>
       <source>Forward</source>
@@ -1720,6 +1732,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Gold</source>
       <translation>Dorado</translation>
+    </message>
+    <message>
+      <source>Graphite</source>
+      <translation>Grafito</translation>
     </message>
     <message>
       <source>Gray</source>
@@ -2161,6 +2177,10 @@ Do you want to delete it anyway?</source>
       <translation>Sala grande</translation>
     </message>
     <message>
+      <source>Lavender</source>
+      <translation>Lavanda</translation>
+    </message>
+    <message>
       <source>Layout</source>
       <translation>Disposición</translation>
     </message>
@@ -2450,8 +2470,16 @@ Do you want to delete it anyway?</source>
       <translation>Se agotó el tiempo de espera al iniciar el micrófono</translation>
     </message>
     <message>
+      <source>Midnight</source>
+      <translation>Medianoche</translation>
+    </message>
+    <message>
       <source>Minimum frequency</source>
       <translation>Frecuencia mínima</translation>
+    </message>
+    <message>
+      <source>Mint</source>
+      <translation>Menta</translation>
     </message>
     <message>
       <source>Missing RIFF padding byte</source>
@@ -2624,6 +2652,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>OK</source>
       <translation>Aceptar</translation>
+    </message>
+    <message>
+      <source>Ocean</source>
+      <translation>Océano</translation>
     </message>
     <message>
       <source>Octave</source>
@@ -2800,6 +2832,10 @@ Do you want to delete it anyway?</source>
       <source>Panel speaker</source>
       <translation>Altavoz de panel</translation>
       <extracomment>Panel-format speaker category, including planar/electrostatic models; not an application UI panel.</extracomment>
+    </message>
+    <message>
+      <source>Paper</source>
+      <translation>Papel</translation>
     </message>
     <message>
       <source>Parent directory</source>
@@ -3423,6 +3459,10 @@ Do you want to delete it anyway?</source>
       <translation>Rock</translation>
     </message>
     <message>
+      <source>Rose</source>
+      <translation>Rosa</translation>
+    </message>
+    <message>
       <source>Route gain must be between -120 and +12 dB</source>
       <extracomment>Standalone --route OUT:IN:DB matrix entry gain, inclusive -120 to +12 dB; machine numeric syntax and dB identifier unchanged. Not post gain or channel trim, whose ranges differ.</extracomment>
       <translation>La ganancia de la ruta debe estar entre -120 y +12 dB</translation>
@@ -3718,6 +3758,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Size test playback buffer</source>
       <translation>Determinar el tamaño del búfer de reproducción de prueba</translation>
+    </message>
+    <message>
+      <source>Sky</source>
+      <translation>Cielo</translation>
     </message>
     <message>
       <source>Slapback echo</source>
@@ -4544,6 +4588,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Windows will request administrator approval for the signed driver manager. Setup will tell you if a restart is required.</source>
       <translation>Windows solicitará la aprobación del administrador para el gestor de controladores firmado. El instalador le indicará si es necesario reiniciar.</translation>
+    </message>
+    <message>
+      <source>Wine</source>
+      <translation>Vino</translation>
     </message>
     <message>
       <source>Write speaker buffer</source>

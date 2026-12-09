@@ -566,6 +566,10 @@ Apakah Anda tetap ingin menghapusnya?</translation>
       <extracomment>Instrument tuner preset for standard bass-guitar strings.</extracomment>
     </message>
     <message>
+      <source>Black</source>
+      <translation>Hitam</translation>
+    </message>
+    <message>
       <source>Blue</source>
       <translation>Biru</translation>
     </message>
@@ -791,6 +795,10 @@ Apakah Anda tetap ingin menghapusnya?</translation>
       <source>Changes apply immediately</source>
       <translation>Perubahan langsung diterapkan</translation>
       <extracomment>Studio is in live-editing mode. Effect/mixer changes update the configured engine immediately, audible when playback is enabled. The staged Apply settings button is hidden in this mode. Native review unverified.</extracomment>
+    </message>
+    <message>
+      <source>Changes take effect at once. Dark is SoundCurrent's original look. Follow system switches between Dark and Light with your system setting, and uses High contrast when it is turned on. Any accent color can go with any theme, and is adjusted where needed so text stays readable.</source>
+      <translation>Perubahan langsung berlaku. Gelap adalah tampilan asli SoundCurrent. Ikuti sistem beralih antara Gelap dan Terang sesuai pengaturan sistem, dan memakai Kontras tinggi saat aktif. Warna aksen apa pun bisa dipakai dengan tema apa pun, dan disesuaikan bila perlu agar teks tetap terbaca.</translation>
     </message>
     <message>
       <source>Channel</source>
@@ -1458,6 +1466,10 @@ Apakah Anda tetap ingin menghapusnya?</translation>
       <translation>Jenis peralatan</translation>
     </message>
     <message>
+      <source>Espresso</source>
+      <translation>Espreso</translation>
+    </message>
+    <message>
       <source>Estimate profile</source>
       <translation>Perkirakan profil</translation>
     </message>
@@ -1642,8 +1654,8 @@ Apakah Anda tetap ingin menghapusnya?</translation>
       <translation>Ikuti sistem</translation>
     </message>
     <message>
-      <source>Follow system switches between light and dark with your system setting, and uses high contrast when it is turned on. Accent colors are adjusted where needed so text stays readable.</source>
-      <translation>Ikuti sistem beralih antara terang dan gelap sesuai pengaturan sistem Anda, dan menggunakan kontras tinggi saat diaktifkan. Warna aksen disesuaikan bila perlu agar teks tetap mudah dibaca.</translation>
+      <source>Forest</source>
+      <translation>Hutan</translation>
     </message>
     <message>
       <source>Forward</source>
@@ -1720,6 +1732,10 @@ Apakah Anda tetap ingin menghapusnya?</translation>
     <message>
       <source>Gold</source>
       <translation>Emas</translation>
+    </message>
+    <message>
+      <source>Graphite</source>
+      <translation>Grafit</translation>
     </message>
     <message>
       <source>Gray</source>
@@ -2161,6 +2177,10 @@ Apakah Anda tetap ingin menghapusnya?</translation>
       <translation>Aula besar</translation>
     </message>
     <message>
+      <source>Lavender</source>
+      <translation>Lavender</translation>
+    </message>
+    <message>
       <source>Layout</source>
       <translation>Tata letak</translation>
     </message>
@@ -2450,8 +2470,16 @@ Apakah Anda tetap ingin menghapusnya?</translation>
       <translation>Waktu tunggu untuk memulai mikrofon habis</translation>
     </message>
     <message>
+      <source>Midnight</source>
+      <translation>Tengah malam</translation>
+    </message>
+    <message>
       <source>Minimum frequency</source>
       <translation>Frekuensi minimum</translation>
+    </message>
+    <message>
+      <source>Mint</source>
+      <translation>Mint</translation>
     </message>
     <message>
       <source>Missing RIFF padding byte</source>
@@ -2624,6 +2652,10 @@ Apakah Anda tetap ingin menghapusnya?</translation>
     <message>
       <source>OK</source>
       <translation>OK</translation>
+    </message>
+    <message>
+      <source>Ocean</source>
+      <translation>Samudra</translation>
     </message>
     <message>
       <source>Octave</source>
@@ -2800,6 +2832,10 @@ Apakah Anda tetap ingin menghapusnya?</translation>
       <source>Panel speaker</source>
       <translation>Speaker panel</translation>
       <extracomment>Panel-format speaker category, including planar/electrostatic models; not an application UI panel.</extracomment>
+    </message>
+    <message>
+      <source>Paper</source>
+      <translation>Kertas</translation>
     </message>
     <message>
       <source>Parent directory</source>
@@ -3423,6 +3459,10 @@ Apakah Anda tetap ingin menghapusnya?</translation>
       <translation>Rock</translation>
     </message>
     <message>
+      <source>Rose</source>
+      <translation>Mawar</translation>
+    </message>
+    <message>
       <source>Route gain must be between -120 and +12 dB</source>
       <extracomment>Standalone --route OUT:IN:DB matrix entry gain, inclusive -120 to +12 dB; machine numeric syntax and dB identifier unchanged. Not post gain or channel trim, whose ranges differ.</extracomment>
       <translation>Gain rute harus antara -120 dan +12 dB</translation>
@@ -3718,6 +3758,10 @@ Apakah Anda tetap ingin menghapusnya?</translation>
     <message>
       <source>Size test playback buffer</source>
       <translation>Menentukan ukuran buffer pemutaran uji</translation>
+    </message>
+    <message>
+      <source>Sky</source>
+      <translation>Langit</translation>
     </message>
     <message>
       <source>Slapback echo</source>
@@ -4544,6 +4588,10 @@ Apakah Anda tetap ingin menghapusnya?</translation>
     <message>
       <source>Windows will request administrator approval for the signed driver manager. Setup will tell you if a restart is required.</source>
       <translation>Windows akan meminta persetujuan administrator untuk pengelola driver yang ditandatangani. Penginstal akan memberi tahu jika perlu memulai ulang.</translation>
+    </message>
+    <message>
+      <source>Wine</source>
+      <translation>Anggur</translation>
     </message>
     <message>
       <source>Write speaker buffer</source>

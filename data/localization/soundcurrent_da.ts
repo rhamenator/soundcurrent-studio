@@ -566,6 +566,10 @@ Vil du slette den alligevel?</translation>
       <extracomment>Instrument tuner preset for standard bass-guitar strings.</extracomment>
     </message>
     <message>
+      <source>Black</source>
+      <translation>Sort</translation>
+    </message>
+    <message>
       <source>Blue</source>
       <translation>Blå</translation>
     </message>
@@ -791,6 +795,10 @@ Vil du slette den alligevel?</translation>
       <source>Changes apply immediately</source>
       <translation>Ændringer anvendes med det samme</translation>
       <extracomment>Studio is in live-editing mode. Effect/mixer changes update the configured engine immediately, audible when playback is enabled. The staged Apply settings button is hidden in this mode. Native review unverified.</extracomment>
+    </message>
+    <message>
+      <source>Changes take effect at once. Dark is SoundCurrent's original look. Follow system switches between Dark and Light with your system setting, and uses High contrast when it is turned on. Any accent color can go with any theme, and is adjusted where needed so text stays readable.</source>
+      <translation>Ændringer træder i kraft med det samme. Mørk er SoundCurrents oprindelige udseende. Følg systemet skifter mellem Mørk og Lys efter din systemindstilling og bruger Høj kontrast, når den er slået til. Enhver accentfarve kan bruges med ethvert tema og justeres efter behov, så teksten forbliver læsbar.</translation>
     </message>
     <message>
       <source>Channel</source>
@@ -1458,6 +1466,10 @@ Vil du slette den alligevel?</translation>
       <translation>Udstyrstype</translation>
     </message>
     <message>
+      <source>Espresso</source>
+      <translation>Espresso</translation>
+    </message>
+    <message>
       <source>Estimate profile</source>
       <translation>Estimér profil</translation>
     </message>
@@ -1642,8 +1654,8 @@ Vil du slette den alligevel?</translation>
       <translation>Følg systemet</translation>
     </message>
     <message>
-      <source>Follow system switches between light and dark with your system setting, and uses high contrast when it is turned on. Accent colors are adjusted where needed so text stays readable.</source>
-      <translation>Følg systemet skifter mellem lys og mørk efter din systemindstilling og bruger høj kontrast, når den er slået til. Accentfarver justeres efter behov, så teksten forbliver læsbar.</translation>
+      <source>Forest</source>
+      <translation>Skov</translation>
     </message>
     <message>
       <source>Forward</source>
@@ -1720,6 +1732,10 @@ Vil du slette den alligevel?</translation>
     <message>
       <source>Gold</source>
       <translation>Guld</translation>
+    </message>
+    <message>
+      <source>Graphite</source>
+      <translation>Grafit</translation>
     </message>
     <message>
       <source>Gray</source>
@@ -2161,6 +2177,10 @@ Vil du slette den alligevel?</translation>
       <translation>Stor sal</translation>
     </message>
     <message>
+      <source>Lavender</source>
+      <translation>Lavendel</translation>
+    </message>
+    <message>
       <source>Layout</source>
       <translation>Layout</translation>
     </message>
@@ -2450,8 +2470,16 @@ Vil du slette den alligevel?</translation>
       <translation>Tidsgrænsen for mikrofonstart blev overskredet</translation>
     </message>
     <message>
+      <source>Midnight</source>
+      <translation>Midnat</translation>
+    </message>
+    <message>
       <source>Minimum frequency</source>
       <translation>Laveste frekvens</translation>
+    </message>
+    <message>
+      <source>Mint</source>
+      <translation>Mynte</translation>
     </message>
     <message>
       <source>Missing RIFF padding byte</source>
@@ -2624,6 +2652,10 @@ Vil du slette den alligevel?</translation>
     <message>
       <source>OK</source>
       <translation>OK</translation>
+    </message>
+    <message>
+      <source>Ocean</source>
+      <translation>Hav</translation>
     </message>
     <message>
       <source>Octave</source>
@@ -2800,6 +2832,10 @@ Vil du slette den alligevel?</translation>
       <source>Panel speaker</source>
       <translation>Panelhøjttaler</translation>
       <extracomment>Panel-format speaker category, including planar/electrostatic models; not an application UI panel.</extracomment>
+    </message>
+    <message>
+      <source>Paper</source>
+      <translation>Papir</translation>
     </message>
     <message>
       <source>Parent directory</source>
@@ -3423,6 +3459,10 @@ Vil du slette den alligevel?</translation>
       <translation>Rock</translation>
     </message>
     <message>
+      <source>Rose</source>
+      <translation>Rosa</translation>
+    </message>
+    <message>
       <source>Route gain must be between -120 and +12 dB</source>
       <extracomment>Standalone --route OUT:IN:DB matrix entry gain, inclusive -120 to +12 dB; machine numeric syntax and dB identifier unchanged. Not post gain or channel trim, whose ranges differ.</extracomment>
       <translation>Rutens forstærkning skal være mellem -120 og +12 dB</translation>
@@ -3718,6 +3758,10 @@ Vil du slette den alligevel?</translation>
     <message>
       <source>Size test playback buffer</source>
       <translation>Bestemmelse af testafspilningens bufferstørrelse</translation>
+    </message>
+    <message>
+      <source>Sky</source>
+      <translation>Himmel</translation>
     </message>
     <message>
       <source>Slapback echo</source>
@@ -4544,6 +4588,10 @@ Vil du slette den alligevel?</translation>
     <message>
       <source>Windows will request administrator approval for the signed driver manager. Setup will tell you if a restart is required.</source>
       <translation>Windows vil bede om administratorgodkendelse til det signerede program til administration af drivere. Installationsprogrammet fortæller, om en genstart er nødvendig.</translation>
+    </message>
+    <message>
+      <source>Wine</source>
+      <translation>Vin</translation>
     </message>
     <message>
       <source>Write speaker buffer</source>

@@ -566,6 +566,10 @@ Do you want to delete it anyway?</source>
       <extracomment>Instrument tuner preset for standard bass-guitar strings.</extracomment>
     </message>
     <message>
+      <source>Black</source>
+      <translation>Μαύρο</translation>
+    </message>
+    <message>
       <source>Blue</source>
       <translation>Μπλε</translation>
     </message>
@@ -791,6 +795,10 @@ Do you want to delete it anyway?</source>
       <source>Changes apply immediately</source>
       <translation>Οι αλλαγές εφαρμόζονται αμέσως</translation>
       <extracomment>Studio is in live-editing mode. Effect/mixer changes update the configured engine immediately, audible when playback is enabled. The staged Apply settings button is hidden in this mode. Native review unverified.</extracomment>
+    </message>
+    <message>
+      <source>Changes take effect at once. Dark is SoundCurrent's original look. Follow system switches between Dark and Light with your system setting, and uses High contrast when it is turned on. Any accent color can go with any theme, and is adjusted where needed so text stays readable.</source>
+      <translation>Οι αλλαγές ισχύουν αμέσως. Το Σκούρο είναι η αρχική εμφάνιση του SoundCurrent. Το Όπως το σύστημα εναλλάσσει Σκούρο και Ανοιχτό με τη ρύθμιση του συστήματος και χρησιμοποιεί Υψηλή αντίθεση όταν είναι ενεργή. Οποιοδήποτε χρώμα έμφασης ταιριάζει με οποιοδήποτε θέμα και προσαρμόζεται όπου χρειάζεται ώστε το κείμενο να διαβάζεται.</translation>
     </message>
     <message>
       <source>Channel</source>
@@ -1458,6 +1466,10 @@ Do you want to delete it anyway?</source>
       <translation>Τύπος εξοπλισμού</translation>
     </message>
     <message>
+      <source>Espresso</source>
+      <translation>Εσπρέσο</translation>
+    </message>
+    <message>
       <source>Estimate profile</source>
       <translation>Εκτίμηση προφίλ</translation>
     </message>
@@ -1642,8 +1654,8 @@ Do you want to delete it anyway?</source>
       <translation>Όπως το σύστημα</translation>
     </message>
     <message>
-      <source>Follow system switches between light and dark with your system setting, and uses high contrast when it is turned on. Accent colors are adjusted where needed so text stays readable.</source>
-      <translation>Η επιλογή «Όπως το σύστημα» εναλλάσσει ανοιχτό και σκούρο με βάση τη ρύθμιση του συστήματός σας και χρησιμοποιεί υψηλή αντίθεση όταν είναι ενεργή. Τα χρώματα έμφασης προσαρμόζονται όπου χρειάζεται, ώστε το κείμενο να παραμένει ευανάγνωστο.</translation>
+      <source>Forest</source>
+      <translation>Δάσος</translation>
     </message>
     <message>
       <source>Forward</source>
@@ -1720,6 +1732,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Gold</source>
       <translation>Χρυσό</translation>
+    </message>
+    <message>
+      <source>Graphite</source>
+      <translation>Γραφίτης</translation>
     </message>
     <message>
       <source>Gray</source>
@@ -2161,6 +2177,10 @@ Do you want to delete it anyway?</source>
       <translation>Μεγάλη αίθουσα</translation>
     </message>
     <message>
+      <source>Lavender</source>
+      <translation>Λεβάντα</translation>
+    </message>
+    <message>
       <source>Layout</source>
       <translation>Διάταξη</translation>
     </message>
@@ -2450,8 +2470,16 @@ Do you want to delete it anyway?</source>
       <translation>Έληξε το χρονικό όριο εκκίνησης του μικροφώνου</translation>
     </message>
     <message>
+      <source>Midnight</source>
+      <translation>Μεσάνυχτα</translation>
+    </message>
+    <message>
       <source>Minimum frequency</source>
       <translation>Ελάχιστη συχνότητα</translation>
+    </message>
+    <message>
+      <source>Mint</source>
+      <translation>Μέντα</translation>
     </message>
     <message>
       <source>Missing RIFF padding byte</source>
@@ -2624,6 +2652,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>OK</source>
       <translation>OK</translation>
+    </message>
+    <message>
+      <source>Ocean</source>
+      <translation>Ωκεανός</translation>
     </message>
     <message>
       <source>Octave</source>
@@ -2800,6 +2832,10 @@ Do you want to delete it anyway?</source>
       <source>Panel speaker</source>
       <translation>Ηχείο πάνελ</translation>
       <extracomment>Panel-format speaker category, including planar/electrostatic models; not an application UI panel.</extracomment>
+    </message>
+    <message>
+      <source>Paper</source>
+      <translation>Χαρτί</translation>
     </message>
     <message>
       <source>Parent directory</source>
@@ -3423,6 +3459,10 @@ Do you want to delete it anyway?</source>
       <translation>Ροκ</translation>
     </message>
     <message>
+      <source>Rose</source>
+      <translation>Ροζ</translation>
+    </message>
+    <message>
       <source>Route gain must be between -120 and +12 dB</source>
       <extracomment>Standalone --route OUT:IN:DB matrix entry gain, inclusive -120 to +12 dB; machine numeric syntax and dB identifier unchanged. Not post gain or channel trim, whose ranges differ.</extracomment>
       <translation>Η απολαβή της διαδρομής πρέπει να είναι μεταξύ -120 και +12 dB</translation>
@@ -3718,6 +3758,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Size test playback buffer</source>
       <translation>Προσδιορισμός μεγέθους προσωρινής μνήμης δοκιμαστικής αναπαραγωγής</translation>
+    </message>
+    <message>
+      <source>Sky</source>
+      <translation>Ουρανός</translation>
     </message>
     <message>
       <source>Slapback echo</source>
@@ -4544,6 +4588,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Windows will request administrator approval for the signed driver manager. Setup will tell you if a restart is required.</source>
       <translation>Τα Windows θα ζητήσουν έγκριση διαχειριστή για τον υπογεγραμμένο διαχειριστή προγραμμάτων οδήγησης. Το πρόγραμμα εγκατάστασης θα σας ενημερώσει αν απαιτείται επανεκκίνηση.</translation>
+    </message>
+    <message>
+      <source>Wine</source>
+      <translation>Κρασί</translation>
     </message>
     <message>
       <source>Write speaker buffer</source>

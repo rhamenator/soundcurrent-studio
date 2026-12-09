@@ -566,6 +566,10 @@ Unataka kuifuta hata hivyo?</translation>
       <extracomment>Instrument tuner preset for standard bass-guitar strings.</extracomment>
     </message>
     <message>
+      <source>Black</source>
+      <translation>Nyeusi</translation>
+    </message>
+    <message>
       <source>Blue</source>
       <translation>Bluu</translation>
     </message>
@@ -791,6 +795,10 @@ Unataka kuifuta hata hivyo?</translation>
       <source>Changes apply immediately</source>
       <translation>Mabadiliko yanatumika mara moja</translation>
       <extracomment>Studio is in live-editing mode. Effect/mixer changes update the configured engine immediately, audible when playback is enabled. The staged Apply settings button is hidden in this mode. Native review unverified.</extracomment>
+    </message>
+    <message>
+      <source>Changes take effect at once. Dark is SoundCurrent's original look. Follow system switches between Dark and Light with your system setting, and uses High contrast when it is turned on. Any accent color can go with any theme, and is adjusted where needed so text stays readable.</source>
+      <translation>Mabadiliko yanaanza kufanya kazi mara moja. Giza ni mwonekano asili wa SoundCurrent. Fuata mfumo hubadilisha kati ya Giza na Mwanga kulingana na mpangilio wa mfumo wako, na hutumia Utofautishaji wa juu ukiwashwa. Rangi yoyote ya msisitizo inaweza kutumika na mandhari yoyote, na hurekebishwa inapohitajika ili maandishi yasomeke.</translation>
     </message>
     <message>
       <source>Channel</source>
@@ -1458,6 +1466,10 @@ Unataka kuifuta hata hivyo?</translation>
       <translation>Aina ya kifaa</translation>
     </message>
     <message>
+      <source>Espresso</source>
+      <translation>Espresso</translation>
+    </message>
+    <message>
       <source>Estimate profile</source>
       <translation>Kadiria wasifu</translation>
     </message>
@@ -1642,8 +1654,8 @@ Unataka kuifuta hata hivyo?</translation>
       <translation>Fuata mfumo</translation>
     </message>
     <message>
-      <source>Follow system switches between light and dark with your system setting, and uses high contrast when it is turned on. Accent colors are adjusted where needed so text stays readable.</source>
-      <translation>Fuata mfumo hubadilisha kati ya mwanga na giza kulingana na mpangilio wa mfumo wako, na hutumia utofautishaji wa juu ukiwashwa. Rangi za msisitizo hurekebishwa inapohitajika ili maandishi yabaki yakisomeka.</translation>
+      <source>Forest</source>
+      <translation>Msitu</translation>
     </message>
     <message>
       <source>Forward</source>
@@ -1720,6 +1732,10 @@ Unataka kuifuta hata hivyo?</translation>
     <message>
       <source>Gold</source>
       <translation>Dhahabu</translation>
+    </message>
+    <message>
+      <source>Graphite</source>
+      <translation>Grafiti</translation>
     </message>
     <message>
       <source>Gray</source>
@@ -2161,6 +2177,10 @@ Unataka kuifuta hata hivyo?</translation>
       <translation>Ukumbi mkubwa</translation>
     </message>
     <message>
+      <source>Lavender</source>
+      <translation>Lavenda</translation>
+    </message>
+    <message>
       <source>Layout</source>
       <translation>Mpangilio</translation>
     </message>
@@ -2450,8 +2470,16 @@ Unataka kuifuta hata hivyo?</translation>
       <translation>Muda wa kusubiri kuanza maikrofoni umeisha</translation>
     </message>
     <message>
+      <source>Midnight</source>
+      <translation>Usiku wa manane</translation>
+    </message>
+    <message>
       <source>Minimum frequency</source>
       <translation>Masafa ya chini</translation>
+    </message>
+    <message>
+      <source>Mint</source>
+      <translation>Mnanaa</translation>
     </message>
     <message>
       <source>Missing RIFF padding byte</source>
@@ -2624,6 +2652,10 @@ Unataka kuifuta hata hivyo?</translation>
     <message>
       <source>OK</source>
       <translation>Sawa</translation>
+    </message>
+    <message>
+      <source>Ocean</source>
+      <translation>Bahari</translation>
     </message>
     <message>
       <source>Octave</source>
@@ -2800,6 +2832,10 @@ Unataka kuifuta hata hivyo?</translation>
       <source>Panel speaker</source>
       <translation>Spika ya paneli</translation>
       <extracomment>Panel-format speaker category, including planar/electrostatic models; not an application UI panel.</extracomment>
+    </message>
+    <message>
+      <source>Paper</source>
+      <translation>Karatasi</translation>
     </message>
     <message>
       <source>Parent directory</source>
@@ -3423,6 +3459,10 @@ Unataka kuifuta hata hivyo?</translation>
       <translation>Rock</translation>
     </message>
     <message>
+      <source>Rose</source>
+      <translation>Waridi</translation>
+    </message>
+    <message>
       <source>Route gain must be between -120 and +12 dB</source>
       <extracomment>Standalone --route OUT:IN:DB matrix entry gain, inclusive -120 to +12 dB; machine numeric syntax and dB identifier unchanged. Not post gain or channel trim, whose ranges differ.</extracomment>
       <translation>Gain ya njia lazima iwe kati ya -120 na +12 dB</translation>
@@ -3718,6 +3758,10 @@ Unataka kuifuta hata hivyo?</translation>
     <message>
       <source>Size test playback buffer</source>
       <translation>Kubaini ukubwa wa bafa ya uchezaji wa majaribio</translation>
+    </message>
+    <message>
+      <source>Sky</source>
+      <translation>Anga</translation>
     </message>
     <message>
       <source>Slapback echo</source>
@@ -4544,6 +4588,10 @@ Unataka kuifuta hata hivyo?</translation>
     <message>
       <source>Windows will request administrator approval for the signed driver manager. Setup will tell you if a restart is required.</source>
       <translation>Windows itaomba idhini ya msimamizi kwa kidhibiti cha viendeshi chenye sahihi ya kidijitali. Kisakinishi kitakujulisha ikiwa kuanzisha upya kunahitajika.</translation>
+    </message>
+    <message>
+      <source>Wine</source>
+      <translation>Mvinyo</translation>
     </message>
     <message>
       <source>Write speaker buffer</source>

@@ -566,6 +566,10 @@ Do you want to delete it anyway?</source>
       <extracomment>Instrument tuner preset for standard bass-guitar strings.</extracomment>
     </message>
     <message>
+      <source>Black</source>
+      <translation>أسود</translation>
+    </message>
+    <message>
       <source>Blue</source>
       <translation>أزرق</translation>
     </message>
@@ -791,6 +795,10 @@ Do you want to delete it anyway?</source>
       <source>Changes apply immediately</source>
       <translation>تُطبَّق التغييرات فورًا</translation>
       <extracomment>Studio is in live-editing mode. Effect/mixer changes update the configured engine immediately, audible when playback is enabled. The staged Apply settings button is hidden in this mode. Native review unverified.</extracomment>
+    </message>
+    <message>
+      <source>Changes take effect at once. Dark is SoundCurrent's original look. Follow system switches between Dark and Light with your system setting, and uses High contrast when it is turned on. Any accent color can go with any theme, and is adjusted where needed so text stays readable.</source>
+      <translation>تُطبَّق التغييرات فورًا. داكن هو مظهر SoundCurrent الأصلي. يبدّل «اتباع النظام» بين داكن وفاتح حسب إعداد نظامك، ويستخدم تباين عالٍ عند تشغيله. يمكن استخدام أي لون تمييز مع أي سمة، ويُعدَّل عند الحاجة ليبقى النص مقروءًا.</translation>
     </message>
     <message>
       <source>Channel</source>
@@ -1458,6 +1466,10 @@ Do you want to delete it anyway?</source>
       <translation>نوع المعدات</translation>
     </message>
     <message>
+      <source>Espresso</source>
+      <translation>إسبريسو</translation>
+    </message>
+    <message>
       <source>Estimate profile</source>
       <translation>تقدير ملف تعريف</translation>
     </message>
@@ -1642,8 +1654,8 @@ Do you want to delete it anyway?</source>
       <translation>اتباع النظام</translation>
     </message>
     <message>
-      <source>Follow system switches between light and dark with your system setting, and uses high contrast when it is turned on. Accent colors are adjusted where needed so text stays readable.</source>
-      <translation>يبدّل خيار «اتباع النظام» بين الفاتح والداكن حسب إعداد نظامك، ويستخدم التباين العالي عند تشغيله. تُعدَّل ألوان التمييز عند الحاجة ليبقى النص مقروءًا.</translation>
+      <source>Forest</source>
+      <translation>غابة</translation>
     </message>
     <message>
       <source>Forward</source>
@@ -1720,6 +1732,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Gold</source>
       <translation>ذهبي</translation>
+    </message>
+    <message>
+      <source>Graphite</source>
+      <translation>جرافيت</translation>
     </message>
     <message>
       <source>Gray</source>
@@ -2161,6 +2177,10 @@ Do you want to delete it anyway?</source>
       <translation>قاعة كبيرة</translation>
     </message>
     <message>
+      <source>Lavender</source>
+      <translation>خزامى</translation>
+    </message>
+    <message>
       <source>Layout</source>
       <translation>التخطيط</translation>
     </message>
@@ -2450,8 +2470,16 @@ Do you want to delete it anyway?</source>
       <translation>انتهت مهلة بدء الميكروفون</translation>
     </message>
     <message>
+      <source>Midnight</source>
+      <translation>منتصف الليل</translation>
+    </message>
+    <message>
       <source>Minimum frequency</source>
       <translation>أدنى تردد</translation>
+    </message>
+    <message>
+      <source>Mint</source>
+      <translation>نعناع</translation>
     </message>
     <message>
       <source>Missing RIFF padding byte</source>
@@ -2624,6 +2652,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>OK</source>
       <translation>موافق</translation>
+    </message>
+    <message>
+      <source>Ocean</source>
+      <translation>محيط</translation>
     </message>
     <message>
       <source>Octave</source>
@@ -2800,6 +2832,10 @@ Do you want to delete it anyway?</source>
       <source>Panel speaker</source>
       <translation>مكبر صوت لوحي</translation>
       <extracomment>Panel-format speaker category, including planar/electrostatic models; not an application UI panel.</extracomment>
+    </message>
+    <message>
+      <source>Paper</source>
+      <translation>ورق</translation>
     </message>
     <message>
       <source>Parent directory</source>
@@ -3423,6 +3459,10 @@ Do you want to delete it anyway?</source>
       <translation>روك</translation>
     </message>
     <message>
+      <source>Rose</source>
+      <translation>وردي</translation>
+    </message>
+    <message>
       <source>Route gain must be between -120 and +12 dB</source>
       <extracomment>Standalone --route OUT:IN:DB matrix entry gain, inclusive -120 to +12 dB; machine numeric syntax and dB identifier unchanged. Not post gain or channel trim, whose ranges differ.</extracomment>
       <translation>يجب أن يكون كسب المسار بين -120 و+12 dB</translation>
@@ -3718,6 +3758,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Size test playback buffer</source>
       <translation>تحديد حجم المخزن المؤقت لتشغيل صوت الاختبار</translation>
+    </message>
+    <message>
+      <source>Sky</source>
+      <translation>سماء</translation>
     </message>
     <message>
       <source>Slapback echo</source>
@@ -4544,6 +4588,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Windows will request administrator approval for the signed driver manager. Setup will tell you if a restart is required.</source>
       <translation>سيطلب Windows موافقة المسؤول لتشغيل مدير برامج التشغيل الموقّع. سيخبرك برنامج التثبيت إذا كانت إعادة التشغيل مطلوبة.</translation>
+    </message>
+    <message>
+      <source>Wine</source>
+      <translation>نبيذي</translation>
     </message>
     <message>
       <source>Write speaker buffer</source>

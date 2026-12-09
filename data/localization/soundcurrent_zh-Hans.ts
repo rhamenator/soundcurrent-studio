@@ -566,6 +566,10 @@ Do you want to delete it anyway?</source>
       <extracomment>Instrument tuner preset for standard bass-guitar strings.</extracomment>
     </message>
     <message>
+      <source>Black</source>
+      <translation>黑色</translation>
+    </message>
+    <message>
       <source>Blue</source>
       <translation>蓝色</translation>
     </message>
@@ -791,6 +795,10 @@ Do you want to delete it anyway?</source>
       <source>Changes apply immediately</source>
       <translation>更改立即生效</translation>
       <extracomment>Studio is in live-editing mode. Effect/mixer changes update the configured engine immediately, audible when playback is enabled. The staged Apply settings button is hidden in this mode. Native review unverified.</extracomment>
+    </message>
+    <message>
+      <source>Changes take effect at once. Dark is SoundCurrent's original look. Follow system switches between Dark and Light with your system setting, and uses High contrast when it is turned on. Any accent color can go with any theme, and is adjusted where needed so text stays readable.</source>
+      <translation>更改会立即生效。深色是 SoundCurrent 的原始外观。“跟随系统”会根据系统设置在深色和浅色之间切换，开启高对比度时则使用高对比度。任何强调色都可与任何主题搭配，并会在需要时调整以保持文字清晰可读。</translation>
     </message>
     <message>
       <source>Channel</source>
@@ -1458,6 +1466,10 @@ Do you want to delete it anyway?</source>
       <translation>设备类型</translation>
     </message>
     <message>
+      <source>Espresso</source>
+      <translation>浓缩咖啡</translation>
+    </message>
+    <message>
       <source>Estimate profile</source>
       <translation>估算配置</translation>
     </message>
@@ -1642,8 +1654,8 @@ Do you want to delete it anyway?</source>
       <translation>跟随系统</translation>
     </message>
     <message>
-      <source>Follow system switches between light and dark with your system setting, and uses high contrast when it is turned on. Accent colors are adjusted where needed so text stays readable.</source>
-      <translation>“跟随系统”会根据系统设置在浅色和深色之间切换，并在开启高对比度时使用高对比度。必要时会调整强调色，使文字保持清晰易读。</translation>
+      <source>Forest</source>
+      <translation>森林</translation>
     </message>
     <message>
       <source>Forward</source>
@@ -1720,6 +1732,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Gold</source>
       <translation>金色</translation>
+    </message>
+    <message>
+      <source>Graphite</source>
+      <translation>石墨</translation>
     </message>
     <message>
       <source>Gray</source>
@@ -2161,6 +2177,10 @@ Do you want to delete it anyway?</source>
       <translation>大厅</translation>
     </message>
     <message>
+      <source>Lavender</source>
+      <translation>薰衣草</translation>
+    </message>
+    <message>
       <source>Layout</source>
       <translation>布局</translation>
     </message>
@@ -2450,8 +2470,16 @@ Do you want to delete it anyway?</source>
       <translation>麦克风启动超时</translation>
     </message>
     <message>
+      <source>Midnight</source>
+      <translation>午夜</translation>
+    </message>
+    <message>
       <source>Minimum frequency</source>
       <translation>最低频率</translation>
+    </message>
+    <message>
+      <source>Mint</source>
+      <translation>薄荷</translation>
     </message>
     <message>
       <source>Missing RIFF padding byte</source>
@@ -2624,6 +2652,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>OK</source>
       <translation>确定</translation>
+    </message>
+    <message>
+      <source>Ocean</source>
+      <translation>海洋</translation>
     </message>
     <message>
       <source>Octave</source>
@@ -2800,6 +2832,10 @@ Do you want to delete it anyway?</source>
       <source>Panel speaker</source>
       <translation>平板音箱</translation>
       <extracomment>Panel-format speaker category, including planar/electrostatic models; not an application UI panel.</extracomment>
+    </message>
+    <message>
+      <source>Paper</source>
+      <translation>纸张</translation>
     </message>
     <message>
       <source>Parent directory</source>
@@ -3423,6 +3459,10 @@ Do you want to delete it anyway?</source>
       <translation>摇滚</translation>
     </message>
     <message>
+      <source>Rose</source>
+      <translation>玫瑰</translation>
+    </message>
+    <message>
       <source>Route gain must be between -120 and +12 dB</source>
       <extracomment>Standalone --route OUT:IN:DB matrix entry gain, inclusive -120 to +12 dB; machine numeric syntax and dB identifier unchanged. Not post gain or channel trim, whose ranges differ.</extracomment>
       <translation>路由增益必须介于 -120 到 +12 dB 之间</translation>
@@ -3718,6 +3758,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Size test playback buffer</source>
       <translation>确定测试播放缓冲区大小</translation>
+    </message>
+    <message>
+      <source>Sky</source>
+      <translation>天空</translation>
     </message>
     <message>
       <source>Slapback echo</source>
@@ -4544,6 +4588,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Windows will request administrator approval for the signed driver manager. Setup will tell you if a restart is required.</source>
       <translation>Windows 将为已签名的驱动程序管理器请求管理员批准。安装程序会告知您是否需要重启。</translation>
+    </message>
+    <message>
+      <source>Wine</source>
+      <translation>酒红</translation>
     </message>
     <message>
       <source>Write speaker buffer</source>

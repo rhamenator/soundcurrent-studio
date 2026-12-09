@@ -47,7 +47,18 @@ inline void checkThemeContrast() {
     for (const auto *color : accentSwatchColors) accents.append(QColor(color));
     // Extremes a person could type into the custom field.
     for (const auto *color : {"#ffffff", "#000000", "#ffff00", "#0000ff", "#808080", "#ff0000", "#00ff00"}) accents.append(QColor(color));
-    for (const auto &base : {darkPalette(), lightPalette(), highContrastPalette()}) {
+    QList<Palette> themes;
+    for (const auto &choice : themeChoices)
+        if (choice.mode != Mode::System) themes.append(paletteFor(choice.mode));
+    // Each theme looks different and is stored under its own name.
+    for (int i = 0; i < themes.size(); ++i) {
+        if (themes[i].name != QLatin1String(modeKey(modeFromKey(themes[i].name))))
+            qFatal("The %s theme is not stored under its own name", qPrintable(themes[i].name));
+        for (int j = 0; j < i; ++j)
+            if (themes[i].window == themes[j].window && themes[i].panel == themes[j].panel)
+                qFatal("The %s and %s themes look the same", qPrintable(themes[i].name), qPrintable(themes[j].name));
+    }
+    for (const auto &base : themes) {
         for (const auto &accent : accents) {
             auto p = base;
             useAccent(p, accent);
@@ -95,8 +106,9 @@ inline void selfTestThemes(QWidget *root, QWidget *sample) {
         if (QSettings().value("appearance/theme").toString() != expected.name)
             qFatal("The %s theme was not remembered", qPrintable(expected.name));
     };
-    expectTheme(Mode::Light, lightPalette());
-    expectTheme(Mode::HighContrast, highContrastPalette());
+    if (mode->count() != int(std::size(themeChoices))) qFatal("The theme menu does not list every theme");
+    for (const auto &choice : themeChoices)
+        if (choice.mode != Mode::System && choice.mode != Mode::Dark) expectTheme(choice.mode, paletteFor(choice.mode));
     expectTheme(Mode::Dark, darkPalette());
 
     // A swatch picks a custom accent straight away.
@@ -136,8 +148,8 @@ inline void selfTestThemes(QWidget *root, QWidget *sample) {
                       : manager.systemPrefersLight() ? lightPalette() : darkPalette();
     if (current().name != system.name) qFatal("Follow system did not match the system color scheme");
     if (QSettings().value("appearance/theme").toString() != "system") qFatal("Follow system was not remembered");
-    qInfo("Theme self-test passed: %s by system, contrast checked for %d accents in 3 themes",
-          qPrintable(current().name), int(std::size(accentSwatchColors)) + 8);
+    qInfo("Theme self-test passed: %s by system, contrast checked for %d accents in %d themes",
+          qPrintable(current().name), int(std::size(accentSwatchColors)) + 8, int(std::size(themeChoices)) - 1);
 }
 
 } // namespace soundcurrent::theme

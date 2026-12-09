@@ -566,6 +566,10 @@ Möchten Sie die Datei trotzdem löschen?</translation>
       <extracomment>Instrument tuner preset for standard bass-guitar strings.</extracomment>
     </message>
     <message>
+      <source>Black</source>
+      <translation>Schwarz</translation>
+    </message>
+    <message>
       <source>Blue</source>
       <translation>Blau</translation>
     </message>
@@ -791,6 +795,10 @@ Möchten Sie die Datei trotzdem löschen?</translation>
       <source>Changes apply immediately</source>
       <translation>Änderungen werden sofort wirksam</translation>
       <extracomment>Studio is in live-editing mode. Effect/mixer changes update the configured engine immediately, audible when playback is enabled. The staged Apply settings button is hidden in this mode. Native review unverified.</extracomment>
+    </message>
+    <message>
+      <source>Changes take effect at once. Dark is SoundCurrent's original look. Follow system switches between Dark and Light with your system setting, and uses High contrast when it is turned on. Any accent color can go with any theme, and is adjusted where needed so text stays readable.</source>
+      <translation>Änderungen wirken sofort. Dunkel ist das ursprüngliche Aussehen von SoundCurrent. Wie System wechselt mit deiner Systemeinstellung zwischen Dunkel und Hell und verwendet Hoher Kontrast, wenn er eingeschaltet ist. Jede Akzentfarbe passt zu jedem Design und wird bei Bedarf angepasst, damit Text lesbar bleibt.</translation>
     </message>
     <message>
       <source>Channel</source>
@@ -1458,6 +1466,10 @@ Möchten Sie die Datei trotzdem löschen?</translation>
       <translation>Gerätetyp</translation>
     </message>
     <message>
+      <source>Espresso</source>
+      <translation>Espresso</translation>
+    </message>
+    <message>
       <source>Estimate profile</source>
       <translation>Profil schätzen</translation>
     </message>
@@ -1642,8 +1654,8 @@ Möchten Sie die Datei trotzdem löschen?</translation>
       <translation>Wie System</translation>
     </message>
     <message>
-      <source>Follow system switches between light and dark with your system setting, and uses high contrast when it is turned on. Accent colors are adjusted where needed so text stays readable.</source>
-      <translation>„Wie System“ wechselt mit Ihrer Systemeinstellung zwischen hell und dunkel und verwendet hohen Kontrast, wenn er eingeschaltet ist. Akzentfarben werden bei Bedarf angepasst, damit Text lesbar bleibt.</translation>
+      <source>Forest</source>
+      <translation>Wald</translation>
     </message>
     <message>
       <source>Forward</source>
@@ -1720,6 +1732,10 @@ Möchten Sie die Datei trotzdem löschen?</translation>
     <message>
       <source>Gold</source>
       <translation>Gold</translation>
+    </message>
+    <message>
+      <source>Graphite</source>
+      <translation>Graphit</translation>
     </message>
     <message>
       <source>Gray</source>
@@ -2161,6 +2177,10 @@ Möchten Sie die Datei trotzdem löschen?</translation>
       <translation>Großer Saal</translation>
     </message>
     <message>
+      <source>Lavender</source>
+      <translation>Lavendel</translation>
+    </message>
+    <message>
       <source>Layout</source>
       <translation>Kanalanordnung</translation>
     </message>
@@ -2450,8 +2470,16 @@ Möchten Sie die Datei trotzdem löschen?</translation>
       <translation>Zeitüberschreitung beim Starten des Mikrofons</translation>
     </message>
     <message>
+      <source>Midnight</source>
+      <translation>Mitternacht</translation>
+    </message>
+    <message>
       <source>Minimum frequency</source>
       <translation>Mindestfrequenz</translation>
+    </message>
+    <message>
+      <source>Mint</source>
+      <translation>Minze</translation>
     </message>
     <message>
       <source>Missing RIFF padding byte</source>
@@ -2624,6 +2652,10 @@ Möchten Sie die Datei trotzdem löschen?</translation>
     <message>
       <source>OK</source>
       <translation>OK</translation>
+    </message>
+    <message>
+      <source>Ocean</source>
+      <translation>Ozean</translation>
     </message>
     <message>
       <source>Octave</source>
@@ -2800,6 +2832,10 @@ Möchten Sie die Datei trotzdem löschen?</translation>
       <source>Panel speaker</source>
       <translation>Flächenlautsprecher</translation>
       <extracomment>Panel-format speaker category, including planar/electrostatic models; not an application UI panel.</extracomment>
+    </message>
+    <message>
+      <source>Paper</source>
+      <translation>Papier</translation>
     </message>
     <message>
       <source>Parent directory</source>
@@ -3423,6 +3459,10 @@ Möchten Sie die Datei trotzdem löschen?</translation>
       <translation>Rock</translation>
     </message>
     <message>
+      <source>Rose</source>
+      <translation>Rosé</translation>
+    </message>
+    <message>
       <source>Route gain must be between -120 and +12 dB</source>
       <extracomment>Standalone --route OUT:IN:DB matrix entry gain, inclusive -120 to +12 dB; machine numeric syntax and dB identifier unchanged. Not post gain or channel trim, whose ranges differ.</extracomment>
       <translation>Der Routing-Pegel muss zwischen -120 und +12 dB liegen</translation>
@@ -3718,6 +3758,10 @@ Möchten Sie die Datei trotzdem löschen?</translation>
     <message>
       <source>Size test playback buffer</source>
       <translation>Größe des Testwiedergabebuffers bestimmen</translation>
+    </message>
+    <message>
+      <source>Sky</source>
+      <translation>Himmel</translation>
     </message>
     <message>
       <source>Slapback echo</source>
@@ -4544,6 +4588,10 @@ Möchten Sie die Datei trotzdem löschen?</translation>
     <message>
       <source>Windows will request administrator approval for the signed driver manager. Setup will tell you if a restart is required.</source>
       <translation>Windows fordert eine Administratorbestätigung für den signierten Treibermanager an. Das Installationsprogramm informiert Sie, falls ein Neustart erforderlich ist.</translation>
+    </message>
+    <message>
+      <source>Wine</source>
+      <translation>Wein</translation>
     </message>
     <message>
       <source>Write speaker buffer</source>

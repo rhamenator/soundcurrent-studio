@@ -566,6 +566,10 @@ Vil du likevel sletta ho?</translation>
       <extracomment>Instrument tuner preset for standard bass-guitar strings.</extracomment>
     </message>
     <message>
+      <source>Black</source>
+      <translation>Svart</translation>
+    </message>
+    <message>
       <source>Blue</source>
       <translation>Blå</translation>
     </message>
@@ -791,6 +795,10 @@ Vil du likevel sletta ho?</translation>
       <source>Changes apply immediately</source>
       <translation>Endringar blir tekne i bruk med ein gong</translation>
       <extracomment>Studio is in live-editing mode. Effect/mixer changes update the configured engine immediately, audible when playback is enabled. The staged Apply settings button is hidden in this mode. Native review unverified.</extracomment>
+    </message>
+    <message>
+      <source>Changes take effect at once. Dark is SoundCurrent's original look. Follow system switches between Dark and Light with your system setting, and uses High contrast when it is turned on. Any accent color can go with any theme, and is adjusted where needed so text stays readable.</source>
+      <translation>Endringar tek til å gjelde med ein gong. Mørk er den opphavlege utsjånaden til SoundCurrent. Følg systemet byter mellom Mørk og Lys etter systeminnstillinga og brukar Høg kontrast når det er slått på. Kva aksentfarge som helst kan brukast med kva tema som helst, og blir justert ved behov slik at teksten held seg lesbar.</translation>
     </message>
     <message>
       <source>Channel</source>
@@ -1458,6 +1466,10 @@ Vil du likevel sletta ho?</translation>
       <translation>Utstyrstype</translation>
     </message>
     <message>
+      <source>Espresso</source>
+      <translation>Espresso</translation>
+    </message>
+    <message>
       <source>Estimate profile</source>
       <translation>Estimer profil</translation>
     </message>
@@ -1642,8 +1654,8 @@ Vil du likevel sletta ho?</translation>
       <translation>Følg systemet</translation>
     </message>
     <message>
-      <source>Follow system switches between light and dark with your system setting, and uses high contrast when it is turned on. Accent colors are adjusted where needed so text stays readable.</source>
-      <translation>Følg systemet byter mellom lys og mørk etter systeminnstillinga di, og brukar høg kontrast når det er slått på. Uthevingsfargar vert justerte ved behov slik at teksten held seg lesbar.</translation>
+      <source>Forest</source>
+      <translation>Skog</translation>
     </message>
     <message>
       <source>Forward</source>
@@ -1720,6 +1732,10 @@ Vil du likevel sletta ho?</translation>
     <message>
       <source>Gold</source>
       <translation>Gull</translation>
+    </message>
+    <message>
+      <source>Graphite</source>
+      <translation>Grafitt</translation>
     </message>
     <message>
       <source>Gray</source>
@@ -2161,6 +2177,10 @@ Vil du likevel sletta ho?</translation>
       <translation>Stor hall</translation>
     </message>
     <message>
+      <source>Lavender</source>
+      <translation>Lavendel</translation>
+    </message>
+    <message>
       <source>Layout</source>
       <translation>Oppsett</translation>
     </message>
@@ -2450,8 +2470,16 @@ Vil du likevel sletta ho?</translation>
       <translation>Tidsavbrot ved start av mikrofonen</translation>
     </message>
     <message>
+      <source>Midnight</source>
+      <translation>Midnatt</translation>
+    </message>
+    <message>
       <source>Minimum frequency</source>
       <translation>Lågaste frekvens</translation>
+    </message>
+    <message>
+      <source>Mint</source>
+      <translation>Mynte</translation>
     </message>
     <message>
       <source>Missing RIFF padding byte</source>
@@ -2624,6 +2652,10 @@ Vil du likevel sletta ho?</translation>
     <message>
       <source>OK</source>
       <translation>OK</translation>
+    </message>
+    <message>
+      <source>Ocean</source>
+      <translation>Hav</translation>
     </message>
     <message>
       <source>Octave</source>
@@ -2800,6 +2832,10 @@ Vil du likevel sletta ho?</translation>
       <source>Panel speaker</source>
       <translation>Panelhøgtalar</translation>
       <extracomment>Panel-format speaker category, including planar/electrostatic models; not an application UI panel.</extracomment>
+    </message>
+    <message>
+      <source>Paper</source>
+      <translation>Papir</translation>
     </message>
     <message>
       <source>Parent directory</source>
@@ -3423,6 +3459,10 @@ Vil du likevel sletta ho?</translation>
       <translation>Rock</translation>
     </message>
     <message>
+      <source>Rose</source>
+      <translation>Rosa</translation>
+    </message>
+    <message>
       <source>Route gain must be between -120 and +12 dB</source>
       <extracomment>Standalone --route OUT:IN:DB matrix entry gain, inclusive -120 to +12 dB; machine numeric syntax and dB identifier unchanged. Not post gain or channel trim, whose ranges differ.</extracomment>
       <translation>Forsterkinga for ruta må vere mellom -120 og +12 dB</translation>
@@ -3718,6 +3758,10 @@ Vil du likevel sletta ho?</translation>
     <message>
       <source>Size test playback buffer</source>
       <translation>Fastsetjing av storleiken på testavspelingsbufferen</translation>
+    </message>
+    <message>
+      <source>Sky</source>
+      <translation>Himmel</translation>
     </message>
     <message>
       <source>Slapback echo</source>
@@ -4544,6 +4588,10 @@ Vil du likevel sletta ho?</translation>
     <message>
       <source>Windows will request administrator approval for the signed driver manager. Setup will tell you if a restart is required.</source>
       <translation>Windows ber om administratorgodkjenning for den signerte drivarhandsamaren. Installasjonsprogrammet seier frå om ein omstart er nødvendig.</translation>
+    </message>
+    <message>
+      <source>Wine</source>
+      <translation>Vin</translation>
     </message>
     <message>
       <source>Write speaker buffer</source>

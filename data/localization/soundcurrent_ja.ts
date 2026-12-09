@@ -566,6 +566,10 @@ Do you want to delete it anyway?</source>
       <extracomment>Instrument tuner preset for standard bass-guitar strings.</extracomment>
     </message>
     <message>
+      <source>Black</source>
+      <translation>ブラック</translation>
+    </message>
+    <message>
       <source>Blue</source>
       <translation>ブルー</translation>
     </message>
@@ -791,6 +795,10 @@ Do you want to delete it anyway?</source>
       <source>Changes apply immediately</source>
       <translation>変更はすぐに適用されます</translation>
       <extracomment>Studio is in live-editing mode. Effect/mixer changes update the configured engine immediately, audible when playback is enabled. The staged Apply settings button is hidden in this mode. Native review unverified.</extracomment>
+    </message>
+    <message>
+      <source>Changes take effect at once. Dark is SoundCurrent's original look. Follow system switches between Dark and Light with your system setting, and uses High contrast when it is turned on. Any accent color can go with any theme, and is adjusted where needed so text stays readable.</source>
+      <translation>変更はすぐに反映されます。ダークは SoundCurrent の元の外観です。「システムに合わせる」はシステム設定に応じてダークとライトを切り替え、ハイコントラストがオンのときはそれを使います。どのアクセントカラーもどのテーマとも組み合わせられ、文字が読みやすいよう必要に応じて調整されます。</translation>
     </message>
     <message>
       <source>Channel</source>
@@ -1458,6 +1466,10 @@ Do you want to delete it anyway?</source>
       <translation>機器の種類</translation>
     </message>
     <message>
+      <source>Espresso</source>
+      <translation>エスプレッソ</translation>
+    </message>
+    <message>
       <source>Estimate profile</source>
       <translation>プロファイルを推定</translation>
     </message>
@@ -1642,8 +1654,8 @@ Do you want to delete it anyway?</source>
       <translation>システムに合わせる</translation>
     </message>
     <message>
-      <source>Follow system switches between light and dark with your system setting, and uses high contrast when it is turned on. Accent colors are adjusted where needed so text stays readable.</source>
-      <translation>「システムに合わせる」は、システムの設定に従ってライトとダークを切り替え、ハイコントラストがオンのときはハイコントラストを使います。文字が読みやすいように、必要に応じてアクセントカラーが調整されます。</translation>
+      <source>Forest</source>
+      <translation>フォレスト</translation>
     </message>
     <message>
       <source>Forward</source>
@@ -1720,6 +1732,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Gold</source>
       <translation>ゴールド</translation>
+    </message>
+    <message>
+      <source>Graphite</source>
+      <translation>グラファイト</translation>
     </message>
     <message>
       <source>Gray</source>
@@ -2161,6 +2177,10 @@ Do you want to delete it anyway?</source>
       <translation>大ホール</translation>
     </message>
     <message>
+      <source>Lavender</source>
+      <translation>ラベンダー</translation>
+    </message>
+    <message>
       <source>Layout</source>
       <translation>レイアウト</translation>
     </message>
@@ -2450,8 +2470,16 @@ Do you want to delete it anyway?</source>
       <translation>マイクの開始がタイムアウトしました</translation>
     </message>
     <message>
+      <source>Midnight</source>
+      <translation>ミッドナイト</translation>
+    </message>
+    <message>
       <source>Minimum frequency</source>
       <translation>最低周波数</translation>
+    </message>
+    <message>
+      <source>Mint</source>
+      <translation>ミント</translation>
     </message>
     <message>
       <source>Missing RIFF padding byte</source>
@@ -2624,6 +2652,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>OK</source>
       <translation>OK</translation>
+    </message>
+    <message>
+      <source>Ocean</source>
+      <translation>オーシャン</translation>
     </message>
     <message>
       <source>Octave</source>
@@ -2800,6 +2832,10 @@ Do you want to delete it anyway?</source>
       <source>Panel speaker</source>
       <translation>パネル型スピーカー</translation>
       <extracomment>Panel-format speaker category, including planar/electrostatic models; not an application UI panel.</extracomment>
+    </message>
+    <message>
+      <source>Paper</source>
+      <translation>ペーパー</translation>
     </message>
     <message>
       <source>Parent directory</source>
@@ -3423,6 +3459,10 @@ Do you want to delete it anyway?</source>
       <translation>ロック</translation>
     </message>
     <message>
+      <source>Rose</source>
+      <translation>ローズ</translation>
+    </message>
+    <message>
       <source>Route gain must be between -120 and +12 dB</source>
       <extracomment>Standalone --route OUT:IN:DB matrix entry gain, inclusive -120 to +12 dB; machine numeric syntax and dB identifier unchanged. Not post gain or channel trim, whose ranges differ.</extracomment>
       <translation>ルーティングのゲインは -120～+12 dB で指定してください</translation>
@@ -3718,6 +3758,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Size test playback buffer</source>
       <translation>テスト再生バッファサイズの取得</translation>
+    </message>
+    <message>
+      <source>Sky</source>
+      <translation>スカイ</translation>
     </message>
     <message>
       <source>Slapback echo</source>
@@ -4544,6 +4588,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Windows will request administrator approval for the signed driver manager. Setup will tell you if a restart is required.</source>
       <translation>Windows は署名済みドライバーマネージャーに対する管理者の承認を求めます。再起動が必要な場合はセットアップが通知します。</translation>
+    </message>
+    <message>
+      <source>Wine</source>
+      <translation>ワイン</translation>
     </message>
     <message>
       <source>Write speaker buffer</source>

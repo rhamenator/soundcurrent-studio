@@ -566,6 +566,10 @@ Mindenképp törölni szeretné?</translation>
       <extracomment>Instrument tuner preset for standard bass-guitar strings.</extracomment>
     </message>
     <message>
+      <source>Black</source>
+      <translation>Fekete</translation>
+    </message>
+    <message>
       <source>Blue</source>
       <translation>Kék</translation>
     </message>
@@ -791,6 +795,10 @@ Mindenképp törölni szeretné?</translation>
       <source>Changes apply immediately</source>
       <translation>A módosítások azonnal érvénybe lépnek</translation>
       <extracomment>Studio is in live-editing mode. Effect/mixer changes update the configured engine immediately, audible when playback is enabled. The staged Apply settings button is hidden in this mode. Native review unverified.</extracomment>
+    </message>
+    <message>
+      <source>Changes take effect at once. Dark is SoundCurrent's original look. Follow system switches between Dark and Light with your system setting, and uses High contrast when it is turned on. Any accent color can go with any theme, and is adjusted where needed so text stays readable.</source>
+      <translation>A módosítások azonnal érvénybe lépnek. A Sötét a SoundCurrent eredeti megjelenése. A Rendszer szerint a rendszerbeállításnak megfelelően vált Sötét és Világos között, és bekapcsolt állapotban a Nagy kontrasztot használja. Bármely kiemelőszín bármely témához használható, és szükség esetén módosul, hogy a szöveg olvasható maradjon.</translation>
     </message>
     <message>
       <source>Channel</source>
@@ -1458,6 +1466,10 @@ Mindenképp törölni szeretné?</translation>
       <translation>Eszköz típusa</translation>
     </message>
     <message>
+      <source>Espresso</source>
+      <translation>Eszpresszó</translation>
+    </message>
+    <message>
       <source>Estimate profile</source>
       <translation>Profil becslése</translation>
     </message>
@@ -1642,8 +1654,8 @@ Mindenképp törölni szeretné?</translation>
       <translation>Rendszer szerint</translation>
     </message>
     <message>
-      <source>Follow system switches between light and dark with your system setting, and uses high contrast when it is turned on. Accent colors are adjusted where needed so text stays readable.</source>
-      <translation>A Rendszer szerint beállítás a rendszerbeállításnak megfelelően vált a világos és a sötét között, és bekapcsolt állapotban a nagy kontrasztot használja. A kiemelőszíneket szükség esetén módosítja, hogy a szöveg olvasható maradjon.</translation>
+      <source>Forest</source>
+      <translation>Erdő</translation>
     </message>
     <message>
       <source>Forward</source>
@@ -1720,6 +1732,10 @@ Mindenképp törölni szeretné?</translation>
     <message>
       <source>Gold</source>
       <translation>Arany</translation>
+    </message>
+    <message>
+      <source>Graphite</source>
+      <translation>Grafit</translation>
     </message>
     <message>
       <source>Gray</source>
@@ -2161,6 +2177,10 @@ Mindenképp törölni szeretné?</translation>
       <translation>Nagy terem</translation>
     </message>
     <message>
+      <source>Lavender</source>
+      <translation>Levendula</translation>
+    </message>
+    <message>
       <source>Layout</source>
       <translation>Elrendezés</translation>
     </message>
@@ -2450,8 +2470,16 @@ Mindenképp törölni szeretné?</translation>
       <translation>A mikrofon indítása túllépte az időkorlátot</translation>
     </message>
     <message>
+      <source>Midnight</source>
+      <translation>Éjfél</translation>
+    </message>
+    <message>
       <source>Minimum frequency</source>
       <translation>Legkisebb frekvencia</translation>
+    </message>
+    <message>
+      <source>Mint</source>
+      <translation>Menta</translation>
     </message>
     <message>
       <source>Missing RIFF padding byte</source>
@@ -2624,6 +2652,10 @@ Mindenképp törölni szeretné?</translation>
     <message>
       <source>OK</source>
       <translation>OK</translation>
+    </message>
+    <message>
+      <source>Ocean</source>
+      <translation>Óceán</translation>
     </message>
     <message>
       <source>Octave</source>
@@ -2800,6 +2832,10 @@ Mindenképp törölni szeretné?</translation>
       <source>Panel speaker</source>
       <translation>Paneles hangsugárzó</translation>
       <extracomment>Panel-format speaker category, including planar/electrostatic models; not an application UI panel.</extracomment>
+    </message>
+    <message>
+      <source>Paper</source>
+      <translation>Papír</translation>
     </message>
     <message>
       <source>Parent directory</source>
@@ -3423,6 +3459,10 @@ Mindenképp törölni szeretné?</translation>
       <translation>Rock</translation>
     </message>
     <message>
+      <source>Rose</source>
+      <translation>Rózsa</translation>
+    </message>
+    <message>
       <source>Route gain must be between -120 and +12 dB</source>
       <extracomment>Standalone --route OUT:IN:DB matrix entry gain, inclusive -120 to +12 dB; machine numeric syntax and dB identifier unchanged. Not post gain or channel trim, whose ranges differ.</extracomment>
       <translation>Az útvonal erősítésének -120 és +12 dB között kell lennie</translation>
@@ -3718,6 +3758,10 @@ Mindenképp törölni szeretné?</translation>
     <message>
       <source>Size test playback buffer</source>
       <translation>A tesztlejátszási puffer méretének meghatározása</translation>
+    </message>
+    <message>
+      <source>Sky</source>
+      <translation>Égbolt</translation>
     </message>
     <message>
       <source>Slapback echo</source>
@@ -4544,6 +4588,10 @@ A(z) %2 kilép, és megnyílik a telepítő. Telepíti most?</translation>
     <message>
       <source>Windows will request administrator approval for the signed driver manager. Setup will tell you if a restart is required.</source>
       <translation>A Windows rendszergazdai jóváhagyást kér az aláírt illesztőprogram-kezelőhöz. A telepítő jelzi, ha újraindítás szükséges.</translation>
+    </message>
+    <message>
+      <source>Wine</source>
+      <translation>Bor</translation>
     </message>
     <message>
       <source>Write speaker buffer</source>

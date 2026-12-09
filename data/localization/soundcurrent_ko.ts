@@ -566,6 +566,10 @@ Do you want to delete it anyway?</source>
       <extracomment>Instrument tuner preset for standard bass-guitar strings.</extracomment>
     </message>
     <message>
+      <source>Black</source>
+      <translation>검정</translation>
+    </message>
+    <message>
       <source>Blue</source>
       <translation>파랑</translation>
     </message>
@@ -791,6 +795,10 @@ Do you want to delete it anyway?</source>
       <source>Changes apply immediately</source>
       <translation>변경 사항이 즉시 적용됩니다</translation>
       <extracomment>Studio is in live-editing mode. Effect/mixer changes update the configured engine immediately, audible when playback is enabled. The staged Apply settings button is hidden in this mode. Native review unverified.</extracomment>
+    </message>
+    <message>
+      <source>Changes take effect at once. Dark is SoundCurrent's original look. Follow system switches between Dark and Light with your system setting, and uses High contrast when it is turned on. Any accent color can go with any theme, and is adjusted where needed so text stays readable.</source>
+      <translation>변경 사항은 바로 적용됩니다. 어둡게는 SoundCurrent의 원래 모습입니다. 시스템 설정 따르기는 시스템 설정에 맞춰 어둡게와 밝게를 전환하고, 고대비가 켜져 있으면 고대비를 사용합니다. 어떤 강조 색도 어떤 테마와 함께 쓸 수 있으며, 글자가 잘 읽히도록 필요하면 조정됩니다.</translation>
     </message>
     <message>
       <source>Channel</source>
@@ -1458,6 +1466,10 @@ Do you want to delete it anyway?</source>
       <translation>장비 유형</translation>
     </message>
     <message>
+      <source>Espresso</source>
+      <translation>에스프레소</translation>
+    </message>
+    <message>
       <source>Estimate profile</source>
       <translation>프로필 추정</translation>
     </message>
@@ -1642,8 +1654,8 @@ Do you want to delete it anyway?</source>
       <translation>시스템 설정 따르기</translation>
     </message>
     <message>
-      <source>Follow system switches between light and dark with your system setting, and uses high contrast when it is turned on. Accent colors are adjusted where needed so text stays readable.</source>
-      <translation>'시스템 설정 따르기'는 시스템 설정에 따라 밝게와 어둡게를 전환하고, 고대비가 켜져 있으면 고대비를 사용합니다. 텍스트를 읽기 쉽도록 필요하면 강조 색이 조정됩니다.</translation>
+      <source>Forest</source>
+      <translation>숲</translation>
     </message>
     <message>
       <source>Forward</source>
@@ -1720,6 +1732,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Gold</source>
       <translation>금색</translation>
+    </message>
+    <message>
+      <source>Graphite</source>
+      <translation>그래파이트</translation>
     </message>
     <message>
       <source>Gray</source>
@@ -2161,6 +2177,10 @@ Do you want to delete it anyway?</source>
       <translation>대형 홀</translation>
     </message>
     <message>
+      <source>Lavender</source>
+      <translation>라벤더</translation>
+    </message>
+    <message>
       <source>Layout</source>
       <translation>레이아웃</translation>
     </message>
@@ -2450,8 +2470,16 @@ Do you want to delete it anyway?</source>
       <translation>마이크 시작 시간 초과</translation>
     </message>
     <message>
+      <source>Midnight</source>
+      <translation>자정</translation>
+    </message>
+    <message>
       <source>Minimum frequency</source>
       <translation>최저 주파수</translation>
+    </message>
+    <message>
+      <source>Mint</source>
+      <translation>민트</translation>
     </message>
     <message>
       <source>Missing RIFF padding byte</source>
@@ -2624,6 +2652,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>OK</source>
       <translation>확인</translation>
+    </message>
+    <message>
+      <source>Ocean</source>
+      <translation>바다</translation>
     </message>
     <message>
       <source>Octave</source>
@@ -2800,6 +2832,10 @@ Do you want to delete it anyway?</source>
       <source>Panel speaker</source>
       <translation>패널 스피커</translation>
       <extracomment>Panel-format speaker category, including planar/electrostatic models; not an application UI panel.</extracomment>
+    </message>
+    <message>
+      <source>Paper</source>
+      <translation>종이</translation>
     </message>
     <message>
       <source>Parent directory</source>
@@ -3423,6 +3459,10 @@ Do you want to delete it anyway?</source>
       <translation>록</translation>
     </message>
     <message>
+      <source>Rose</source>
+      <translation>장미</translation>
+    </message>
+    <message>
       <source>Route gain must be between -120 and +12 dB</source>
       <extracomment>Standalone --route OUT:IN:DB matrix entry gain, inclusive -120 to +12 dB; machine numeric syntax and dB identifier unchanged. Not post gain or channel trim, whose ranges differ.</extracomment>
       <translation>라우팅 게인은 -120에서 +12 dB 사이여야 합니다</translation>
@@ -3718,6 +3758,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Size test playback buffer</source>
       <translation>테스트 재생 버퍼 크기 확인</translation>
+    </message>
+    <message>
+      <source>Sky</source>
+      <translation>하늘</translation>
     </message>
     <message>
       <source>Slapback echo</source>
@@ -4544,6 +4588,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Windows will request administrator approval for the signed driver manager. Setup will tell you if a restart is required.</source>
       <translation>Windows가 서명된 드라이버 관리 프로그램의 실행을 위한 관리자 승인을 요청합니다. 설치 프로그램이 재시작이 필요한지 알려줍니다.</translation>
+    </message>
+    <message>
+      <source>Wine</source>
+      <translation>와인</translation>
     </message>
     <message>
       <source>Write speaker buffer</source>

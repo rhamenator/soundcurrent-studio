@@ -1,15 +1,18 @@
 // SPDX-License-Identifier: GPL-3.0-only
 #pragma once
-// Settings > Appearance: theme (follow system, dark, light, high contrast)
-// and accent color. Changes apply at once and are remembered.
+// Settings > Appearance: theme (follow system or a built-in theme) and
+// accent color. Changes apply at once and are remembered.
 #include "localization_text.h"
 #include "theme.h"
 #include <QComboBox>
 #include <QFormLayout>
 #include <QGroupBox>
 #include <QHBoxLayout>
+#include <QIcon>
 #include <QLabel>
 #include <QLineEdit>
+#include <QPainter>
+#include <QPixmap>
 #include <QPushButton>
 #include <QRegularExpressionValidator>
 #include <QSignalBlocker>
@@ -32,6 +35,53 @@ inline QString accentSwatchName(int index) {
     default: return SC_TR("Green");
     }
 }
+inline QString themeName(theme::Mode mode) {
+    using theme::Mode;
+    switch (mode) {
+    case Mode::System: return SC_TR("Follow system");
+    case Mode::Dark: return SC_TR("Dark");
+    case Mode::Black: return SC_TR("Black");
+    case Mode::Graphite: return SC_TR("Graphite");
+    case Mode::Midnight: return SC_TR("Midnight");
+    case Mode::Light: return SC_TR("Light");
+    case Mode::Paper: return SC_TR("Paper");
+    case Mode::Ocean: return SC_TR("Ocean");
+    case Mode::Forest: return SC_TR("Forest");
+    case Mode::Wine: return SC_TR("Wine");
+    case Mode::Espresso: return SC_TR("Espresso");
+    case Mode::Sky: return SC_TR("Sky");
+    case Mode::Mint: return SC_TR("Mint");
+    case Mode::Rose: return SC_TR("Rose");
+    case Mode::Lavender: return SC_TR("Lavender");
+    case Mode::HighContrast: return SC_TR("High contrast");
+    }
+    return {};
+}
+// A small preview of a theme: its window, a panel and its accent.
+inline QIcon themePreview(theme::Mode mode) {
+    using theme::Mode;
+    const auto paint = [](QPainter &painter, const QRect &area, const theme::Palette &p) {
+        painter.fillRect(area, p.window);
+        painter.fillRect(area.adjusted(4, 4, -4, -4), p.panel);
+        painter.fillRect(QRect(area.left() + 7, area.bottom() - 7, area.width() - 14, 3), p.accent);
+    };
+    QPixmap pixmap(36, 22);
+    pixmap.fill(Qt::transparent);
+    QPainter painter(&pixmap);
+    if (mode == Mode::System) {
+        // Half dark, half light.
+        painter.setClipRect(0, 0, 18, 22);
+        paint(painter, pixmap.rect(), theme::darkPalette());
+        painter.setClipRect(18, 0, 18, 22);
+        paint(painter, pixmap.rect(), theme::lightPalette());
+        painter.setClipping(false);
+    } else {
+        paint(painter, pixmap.rect(), theme::paletteFor(mode));
+    }
+    painter.setPen(QColor(128, 128, 128));
+    painter.drawRect(pixmap.rect().adjusted(0, 0, -1, -1));
+    return QIcon(pixmap);
+}
 inline QGroupBox *appearancePanel() {
     using theme::Accent;
     using theme::Mode;
@@ -45,10 +95,8 @@ inline QGroupBox *appearancePanel() {
     auto *mode = new QComboBox;
     mode->setObjectName("appearanceTheme");
     mode->setAccessibleName(SC_TR("Theme"));
-    mode->addItem(SC_TR("Follow system"), int(Mode::System));
-    mode->addItem(SC_TR("Dark"), int(Mode::Dark));
-    mode->addItem(SC_TR("Light"), int(Mode::Light));
-    mode->addItem(SC_TR("High contrast"), int(Mode::HighContrast));
+    mode->setIconSize(QSize(36, 22));
+    for (const auto &choice : theme::themeChoices) mode->addItem(themePreview(choice.mode), themeName(choice.mode), int(choice.mode));
     auto *modeLabel = new QLabel(SC_TR("Theme"));
     modeLabel->setWordWrap(true);
     form->addRow(modeLabel, mode);
@@ -110,7 +158,7 @@ inline QGroupBox *appearancePanel() {
     customLayout->addStretch(1);
     form->addRow(custom);
 
-    auto *help = new QLabel(SC_TR("Follow system switches between light and dark with your system setting, and uses high contrast when it is turned on. Accent colors are adjusted where needed so text stays readable."));
+    auto *help = new QLabel(SC_TR("Changes take effect at once. Dark is SoundCurrent's original look. Follow system switches between Dark and Light with your system setting, and uses High contrast when it is turned on. Any accent color can go with any theme, and is adjusted where needed so text stays readable."));
     help->setWordWrap(true);
     form->addRow(help);
 

@@ -566,6 +566,10 @@ Wilt u het toch verwijderen?</translation>
       <extracomment>Instrument tuner preset for standard bass-guitar strings.</extracomment>
     </message>
     <message>
+      <source>Black</source>
+      <translation>Zwart</translation>
+    </message>
+    <message>
       <source>Blue</source>
       <translation>Blauw</translation>
     </message>
@@ -791,6 +795,10 @@ Wilt u het toch verwijderen?</translation>
       <source>Changes apply immediately</source>
       <translation>Wijzigingen worden direct toegepast</translation>
       <extracomment>Studio is in live-editing mode. Effect/mixer changes update the configured engine immediately, audible when playback is enabled. The staged Apply settings button is hidden in this mode. Native review unverified.</extracomment>
+    </message>
+    <message>
+      <source>Changes take effect at once. Dark is SoundCurrent's original look. Follow system switches between Dark and Light with your system setting, and uses High contrast when it is turned on. Any accent color can go with any theme, and is adjusted where needed so text stays readable.</source>
+      <translation>Wijzigingen werken meteen. Donker is het oorspronkelijke uiterlijk van SoundCurrent. Systeem volgen wisselt tussen Donker en Licht volgens je systeeminstelling en gebruikt Hoog contrast als dat aan staat. Elke accentkleur past bij elk thema en wordt waar nodig aangepast zodat tekst leesbaar blijft.</translation>
     </message>
     <message>
       <source>Channel</source>
@@ -1458,6 +1466,10 @@ Wilt u het toch verwijderen?</translation>
       <translation>Apparatuurtype</translation>
     </message>
     <message>
+      <source>Espresso</source>
+      <translation>Espresso</translation>
+    </message>
+    <message>
       <source>Estimate profile</source>
       <translation>Profiel schatten</translation>
     </message>
@@ -1642,8 +1654,8 @@ Wilt u het toch verwijderen?</translation>
       <translation>Systeem volgen</translation>
     </message>
     <message>
-      <source>Follow system switches between light and dark with your system setting, and uses high contrast when it is turned on. Accent colors are adjusted where needed so text stays readable.</source>
-      <translation>Systeem volgen wisselt tussen licht en donker volgens je systeeminstelling en gebruikt hoog contrast als dat is ingeschakeld. Accentkleuren worden zo nodig aangepast zodat tekst leesbaar blijft.</translation>
+      <source>Forest</source>
+      <translation>Bos</translation>
     </message>
     <message>
       <source>Forward</source>
@@ -1720,6 +1732,10 @@ Wilt u het toch verwijderen?</translation>
     <message>
       <source>Gold</source>
       <translation>Goud</translation>
+    </message>
+    <message>
+      <source>Graphite</source>
+      <translation>Grafiet</translation>
     </message>
     <message>
       <source>Gray</source>
@@ -2161,6 +2177,10 @@ Wilt u het toch verwijderen?</translation>
       <translation>Grote zaal</translation>
     </message>
     <message>
+      <source>Lavender</source>
+      <translation>Lavendel</translation>
+    </message>
+    <message>
       <source>Layout</source>
       <translation>Kanaalindeling</translation>
     </message>
@@ -2450,8 +2470,16 @@ Wilt u het toch verwijderen?</translation>
       <translation>Time-out bij het starten van de microfoon</translation>
     </message>
     <message>
+      <source>Midnight</source>
+      <translation>Middernacht</translation>
+    </message>
+    <message>
       <source>Minimum frequency</source>
       <translation>Minimumfrequentie</translation>
+    </message>
+    <message>
+      <source>Mint</source>
+      <translation>Munt</translation>
     </message>
     <message>
       <source>Missing RIFF padding byte</source>
@@ -2624,6 +2652,10 @@ Wilt u het toch verwijderen?</translation>
     <message>
       <source>OK</source>
       <translation>OK</translation>
+    </message>
+    <message>
+      <source>Ocean</source>
+      <translation>Oceaan</translation>
     </message>
     <message>
       <source>Octave</source>
@@ -2800,6 +2832,10 @@ Wilt u het toch verwijderen?</translation>
       <source>Panel speaker</source>
       <translation>Paneelluidspreker</translation>
       <extracomment>Panel-format speaker category, including planar/electrostatic models; not an application UI panel.</extracomment>
+    </message>
+    <message>
+      <source>Paper</source>
+      <translation>Papier</translation>
     </message>
     <message>
       <source>Parent directory</source>
@@ -3423,6 +3459,10 @@ Wilt u het toch verwijderen?</translation>
       <translation>Rock</translation>
     </message>
     <message>
+      <source>Rose</source>
+      <translation>Roos</translation>
+    </message>
+    <message>
       <source>Route gain must be between -120 and +12 dB</source>
       <extracomment>Standalone --route OUT:IN:DB matrix entry gain, inclusive -120 to +12 dB; machine numeric syntax and dB identifier unchanged. Not post gain or channel trim, whose ranges differ.</extracomment>
       <translation>De versterking van de route moet tussen -120 en +12 dB liggen</translation>
@@ -3718,6 +3758,10 @@ Wilt u het toch verwijderen?</translation>
     <message>
       <source>Size test playback buffer</source>
       <translation>Grootte van buffer voor testweergave bepalen</translation>
+    </message>
+    <message>
+      <source>Sky</source>
+      <translation>Hemel</translation>
     </message>
     <message>
       <source>Slapback echo</source>
@@ -4544,6 +4588,10 @@ Wilt u het toch verwijderen?</translation>
     <message>
       <source>Windows will request administrator approval for the signed driver manager. Setup will tell you if a restart is required.</source>
       <translation>Windows vraagt om goedkeuring van de beheerder voor de ondertekende stuurprogrammabeheerder. Het installatieprogramma meldt of opnieuw opstarten nodig is.</translation>
+    </message>
+    <message>
+      <source>Wine</source>
+      <translation>Wijn</translation>
     </message>
     <message>
       <source>Write speaker buffer</source>

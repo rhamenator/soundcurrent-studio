@@ -566,6 +566,10 @@ Do you want to delete it anyway?</source>
       <extracomment>Instrument tuner preset for standard bass-guitar strings.</extracomment>
     </message>
     <message>
+      <source>Black</source>
+      <translation>ดำ</translation>
+    </message>
+    <message>
       <source>Blue</source>
       <translation>น้ำเงิน</translation>
     </message>
@@ -791,6 +795,10 @@ Do you want to delete it anyway?</source>
       <source>Changes apply immediately</source>
       <translation>การเปลี่ยนแปลงมีผลทันที</translation>
       <extracomment>Studio is in live-editing mode. Effect/mixer changes update the configured engine immediately, audible when playback is enabled. The staged Apply settings button is hidden in this mode. Native review unverified.</extracomment>
+    </message>
+    <message>
+      <source>Changes take effect at once. Dark is SoundCurrent's original look. Follow system switches between Dark and Light with your system setting, and uses High contrast when it is turned on. Any accent color can go with any theme, and is adjusted where needed so text stays readable.</source>
+      <translation>การเปลี่ยนแปลงมีผลทันที มืดคือรูปลักษณ์ดั้งเดิมของ SoundCurrent ตามระบบจะสลับระหว่างมืดและสว่างตามการตั้งค่าระบบ และใช้ความคมชัดสูงเมื่อเปิดอยู่ สีเน้นใดก็ใช้กับธีมใดก็ได้ และจะปรับเมื่อจำเป็นเพื่อให้ข้อความยังอ่านได้</translation>
     </message>
     <message>
       <source>Channel</source>
@@ -1458,6 +1466,10 @@ Do you want to delete it anyway?</source>
       <translation>ประเภทอุปกรณ์</translation>
     </message>
     <message>
+      <source>Espresso</source>
+      <translation>เอสเพรสโซ</translation>
+    </message>
+    <message>
       <source>Estimate profile</source>
       <translation>ประมาณค่าโปรไฟล์</translation>
     </message>
@@ -1642,8 +1654,8 @@ Do you want to delete it anyway?</source>
       <translation>ตามระบบ</translation>
     </message>
     <message>
-      <source>Follow system switches between light and dark with your system setting, and uses high contrast when it is turned on. Accent colors are adjusted where needed so text stays readable.</source>
-      <translation>ตัวเลือก "ตามระบบ" จะสลับระหว่างสว่างและมืดตามการตั้งค่าระบบของคุณ และใช้ความคมชัดสูงเมื่อเปิดอยู่ สีเน้นจะได้รับการปรับเมื่อจำเป็นเพื่อให้ข้อความยังอ่านได้ง่าย</translation>
+      <source>Forest</source>
+      <translation>ป่า</translation>
     </message>
     <message>
       <source>Forward</source>
@@ -1720,6 +1732,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Gold</source>
       <translation>ทอง</translation>
+    </message>
+    <message>
+      <source>Graphite</source>
+      <translation>กราไฟต์</translation>
     </message>
     <message>
       <source>Gray</source>
@@ -2161,6 +2177,10 @@ Do you want to delete it anyway?</source>
       <translation>โถงใหญ่</translation>
     </message>
     <message>
+      <source>Lavender</source>
+      <translation>ลาเวนเดอร์</translation>
+    </message>
+    <message>
       <source>Layout</source>
       <translation>โครงร่าง</translation>
     </message>
@@ -2450,8 +2470,16 @@ Do you want to delete it anyway?</source>
       <translation>หมดเวลารอเริ่มไมโครโฟน</translation>
     </message>
     <message>
+      <source>Midnight</source>
+      <translation>เที่ยงคืน</translation>
+    </message>
+    <message>
       <source>Minimum frequency</source>
       <translation>ความถี่ต่ำสุด</translation>
+    </message>
+    <message>
+      <source>Mint</source>
+      <translation>มินต์</translation>
     </message>
     <message>
       <source>Missing RIFF padding byte</source>
@@ -2624,6 +2652,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>OK</source>
       <translation>ตกลง</translation>
+    </message>
+    <message>
+      <source>Ocean</source>
+      <translation>มหาสมุทร</translation>
     </message>
     <message>
       <source>Octave</source>
@@ -2800,6 +2832,10 @@ Do you want to delete it anyway?</source>
       <source>Panel speaker</source>
       <translation>ลำโพงแบบแผง</translation>
       <extracomment>Panel-format speaker category, including planar/electrostatic models; not an application UI panel.</extracomment>
+    </message>
+    <message>
+      <source>Paper</source>
+      <translation>กระดาษ</translation>
     </message>
     <message>
       <source>Parent directory</source>
@@ -3423,6 +3459,10 @@ Do you want to delete it anyway?</source>
       <translation>ร็อก</translation>
     </message>
     <message>
+      <source>Rose</source>
+      <translation>กุหลาบ</translation>
+    </message>
+    <message>
       <source>Route gain must be between -120 and +12 dB</source>
       <extracomment>Standalone --route OUT:IN:DB matrix entry gain, inclusive -120 to +12 dB; machine numeric syntax and dB identifier unchanged. Not post gain or channel trim, whose ranges differ.</extracomment>
       <translation>เกนของเส้นทางต้องอยู่ระหว่าง -120 ถึง +12 dB</translation>
@@ -3718,6 +3758,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Size test playback buffer</source>
       <translation>หาขนาดบัฟเฟอร์การเล่นเสียงทดสอบ</translation>
+    </message>
+    <message>
+      <source>Sky</source>
+      <translation>ท้องฟ้า</translation>
     </message>
     <message>
       <source>Slapback echo</source>
@@ -4544,6 +4588,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Windows will request administrator approval for the signed driver manager. Setup will tell you if a restart is required.</source>
       <translation>Windows จะขออนุมัติจากผู้ดูแลระบบสำหรับโปรแกรมจัดการไดรเวอร์ที่มีลายเซ็นดิจิทัล โปรแกรมติดตั้งจะแจ้งว่าจำเป็นต้องรีสตาร์ตหรือไม่</translation>
+    </message>
+    <message>
+      <source>Wine</source>
+      <translation>ไวน์</translation>
     </message>
     <message>
       <source>Write speaker buffer</source>

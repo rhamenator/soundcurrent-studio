@@ -566,6 +566,10 @@ Chcete ho aj tak zmazať?</translation>
       <extracomment>Instrument tuner preset for standard bass-guitar strings.</extracomment>
     </message>
     <message>
+      <source>Black</source>
+      <translation>Čierny</translation>
+    </message>
+    <message>
       <source>Blue</source>
       <translation>Modrá</translation>
     </message>
@@ -791,6 +795,10 @@ Chcete ho aj tak zmazať?</translation>
       <source>Changes apply immediately</source>
       <translation>Zmeny sa prejavia okamžite</translation>
       <extracomment>Studio is in live-editing mode. Effect/mixer changes update the configured engine immediately, audible when playback is enabled. The staged Apply settings button is hidden in this mode. Native review unverified.</extracomment>
+    </message>
+    <message>
+      <source>Changes take effect at once. Dark is SoundCurrent's original look. Follow system switches between Dark and Light with your system setting, and uses High contrast when it is turned on. Any accent color can go with any theme, and is adjusted where needed so text stays readable.</source>
+      <translation>Zmeny sa prejavia hneď. Tmavý je pôvodný vzhľad SoundCurrent. Podľa systému prepína medzi Tmavým a Svetlým podľa nastavenia systému a pri zapnutí použije Vysoký kontrast. Ku každému motívu možno použiť ľubovoľnú farbu zvýraznenia; podľa potreby sa upraví, aby text zostal čitateľný.</translation>
     </message>
     <message>
       <source>Channel</source>
@@ -1458,6 +1466,10 @@ Chcete ho aj tak zmazať?</translation>
       <translation>Typ zariadenia</translation>
     </message>
     <message>
+      <source>Espresso</source>
+      <translation>Espresso</translation>
+    </message>
+    <message>
       <source>Estimate profile</source>
       <translation>Odhadnúť profil</translation>
     </message>
@@ -1642,8 +1654,8 @@ Chcete ho aj tak zmazať?</translation>
       <translation>Podľa systému</translation>
     </message>
     <message>
-      <source>Follow system switches between light and dark with your system setting, and uses high contrast when it is turned on. Accent colors are adjusted where needed so text stays readable.</source>
-      <translation>Voľba Podľa systému prepína medzi svetlým a tmavým vzhľadom podľa nastavenia systému a pri zapnutom vysokom kontraste použije vysoký kontrast. Farby zvýraznenia sa v prípade potreby upravia, aby text zostal čitateľný.</translation>
+      <source>Forest</source>
+      <translation>Lesný</translation>
     </message>
     <message>
       <source>Forward</source>
@@ -1720,6 +1732,10 @@ Chcete ho aj tak zmazať?</translation>
     <message>
       <source>Gold</source>
       <translation>Zlatá</translation>
+    </message>
+    <message>
+      <source>Graphite</source>
+      <translation>Grafitový</translation>
     </message>
     <message>
       <source>Gray</source>
@@ -2161,6 +2177,10 @@ Chcete ho aj tak zmazať?</translation>
       <translation>Veľká sála</translation>
     </message>
     <message>
+      <source>Lavender</source>
+      <translation>Levanduľový</translation>
+    </message>
+    <message>
       <source>Layout</source>
       <translation>Rozloženie</translation>
     </message>
@@ -2450,8 +2470,16 @@ Chcete ho aj tak zmazať?</translation>
       <translation>Vypršal časový limit spustenia mikrofónu</translation>
     </message>
     <message>
+      <source>Midnight</source>
+      <translation>Polnočný</translation>
+    </message>
+    <message>
       <source>Minimum frequency</source>
       <translation>Minimálna frekvencia</translation>
+    </message>
+    <message>
+      <source>Mint</source>
+      <translation>Mätový</translation>
     </message>
     <message>
       <source>Missing RIFF padding byte</source>
@@ -2624,6 +2652,10 @@ Chcete ho aj tak zmazať?</translation>
     <message>
       <source>OK</source>
       <translation>OK</translation>
+    </message>
+    <message>
+      <source>Ocean</source>
+      <translation>Oceánový</translation>
     </message>
     <message>
       <source>Octave</source>
@@ -2800,6 +2832,10 @@ Chcete ho aj tak zmazať?</translation>
       <source>Panel speaker</source>
       <translation>Panelový reproduktor</translation>
       <extracomment>Panel-format speaker category, including planar/electrostatic models; not an application UI panel.</extracomment>
+    </message>
+    <message>
+      <source>Paper</source>
+      <translation>Papierový</translation>
     </message>
     <message>
       <source>Parent directory</source>
@@ -3423,6 +3459,10 @@ Chcete ho aj tak zmazať?</translation>
       <translation>Rock</translation>
     </message>
     <message>
+      <source>Rose</source>
+      <translation>Ružový</translation>
+    </message>
+    <message>
       <source>Route gain must be between -120 and +12 dB</source>
       <extracomment>Standalone --route OUT:IN:DB matrix entry gain, inclusive -120 to +12 dB; machine numeric syntax and dB identifier unchanged. Not post gain or channel trim, whose ranges differ.</extracomment>
       <translation>Zosilnenie trasy musí byť medzi -120 a +12 dB</translation>
@@ -3718,6 +3758,10 @@ Chcete ho aj tak zmazať?</translation>
     <message>
       <source>Size test playback buffer</source>
       <translation>Zistiť veľkosť buffera testovacieho prehrávania</translation>
+    </message>
+    <message>
+      <source>Sky</source>
+      <translation>Nebeský</translation>
     </message>
     <message>
       <source>Slapback echo</source>
@@ -4544,6 +4588,10 @@ Chcete ho aj tak zmazať?</translation>
     <message>
       <source>Windows will request administrator approval for the signed driver manager. Setup will tell you if a restart is required.</source>
       <translation>Windows požiada o schválenie správcom pre digitálne podpísaný program na správu ovládačov. Inštalačný program oznámi, či je potrebný reštart.</translation>
+    </message>
+    <message>
+      <source>Wine</source>
+      <translation>Vínový</translation>
     </message>
     <message>
       <source>Write speaker buffer</source>

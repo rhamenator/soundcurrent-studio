@@ -566,6 +566,10 @@ Yine de silmek istiyor musunuz?</translation>
       <extracomment>Instrument tuner preset for standard bass-guitar strings.</extracomment>
     </message>
     <message>
+      <source>Black</source>
+      <translation>Siyah</translation>
+    </message>
+    <message>
       <source>Blue</source>
       <translation>Mavi</translation>
     </message>
@@ -791,6 +795,10 @@ Yine de silmek istiyor musunuz?</translation>
       <source>Changes apply immediately</source>
       <translation>Değişiklikler hemen uygulanır</translation>
       <extracomment>Studio is in live-editing mode. Effect/mixer changes update the configured engine immediately, audible when playback is enabled. The staged Apply settings button is hidden in this mode. Native review unverified.</extracomment>
+    </message>
+    <message>
+      <source>Changes take effect at once. Dark is SoundCurrent's original look. Follow system switches between Dark and Light with your system setting, and uses High contrast when it is turned on. Any accent color can go with any theme, and is adjusted where needed so text stays readable.</source>
+      <translation>Değişiklikler hemen uygulanır. Koyu, SoundCurrent'ın özgün görünümüdür. Sistemi izle, sistem ayarınıza göre Koyu ve Açık arasında geçiş yapar ve açık olduğunda Yüksek karşıtlık kullanır. Her vurgu rengi her temayla kullanılabilir ve metnin okunur kalması için gerektiğinde ayarlanır.</translation>
     </message>
     <message>
       <source>Channel</source>
@@ -1458,6 +1466,10 @@ Yine de silmek istiyor musunuz?</translation>
       <translation>Ekipman türü</translation>
     </message>
     <message>
+      <source>Espresso</source>
+      <translation>Espresso</translation>
+    </message>
+    <message>
       <source>Estimate profile</source>
       <translation>Profil tahmin et</translation>
     </message>
@@ -1642,8 +1654,8 @@ Yine de silmek istiyor musunuz?</translation>
       <translation>Sistemi izle</translation>
     </message>
     <message>
-      <source>Follow system switches between light and dark with your system setting, and uses high contrast when it is turned on. Accent colors are adjusted where needed so text stays readable.</source>
-      <translation>Sistemi izle seçeneği, sistem ayarınıza göre açık ve koyu arasında geçiş yapar ve yüksek karşıtlık açıkken onu kullanır. Metnin okunabilir kalması için vurgu renkleri gerektiğinde ayarlanır.</translation>
+      <source>Forest</source>
+      <translation>Orman</translation>
     </message>
     <message>
       <source>Forward</source>
@@ -1720,6 +1732,10 @@ Yine de silmek istiyor musunuz?</translation>
     <message>
       <source>Gold</source>
       <translation>Altın</translation>
+    </message>
+    <message>
+      <source>Graphite</source>
+      <translation>Grafit</translation>
     </message>
     <message>
       <source>Gray</source>
@@ -2161,6 +2177,10 @@ Yine de silmek istiyor musunuz?</translation>
       <translation>Büyük salon</translation>
     </message>
     <message>
+      <source>Lavender</source>
+      <translation>Lavanta</translation>
+    </message>
+    <message>
       <source>Layout</source>
       <translation>Düzen</translation>
     </message>
@@ -2450,8 +2470,16 @@ Yine de silmek istiyor musunuz?</translation>
       <translation>Mikrofon başlatma zaman aşımına uğradı</translation>
     </message>
     <message>
+      <source>Midnight</source>
+      <translation>Gece yarısı</translation>
+    </message>
+    <message>
       <source>Minimum frequency</source>
       <translation>En düşük frekans</translation>
+    </message>
+    <message>
+      <source>Mint</source>
+      <translation>Nane</translation>
     </message>
     <message>
       <source>Missing RIFF padding byte</source>
@@ -2624,6 +2652,10 @@ Yine de silmek istiyor musunuz?</translation>
     <message>
       <source>OK</source>
       <translation>Tamam</translation>
+    </message>
+    <message>
+      <source>Ocean</source>
+      <translation>Okyanus</translation>
     </message>
     <message>
       <source>Octave</source>
@@ -2800,6 +2832,10 @@ Yine de silmek istiyor musunuz?</translation>
       <source>Panel speaker</source>
       <translation>Panel hoparlör</translation>
       <extracomment>Panel-format speaker category, including planar/electrostatic models; not an application UI panel.</extracomment>
+    </message>
+    <message>
+      <source>Paper</source>
+      <translation>Kâğıt</translation>
     </message>
     <message>
       <source>Parent directory</source>
@@ -3423,6 +3459,10 @@ Yine de silmek istiyor musunuz?</translation>
       <translation>Rock</translation>
     </message>
     <message>
+      <source>Rose</source>
+      <translation>Gül</translation>
+    </message>
+    <message>
       <source>Route gain must be between -120 and +12 dB</source>
       <extracomment>Standalone --route OUT:IN:DB matrix entry gain, inclusive -120 to +12 dB; machine numeric syntax and dB identifier unchanged. Not post gain or channel trim, whose ranges differ.</extracomment>
       <translation>Yönlendirme kazancı -120 ile +12 dB arasında olmalıdır</translation>
@@ -3718,6 +3758,10 @@ Yine de silmek istiyor musunuz?</translation>
     <message>
       <source>Size test playback buffer</source>
       <translation>Test sesi oynatma tamponunun boyutunu belirleme</translation>
+    </message>
+    <message>
+      <source>Sky</source>
+      <translation>Gökyüzü</translation>
     </message>
     <message>
       <source>Slapback echo</source>
@@ -4544,6 +4588,10 @@ Yine de silmek istiyor musunuz?</translation>
     <message>
       <source>Windows will request administrator approval for the signed driver manager. Setup will tell you if a restart is required.</source>
       <translation>Windows, imzalı sürücü yöneticisi için yönetici onayı isteyecektir. Kurulum programı yeniden başlatma gerekip gerekmediğini bildirecektir.</translation>
+    </message>
+    <message>
+      <source>Wine</source>
+      <translation>Şarap</translation>
     </message>
     <message>
       <source>Write speaker buffer</source>

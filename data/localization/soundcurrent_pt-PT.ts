@@ -566,6 +566,10 @@ Pretende eliminá-lo mesmo assim?</translation>
       <extracomment>Instrument tuner preset for standard bass-guitar strings.</extracomment>
     </message>
     <message>
+      <source>Black</source>
+      <translation>Preto</translation>
+    </message>
+    <message>
       <source>Blue</source>
       <translation>Azul</translation>
     </message>
@@ -791,6 +795,10 @@ Pretende eliminá-lo mesmo assim?</translation>
       <source>Changes apply immediately</source>
       <translation>As alterações são aplicadas imediatamente</translation>
       <extracomment>Studio is in live-editing mode. Effect/mixer changes update the configured engine immediately, audible when playback is enabled. The staged Apply settings button is hidden in this mode. Native review unverified.</extracomment>
+    </message>
+    <message>
+      <source>Changes take effect at once. Dark is SoundCurrent's original look. Follow system switches between Dark and Light with your system setting, and uses High contrast when it is turned on. Any accent color can go with any theme, and is adjusted where needed so text stays readable.</source>
+      <translation>As alterações têm efeito imediato. Escuro é o aspeto original do SoundCurrent. Seguir o sistema alterna entre Escuro e Claro de acordo com a definição do sistema e usa Contraste elevado quando está ativado. Qualquer cor de destaque pode ser usada com qualquer tema e é ajustada quando necessário para que o texto continue legível.</translation>
     </message>
     <message>
       <source>Channel</source>
@@ -1458,6 +1466,10 @@ Pretende eliminá-lo mesmo assim?</translation>
       <translation>Tipo de equipamento</translation>
     </message>
     <message>
+      <source>Espresso</source>
+      <translation>Expresso</translation>
+    </message>
+    <message>
       <source>Estimate profile</source>
       <translation>Estimar perfil</translation>
     </message>
@@ -1642,8 +1654,8 @@ Pretende eliminá-lo mesmo assim?</translation>
       <translation>Seguir o sistema</translation>
     </message>
     <message>
-      <source>Follow system switches between light and dark with your system setting, and uses high contrast when it is turned on. Accent colors are adjusted where needed so text stays readable.</source>
-      <translation>Seguir o sistema alterna entre claro e escuro de acordo com a definição do sistema e utiliza o contraste elevado quando este está ativado. As cores de destaque são ajustadas quando necessário para que o texto continue legível.</translation>
+      <source>Forest</source>
+      <translation>Floresta</translation>
     </message>
     <message>
       <source>Forward</source>
@@ -1720,6 +1732,10 @@ Pretende eliminá-lo mesmo assim?</translation>
     <message>
       <source>Gold</source>
       <translation>Dourado</translation>
+    </message>
+    <message>
+      <source>Graphite</source>
+      <translation>Grafite</translation>
     </message>
     <message>
       <source>Gray</source>
@@ -2161,6 +2177,10 @@ Pretende eliminá-lo mesmo assim?</translation>
       <translation>Sala grande</translation>
     </message>
     <message>
+      <source>Lavender</source>
+      <translation>Lavanda</translation>
+    </message>
+    <message>
       <source>Layout</source>
       <translation>Disposição de canais</translation>
     </message>
@@ -2450,8 +2470,16 @@ Pretende eliminá-lo mesmo assim?</translation>
       <translation>O tempo de espera para iniciar o microfone expirou</translation>
     </message>
     <message>
+      <source>Midnight</source>
+      <translation>Meia-noite</translation>
+    </message>
+    <message>
       <source>Minimum frequency</source>
       <translation>Frequência mínima</translation>
+    </message>
+    <message>
+      <source>Mint</source>
+      <translation>Menta</translation>
     </message>
     <message>
       <source>Missing RIFF padding byte</source>
@@ -2624,6 +2652,10 @@ Pretende eliminá-lo mesmo assim?</translation>
     <message>
       <source>OK</source>
       <translation>OK</translation>
+    </message>
+    <message>
+      <source>Ocean</source>
+      <translation>Oceano</translation>
     </message>
     <message>
       <source>Octave</source>
@@ -2800,6 +2832,10 @@ Pretende eliminá-lo mesmo assim?</translation>
       <source>Panel speaker</source>
       <translation>Coluna de painel</translation>
       <extracomment>Panel-format speaker category, including planar/electrostatic models; not an application UI panel.</extracomment>
+    </message>
+    <message>
+      <source>Paper</source>
+      <translation>Papel</translation>
     </message>
     <message>
       <source>Parent directory</source>
@@ -3423,6 +3459,10 @@ Pretende eliminá-lo mesmo assim?</translation>
       <translation>Rock</translation>
     </message>
     <message>
+      <source>Rose</source>
+      <translation>Rosa</translation>
+    </message>
+    <message>
       <source>Route gain must be between -120 and +12 dB</source>
       <extracomment>Standalone --route OUT:IN:DB matrix entry gain, inclusive -120 to +12 dB; machine numeric syntax and dB identifier unchanged. Not post gain or channel trim, whose ranges differ.</extracomment>
       <translation>O ganho da rota deve estar entre -120 e +12 dB</translation>
@@ -3718,6 +3758,10 @@ Pretende eliminá-lo mesmo assim?</translation>
     <message>
       <source>Size test playback buffer</source>
       <translation>Determinar o tamanho do buffer de reprodução de teste</translation>
+    </message>
+    <message>
+      <source>Sky</source>
+      <translation>Céu</translation>
     </message>
     <message>
       <source>Slapback echo</source>
@@ -4544,6 +4588,10 @@ Pretende eliminá-lo mesmo assim?</translation>
     <message>
       <source>Windows will request administrator approval for the signed driver manager. Setup will tell you if a restart is required.</source>
       <translation>O Windows pedirá autorização de administrador para o gestor de controladores assinado. O instalador indicará se é necessário reiniciar.</translation>
+    </message>
+    <message>
+      <source>Wine</source>
+      <translation>Vinho</translation>
     </message>
     <message>
       <source>Write speaker buffer</source>
