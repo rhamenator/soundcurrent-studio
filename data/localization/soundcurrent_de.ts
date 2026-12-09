@@ -199,6 +199,10 @@ Möchten Sie die Datei trotzdem löschen?</translation>
       <translation>Abbrechen</translation>
     </message>
     <message>
+      <source>Accent color</source>
+      <translation>Akzentfarbe</translation>
+    </message>
+    <message>
       <source>Acoustic</source>
       <translation>Akustisch</translation>
     </message>
@@ -351,6 +355,10 @@ Möchten Sie die Datei trotzdem löschen?</translation>
     <message>
       <source>Another equalizer route is present: %1. Quit it before using SoundCurrent.</source>
       <translation>Ein anderer Equalizer-Audioweg ist vorhanden: %1. Beenden Sie die zugehörige App, bevor Sie SoundCurrent verwenden.</translation>
+    </message>
+    <message>
+      <source>Appearance</source>
+      <translation>Darstellung</translation>
     </message>
     <message>
       <source>Application mixer</source>
@@ -946,6 +954,10 @@ Möchten Sie die Datei trotzdem löschen?</translation>
       <extracomment>Qt text-editing context-menu action; operates on text selection and clipboard, not files or audio processing.</extracomment>
     </message>
     <message>
+      <source>Correction EQ</source>
+      <translation>Korrektur-EQ</translation>
+    </message>
+    <message>
       <source>Correction filters:</source>
       <translation>Korrekturfilter:</translation>
       <extracomment>Heading for the actual bounded EQ correction filters in the imported profile; JSON identifiers below remain unchanged.</extracomment>
@@ -1116,6 +1128,14 @@ Möchten Sie die Datei trotzdem löschen?</translation>
       <translation>Benutzerdefiniert</translation>
     </message>
     <message>
+      <source>Custom accent color, as #RRGGBB</source>
+      <translation>Eigene Akzentfarbe als #RRGGBB</translation>
+    </message>
+    <message>
+      <source>Custom color</source>
+      <translation>Eigene Farbe</translation>
+    </message>
+    <message>
       <source>Custom copy of %1</source>
       <translation>Benutzerdefinierte Kopie von %1</translation>
       <extracomment>App-authored editable defaults or provenance for a newly created/imported profile or explicitly saved copy. Existing saved/imported metadata remains verbatim. Never translate filenames, hashes or source IDs substituted for placeholders.</extracomment>
@@ -1132,6 +1152,10 @@ Möchten Sie die Datei trotzdem löschen?</translation>
     <message>
       <source>Dance</source>
       <translation>Dance</translation>
+    </message>
+    <message>
+      <source>Dark</source>
+      <translation>Dunkel</translation>
     </message>
     <message>
       <source>Date modified</source>
@@ -1610,6 +1634,14 @@ Möchten Sie die Datei trotzdem löschen?</translation>
       <extracomment>Qt fallback file chooser caption. Navigation refers to folders/files, never audio playback or signal routing. User filenames and paths must remain unchanged.</extracomment>
     </message>
     <message>
+      <source>Follow system</source>
+      <translation>Wie System</translation>
+    </message>
+    <message>
+      <source>Follow system switches between light and dark with your system setting, and uses high contrast when it is turned on. Accent colors are adjusted where needed so text stays readable.</source>
+      <translation>„Wie System“ wechselt mit Ihrer Systemeinstellung zwischen hell und dunkel und verwendet hohen Kontrast, wenn er eingeschaltet ist. Akzentfarben werden bei Bedarf angepasst, damit Text lesbar bleibt.</translation>
+    </message>
+    <message>
       <source>Forward</source>
       <translation>Vorwärts</translation>
       <extracomment>Qt fallback file chooser caption. Navigation refers to folders/files, never audio playback or signal routing. User filenames and paths must remain unchanged.</extracomment>
@@ -1682,6 +1714,10 @@ Möchten Sie die Datei trotzdem löschen?</translation>
       <extracomment>Qt fallback file chooser caption. Navigation refers to folders/files, never audio playback or signal routing. User filenames and paths must remain unchanged.</extracomment>
     </message>
     <message>
+      <source>Gold</source>
+      <translation>Gold</translation>
+    </message>
+    <message>
       <source>Gray</source>
       <translation>Grau</translation>
     </message>
@@ -1708,6 +1744,10 @@ Möchten Sie die Datei trotzdem löschen?</translation>
     <message>
       <source>Hide advanced controls</source>
       <translation>Erweiterte Regler ausblenden</translation>
+    </message>
+    <message>
+      <source>High contrast</source>
+      <translation>Hoher Kontrast</translation>
     </message>
     <message>
       <source>High pass</source>
@@ -2142,6 +2182,10 @@ Möchten Sie die Datei trotzdem löschen?</translation>
       <translation>Die Bibliothek überschreitet 16 MiB.</translation>
     </message>
     <message>
+      <source>Light</source>
+      <translation>Hell</translation>
+    </message>
+    <message>
       <source>Limiter</source>
       <translation>Limiter</translation>
       <extracomment>Audio peak-level limiter enable, independent of compression/expansion. In Studio it links all output channels after output gain. Not a speed/rate limiter. Native review unverified.</extracomment>
@@ -2279,6 +2323,10 @@ Möchten Sie die Datei trotzdem löschen?</translation>
       <source>Measured response</source>
       <translation>Gemessener Frequenzgang</translation>
       <extracomment>Editable family default for imported relative frequency-response measurements; not the already-inverted correction EQ.</extracomment>
+    </message>
+    <message>
+      <source>Measured response, when supplied. Vertical scale is relative dB.</source>
+      <translation>Gemessener Frequenzgang, falls vorhanden. Die senkrechte Skala zeigt relative dB.</translation>
     </message>
     <message>
       <source>Measured responses must overlap by at least two octaves.</source>
@@ -2698,6 +2746,10 @@ Möchten Sie die Datei trotzdem löschen?</translation>
       <extracomment>Cable setup launch progress. %1 is stable VB-CABLE name. Opening installer, not claim of successful installation.</extracomment>
     </message>
     <message>
+      <source>Orange</source>
+      <translation>Orange</translation>
+    </message>
+    <message>
       <source>Outdoor speaker</source>
       <translation>Außenlautsprecher</translation>
       <extracomment>Speaker designed for outdoor use; not an output device selector.</extracomment>
@@ -2784,6 +2836,10 @@ Möchten Sie die Datei trotzdem löschen?</translation>
     <message>
       <source>Piano</source>
       <translation>Klavier</translation>
+    </message>
+    <message>
+      <source>Pink</source>
+      <translation>Rosa</translation>
     </message>
     <message>
       <source>Pink noise</source>
@@ -2949,6 +3005,10 @@ Möchten Sie die Datei trotzdem löschen?</translation>
     <message>
       <source>Punchy Bass</source>
       <translation>Kräftiger Bass</translation>
+    </message>
+    <message>
+      <source>Purple</source>
+      <translation>Lila</translation>
     </message>
     <message>
       <source>Quiet logarithmic sweep</source>
@@ -3122,6 +3182,10 @@ Möchten Sie die Datei trotzdem löschen?</translation>
       <extracomment>Qt fallback file chooser caption. Navigation refers to folders/files, never audio playback or signal routing. User filenames and paths must remain unchanged.</extracomment>
     </message>
     <message>
+      <source>Red</source>
+      <translation>Rot</translation>
+    </message>
+    <message>
       <source>Redo</source>
       <translation>Wiederholen</translation>
       <extracomment>Reapply the last undone text edit; does not reset the audio profile.</extracomment>
@@ -3231,6 +3295,10 @@ Möchten Sie die Datei trotzdem löschen?</translation>
     <message>
       <source>Reset</source>
       <translation>Zurücksetzen</translation>
+    </message>
+    <message>
+      <source>Reset accent</source>
+      <translation>Akzentfarbe zurücksetzen</translation>
     </message>
     <message>
       <source>Reset all</source>
@@ -3899,6 +3967,10 @@ Möchten Sie die Datei trotzdem löschen?</translation>
       <extracomment>Speaker used for surround audio channels; not an app surround-mode toggle.</extracomment>
     </message>
     <message>
+      <source>System accent color</source>
+      <translation>Akzentfarbe des Systems</translation>
+    </message>
+    <message>
       <source>System response profile editor opened. Saved profiles are available in the equipment library.</source>
       <translation>Der Editor für den Systemfrequenzgang wurde geöffnet. Gespeicherte Profile sind in der Gerätebibliothek verfügbar.</translation>
     </message>
@@ -3917,8 +3989,8 @@ Möchten Sie die Datei trotzdem löschen?</translation>
       <translation>Die Ausklangdauer muss zwischen 0 und 30 Sekunden liegen</translation>
     </message>
     <message>
-      <source>Teal: correction EQ. Orange: measured response, when supplied. Vertical scale is relative dB.</source>
-      <translation>Türkis: Korrektur-EQ. Orange: gemessener Frequenzgang, sofern vorhanden. Die vertikale Skala zeigt relative dB.</translation>
+      <source>Teal</source>
+      <translation>Blaugrün</translation>
     </message>
     <message>
       <source>Test channel meters with a silent generated signal</source>
@@ -4017,6 +4089,14 @@ Möchten Sie die Datei trotzdem löschen?</translation>
     <message>
       <source>The update's release signature is missing or invalid. Nothing was installed.</source>
       <translation>Die Release-Signatur des Updates fehlt oder ist ungültig. Es wurde nichts installiert.</translation>
+    </message>
+    <message>
+      <source>Theme</source>
+      <translation>Design</translation>
+    </message>
+    <message>
+      <source>Theme default</source>
+      <translation>Standard des Designs</translation>
     </message>
     <message>
       <source>This Studio layout has more channels than the output device. Use offline editing or select a compatible device.</source>

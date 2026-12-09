@@ -199,6 +199,10 @@ Vil du likevel sletta ho?</translation>
       <translation>Avbryt</translation>
     </message>
     <message>
+      <source>Accent color</source>
+      <translation>Uthevingsfarge</translation>
+    </message>
+    <message>
       <source>Acoustic</source>
       <translation>Akustisk</translation>
     </message>
@@ -351,6 +355,10 @@ Vil du likevel sletta ho?</translation>
     <message>
       <source>Another equalizer route is present: %1. Quit it before using SoundCurrent.</source>
       <translation>Ei anna equalizerruting finst: %1. Avslutt henne før du brukar SoundCurrent.</translation>
+    </message>
+    <message>
+      <source>Appearance</source>
+      <translation>Utsjånad</translation>
     </message>
     <message>
       <source>Application mixer</source>
@@ -946,6 +954,10 @@ Vil du likevel sletta ho?</translation>
       <extracomment>Qt text-editing context-menu action; operates on text selection and clipboard, not files or audio processing.</extracomment>
     </message>
     <message>
+      <source>Correction EQ</source>
+      <translation>Korreksjons-EQ</translation>
+    </message>
+    <message>
       <source>Correction filters:</source>
       <translation>Korreksjonsfilter:</translation>
       <extracomment>Heading for the actual bounded EQ correction filters in the imported profile; JSON identifiers below remain unchanged.</extracomment>
@@ -1116,6 +1128,14 @@ Vil du likevel sletta ho?</translation>
       <translation>Eigendefinert</translation>
     </message>
     <message>
+      <source>Custom accent color, as #RRGGBB</source>
+      <translation>Eigendefinert uthevingsfarge som #RRGGBB</translation>
+    </message>
+    <message>
+      <source>Custom color</source>
+      <translation>Eigendefinert farge</translation>
+    </message>
+    <message>
       <source>Custom copy of %1</source>
       <translation>Tilpassa kopi av %1</translation>
       <extracomment>App-authored editable defaults or provenance for a newly created/imported profile or explicitly saved copy. Existing saved/imported metadata remains verbatim. Never translate filenames, hashes or source IDs substituted for placeholders.</extracomment>
@@ -1132,6 +1152,10 @@ Vil du likevel sletta ho?</translation>
     <message>
       <source>Dance</source>
       <translation>Dans</translation>
+    </message>
+    <message>
+      <source>Dark</source>
+      <translation>Mørk</translation>
     </message>
     <message>
       <source>Date modified</source>
@@ -1610,6 +1634,14 @@ Vil du likevel sletta ho?</translation>
       <extracomment>Qt fallback file chooser caption. Navigation refers to folders/files, never audio playback or signal routing. User filenames and paths must remain unchanged.</extracomment>
     </message>
     <message>
+      <source>Follow system</source>
+      <translation>Følg systemet</translation>
+    </message>
+    <message>
+      <source>Follow system switches between light and dark with your system setting, and uses high contrast when it is turned on. Accent colors are adjusted where needed so text stays readable.</source>
+      <translation>Følg systemet byter mellom lys og mørk etter systeminnstillinga di, og brukar høg kontrast når det er slått på. Uthevingsfargar vert justerte ved behov slik at teksten held seg lesbar.</translation>
+    </message>
+    <message>
       <source>Forward</source>
       <translation>Fram</translation>
       <extracomment>Qt fallback file chooser caption. Navigation refers to folders/files, never audio playback or signal routing. User filenames and paths must remain unchanged.</extracomment>
@@ -1682,6 +1714,10 @@ Vil du likevel sletta ho?</translation>
       <extracomment>Qt fallback file chooser caption. Navigation refers to folders/files, never audio playback or signal routing. User filenames and paths must remain unchanged.</extracomment>
     </message>
     <message>
+      <source>Gold</source>
+      <translation>Gull</translation>
+    </message>
+    <message>
       <source>Gray</source>
       <translation>Grå</translation>
     </message>
@@ -1708,6 +1744,10 @@ Vil du likevel sletta ho?</translation>
     <message>
       <source>Hide advanced controls</source>
       <translation>Gøym avanserte kontrollar</translation>
+    </message>
+    <message>
+      <source>High contrast</source>
+      <translation>Høg kontrast</translation>
     </message>
     <message>
       <source>High pass</source>
@@ -2142,6 +2182,10 @@ Vil du likevel sletta ho?</translation>
       <translation>Biblioteket er større enn 16 MiB.</translation>
     </message>
     <message>
+      <source>Light</source>
+      <translation>Lys</translation>
+    </message>
+    <message>
       <source>Limiter</source>
       <translation>Limiter</translation>
       <extracomment>Audio peak-level limiter enable, independent of compression/expansion. In Studio it links all output channels after output gain. Not a speed/rate limiter. Native review unverified.</extracomment>
@@ -2279,6 +2323,10 @@ Vil du likevel sletta ho?</translation>
       <source>Measured response</source>
       <translation>Målt respons</translation>
       <extracomment>Editable family default for imported relative frequency-response measurements; not the already-inverted correction EQ.</extracomment>
+    </message>
+    <message>
+      <source>Measured response, when supplied. Vertical scale is relative dB.</source>
+      <translation>Målt respons, når han finst. Den loddrette skalaen er relative dB.</translation>
     </message>
     <message>
       <source>Measured responses must overlap by at least two octaves.</source>
@@ -2698,6 +2746,10 @@ Vil du likevel sletta ho?</translation>
       <extracomment>Cable setup launch progress. %1 is stable VB-CABLE name. Opening installer, not claim of successful installation.</extracomment>
     </message>
     <message>
+      <source>Orange</source>
+      <translation>Oransje</translation>
+    </message>
+    <message>
       <source>Outdoor speaker</source>
       <translation>Utandørshøgtalar</translation>
       <extracomment>Speaker designed for outdoor use; not an output device selector.</extracomment>
@@ -2784,6 +2836,10 @@ Vil du likevel sletta ho?</translation>
     <message>
       <source>Piano</source>
       <translation>Piano</translation>
+    </message>
+    <message>
+      <source>Pink</source>
+      <translation>Rosa</translation>
     </message>
     <message>
       <source>Pink noise</source>
@@ -2949,6 +3005,10 @@ Vil du likevel sletta ho?</translation>
     <message>
       <source>Punchy Bass</source>
       <translation>Slagkraftig bass</translation>
+    </message>
+    <message>
+      <source>Purple</source>
+      <translation>Lilla</translation>
     </message>
     <message>
       <source>Quiet logarithmic sweep</source>
@@ -3122,6 +3182,10 @@ Vil du likevel sletta ho?</translation>
       <extracomment>Qt fallback file chooser caption. Navigation refers to folders/files, never audio playback or signal routing. User filenames and paths must remain unchanged.</extracomment>
     </message>
     <message>
+      <source>Red</source>
+      <translation>Raud</translation>
+    </message>
+    <message>
       <source>Redo</source>
       <translation>Gjer om</translation>
       <extracomment>Reapply the last undone text edit; does not reset the audio profile.</extracomment>
@@ -3231,6 +3295,10 @@ Vil du likevel sletta ho?</translation>
     <message>
       <source>Reset</source>
       <translation>Tilbakestill</translation>
+    </message>
+    <message>
+      <source>Reset accent</source>
+      <translation>Tilbakestill uthevingsfarge</translation>
     </message>
     <message>
       <source>Reset all</source>
@@ -3899,6 +3967,10 @@ Vil du likevel sletta ho?</translation>
       <extracomment>Speaker used for surround audio channels; not an app surround-mode toggle.</extracomment>
     </message>
     <message>
+      <source>System accent color</source>
+      <translation>Uthevingsfargen til systemet</translation>
+    </message>
+    <message>
       <source>System response profile editor opened. Saved profiles are available in the equipment library.</source>
       <translation>Profilredigering for systemets frekvensrespons er opna. Lagra profilar finst i utstyrsbiblioteket.</translation>
     </message>
@@ -3917,8 +3989,8 @@ Vil du likevel sletta ho?</translation>
       <translation>Etterklangstida til effektane må vere mellom 0 og 30 sekund</translation>
     </message>
     <message>
-      <source>Teal: correction EQ. Orange: measured response, when supplied. Vertical scale is relative dB.</source>
-      <translation>Turkis: korreksjons-EQ. Oransje: målt frekvensrespons når tilgjengeleg. Den loddrette skalaen viser relative dB.</translation>
+      <source>Teal</source>
+      <translation>Blågrøn</translation>
     </message>
     <message>
       <source>Test channel meters with a silent generated signal</source>
@@ -4017,6 +4089,14 @@ Vil du likevel sletta ho?</translation>
     <message>
       <source>The update's release signature is missing or invalid. Nothing was installed.</source>
       <translation>Utgivingssignaturen for oppdateringa manglar eller er ugyldig. Ingenting vart installert.</translation>
+    </message>
+    <message>
+      <source>Theme</source>
+      <translation>Tema</translation>
+    </message>
+    <message>
+      <source>Theme default</source>
+      <translation>Standard for temaet</translation>
     </message>
     <message>
       <source>This Studio layout has more channels than the output device. Use offline editing or select a compatible device.</source>

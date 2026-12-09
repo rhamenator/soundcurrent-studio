@@ -9,6 +9,7 @@
 #include "button_help.h"
 #include "accelerating_spinbox.h"
 #include "settings_dialogs.h"
+#include "theme.h"
 #include <QSignalBlocker>
 #include <QStandardItemModel>
 #include <QCheckBox>
@@ -308,7 +309,7 @@ protected:
     void paintEvent(QPaintEvent *) override {
         struct PaintTimer {ScopeCanvas *canvas;QElapsedTimer timer;explicit PaintTimer(ScopeCanvas *c):canvas(c){timer.start();}
             ~PaintTimer(){canvas->paintMs_=.8*canvas->paintMs_+.2*timer.nsecsElapsed()/1e6;}} paintTimer(this);
-        QPainter p(this);p.setLayoutDirection(Qt::LeftToRight);p.setRenderHint(QPainter::Antialiasing);p.fillRect(rect(),QColor("#111827"));
+        QPainter p(this);p.setLayoutDirection(Qt::LeftToRight);p.setRenderHint(QPainter::Antialiasing);p.fillRect(rect(),::soundcurrent::theme::current().window);
         const auto plot=plotRect();const auto &s=data->settings;
         const auto relative=data->relativeDb();
         const bool comparison=mode==View::Microphone && !relative.empty();
@@ -342,7 +343,7 @@ protected:
             }
             p.setRenderHint(QPainter::SmoothPixmapTransform);p.drawImage(plot,q);
         }
-        p.setPen(QColor("#9bacc2"));
+        p.setPen(::soundcurrent::theme::current().muted);
         if(mode!=View::Tuner && mode!=View::Vectorscope){
             const QString unit=mode==View::Waterfall?QString():mode==View::Waveform?QString():comparison?QString("dB"):s.amplitude?QString("×"):QString("dBFS");
             p.drawText(QRectF(2,0,52,17),Qt::AlignRight,unit);
@@ -354,14 +355,14 @@ protected:
             for(int lane=0;lane<lanes;++lane){const double laneTop=plot.top()+lane*plot.height()/lanes,laneBottom=laneTop+plot.height()/lanes;
                 for(double hz:frequencyTicks(plot.height()/lanes,28.)){
                     const double y=laneBottom-ratio(hz)*plot.height()/lanes;
-                    p.setPen(QColor("#9bacc2"));
+                    p.setPen(::soundcurrent::theme::current().muted);
                     p.drawText(QRectF(0,y-9,plot.left()-8,18),Qt::AlignRight,formatFrequency(hz));
                     p.drawText(QRectF(plot.right()+5,y-9,width()-plot.right()-7,18),Qt::AlignLeft,formatFrequency(hz));
-                    if(s.grid){p.setPen(QColor("#475569"));p.drawLine(QPointF(plot.left(),y),QPointF(plot.right(),y));}
+                    if(s.grid){p.setPen(::soundcurrent::theme::current().gridStrong);p.drawLine(QPointF(plot.left(),y),QPointF(plot.right(),y));}
                 }
                 if(lanes==2)p.drawText(QPointF(plot.left()+5,laneTop+15),lane==0?SC_TR("L"):SC_TR("R"));
             }
-            p.setPen(QColor("#9bacc2"));
+            p.setPen(::soundcurrent::theme::current().muted);
             for(double r:{0.,.25,.5,.75,1.})p.drawText(QRectF(plot.left()+r*plot.width()-45,plot.bottom()+3,90,18),Qt::AlignCenter,displayNumber(timeAt(r))+" s");
             p.drawText(QRectF(plot.left(),plot.bottom()+20,plot.width(),18),Qt::AlignLeft,displayNumber(displayCeiling-s.sensitivity)+" … "+displayNumber(displayCeiling)+" dBFS");
         } else if(mode!=View::Tuner && mode!=View::Vectorscope){
@@ -369,19 +370,19 @@ protected:
                 const double y=plot.bottom()-r*plot.height();
                 const double value=mode==View::Waveform?(2*r-1)*waveLimit_:(s.amplitude && !comparison)?r:top-span*(1-r);
                 p.drawText(QRectF(0,y-9,plot.left()-8,18),Qt::AlignRight,displayNumber(value));
-                if(s.grid){p.setPen(QColor("#334155"));p.drawLine(QPointF(plot.left(),y),QPointF(plot.right(),y));p.setPen(QColor("#9bacc2"));}
+                if(s.grid){p.setPen(::soundcurrent::theme::current().grid);p.drawLine(QPointF(plot.left(),y),QPointF(plot.right(),y));p.setPen(::soundcurrent::theme::current().muted);}
                 if(mode==View::Waveform){
                     const double x=plot.left()+r*plot.width();
                     p.drawText(QRectF(x-45,plot.bottom()+3,90,18),Qt::AlignCenter,displayNumber(timeAt(r))+" s");
-                    if(s.grid){p.setPen(QColor("#334155"));p.drawLine(QPointF(x,plot.top()),QPointF(x,plot.bottom()));p.setPen(QColor("#9bacc2"));}
+                    if(s.grid){p.setPen(::soundcurrent::theme::current().grid);p.drawLine(QPointF(x,plot.top()),QPointF(x,plot.bottom()));p.setPen(::soundcurrent::theme::current().muted);}
                 }
             }
             if(mode!=View::Waveform)for(double hz:frequencyTicks(plot.width(),92.)){
                 const double x=plot.left()+ratio(hz)*plot.width();
-                p.setPen(QColor("#9bacc2"));p.drawText(QRectF(x-45,plot.bottom()+3,90,18),Qt::AlignCenter,formatFrequency(hz));
-                if(s.grid){p.setPen(QColor("#334155"));p.drawLine(QPointF(x,plot.top()),QPointF(x,plot.bottom()));}
+                p.setPen(::soundcurrent::theme::current().muted);p.drawText(QRectF(x-45,plot.bottom()+3,90,18),Qt::AlignCenter,formatFrequency(hz));
+                if(s.grid){p.setPen(::soundcurrent::theme::current().grid);p.drawLine(QPointF(x,plot.top()),QPointF(x,plot.bottom()));}
             }
-            p.setPen(QColor("#9bacc2"));
+            p.setPen(::soundcurrent::theme::current().muted);
             p.drawText(QRectF(plot.left(),plot.bottom()+20,plot.width(),18),Qt::AlignCenter,QString());
         }
         p.save();p.setClipRect(plot.adjusted(-1,-1,1,1));
@@ -393,11 +394,11 @@ protected:
                 p.setPen(QPen(color,std::max(1.,columnWidth),Qt::SolidLine,Qt::FlatCap));
                 for(int j=firstColumn;j<n;++j){const auto &column=waveCols_[std::size_t(j)];const double x=plot.right()-(n-1-j+.5)*columnWidth;
                     const double y1=center-column.hi[channel]*scale,y2=center-column.lo[channel]*scale;p.drawLine(QPointF(x,y1),QPointF(x,std::max(y2,y1+1.)));}};
-            if(s.layout==1)envelope(s.channel==1?0:s.channel==2?1:2,QColor("#55d7c3"));
-            else {envelope(0,QColor("#55d7c3"));envelope(1,QColor("#e6b450"));}
+            if(s.layout==1)envelope(s.channel==1?0:s.channel==2?1:2,::soundcurrent::theme::current().accent);
+            else {envelope(0,::soundcurrent::theme::current().accent);envelope(1,::soundcurrent::theme::current().warning);}
         } else if(mode==View::Vectorscope){
-            const double radius=std::min(plot.width(),plot.height())*.45;const QPointF c=plot.center();p.setPen(QColor("#475569"));p.drawEllipse(c,radius,radius);p.drawLine(QPointF(c.x()-radius,c.y()),QPointF(c.x()+radius,c.y()));p.drawLine(QPointF(c.x(),c.y()-radius),QPointF(c.x(),c.y()+radius));
-            p.setPen(QPen(QColor("#55d7c3"),1));QPainterPath path;for(std::size_t i=0;i<data->left.size();++i){QPointF point(c.x()+(data->left[i]-data->right[i])*.5*radius/waveLimit_,c.y()-(data->left[i]+data->right[i])*.5*radius/waveLimit_);if(i==0)path.moveTo(point);else path.lineTo(point);}p.drawPath(path);
+            const double radius=std::min(plot.width(),plot.height())*.45;const QPointF c=plot.center();p.setPen(::soundcurrent::theme::current().gridStrong);p.drawEllipse(c,radius,radius);p.drawLine(QPointF(c.x()-radius,c.y()),QPointF(c.x()+radius,c.y()));p.drawLine(QPointF(c.x(),c.y()-radius),QPointF(c.x(),c.y()+radius));
+            p.setPen(QPen(::soundcurrent::theme::current().accent,1));QPainterPath path;for(std::size_t i=0;i<data->left.size();++i){QPointF point(c.x()+(data->left[i]-data->right[i])*.5*radius/waveLimit_,c.y()-(data->left[i]+data->right[i])*.5*radius/waveLimit_);if(i==0)path.moveTo(point);else path.lineTo(point);}p.drawPath(path);
             p.drawText(plot.adjusted(0,0,0,-4),Qt::AlignBottom|Qt::AlignHCenter,QString::fromUtf8("ρ ")+QLocale().toString(data->correlation,'f',2));
         } else if(mode==View::Tuner){
             // Scrolling note display on top (time runs left to right, newest at the right), then the chord (optional),
@@ -420,40 +421,40 @@ protected:
             const int lowMidi=std::clamp(rollLowNow(),24,85-rows);const double rowHeight=roll.height()/rows;
             if(rollBar)QMetaObject::invokeMethod(rollBar,[bar=rollBar,rows,lowMidi]{if(!bar->isVisible())return;const QSignalBlocker block(bar);const int range=std::max(0,61-rows);bar->setRange(0,range);bar->setPageStep(rows);bar->setValue(std::clamp(85-rows-lowMidi,0,range));},Qt::QueuedConnection);
             static const bool black[12]={false,true,false,true,false,false,true,false,true,false,true,false};
-            p.fillRect(roll,QColor("#0f1722"));
-            for(int m=lowMidi;m<lowMidi+rows;++m){const double y=roll.bottom()-(m-lowMidi+1)*rowHeight;if(black[m%12])p.fillRect(QRectF(roll.left(),y,roll.width(),rowHeight),QColor("#16202d"));
-                if(m%12==0){p.setPen(QColor("#30445b"));p.drawLine(QPointF(roll.left(),y+rowHeight),QPointF(roll.right(),y+rowHeight));}
-                if(m%12==0 || rowHeight>=11){p.setPen(QColor(m%12==0?"#cbd5e1":"#9fb0c3"));p.drawText(QRectF(area.left(),y+rowHeight/2-8,keysWidth-4,16),Qt::AlignRight|Qt::AlignVCenter,noteName(m));}}
+            p.fillRect(roll,::soundcurrent::theme::current().plotDeep);
+            for(int m=lowMidi;m<lowMidi+rows;++m){const double y=roll.bottom()-(m-lowMidi+1)*rowHeight;if(black[m%12])p.fillRect(QRectF(roll.left(),y,roll.width(),rowHeight),::soundcurrent::theme::current().plotAlt);
+                if(m%12==0){p.setPen(::soundcurrent::theme::current().grid);p.drawLine(QPointF(roll.left(),y+rowHeight),QPointF(roll.right(),y+rowHeight));}
+                if(m%12==0 || rowHeight>=11){p.setPen((m%12==0? ::soundcurrent::theme::current().reference: ::soundcurrent::theme::current().muted));p.drawText(QRectF(area.left(),y+rowHeight/2-8,keysWidth-4,16),Qt::AlignRight|Qt::AlignVCenter,noteName(m));}}
             const double seconds=std::clamp(s.history,5.,10.);const double now=data->noteClock;
             double previous=-1;
             for(const auto &frame:data->noteHistory){
                 const double age=now-frame.time;if(age>seconds){previous=frame.time;continue;}
                 const double x=roll.right()-age/seconds*roll.width();const double width=std::max(2.,((previous<0?.05:frame.time-previous)/seconds)*roll.width()+1);previous=frame.time;
-                for(const auto &n:frame.notes){if(n.midi<lowMidi || n.midi>=lowMidi+rows)continue;QColor color(n.side==0?"#55d7c3":n.side<0?"#72a7ff":"#e6b450");color.setAlpha(int((90+165*n.level)*(n.side==0?1.:.8)));   // centre teal (lead), left blue, right amber (backing), as in the spectrum view
+                for(const auto &n:frame.notes){if(n.midi<lowMidi || n.midi>=lowMidi+rows)continue;QColor color=n.side==0? ::soundcurrent::theme::current().accent:n.side<0? ::soundcurrent::theme::current().left: ::soundcurrent::theme::current().warning;color.setAlpha(int((90+165*n.level)*(n.side==0?1.:.8)));   // centre teal (lead), left blue, right amber (backing), as in the spectrum view
 const double y=roll.bottom()-(n.midi-lowMidi+1)*rowHeight;p.fillRect(QRectF(x-width,y+1,width,std::max(2.,rowHeight-2)),color);}
             }
-            p.setPen(QColor("#30445b"));p.drawRect(roll);
+            p.setPen(::soundcurrent::theme::current().grid);p.drawRect(roll);
             if(!data->noteHistory.empty()){   // names of the notes sounding now, beside the newest column
-                for(const auto &n:data->noteHistory.back().notes){if(n.midi<lowMidi || n.midi>=lowMidi+rows)continue;p.setPen(QColor(n.side==0?"#e5e7eb":n.side<0?"#72a7ff":"#e6b450"));const double y=roll.bottom()-(n.midi-lowMidi+1)*rowHeight;p.drawText(QRectF(roll.right()+4,y+rowHeight/2-8,gutterWidth-4,16),Qt::AlignLeft|Qt::AlignVCenter,noteName(n.midi));}
+                for(const auto &n:data->noteHistory.back().notes){if(n.midi<lowMidi || n.midi>=lowMidi+rows)continue;p.setPen((n.side==0? ::soundcurrent::theme::current().strong:n.side<0? ::soundcurrent::theme::current().left: ::soundcurrent::theme::current().warning));const double y=roll.bottom()-(n.midi-lowMidi+1)*rowHeight;p.drawText(QRectF(roll.right()+4,y+rowHeight/2-8,gutterWidth-4,16),Qt::AlignLeft|Qt::AlignVCenter,noteName(n.midi));}
             }
             auto font=p.font();font.setPointSizeF(15);p.setFont(font);
             const QRectF chordRow(area.left(),roll.bottom()+2,area.width(),24);
-            if(showChords && chord.root>=0){static const char *names[]={"C","C♯","D","D♯","E","F","F♯","G","G♯","A","A♯","B"};p.setPen(QColor("#e6b450"));p.drawText(chordRow,Qt::AlignCenter,QString::fromUtf8(names[chord.root])+QString::fromUtf8(chordQualitySuffix(chord.quality))+(chord.bass>=0 && chord.bass!=chord.root?QString::fromUtf8("/")+QString::fromUtf8(names[chord.bass]):QString()));}
+            if(showChords && chord.root>=0){static const char *names[]={"C","C♯","D","D♯","E","F","F♯","G","G♯","A","A♯","B"};p.setPen(::soundcurrent::theme::current().warning);p.drawText(chordRow,Qt::AlignCenter,QString::fromUtf8(names[chord.root])+QString::fromUtf8(chordQualitySuffix(chord.quality))+(chord.bass>=0 && chord.bass!=chord.root?QString::fromUtf8("/")+QString::fromUtf8(names[chord.bass]):QString()));}
             const QRectF noteArea(area.left(),chordRow.bottom(),area.width(),std::max(24.,area.bottom()-chordRow.bottom()-56));
             font.setPointSizeF(18);p.setFont(font);
-            const QColor noteColor(data->held?"#6b7f95":"#55d7c3");   // dimmed while the last reading is being held
+            const QColor noteColor=data->held? ::soundcurrent::theme::current().disabledText: ::soundcurrent::theme::current().accent;   // dimmed while the last reading is being held
             if(hasPitch){p.setPen(noteColor);p.drawText(noteArea,Qt::AlignCenter,noteName(pitch.midi));}
-            else{p.setPen(QColor("#6b7f95"));p.drawText(noteArea,Qt::AlignCenter,QString::fromUtf8("—"));}
+            else{p.setPen(::soundcurrent::theme::current().disabledText);p.drawText(noteArea,Qt::AlignCenter,QString::fromUtf8("—"));}
             font.setPointSizeF(11);p.setFont(font);p.setPen(noteColor);
             const double gaugeY=area.bottom()-42;   // the gauge line is always drawn so the layout never jumps
-            p.setPen(QColor("#30445b"));p.drawLine(QPointF(area.center().x()-area.width()*.4,gaugeY),QPointF(area.center().x()+area.width()*.4,gaugeY));p.drawLine(QPointF(area.center().x(),gaugeY-8),QPointF(area.center().x(),gaugeY+8));p.setPen(noteColor);
+            p.setPen(::soundcurrent::theme::current().grid);p.drawLine(QPointF(area.center().x()-area.width()*.4,gaugeY),QPointF(area.center().x()+area.width()*.4,gaugeY));p.drawLine(QPointF(area.center().x(),gaugeY-8),QPointF(area.center().x(),gaugeY+8));p.setPen(noteColor);
             if(hasPitch){
                 p.drawText(area.adjusted(0,0,0,-2),Qt::AlignBottom|Qt::AlignHCenter,formatFrequency(pitch.hz)+" / "+QLocale().toString(pitch.cents,'f',1)+" ¢");
                 const double x=area.center().x()+std::clamp(pitch.cents,-50.,50.)/50.*area.width()*.4;
                 p.setPen(QPen(noteColor,2));p.drawLine(QPointF(x,gaugeY-14),QPointF(x,gaugeY+14));p.setPen(noteColor);
             }
             static const QStringList tunings={"", "E2 A2 D3 G3 B3 E4","E1 A1 D2 G2","G4 C4 E4 A4","G3 D4 A4 E5","C3 G3 D4 A4","C2 G2 D3 A3","G3 D4 A4 E5",""};
-            p.setPen(QColor("#6b7f95"));p.drawText(area.adjusted(0,0,0,-22),Qt::AlignBottom|Qt::AlignHCenter,tunings[s.instrument]);
+            p.setPen(::soundcurrent::theme::current().disabledText);p.drawText(area.adjusted(0,0,0,-22),Qt::AlignBottom|Qt::AlignHCenter,tunings[s.instrument]);
         } else if(mode!=View::Waterfall){
             auto trace=[&](const std::vector<double> &values,const QColor &color,Qt::PenStyle style=Qt::SolidLine){if(values.empty())return;QPainterPath path;bool connected=false;
                 for(int x=0;x<=int(plot.width());++x){const double hz=frequency(double(x)/plot.width());const double bin=hz*s.fft/s.rate;const int i=std::clamp(int(bin),0,int(values.size())-1),j=std::min(i+1,int(values.size())-1);const double db=values[i]+(values[j]-values[i])*(bin-i);
@@ -462,17 +463,17 @@ const double y=roll.bottom()-(n.midi-lowMidi+1)*rowHeight;p.fillRect(QRectF(x-wi
                     if(!connected){path.moveTo(plot.left()+x,y);connected=true;}else path.lineTo(plot.left()+x,y);}
                 p.setPen(QPen(color,1.8,style));p.drawPath(path);};
             const auto &main=comparison?relative:(mode==View::Average || mode==View::Microphone)?data->averaged:data->db;
-            trace(main,QColor("#55d7c3"));
-            if(mode==View::Spectrum && s.layout!=1 && s.channel==0){trace(data->dbLeft,QColor("#72a7ff"));trace(data->dbRight,QColor("#e6b450"));}
-            if(s.average && mode==View::Spectrum)trace(data->averaged,QColor("#e6b450"));
-            if(s.peaks && !comparison)trace(data->peak,QColor("#f28d9b"),Qt::DashLine);
-            if(comparison)trace(std::vector<double>(relative.size(),0),QColor("#cbd5e1"),Qt::DotLine);
-            else if(data->hasReference())trace(data->reference,QColor("#cbd5e1"),Qt::DotLine);
-            if(s.notes){for(int midi=12;midi<=127;++midi){double hz=440*std::pow(2.,(midi-69)/12.);if(hz<s.low || hz>s.upper())continue;double r=ratio(hz);p.setPen(QColor("#30445b"));p.drawLine(QPointF(plot.left()+r*plot.width(),plot.top()),QPointF(plot.left()+r*plot.width(),plot.bottom()));if(midi%12==0)p.drawText(QPointF(plot.left()+r*plot.width()+2,plot.top()+14),noteName(midi));}}
+            trace(main,::soundcurrent::theme::current().accent);
+            if(mode==View::Spectrum && s.layout!=1 && s.channel==0){trace(data->dbLeft,::soundcurrent::theme::current().left);trace(data->dbRight,::soundcurrent::theme::current().warning);}
+            if(s.average && mode==View::Spectrum)trace(data->averaged,::soundcurrent::theme::current().warning);
+            if(s.peaks && !comparison)trace(data->peak,::soundcurrent::theme::current().peak,Qt::DashLine);
+            if(comparison)trace(std::vector<double>(relative.size(),0),::soundcurrent::theme::current().reference,Qt::DotLine);
+            else if(data->hasReference())trace(data->reference,::soundcurrent::theme::current().reference,Qt::DotLine);
+            if(s.notes){for(int midi=12;midi<=127;++midi){double hz=440*std::pow(2.,(midi-69)/12.);if(hz<s.low || hz>s.upper())continue;double r=ratio(hz);p.setPen(::soundcurrent::theme::current().grid);p.drawLine(QPointF(plot.left()+r*plot.width(),plot.top()),QPointF(plot.left()+r*plot.width(),plot.bottom()));if(midi%12==0)p.drawText(QPointF(plot.left()+r*plot.width()+2,plot.top()+14),noteName(midi));}}
         }
         p.restore();
-        if(s.transients && data->transient){p.setPen(QPen(QColor("#f28d9b"),3));p.drawLine(plot.topLeft(),plot.topRight());}
-        if(s.music && mode!=View::Tuner){p.setPen(QColor("#e6b450"));p.drawText(plot.adjusted(6,3,-6,-3),Qt::AlignTop|Qt::AlignRight,noteName(data->pitch.midi));}
+        if(s.transients && data->transient){p.setPen(QPen(::soundcurrent::theme::current().peak,3));p.drawLine(plot.topLeft(),plot.topRight());}
+        if(s.music && mode!=View::Tuner){p.setPen(::soundcurrent::theme::current().warning);p.drawText(plot.adjusted(6,3,-6,-3),Qt::AlignTop|Qt::AlignRight,noteName(data->pitch.midi));}
     }
 private:
     gram::Image image;

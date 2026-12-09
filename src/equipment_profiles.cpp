@@ -7,6 +7,7 @@
 #include "accelerating_spinbox.h"
 #include "equipment_profiles.h"
 #include "undo_redo.h"
+#include "theme.h"
 #include <QApplication>
 #include <QDateTime>
 #include <QComboBox>
@@ -229,13 +230,13 @@ class Plot : public QWidget {
         QPainter p(this);
         p.setLayoutDirection(Qt::LeftToRight);
         p.setRenderHint(QPainter::Antialiasing);
-        p.fillRect(rect(), QColor("#172337"));
+        p.fillRect(rect(), ::soundcurrent::theme::current().plot);
         const auto area = graphArea();
         auto x = [&](double f) { return area.left() + std::log(f / 20.) / std::log(1000.) * area.width(); };
         auto y = [&](double d) {
             return area.center().y() - std::clamp(d, -rangeDb(), rangeDb()) / (2 * rangeDb()) * area.height();
         };
-        p.setPen(QColor("#718096"));
+        p.setPen(::soundcurrent::theme::current().muted);
         for (double f : {20., 100., 1000., 10000., 20000.}) {
             p.drawLine(QPointF(x(f), area.top()), QPointF(x(f), area.bottom()));
             p.drawText(QPointF(x(f) - 10, area.bottom() + 17), QLocale().toString(f, 'g', 6));
@@ -260,37 +261,53 @@ class Plot : public QWidget {
         if (!profile.response.isEmpty() && profile.response.back().frequency > 20. &&
             profile.response.front().frequency < 20000.)
             draw(
-                QColor("#f6ad55"), [&](double f) { return responseAt(profile.response, f); },
+                ::soundcurrent::theme::current().warning, [&](double f) { return responseAt(profile.response, f); },
                 std::max(20., profile.response.front().frequency),
                 std::min(20000., profile.response.back().frequency));
-        draw(QColor("#4fd1c5"), [&](double f) {
+        draw(::soundcurrent::theme::current().accent, [&](double f) {
             double d = 0;
             for (const auto &b : profile.filters)
                 d += filterResponseDb(b, 48000, f);
             return d;
         });
         if (onDrag) {
-            p.setPen(QColor("#4fd1c5"));
-            p.setBrush(QColor("#4fd1c5"));
+            p.setPen(::soundcurrent::theme::current().accent);
+            p.setBrush(::soundcurrent::theme::current().accent);
             for (int i = 0; i < profile.filters.size(); ++i) {
                 const auto &b = profile.filters[i];
                 const auto point = QPointF(x(b.frequency), y(b.gainDb));
-                p.setBrush(i == selected ? QColor("#ffffff") : QColor("#4fd1c5"));
+                p.setBrush(i == selected ? ::soundcurrent::theme::current().strong : ::soundcurrent::theme::current().accent);
                 p.drawEllipse(point, i == selected ? 6 : 4, i == selected ? 6 : 4);
                 p.drawText(point + QPointF(7, -7), QLocale().toString(i + 1));
             }
         }
         if (onDrag && hasFocus()) {
-            p.setPen(QPen(QColor("#ffffff"), 1, Qt::DashLine));
+            p.setPen(QPen(::soundcurrent::theme::current().strong, 1, Qt::DashLine));
             p.setBrush(Qt::NoBrush);
             p.drawRect(rect().adjusted(2, 2, -3, -3));
         }
     }
 };
-QString curveLegend(const Profile &p) {
-    if(p.estimated) return "<span style='color:#4fd1c5'>●</span> " + SC_TR("Correction filters:").toHtmlEscaped() +
-        " &nbsp; <span style='color:#f6ad55'>●</span> " + SC_TR("Estimated profile").toHtmlEscaped() + " · dB";
-    return SC_TR("Teal: correction EQ. Orange: measured response, when supplied. Vertical scale is relative dB.");
+// Legend dots use the same theme roles as the curves they name.
+QString curveLegend(bool estimated) {
+    const auto &theme = ::soundcurrent::theme::current();
+    const auto dot = [](const QColor &color) { return "<span style='color:" + color.name() + "'>●</span> "; };
+    if(estimated) return dot(theme.accent) + SC_TR("Correction filters:").toHtmlEscaped() +
+        " &nbsp; " + dot(theme.warning) + SC_TR("Estimated profile").toHtmlEscaped() + " · dB";
+    return dot(theme.accent) + SC_TR("Correction EQ").toHtmlEscaped() + " &nbsp; " + dot(theme.warning) +
+        SC_TR("Measured response, when supplied. Vertical scale is relative dB.").toHtmlEscaped();
+}
+QString curveLegend(const Profile &p) { return curveLegend(p.estimated); }
+// Show a profile's legend and keep its colors in step with theme changes.
+void showLegend(QLabel *legend, bool estimated) {
+    legend->setProperty("estimatedProfile", estimated);
+    legend->setText(curveLegend(estimated));
+}
+void themeLegend(QLabel *legend) {
+    legend->setTextFormat(Qt::RichText);
+    ::soundcurrent::theme::Manager::instance().onChanged(legend, [legend] {
+        legend->setText(curveLegend(legend->property("estimatedProfile").toBool()));
+    });
 }
 class Editor : public QDialog {
   public:
@@ -350,7 +367,9 @@ class Editor : public QDialog {
                          SC_TR("Arrow keys adjust the selected point; Delete removes it."));
         plot->setAccessibleDescription(plot->toolTip());
         layout->addWidget(plot);
-        auto *legend = new QLabel(curveLegend(draft));
+        auto *legend = new QLabel;
+        themeLegend(legend);
+        showLegend(legend, draft.estimated);
         legend->setWordWrap(true);
         layout->addWidget(legend);
         auto *notice =
@@ -1070,7 +1089,9 @@ void openLibrary(QWidget *parent, const std::function<void(const Profile &)> &ap
     details->setTextInteractionFlags(Qt::TextSelectableByMouse | Qt::TextSelectableByKeyboard);
     layout->addWidget(details);
         layout->addStretch();
-    auto *legend = new QLabel(curveLegend({}));
+    auto *legend = new QLabel;
+    themeLegend(legend);
+    showLegend(legend, false);
     legend->setWordWrap(true);
     layout->addWidget(legend);
     auto *plot = new Plot;
@@ -1194,7 +1215,7 @@ void openLibrary(QWidget *parent, const std::function<void(const Profile &)> &ap
         const auto &p = profiles[list->currentData().toInt()];
         details->setText((p.estimated ? SC_TR("Estimated profile") + "\n" : QString()) + p.source + "\n" + p.conditions + "\n" + p.provenance + (p.estimated ? "\n" + p.estimation.value("limitations").toString() : QString()));
         plot->profile = p;
-        legend->setText(curveLegend(p));
+        showLegend(legend, p.estimated);
         plot->setAccessibleName(p.estimated ? SC_TR("Estimated profile") : SC_TR("Published response and editable correction curves"));
         plot->show();
         plot->update();

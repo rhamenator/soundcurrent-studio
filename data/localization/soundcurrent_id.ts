@@ -199,6 +199,10 @@ Apakah Anda tetap ingin menghapusnya?</translation>
       <translation>Hentikan</translation>
     </message>
     <message>
+      <source>Accent color</source>
+      <translation>Warna aksen</translation>
+    </message>
+    <message>
       <source>Acoustic</source>
       <translation>Akustik</translation>
     </message>
@@ -351,6 +355,10 @@ Apakah Anda tetap ingin menghapusnya?</translation>
     <message>
       <source>Another equalizer route is present: %1. Quit it before using SoundCurrent.</source>
       <translation>Ada jalur equalizer lain: %1. Tutup sebelum menggunakan SoundCurrent.</translation>
+    </message>
+    <message>
+      <source>Appearance</source>
+      <translation>Tampilan</translation>
     </message>
     <message>
       <source>Application mixer</source>
@@ -946,6 +954,10 @@ Apakah Anda tetap ingin menghapusnya?</translation>
       <extracomment>Qt text-editing context-menu action; operates on text selection and clipboard, not files or audio processing.</extracomment>
     </message>
     <message>
+      <source>Correction EQ</source>
+      <translation>EQ koreksi</translation>
+    </message>
+    <message>
       <source>Correction filters:</source>
       <translation>Filter koreksi:</translation>
       <extracomment>Heading for the actual bounded EQ correction filters in the imported profile; JSON identifiers below remain unchanged.</extracomment>
@@ -1116,6 +1128,14 @@ Apakah Anda tetap ingin menghapusnya?</translation>
       <translation>Kustom</translation>
     </message>
     <message>
+      <source>Custom accent color, as #RRGGBB</source>
+      <translation>Warna aksen kustom, sebagai #RRGGBB</translation>
+    </message>
+    <message>
+      <source>Custom color</source>
+      <translation>Warna kustom</translation>
+    </message>
+    <message>
       <source>Custom copy of %1</source>
       <translation>Salinan khusus dari %1</translation>
       <extracomment>App-authored editable defaults or provenance for a newly created/imported profile or explicitly saved copy. Existing saved/imported metadata remains verbatim. Never translate filenames, hashes or source IDs substituted for placeholders.</extracomment>
@@ -1132,6 +1152,10 @@ Apakah Anda tetap ingin menghapusnya?</translation>
     <message>
       <source>Dance</source>
       <translation>Dance</translation>
+    </message>
+    <message>
+      <source>Dark</source>
+      <translation>Gelap</translation>
     </message>
     <message>
       <source>Date modified</source>
@@ -1610,6 +1634,14 @@ Apakah Anda tetap ingin menghapusnya?</translation>
       <extracomment>Qt fallback file chooser caption. Navigation refers to folders/files, never audio playback or signal routing. User filenames and paths must remain unchanged.</extracomment>
     </message>
     <message>
+      <source>Follow system</source>
+      <translation>Ikuti sistem</translation>
+    </message>
+    <message>
+      <source>Follow system switches between light and dark with your system setting, and uses high contrast when it is turned on. Accent colors are adjusted where needed so text stays readable.</source>
+      <translation>Ikuti sistem beralih antara terang dan gelap sesuai pengaturan sistem Anda, dan menggunakan kontras tinggi saat diaktifkan. Warna aksen disesuaikan bila perlu agar teks tetap mudah dibaca.</translation>
+    </message>
+    <message>
       <source>Forward</source>
       <translation>Maju</translation>
       <extracomment>Qt fallback file chooser caption. Navigation refers to folders/files, never audio playback or signal routing. User filenames and paths must remain unchanged.</extracomment>
@@ -1682,6 +1714,10 @@ Apakah Anda tetap ingin menghapusnya?</translation>
       <extracomment>Qt fallback file chooser caption. Navigation refers to folders/files, never audio playback or signal routing. User filenames and paths must remain unchanged.</extracomment>
     </message>
     <message>
+      <source>Gold</source>
+      <translation>Emas</translation>
+    </message>
+    <message>
       <source>Gray</source>
       <translation>Abu-abu</translation>
     </message>
@@ -1708,6 +1744,10 @@ Apakah Anda tetap ingin menghapusnya?</translation>
     <message>
       <source>Hide advanced controls</source>
       <translation>Sembunyikan kontrol lanjutan</translation>
+    </message>
+    <message>
+      <source>High contrast</source>
+      <translation>Kontras tinggi</translation>
     </message>
     <message>
       <source>High pass</source>
@@ -2142,6 +2182,10 @@ Apakah Anda tetap ingin menghapusnya?</translation>
       <translation>Pustaka melebihi 16 MiB.</translation>
     </message>
     <message>
+      <source>Light</source>
+      <translation>Terang</translation>
+    </message>
+    <message>
       <source>Limiter</source>
       <translation>Pembatas</translation>
       <extracomment>Audio peak-level limiter enable, independent of compression/expansion. In Studio it links all output channels after output gain. Not a speed/rate limiter. Native review unverified.</extracomment>
@@ -2279,6 +2323,10 @@ Apakah Anda tetap ingin menghapusnya?</translation>
       <source>Measured response</source>
       <translation>Respons terukur</translation>
       <extracomment>Editable family default for imported relative frequency-response measurements; not the already-inverted correction EQ.</extracomment>
+    </message>
+    <message>
+      <source>Measured response, when supplied. Vertical scale is relative dB.</source>
+      <translation>Respons terukur, jika tersedia. Skala vertikal dalam dB relatif.</translation>
     </message>
     <message>
       <source>Measured responses must overlap by at least two octaves.</source>
@@ -2698,6 +2746,10 @@ Apakah Anda tetap ingin menghapusnya?</translation>
       <extracomment>Cable setup launch progress. %1 is stable VB-CABLE name. Opening installer, not claim of successful installation.</extracomment>
     </message>
     <message>
+      <source>Orange</source>
+      <translation>Oranye</translation>
+    </message>
+    <message>
       <source>Outdoor speaker</source>
       <translation>Speaker luar ruangan</translation>
       <extracomment>Speaker designed for outdoor use; not an output device selector.</extracomment>
@@ -2784,6 +2836,10 @@ Apakah Anda tetap ingin menghapusnya?</translation>
     <message>
       <source>Piano</source>
       <translation>Piano</translation>
+    </message>
+    <message>
+      <source>Pink</source>
+      <translation>Merah muda</translation>
     </message>
     <message>
       <source>Pink noise</source>
@@ -2949,6 +3005,10 @@ Apakah Anda tetap ingin menghapusnya?</translation>
     <message>
       <source>Punchy Bass</source>
       <translation>Bas menghentak</translation>
+    </message>
+    <message>
+      <source>Purple</source>
+      <translation>Ungu</translation>
     </message>
     <message>
       <source>Quiet logarithmic sweep</source>
@@ -3122,6 +3182,10 @@ Apakah Anda tetap ingin menghapusnya?</translation>
       <extracomment>Qt fallback file chooser caption. Navigation refers to folders/files, never audio playback or signal routing. User filenames and paths must remain unchanged.</extracomment>
     </message>
     <message>
+      <source>Red</source>
+      <translation>Merah</translation>
+    </message>
+    <message>
       <source>Redo</source>
       <translation>Ulangi</translation>
       <extracomment>Reapply the last undone text edit; does not reset the audio profile.</extracomment>
@@ -3231,6 +3295,10 @@ Apakah Anda tetap ingin menghapusnya?</translation>
     <message>
       <source>Reset</source>
       <translation>Atur ulang</translation>
+    </message>
+    <message>
+      <source>Reset accent</source>
+      <translation>Atur ulang warna aksen</translation>
     </message>
     <message>
       <source>Reset all</source>
@@ -3899,6 +3967,10 @@ Apakah Anda tetap ingin menghapusnya?</translation>
       <extracomment>Speaker used for surround audio channels; not an app surround-mode toggle.</extracomment>
     </message>
     <message>
+      <source>System accent color</source>
+      <translation>Warna aksen sistem</translation>
+    </message>
+    <message>
       <source>System response profile editor opened. Saved profiles are available in the equipment library.</source>
       <translation>Editor profil respons sistem dibuka. Profil yang disimpan tersedia di pustaka peralatan.</translation>
     </message>
@@ -3917,8 +3989,8 @@ Apakah Anda tetap ingin menghapusnya?</translation>
       <translation>Durasi ekor efek harus antara 0 dan 30 detik</translation>
     </message>
     <message>
-      <source>Teal: correction EQ. Orange: measured response, when supplied. Vertical scale is relative dB.</source>
-      <translation>Hijau kebiruan: EQ koreksi. Oranye: respons hasil pengukuran jika tersedia. Skala vertikal adalah dB relatif.</translation>
+      <source>Teal</source>
+      <translation>Hijau kebiruan</translation>
     </message>
     <message>
       <source>Test channel meters with a silent generated signal</source>
@@ -4017,6 +4089,14 @@ Apakah Anda tetap ingin menghapusnya?</translation>
     <message>
       <source>The update's release signature is missing or invalid. Nothing was installed.</source>
       <translation>Tanda tangan rilis pembaruan tidak ada atau tidak valid. Tidak ada yang diinstal.</translation>
+    </message>
+    <message>
+      <source>Theme</source>
+      <translation>Tema</translation>
+    </message>
+    <message>
+      <source>Theme default</source>
+      <translation>Bawaan tema</translation>
     </message>
     <message>
       <source>This Studio layout has more channels than the output device. Use offline editing or select a compatible device.</source>

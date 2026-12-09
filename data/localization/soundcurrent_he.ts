@@ -199,6 +199,10 @@ Do you want to delete it anyway?</source>
       <translation>ביטול הפעולה</translation>
     </message>
     <message>
+      <source>Accent color</source>
+      <translation>צבע הדגשה</translation>
+    </message>
+    <message>
       <source>Acoustic</source>
       <translation>אקוסטי</translation>
     </message>
@@ -351,6 +355,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Another equalizer route is present: %1. Quit it before using SoundCurrent.</source>
       <translation>קיים נתיב אקולייזר אחר: %1. יש לסיים אותו לפני השימוש ב־SoundCurrent.</translation>
+    </message>
+    <message>
+      <source>Appearance</source>
+      <translation>מראה</translation>
     </message>
     <message>
       <source>Application mixer</source>
@@ -946,6 +954,10 @@ Do you want to delete it anyway?</source>
       <extracomment>Qt text-editing context-menu action; operates on text selection and clipboard, not files or audio processing.</extracomment>
     </message>
     <message>
+      <source>Correction EQ</source>
+      <translation>אקולייזר תיקון</translation>
+    </message>
+    <message>
       <source>Correction filters:</source>
       <translation>מסנני תיקון:</translation>
       <extracomment>Heading for the actual bounded EQ correction filters in the imported profile; JSON identifiers below remain unchanged.</extracomment>
@@ -1116,6 +1128,14 @@ Do you want to delete it anyway?</source>
       <translation>מותאם אישית</translation>
     </message>
     <message>
+      <source>Custom accent color, as #RRGGBB</source>
+      <translation>צבע הדגשה מותאם אישית, בתבנית #RRGGBB</translation>
+    </message>
+    <message>
+      <source>Custom color</source>
+      <translation>צבע מותאם אישית</translation>
+    </message>
+    <message>
       <source>Custom copy of %1</source>
       <translation>עותק מותאם אישית של %1</translation>
       <extracomment>App-authored editable defaults or provenance for a newly created/imported profile or explicitly saved copy. Existing saved/imported metadata remains verbatim. Never translate filenames, hashes or source IDs substituted for placeholders.</extracomment>
@@ -1132,6 +1152,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Dance</source>
       <translation>דאנס</translation>
+    </message>
+    <message>
+      <source>Dark</source>
+      <translation>כהה</translation>
     </message>
     <message>
       <source>Date modified</source>
@@ -1610,6 +1634,14 @@ Do you want to delete it anyway?</source>
       <extracomment>Qt fallback file chooser caption. Navigation refers to folders/files, never audio playback or signal routing. User filenames and paths must remain unchanged.</extracomment>
     </message>
     <message>
+      <source>Follow system</source>
+      <translation>לפי המערכת</translation>
+    </message>
+    <message>
+      <source>Follow system switches between light and dark with your system setting, and uses high contrast when it is turned on. Accent colors are adjusted where needed so text stays readable.</source>
+      <translation>האפשרות "לפי המערכת" עוברת בין בהיר לכהה בהתאם להגדרת המערכת שלך, ומשתמשת בניגודיות גבוהה כשהיא מופעלת. צבעי ההדגשה מותאמים לפי הצורך כדי שהטקסט יישאר קריא.</translation>
+    </message>
+    <message>
       <source>Forward</source>
       <translation>קדימה</translation>
       <extracomment>Qt fallback file chooser caption. Navigation refers to folders/files, never audio playback or signal routing. User filenames and paths must remain unchanged.</extracomment>
@@ -1682,6 +1714,10 @@ Do you want to delete it anyway?</source>
       <extracomment>Qt fallback file chooser caption. Navigation refers to folders/files, never audio playback or signal routing. User filenames and paths must remain unchanged.</extracomment>
     </message>
     <message>
+      <source>Gold</source>
+      <translation>זהב</translation>
+    </message>
+    <message>
       <source>Gray</source>
       <translation>אפור</translation>
     </message>
@@ -1708,6 +1744,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Hide advanced controls</source>
       <translation>הסתרת פקדים מתקדמים</translation>
+    </message>
+    <message>
+      <source>High contrast</source>
+      <translation>ניגודיות גבוהה</translation>
     </message>
     <message>
       <source>High pass</source>
@@ -2142,6 +2182,10 @@ Do you want to delete it anyway?</source>
       <translation>הספרייה גדולה מ־16 MiB.</translation>
     </message>
     <message>
+      <source>Light</source>
+      <translation>בהיר</translation>
+    </message>
+    <message>
       <source>Limiter</source>
       <translation>מגביל</translation>
       <extracomment>Audio peak-level limiter enable, independent of compression/expansion. In Studio it links all output channels after output gain. Not a speed/rate limiter. Native review unverified.</extracomment>
@@ -2279,6 +2323,10 @@ Do you want to delete it anyway?</source>
       <source>Measured response</source>
       <translation>תגובה שנמדדה</translation>
       <extracomment>Editable family default for imported relative frequency-response measurements; not the already-inverted correction EQ.</extracomment>
+    </message>
+    <message>
+      <source>Measured response, when supplied. Vertical scale is relative dB.</source>
+      <translation>התגובה שנמדדה, כשהיא זמינה. הסולם האנכי הוא ב-dB יחסי.</translation>
     </message>
     <message>
       <source>Measured responses must overlap by at least two octaves.</source>
@@ -2698,6 +2746,10 @@ Do you want to delete it anyway?</source>
       <extracomment>Cable setup launch progress. %1 is stable VB-CABLE name. Opening installer, not claim of successful installation.</extracomment>
     </message>
     <message>
+      <source>Orange</source>
+      <translation>כתום</translation>
+    </message>
+    <message>
       <source>Outdoor speaker</source>
       <translation>רמקול חוץ</translation>
       <extracomment>Speaker designed for outdoor use; not an output device selector.</extracomment>
@@ -2784,6 +2836,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Piano</source>
       <translation>פסנתר</translation>
+    </message>
+    <message>
+      <source>Pink</source>
+      <translation>ורוד</translation>
     </message>
     <message>
       <source>Pink noise</source>
@@ -2949,6 +3005,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Punchy Bass</source>
       <translation>בס נמרץ</translation>
+    </message>
+    <message>
+      <source>Purple</source>
+      <translation>סגול</translation>
     </message>
     <message>
       <source>Quiet logarithmic sweep</source>
@@ -3122,6 +3182,10 @@ Do you want to delete it anyway?</source>
       <extracomment>Qt fallback file chooser caption. Navigation refers to folders/files, never audio playback or signal routing. User filenames and paths must remain unchanged.</extracomment>
     </message>
     <message>
+      <source>Red</source>
+      <translation>אדום</translation>
+    </message>
+    <message>
       <source>Redo</source>
       <translation>ביצוע מחדש</translation>
       <extracomment>Reapply the last undone text edit; does not reset the audio profile.</extracomment>
@@ -3231,6 +3295,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Reset</source>
       <translation>איפוס</translation>
+    </message>
+    <message>
+      <source>Reset accent</source>
+      <translation>איפוס צבע ההדגשה</translation>
     </message>
     <message>
       <source>Reset all</source>
@@ -3899,6 +3967,10 @@ Do you want to delete it anyway?</source>
       <extracomment>Speaker used for surround audio channels; not an app surround-mode toggle.</extracomment>
     </message>
     <message>
+      <source>System accent color</source>
+      <translation>צבע ההדגשה של המערכת</translation>
+    </message>
+    <message>
       <source>System response profile editor opened. Saved profiles are available in the equipment library.</source>
       <translation>עורך פרופיל תגובת המערכת נפתח. פרופילים שנשמרו זמינים בספריית הציוד.</translation>
     </message>
@@ -3917,8 +3989,8 @@ Do you want to delete it anyway?</source>
       <translation>משך דעיכת האפקטים חייב להיות בין 0 ל־30 שניות</translation>
     </message>
     <message>
-      <source>Teal: correction EQ. Orange: measured response, when supplied. Vertical scale is relative dB.</source>
-      <translation>טורקיז: אקולייזר תיקון. כתום: תגובה שנמדדה, כאשר קיימת. הסולם האנכי הוא dB יחסי.</translation>
+      <source>Teal</source>
+      <translation>טורקיז</translation>
     </message>
     <message>
       <source>Test channel meters with a silent generated signal</source>
@@ -4017,6 +4089,14 @@ Do you want to delete it anyway?</source>
     <message>
       <source>The update's release signature is missing or invalid. Nothing was installed.</source>
       <translation>חתימת הגרסה של העדכון חסרה או לא חוקית. דבר לא הותקן.</translation>
+    </message>
+    <message>
+      <source>Theme</source>
+      <translation>ערכת נושא</translation>
+    </message>
+    <message>
+      <source>Theme default</source>
+      <translation>ברירת המחדל של ערכת הנושא</translation>
     </message>
     <message>
       <source>This Studio layout has more channels than the output device. Use offline editing or select a compatible device.</source>

@@ -199,6 +199,10 @@ Deseja excluí-lo mesmo assim?</translation>
       <translation>Interromper</translation>
     </message>
     <message>
+      <source>Accent color</source>
+      <translation>Cor de destaque</translation>
+    </message>
+    <message>
       <source>Acoustic</source>
       <translation>Acústico</translation>
     </message>
@@ -351,6 +355,10 @@ Deseja excluí-lo mesmo assim?</translation>
     <message>
       <source>Another equalizer route is present: %1. Quit it before using SoundCurrent.</source>
       <translation>Existe outra rota de equalização: %1. Feche-a antes de usar o SoundCurrent.</translation>
+    </message>
+    <message>
+      <source>Appearance</source>
+      <translation>Aparência</translation>
     </message>
     <message>
       <source>Application mixer</source>
@@ -946,6 +954,10 @@ Deseja excluí-lo mesmo assim?</translation>
       <extracomment>Qt text-editing context-menu action; operates on text selection and clipboard, not files or audio processing.</extracomment>
     </message>
     <message>
+      <source>Correction EQ</source>
+      <translation>EQ de correção</translation>
+    </message>
+    <message>
       <source>Correction filters:</source>
       <translation>Filtros de correção:</translation>
       <extracomment>Heading for the actual bounded EQ correction filters in the imported profile; JSON identifiers below remain unchanged.</extracomment>
@@ -1116,6 +1128,14 @@ Deseja excluí-lo mesmo assim?</translation>
       <translation>Personalizado</translation>
     </message>
     <message>
+      <source>Custom accent color, as #RRGGBB</source>
+      <translation>Cor de destaque personalizada, como #RRGGBB</translation>
+    </message>
+    <message>
+      <source>Custom color</source>
+      <translation>Cor personalizada</translation>
+    </message>
+    <message>
       <source>Custom copy of %1</source>
       <translation>Cópia personalizada de %1</translation>
       <extracomment>App-authored editable defaults or provenance for a newly created/imported profile or explicitly saved copy. Existing saved/imported metadata remains verbatim. Never translate filenames, hashes or source IDs substituted for placeholders.</extracomment>
@@ -1132,6 +1152,10 @@ Deseja excluí-lo mesmo assim?</translation>
     <message>
       <source>Dance</source>
       <translation>Dança</translation>
+    </message>
+    <message>
+      <source>Dark</source>
+      <translation>Escuro</translation>
     </message>
     <message>
       <source>Date modified</source>
@@ -1610,6 +1634,14 @@ Deseja excluí-lo mesmo assim?</translation>
       <extracomment>Qt fallback file chooser caption. Navigation refers to folders/files, never audio playback or signal routing. User filenames and paths must remain unchanged.</extracomment>
     </message>
     <message>
+      <source>Follow system</source>
+      <translation>Seguir o sistema</translation>
+    </message>
+    <message>
+      <source>Follow system switches between light and dark with your system setting, and uses high contrast when it is turned on. Accent colors are adjusted where needed so text stays readable.</source>
+      <translation>Seguir o sistema alterna entre claro e escuro conforme a configuração do sistema e usa alto contraste quando ele está ativado. As cores de destaque são ajustadas quando necessário para que o texto continue legível.</translation>
+    </message>
+    <message>
       <source>Forward</source>
       <translation>Avançar</translation>
       <extracomment>Qt fallback file chooser caption. Navigation refers to folders/files, never audio playback or signal routing. User filenames and paths must remain unchanged.</extracomment>
@@ -1682,6 +1714,10 @@ Deseja excluí-lo mesmo assim?</translation>
       <extracomment>Qt fallback file chooser caption. Navigation refers to folders/files, never audio playback or signal routing. User filenames and paths must remain unchanged.</extracomment>
     </message>
     <message>
+      <source>Gold</source>
+      <translation>Dourado</translation>
+    </message>
+    <message>
       <source>Gray</source>
       <translation>Cinza</translation>
     </message>
@@ -1708,6 +1744,10 @@ Deseja excluí-lo mesmo assim?</translation>
     <message>
       <source>Hide advanced controls</source>
       <translation>Ocultar controles avançados</translation>
+    </message>
+    <message>
+      <source>High contrast</source>
+      <translation>Alto contraste</translation>
     </message>
     <message>
       <source>High pass</source>
@@ -2142,6 +2182,10 @@ Deseja excluí-lo mesmo assim?</translation>
       <translation>A biblioteca excede 16 MiB.</translation>
     </message>
     <message>
+      <source>Light</source>
+      <translation>Claro</translation>
+    </message>
+    <message>
       <source>Limiter</source>
       <translation>Limitador</translation>
       <extracomment>Audio peak-level limiter enable, independent of compression/expansion. In Studio it links all output channels after output gain. Not a speed/rate limiter. Native review unverified.</extracomment>
@@ -2279,6 +2323,10 @@ Deseja excluí-lo mesmo assim?</translation>
       <source>Measured response</source>
       <translation>Resposta medida</translation>
       <extracomment>Editable family default for imported relative frequency-response measurements; not the already-inverted correction EQ.</extracomment>
+    </message>
+    <message>
+      <source>Measured response, when supplied. Vertical scale is relative dB.</source>
+      <translation>Resposta medida, quando fornecida. A escala vertical está em dB relativos.</translation>
     </message>
     <message>
       <source>Measured responses must overlap by at least two octaves.</source>
@@ -2698,6 +2746,10 @@ Deseja excluí-lo mesmo assim?</translation>
       <extracomment>Cable setup launch progress. %1 is stable VB-CABLE name. Opening installer, not claim of successful installation.</extracomment>
     </message>
     <message>
+      <source>Orange</source>
+      <translation>Laranja</translation>
+    </message>
+    <message>
       <source>Outdoor speaker</source>
       <translation>Caixa acústica para ambientes externos</translation>
       <extracomment>Speaker designed for outdoor use; not an output device selector.</extracomment>
@@ -2784,6 +2836,10 @@ Deseja excluí-lo mesmo assim?</translation>
     <message>
       <source>Piano</source>
       <translation>Piano</translation>
+    </message>
+    <message>
+      <source>Pink</source>
+      <translation>Rosa</translation>
     </message>
     <message>
       <source>Pink noise</source>
@@ -2949,6 +3005,10 @@ Deseja excluí-lo mesmo assim?</translation>
     <message>
       <source>Punchy Bass</source>
       <translation>Graves incisivos</translation>
+    </message>
+    <message>
+      <source>Purple</source>
+      <translation>Roxo</translation>
     </message>
     <message>
       <source>Quiet logarithmic sweep</source>
@@ -3122,6 +3182,10 @@ Deseja excluí-lo mesmo assim?</translation>
       <extracomment>Qt fallback file chooser caption. Navigation refers to folders/files, never audio playback or signal routing. User filenames and paths must remain unchanged.</extracomment>
     </message>
     <message>
+      <source>Red</source>
+      <translation>Vermelho</translation>
+    </message>
+    <message>
       <source>Redo</source>
       <translation>Refazer</translation>
       <extracomment>Reapply the last undone text edit; does not reset the audio profile.</extracomment>
@@ -3231,6 +3295,10 @@ Deseja excluí-lo mesmo assim?</translation>
     <message>
       <source>Reset</source>
       <translation>Redefinir</translation>
+    </message>
+    <message>
+      <source>Reset accent</source>
+      <translation>Redefinir cor de destaque</translation>
     </message>
     <message>
       <source>Reset all</source>
@@ -3899,6 +3967,10 @@ Deseja excluí-lo mesmo assim?</translation>
       <extracomment>Speaker used for surround audio channels; not an app surround-mode toggle.</extracomment>
     </message>
     <message>
+      <source>System accent color</source>
+      <translation>Cor de destaque do sistema</translation>
+    </message>
+    <message>
       <source>System response profile editor opened. Saved profiles are available in the equipment library.</source>
       <translation>Editor do perfil de resposta do sistema aberto. Os perfis salvos estão disponíveis na biblioteca de equipamentos.</translation>
     </message>
@@ -3917,8 +3989,8 @@ Deseja excluí-lo mesmo assim?</translation>
       <translation>A duração da cauda dos efeitos deve estar entre 0 e 30 segundos</translation>
     </message>
     <message>
-      <source>Teal: correction EQ. Orange: measured response, when supplied. Vertical scale is relative dB.</source>
-      <translation>Turquesa: equalização de correção. Laranja: resposta medida, quando fornecida. A escala vertical é em dB relativos.</translation>
+      <source>Teal</source>
+      <translation>Verde-azulado</translation>
     </message>
     <message>
       <source>Test channel meters with a silent generated signal</source>
@@ -4017,6 +4089,14 @@ Deseja excluí-lo mesmo assim?</translation>
     <message>
       <source>The update's release signature is missing or invalid. Nothing was installed.</source>
       <translation>A assinatura da versão da atualização está ausente ou é inválida. Nada foi instalado.</translation>
+    </message>
+    <message>
+      <source>Theme</source>
+      <translation>Tema</translation>
+    </message>
+    <message>
+      <source>Theme default</source>
+      <translation>Padrão do tema</translation>
     </message>
     <message>
       <source>This Studio layout has more channels than the output device. Use offline editing or select a compatible device.</source>

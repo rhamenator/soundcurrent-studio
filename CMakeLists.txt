@@ -489,6 +489,12 @@ target_link_libraries(soundcurrent-responsive-ui-test PRIVATE Qt6::Widgets)
 target_compile_features(soundcurrent-responsive-ui-test PRIVATE cxx_std_20)
 add_test(NAME responsive-ui COMMAND soundcurrent-responsive-ui-test)
 set_tests_properties(responsive-ui PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+add_executable(soundcurrent-theme-test tests/theme.cpp)
+target_include_directories(soundcurrent-theme-test PRIVATE src)
+target_link_libraries(soundcurrent-theme-test PRIVATE Qt6::Widgets)
+target_compile_features(soundcurrent-theme-test PRIVATE cxx_std_20)
+add_test(NAME theme COMMAND soundcurrent-theme-test)
+set_tests_properties(theme PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
 endif() # Responsive desktop UI tests
 
 if(TARGET soundcurrent-windows-audio)

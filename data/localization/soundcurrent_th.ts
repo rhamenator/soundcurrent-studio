@@ -199,6 +199,10 @@ Do you want to delete it anyway?</source>
       <translation>ยุติ</translation>
     </message>
     <message>
+      <source>Accent color</source>
+      <translation>สีเน้น</translation>
+    </message>
+    <message>
       <source>Acoustic</source>
       <translation>อะคูสติก</translation>
     </message>
@@ -351,6 +355,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Another equalizer route is present: %1. Quit it before using SoundCurrent.</source>
       <translation>พบเส้นทางอีควอไลเซอร์อื่น: %1 ให้ออกจากโปรแกรมนั้นก่อนใช้ SoundCurrent</translation>
+    </message>
+    <message>
+      <source>Appearance</source>
+      <translation>ลักษณะที่ปรากฏ</translation>
     </message>
     <message>
       <source>Application mixer</source>
@@ -946,6 +954,10 @@ Do you want to delete it anyway?</source>
       <extracomment>Qt text-editing context-menu action; operates on text selection and clipboard, not files or audio processing.</extracomment>
     </message>
     <message>
+      <source>Correction EQ</source>
+      <translation>EQ สำหรับแก้ไข</translation>
+    </message>
+    <message>
       <source>Correction filters:</source>
       <translation>ตัวกรองการแก้ไข:</translation>
       <extracomment>Heading for the actual bounded EQ correction filters in the imported profile; JSON identifiers below remain unchanged.</extracomment>
@@ -1116,6 +1128,14 @@ Do you want to delete it anyway?</source>
       <translation>กำหนดเอง</translation>
     </message>
     <message>
+      <source>Custom accent color, as #RRGGBB</source>
+      <translation>สีเน้นแบบกำหนดเอง ในรูปแบบ #RRGGBB</translation>
+    </message>
+    <message>
+      <source>Custom color</source>
+      <translation>สีที่กำหนดเอง</translation>
+    </message>
+    <message>
       <source>Custom copy of %1</source>
       <translation>สำเนาที่ปรับแต่งของ %1</translation>
       <extracomment>App-authored editable defaults or provenance for a newly created/imported profile or explicitly saved copy. Existing saved/imported metadata remains verbatim. Never translate filenames, hashes or source IDs substituted for placeholders.</extracomment>
@@ -1132,6 +1152,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Dance</source>
       <translation>แดนซ์</translation>
+    </message>
+    <message>
+      <source>Dark</source>
+      <translation>มืด</translation>
     </message>
     <message>
       <source>Date modified</source>
@@ -1610,6 +1634,14 @@ Do you want to delete it anyway?</source>
       <extracomment>Qt fallback file chooser caption. Navigation refers to folders/files, never audio playback or signal routing. User filenames and paths must remain unchanged.</extracomment>
     </message>
     <message>
+      <source>Follow system</source>
+      <translation>ตามระบบ</translation>
+    </message>
+    <message>
+      <source>Follow system switches between light and dark with your system setting, and uses high contrast when it is turned on. Accent colors are adjusted where needed so text stays readable.</source>
+      <translation>ตัวเลือก "ตามระบบ" จะสลับระหว่างสว่างและมืดตามการตั้งค่าระบบของคุณ และใช้ความคมชัดสูงเมื่อเปิดอยู่ สีเน้นจะได้รับการปรับเมื่อจำเป็นเพื่อให้ข้อความยังอ่านได้ง่าย</translation>
+    </message>
+    <message>
       <source>Forward</source>
       <translation>ไปข้างหน้า</translation>
       <extracomment>Qt fallback file chooser caption. Navigation refers to folders/files, never audio playback or signal routing. User filenames and paths must remain unchanged.</extracomment>
@@ -1682,6 +1714,10 @@ Do you want to delete it anyway?</source>
       <extracomment>Qt fallback file chooser caption. Navigation refers to folders/files, never audio playback or signal routing. User filenames and paths must remain unchanged.</extracomment>
     </message>
     <message>
+      <source>Gold</source>
+      <translation>ทอง</translation>
+    </message>
+    <message>
       <source>Gray</source>
       <translation>เทา</translation>
     </message>
@@ -1708,6 +1744,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Hide advanced controls</source>
       <translation>ซ่อนตัวควบคุมขั้นสูง</translation>
+    </message>
+    <message>
+      <source>High contrast</source>
+      <translation>ความคมชัดสูง</translation>
     </message>
     <message>
       <source>High pass</source>
@@ -2142,6 +2182,10 @@ Do you want to delete it anyway?</source>
       <translation>คลังมีขนาดเกิน 16 MiB</translation>
     </message>
     <message>
+      <source>Light</source>
+      <translation>สว่าง</translation>
+    </message>
+    <message>
       <source>Limiter</source>
       <translation>ลิมิตเตอร์</translation>
       <extracomment>Audio peak-level limiter enable, independent of compression/expansion. In Studio it links all output channels after output gain. Not a speed/rate limiter. Native review unverified.</extracomment>
@@ -2279,6 +2323,10 @@ Do you want to delete it anyway?</source>
       <source>Measured response</source>
       <translation>ผลตอบสนองที่วัดได้</translation>
       <extracomment>Editable family default for imported relative frequency-response measurements; not the already-inverted correction EQ.</extracomment>
+    </message>
+    <message>
+      <source>Measured response, when supplied. Vertical scale is relative dB.</source>
+      <translation>การตอบสนองที่วัดได้ หากมี สเกลแนวตั้งเป็น dB สัมพัทธ์</translation>
     </message>
     <message>
       <source>Measured responses must overlap by at least two octaves.</source>
@@ -2698,6 +2746,10 @@ Do you want to delete it anyway?</source>
       <extracomment>Cable setup launch progress. %1 is stable VB-CABLE name. Opening installer, not claim of successful installation.</extracomment>
     </message>
     <message>
+      <source>Orange</source>
+      <translation>ส้ม</translation>
+    </message>
+    <message>
       <source>Outdoor speaker</source>
       <translation>ลำโพงกลางแจ้ง</translation>
       <extracomment>Speaker designed for outdoor use; not an output device selector.</extracomment>
@@ -2784,6 +2836,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Piano</source>
       <translation>เปียโน</translation>
+    </message>
+    <message>
+      <source>Pink</source>
+      <translation>ชมพู</translation>
     </message>
     <message>
       <source>Pink noise</source>
@@ -2949,6 +3005,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Punchy Bass</source>
       <translation>เบสกระชับหนักแน่น</translation>
+    </message>
+    <message>
+      <source>Purple</source>
+      <translation>ม่วง</translation>
     </message>
     <message>
       <source>Quiet logarithmic sweep</source>
@@ -3122,6 +3182,10 @@ Do you want to delete it anyway?</source>
       <extracomment>Qt fallback file chooser caption. Navigation refers to folders/files, never audio playback or signal routing. User filenames and paths must remain unchanged.</extracomment>
     </message>
     <message>
+      <source>Red</source>
+      <translation>แดง</translation>
+    </message>
+    <message>
       <source>Redo</source>
       <translation>ทำซ้ำ</translation>
       <extracomment>Reapply the last undone text edit; does not reset the audio profile.</extracomment>
@@ -3231,6 +3295,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Reset</source>
       <translation>รีเซ็ต</translation>
+    </message>
+    <message>
+      <source>Reset accent</source>
+      <translation>รีเซ็ตสีเน้น</translation>
     </message>
     <message>
       <source>Reset all</source>
@@ -3899,6 +3967,10 @@ Do you want to delete it anyway?</source>
       <extracomment>Speaker used for surround audio channels; not an app surround-mode toggle.</extracomment>
     </message>
     <message>
+      <source>System accent color</source>
+      <translation>สีเน้นของระบบ</translation>
+    </message>
+    <message>
       <source>System response profile editor opened. Saved profiles are available in the equipment library.</source>
       <translation>เปิดตัวแก้ไขโปรไฟล์การตอบสนองของระบบแล้ว โปรไฟล์ที่บันทึกมีอยู่ในคลังอุปกรณ์</translation>
     </message>
@@ -3917,8 +3989,8 @@ Do you want to delete it anyway?</source>
       <translation>ระยะเวลาหางเสียงของเอฟเฟกต์ต้องอยู่ระหว่าง 0 ถึง 30 วินาที</translation>
     </message>
     <message>
-      <source>Teal: correction EQ. Orange: measured response, when supplied. Vertical scale is relative dB.</source>
-      <translation>สีเขียวอมฟ้า: EQ ชดเชย สีส้ม: การตอบสนองที่วัดได้เมื่อมีข้อมูล สเกลแนวตั้งเป็น dB สัมพัทธ์</translation>
+      <source>Teal</source>
+      <translation>เขียวอมฟ้า</translation>
     </message>
     <message>
       <source>Test channel meters with a silent generated signal</source>
@@ -4017,6 +4089,14 @@ Do you want to delete it anyway?</source>
     <message>
       <source>The update's release signature is missing or invalid. Nothing was installed.</source>
       <translation>ลายเซ็นรีลีสของการอัปเดตหายไปหรือไม่ถูกต้อง ไม่มีการติดตั้งใดๆ</translation>
+    </message>
+    <message>
+      <source>Theme</source>
+      <translation>ธีม</translation>
+    </message>
+    <message>
+      <source>Theme default</source>
+      <translation>ค่าเริ่มต้นของธีม</translation>
     </message>
     <message>
       <source>This Studio layout has more channels than the output device. Use offline editing or select a compatible device.</source>
