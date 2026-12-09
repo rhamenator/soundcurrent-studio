@@ -2686,7 +2686,7 @@ public:
         calibrationStatus_->setWordWrap(true);
         calibrationLayout->addWidget(calibrationStatus_);
         soundcurrent::ui::settingsSection(settingsRoot, calibrationBox, this, "calibrationSetup");
-        auto *updates=new soundcurrent::UpdatePanel("soundcurrent-studio","SoundCurrent Studio",SOUNDCURRENT_VERSION,startEnabled);
+        auto *updates=new soundcurrent::UpdatePanel("soundcurrent-studio","SoundCurrent Studio",SOUNDCURRENT_VERSION,startEnabled);updates->setObjectName("applicationUpdates");
         updates->onReminder=[this](const QString &message){if(tray_)tray_->showMessage(SC_TR("Application update"),message,QSystemTrayIcon::Information,10000);};
         updates->onAvailabilityChanged = [updateNow, updates](bool available) { updateNow->setVisible(available); updateNow->setToolTip(updates->updateNowToolTip()); };
         connect(updateNow, &QPushButton::clicked, updates, &soundcurrent::UpdatePanel::updateNow);
@@ -5938,7 +5938,7 @@ int main(int argc, char **argv) {
                 if (part && !settings->isAncestorOf(part)) qFatal("%s is not in the Settings dialog", name);
                 if (!part && QByteArray(name) != "loopbackSource") qFatal("%s is missing", name);
             }
-            if (!settings->findChild<QPushButton *>("openReleaseDownloads"))
+            if (!settings->findChild<QWidget *>("applicationUpdates"))
                 qFatal("Settings dialog has no update controls");
             if (!screenshotDirectory.isEmpty() && !settings->grab().save(QDir(screenshotDirectory).filePath("settings.png")))
                 qFatal("Cannot save settings UI test screenshot");
