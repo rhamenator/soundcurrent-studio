@@ -191,8 +191,9 @@ Section "SoundCurrent Studio" main
   RMDir /r "$StageRoot"
   StrCmp $MoveFailed "" stage_moved
     ; Usually a file in use. Each file is whole, so running setup again is safe.
-    DetailPrint "$MoveFailed"
-    MessageBox MB_ICONEXCLAMATION "$(SCQuitBeforeUpdate)$\r$\n$MoveFailed" /SD IDOK
+    StrCpy $1 "$MoveFailed"
+    DetailPrint $1
+    MessageBox MB_ICONEXCLAMATION "$(SCQuitBeforeUpdate)$\r$\n$1" /SD IDOK
     Abort
   stage_moved:
   ; Do not remove a native driver or its ownership while changing app variants.

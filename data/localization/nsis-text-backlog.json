@@ -313,6 +313,14 @@
       "literal": "$(SCCableRemovalFailed)$\\r$\\n$1",
       "marked": true,
       "reviewStatus": "all locale cable removal translations prepared; helper output suffix preserved; activation/lifecycle pending"
+    },
+    {
+      "file": "packaging/windows/soundcurrent-studio.nsi",
+      "line": 196,
+      "kind": "MessageBox",
+      "literal": "$(SCQuitBeforeUpdate)$\\r$\\n$1",
+      "marked": true,
+      "reviewStatus": "existing quit-before-update translation; failing file name appended in the reviewed helper-output form; activation pending"
     }
   ],
   "dynamicSites": [
