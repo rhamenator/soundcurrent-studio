@@ -954,6 +954,10 @@ Vil du likevel sletta ho?</translation>
       <extracomment>Qt text-editing context-menu action; operates on text selection and clipboard, not files or audio processing.</extracomment>
     </message>
     <message>
+      <source>Correction EQ</source>
+      <translation>Korreksjons-EQ</translation>
+    </message>
+    <message>
       <source>Correction filters:</source>
       <translation>Korreksjonsfilter:</translation>
       <extracomment>Heading for the actual bounded EQ correction filters in the imported profile; JSON identifiers below remain unchanged.</extracomment>
@@ -2319,6 +2323,10 @@ Vil du likevel sletta ho?</translation>
       <source>Measured response</source>
       <translation>Målt respons</translation>
       <extracomment>Editable family default for imported relative frequency-response measurements; not the already-inverted correction EQ.</extracomment>
+    </message>
+    <message>
+      <source>Measured response, when supplied. Vertical scale is relative dB.</source>
+      <translation>Målt respons, når han finst. Den loddrette skalaen er relative dB.</translation>
     </message>
     <message>
       <source>Measured responses must overlap by at least two octaves.</source>
@@ -3983,10 +3991,6 @@ Vil du likevel sletta ho?</translation>
     <message>
       <source>Teal</source>
       <translation>Blågrøn</translation>
-    </message>
-    <message>
-      <source>Teal: correction EQ. Orange: measured response, when supplied. Vertical scale is relative dB.</source>
-      <translation>Turkis: korreksjons-EQ. Oransje: målt frekvensrespons når tilgjengeleg. Den loddrette skalaen viser relative dB.</translation>
     </message>
     <message>
       <source>Test channel meters with a silent generated signal</source>

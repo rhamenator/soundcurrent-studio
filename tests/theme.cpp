@@ -29,6 +29,14 @@ int main(int argc, char **argv) {
     const auto &p = soundcurrent::theme::current();
     if (p.name != "light" || soundcurrent::theme::Manager::instance().customAccent() != QColor("#a27cf5"))
         qFatal("Saved appearance was not restored");
+    // A hand-edited translucent or named accent is not used.
+    for (const auto *saved : {"#80ff0000", "transparent", "red"}) {
+        QSettings().setValue("appearance/accent", "custom");
+        QSettings().setValue("appearance/customAccent", saved);
+        soundcurrent::theme::Manager::instance().load();
+        if (soundcurrent::theme::Manager::instance().accent() != soundcurrent::theme::Accent::Default)
+            qFatal("Saved accent %s was accepted", saved);
+    }
     // Unknown saved values fall back to safe defaults.
     QSettings().setValue("appearance/theme", "sepia");
     QSettings().setValue("appearance/accent", "rainbow");

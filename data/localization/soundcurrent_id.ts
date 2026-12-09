@@ -954,6 +954,10 @@ Apakah Anda tetap ingin menghapusnya?</translation>
       <extracomment>Qt text-editing context-menu action; operates on text selection and clipboard, not files or audio processing.</extracomment>
     </message>
     <message>
+      <source>Correction EQ</source>
+      <translation>EQ koreksi</translation>
+    </message>
+    <message>
       <source>Correction filters:</source>
       <translation>Filter koreksi:</translation>
       <extracomment>Heading for the actual bounded EQ correction filters in the imported profile; JSON identifiers below remain unchanged.</extracomment>
@@ -2319,6 +2323,10 @@ Apakah Anda tetap ingin menghapusnya?</translation>
       <source>Measured response</source>
       <translation>Respons terukur</translation>
       <extracomment>Editable family default for imported relative frequency-response measurements; not the already-inverted correction EQ.</extracomment>
+    </message>
+    <message>
+      <source>Measured response, when supplied. Vertical scale is relative dB.</source>
+      <translation>Respons terukur, jika tersedia. Skala vertikal dalam dB relatif.</translation>
     </message>
     <message>
       <source>Measured responses must overlap by at least two octaves.</source>
@@ -3983,10 +3991,6 @@ Apakah Anda tetap ingin menghapusnya?</translation>
     <message>
       <source>Teal</source>
       <translation>Hijau kebiruan</translation>
-    </message>
-    <message>
-      <source>Teal: correction EQ. Orange: measured response, when supplied. Vertical scale is relative dB.</source>
-      <translation>Hijau kebiruan: EQ koreksi. Oranye: respons hasil pengukuran jika tersedia. Skala vertikal adalah dB relatif.</translation>
     </message>
     <message>
       <source>Test channel meters with a silent generated signal</source>

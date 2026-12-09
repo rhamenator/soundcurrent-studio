@@ -25,7 +25,7 @@ inline QString contrastProblem(const Palette &p) {
         {"muted text on window", p.muted, p.window, 4.5}, {"muted text on graph", p.muted, p.plot, 4.5},
         {"disabled text", p.disabledText, p.disabledControl, 3}, {"selected text", p.onAccentFill, p.accentFill, 4.5},
         {"value text", p.valueText, p.panel, 4.5}, {"value text on window", p.valueText, p.window, 4.5},
-        {"accent on graph", p.accent, p.plot, 3}, {"text on accent", p.onAccent, p.accent, 4.5},
+        {"accent on graph", p.accent, p.plot, 3}, {"accent on window", p.accent, p.window, 3}, {"text on accent", p.onAccent, p.accent, 4.5},
         {"text on warning", p.onWarning, p.warning, 4.5},
         {"disabled selected text", p.accentDisabledText, p.accentDisabledFill, 3},
         {"disabled warning text", p.warningDisabledText, p.warningDisabledFill, 3},

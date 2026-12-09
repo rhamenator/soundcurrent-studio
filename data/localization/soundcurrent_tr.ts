@@ -954,6 +954,10 @@ Yine de silmek istiyor musunuz?</translation>
       <extracomment>Qt text-editing context-menu action; operates on text selection and clipboard, not files or audio processing.</extracomment>
     </message>
     <message>
+      <source>Correction EQ</source>
+      <translation>Düzeltme EQ'su</translation>
+    </message>
+    <message>
       <source>Correction filters:</source>
       <translation>Düzeltme filtreleri:</translation>
       <extracomment>Heading for the actual bounded EQ correction filters in the imported profile; JSON identifiers below remain unchanged.</extracomment>
@@ -2319,6 +2323,10 @@ Yine de silmek istiyor musunuz?</translation>
       <source>Measured response</source>
       <translation>Ölçülen yanıt</translation>
       <extracomment>Editable family default for imported relative frequency-response measurements; not the already-inverted correction EQ.</extracomment>
+    </message>
+    <message>
+      <source>Measured response, when supplied. Vertical scale is relative dB.</source>
+      <translation>Ölçülen yanıt, sağlandığında. Dikey ölçek göreli dB cinsindendir.</translation>
     </message>
     <message>
       <source>Measured responses must overlap by at least two octaves.</source>
@@ -3983,10 +3991,6 @@ Yine de silmek istiyor musunuz?</translation>
     <message>
       <source>Teal</source>
       <translation>Camgöbeği</translation>
-    </message>
-    <message>
-      <source>Teal: correction EQ. Orange: measured response, when supplied. Vertical scale is relative dB.</source>
-      <translation>Turkuaz: düzeltme EQ'su. Turuncu: sağlanmışsa ölçülmüş yanıt. Dikey ölçek göreli dB'dir.</translation>
     </message>
     <message>
       <source>Test channel meters with a silent generated signal</source>

@@ -954,6 +954,10 @@ Haluatko silti poistaa sen?</translation>
       <extracomment>Qt text-editing context-menu action; operates on text selection and clipboard, not files or audio processing.</extracomment>
     </message>
     <message>
+      <source>Correction EQ</source>
+      <translation>Korjaus-EQ</translation>
+    </message>
+    <message>
       <source>Correction filters:</source>
       <translation>Korjaussuodattimet:</translation>
       <extracomment>Heading for the actual bounded EQ correction filters in the imported profile; JSON identifiers below remain unchanged.</extracomment>
@@ -2319,6 +2323,10 @@ Haluatko silti poistaa sen?</translation>
       <source>Measured response</source>
       <translation>Mitattu vaste</translation>
       <extracomment>Editable family default for imported relative frequency-response measurements; not the already-inverted correction EQ.</extracomment>
+    </message>
+    <message>
+      <source>Measured response, when supplied. Vertical scale is relative dB.</source>
+      <translation>Mitattu vaste, jos saatavilla. Pystyasteikko on suhteellisina desibeleinä.</translation>
     </message>
     <message>
       <source>Measured responses must overlap by at least two octaves.</source>
@@ -3983,10 +3991,6 @@ Haluatko silti poistaa sen?</translation>
     <message>
       <source>Teal</source>
       <translation>Sinivihreä</translation>
-    </message>
-    <message>
-      <source>Teal: correction EQ. Orange: measured response, when supplied. Vertical scale is relative dB.</source>
-      <translation>Turkoosi: korjaustaajuuskorjain. Oranssi: mitattu taajuusvaste, jos saatavilla. Pystysuora asteikko näyttää suhteelliset dB-arvot.</translation>
     </message>
     <message>
       <source>Test channel meters with a silent generated signal</source>

@@ -954,6 +954,10 @@ Möchten Sie die Datei trotzdem löschen?</translation>
       <extracomment>Qt text-editing context-menu action; operates on text selection and clipboard, not files or audio processing.</extracomment>
     </message>
     <message>
+      <source>Correction EQ</source>
+      <translation>Korrektur-EQ</translation>
+    </message>
+    <message>
       <source>Correction filters:</source>
       <translation>Korrekturfilter:</translation>
       <extracomment>Heading for the actual bounded EQ correction filters in the imported profile; JSON identifiers below remain unchanged.</extracomment>
@@ -2319,6 +2323,10 @@ Möchten Sie die Datei trotzdem löschen?</translation>
       <source>Measured response</source>
       <translation>Gemessener Frequenzgang</translation>
       <extracomment>Editable family default for imported relative frequency-response measurements; not the already-inverted correction EQ.</extracomment>
+    </message>
+    <message>
+      <source>Measured response, when supplied. Vertical scale is relative dB.</source>
+      <translation>Gemessener Frequenzgang, falls vorhanden. Die senkrechte Skala zeigt relative dB.</translation>
     </message>
     <message>
       <source>Measured responses must overlap by at least two octaves.</source>
@@ -3983,10 +3991,6 @@ Möchten Sie die Datei trotzdem löschen?</translation>
     <message>
       <source>Teal</source>
       <translation>Blaugrün</translation>
-    </message>
-    <message>
-      <source>Teal: correction EQ. Orange: measured response, when supplied. Vertical scale is relative dB.</source>
-      <translation>Türkis: Korrektur-EQ. Orange: gemessener Frequenzgang, sofern vorhanden. Die vertikale Skala zeigt relative dB.</translation>
     </message>
     <message>
       <source>Test channel meters with a silent generated signal</source>

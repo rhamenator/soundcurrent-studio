@@ -954,6 +954,10 @@ Bạn vẫn muốn xóa không?</translation>
       <extracomment>Qt text-editing context-menu action; operates on text selection and clipboard, not files or audio processing.</extracomment>
     </message>
     <message>
+      <source>Correction EQ</source>
+      <translation>EQ hiệu chỉnh</translation>
+    </message>
+    <message>
       <source>Correction filters:</source>
       <translation>Bộ lọc hiệu chỉnh:</translation>
       <extracomment>Heading for the actual bounded EQ correction filters in the imported profile; JSON identifiers below remain unchanged.</extracomment>
@@ -2319,6 +2323,10 @@ Bạn vẫn muốn xóa không?</translation>
       <source>Measured response</source>
       <translation>Đáp ứng đã đo</translation>
       <extracomment>Editable family default for imported relative frequency-response measurements; not the already-inverted correction EQ.</extracomment>
+    </message>
+    <message>
+      <source>Measured response, when supplied. Vertical scale is relative dB.</source>
+      <translation>Đáp tuyến đã đo, nếu có. Thang dọc tính bằng dB tương đối.</translation>
     </message>
     <message>
       <source>Measured responses must overlap by at least two octaves.</source>
@@ -3983,10 +3991,6 @@ Bạn vẫn muốn xóa không?</translation>
     <message>
       <source>Teal</source>
       <translation>Xanh mòng két</translation>
-    </message>
-    <message>
-      <source>Teal: correction EQ. Orange: measured response, when supplied. Vertical scale is relative dB.</source>
-      <translation>Xanh ngọc: EQ hiệu chỉnh. Cam: đáp tuyến đo được, nếu có. Thang dọc là dB tương đối.</translation>
     </message>
     <message>
       <source>Test channel meters with a silent generated signal</source>
