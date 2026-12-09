@@ -40,7 +40,7 @@ controls. It remains visible while any page scrolls:
 - Overall output is an estimated peak meter with a readable numerical display.
 - Channel meters opens the larger channel-monitoring and room-balance dialog.
 
-Meter refresh and peak-marker preferences are in Settings & calibration.
+Meter refresh and peak-marker preferences are in Settings (top row).
 
 ## Studio channels & effects
 
@@ -155,7 +155,7 @@ quality. Real multichannel hardware checks remain pending. See
 
 ## Start with the OS
 
-Settings & calibration → Startup → Start when I sign in is off on a fresh
+Settings → Startup → Start when I sign in is off on a fresh
 installation. It only enables startup when the user chooses it. Existing
 explicit choices survive updates. This is a per-user desktop sign-in setting;
 background mode uses the tray where available. Only one SoundCurrent equalizer

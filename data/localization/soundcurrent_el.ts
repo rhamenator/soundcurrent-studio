@@ -329,8 +329,8 @@ Do you want to delete it anyway?</source>
       <translation>Εγκαταστάθηκε ενημέρωση της εφαρμογής. Επιλέξτε έξοδο και ανοίξτε την ξανά για να φορτωθεί· το κλείσιμο αυτού του παραθύρου αφήνει την παλιά έκδοση σε λειτουργία.</translation>
     </message>
     <message>
-      <source>Analysis</source>
-      <translation>Ανάλυση</translation>
+      <source>Analysis &amp;&amp; calibration</source>
+      <translation>Ανάλυση &amp;&amp; βαθμονόμηση</translation>
     </message>
     <message>
       <source>Analysis sample rate</source>
@@ -617,6 +617,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Calibration tone level</source>
       <translation>Στάθμη τόνου βαθμονόμησης</translation>
+    </message>
+    <message>
+      <source>Calibration works with the graph views. Choose a view other than Tuner.</source>
+      <translation>Η βαθμονόμηση λειτουργεί με τις προβολές γραφήματος. Επιλέξτε προβολή εκτός από τον Κουρδιστή.</translation>
     </message>
     <message>
       <source>Cancel</source>
@@ -2779,6 +2783,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Output has no volume channels</source>
       <translation>Η έξοδος δεν έχει κανάλια ρύθμισης έντασης</translation>
+    </message>
+    <message>
+      <source>Output, buffering, appearance, language, startup and updates</source>
+      <translation>Έξοδος, προσωρινή αποθήκευση, εμφάνιση, γλώσσα, εκκίνηση και ενημερώσεις</translation>
     </message>
     <message>
       <source>Overall output</source>

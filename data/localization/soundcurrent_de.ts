@@ -329,8 +329,8 @@ Möchten Sie die Datei trotzdem löschen?</translation>
       <translation>Ein Anwendungsupdate wurde installiert. Beenden Sie die App und öffnen Sie sie erneut, um das Update zu laden. Beim Schließen dieses Fensters läuft die alte Version weiter.</translation>
     </message>
     <message>
-      <source>Analysis</source>
-      <translation>Analyse</translation>
+      <source>Analysis &amp;&amp; calibration</source>
+      <translation>Analyse &amp;&amp; Kalibrierung</translation>
     </message>
     <message>
       <source>Analysis sample rate</source>
@@ -617,6 +617,10 @@ Möchten Sie die Datei trotzdem löschen?</translation>
     <message>
       <source>Calibration tone level</source>
       <translation>Kalibrierungstonpegel</translation>
+    </message>
+    <message>
+      <source>Calibration works with the graph views. Choose a view other than Tuner.</source>
+      <translation>Die Kalibrierung funktioniert mit den Diagrammansichten. Wählen Sie eine andere Ansicht als Stimmgerät.</translation>
     </message>
     <message>
       <source>Cancel</source>
@@ -2779,6 +2783,10 @@ Möchten Sie die Datei trotzdem löschen?</translation>
     <message>
       <source>Output has no volume channels</source>
       <translation>Der Ausgang hat keine Lautstärkekanäle</translation>
+    </message>
+    <message>
+      <source>Output, buffering, appearance, language, startup and updates</source>
+      <translation>Ausgabe, Pufferung, Darstellung, Sprache, Start und Updates</translation>
     </message>
     <message>
       <source>Overall output</source>

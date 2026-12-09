@@ -329,8 +329,8 @@ Do you want to delete it anyway?</source>
       <translation>アプリの更新がインストールされました。「終了」を選択してから開き直すと更新が反映されます。このウィンドウを閉じるだけでは、古いバージョンが動作し続けます。</translation>
     </message>
     <message>
-      <source>Analysis</source>
-      <translation>分析</translation>
+      <source>Analysis &amp;&amp; calibration</source>
+      <translation>分析 &amp;&amp; キャリブレーション</translation>
     </message>
     <message>
       <source>Analysis sample rate</source>
@@ -617,6 +617,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Calibration tone level</source>
       <translation>キャリブレーションのトーンレベル</translation>
+    </message>
+    <message>
+      <source>Calibration works with the graph views. Choose a view other than Tuner.</source>
+      <translation>キャリブレーションはグラフ表示で使えます。チューナー以外の表示を選んでください。</translation>
     </message>
     <message>
       <source>Cancel</source>
@@ -2779,6 +2783,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Output has no volume channels</source>
       <translation>出力に音量チャンネルがありません</translation>
+    </message>
+    <message>
+      <source>Output, buffering, appearance, language, startup and updates</source>
+      <translation>出力、バッファー、外観、言語、起動、アップデート</translation>
     </message>
     <message>
       <source>Overall output</source>

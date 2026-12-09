@@ -329,8 +329,8 @@ Přesto chcete soubor smazat?</translation>
       <translation>Byla nainstalována aktualizace aplikace. Použijte Ukončit a aplikaci znovu otevřete, aby se aktualizace načetla; zavřením tohoto okna zůstane stará verze spuštěná.</translation>
     </message>
     <message>
-      <source>Analysis</source>
-      <translation>Analýza</translation>
+      <source>Analysis &amp;&amp; calibration</source>
+      <translation>Analýza &amp;&amp; kalibrace</translation>
     </message>
     <message>
       <source>Analysis sample rate</source>
@@ -617,6 +617,10 @@ Přesto chcete soubor smazat?</translation>
     <message>
       <source>Calibration tone level</source>
       <translation>Úroveň kalibračního tónu</translation>
+    </message>
+    <message>
+      <source>Calibration works with the graph views. Choose a view other than Tuner.</source>
+      <translation>Kalibrace funguje se zobrazeními grafu. Zvolte jiné zobrazení než Ladička.</translation>
     </message>
     <message>
       <source>Cancel</source>
@@ -2779,6 +2783,10 @@ Přesto chcete soubor smazat?</translation>
     <message>
       <source>Output has no volume channels</source>
       <translation>Výstup nemá kanály ovládání hlasitosti</translation>
+    </message>
+    <message>
+      <source>Output, buffering, appearance, language, startup and updates</source>
+      <translation>Výstup, vyrovnávací paměť, vzhled, jazyk, spouštění a aktualizace</translation>
     </message>
     <message>
       <source>Overall output</source>

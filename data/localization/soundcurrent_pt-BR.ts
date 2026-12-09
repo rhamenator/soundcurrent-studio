@@ -329,8 +329,8 @@ Deseja excluí-lo mesmo assim?</translation>
       <translation>Foi instalada uma atualização do aplicativo. Use Sair e abra-o novamente para carregá-la; fechar esta janela mantém a versão anterior em execução.</translation>
     </message>
     <message>
-      <source>Analysis</source>
-      <translation>Análise</translation>
+      <source>Analysis &amp;&amp; calibration</source>
+      <translation>Análise &amp;&amp; calibração</translation>
     </message>
     <message>
       <source>Analysis sample rate</source>
@@ -617,6 +617,10 @@ Deseja excluí-lo mesmo assim?</translation>
     <message>
       <source>Calibration tone level</source>
       <translation>Nível do tom de calibração</translation>
+    </message>
+    <message>
+      <source>Calibration works with the graph views. Choose a view other than Tuner.</source>
+      <translation>A calibração funciona com as visualizações em gráfico. Escolha uma visualização diferente do Afinador.</translation>
     </message>
     <message>
       <source>Cancel</source>
@@ -2779,6 +2783,10 @@ Deseja excluí-lo mesmo assim?</translation>
     <message>
       <source>Output has no volume channels</source>
       <translation>A saída não tem canais de volume</translation>
+    </message>
+    <message>
+      <source>Output, buffering, appearance, language, startup and updates</source>
+      <translation>Saída, buffer, aparência, idioma, inicialização e atualizações</translation>
     </message>
     <message>
       <source>Overall output</source>

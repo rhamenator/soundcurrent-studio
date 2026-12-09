@@ -329,8 +329,8 @@ Do you want to delete it anyway?</source>
       <translation>تم تثبيت تحديث للتطبيق. استخدم إنهاء ثم أعد فتحه لتحميل التحديث؛ إغلاق هذه النافذة يبقي الإصدار القديم قيد التشغيل.</translation>
     </message>
     <message>
-      <source>Analysis</source>
-      <translation>التحليل</translation>
+      <source>Analysis &amp;&amp; calibration</source>
+      <translation>التحليل &amp;&amp; المعايرة</translation>
     </message>
     <message>
       <source>Analysis sample rate</source>
@@ -617,6 +617,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Calibration tone level</source>
       <translation>مستوى نغمة المعايرة</translation>
+    </message>
+    <message>
+      <source>Calibration works with the graph views. Choose a view other than Tuner.</source>
+      <translation>تعمل المعايرة مع طرق العرض البيانية. اختر طريقة عرض غير الموالف.</translation>
     </message>
     <message>
       <source>Cancel</source>
@@ -2779,6 +2783,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Output has no volume channels</source>
       <translation>المخرج لا يتضمن قنوات للتحكم في مستوى الصوت</translation>
+    </message>
+    <message>
+      <source>Output, buffering, appearance, language, startup and updates</source>
+      <translation>الإخراج والتخزين المؤقت والمظهر واللغة وبدء التشغيل والتحديثات</translation>
     </message>
     <message>
       <source>Overall output</source>

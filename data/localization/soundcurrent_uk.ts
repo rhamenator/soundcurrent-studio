@@ -329,8 +329,8 @@ Do you want to delete it anyway?</source>
       <translation>Установлено оновлення програми. Скористайтеся командою виходу та відкрийте програму знову, щоб завантажити його; закриття цього вікна залишає попередню версію запущеною.</translation>
     </message>
     <message>
-      <source>Analysis</source>
-      <translation>Аналіз</translation>
+      <source>Analysis &amp;&amp; calibration</source>
+      <translation>Аналіз &amp;&amp; калібрування</translation>
     </message>
     <message>
       <source>Analysis sample rate</source>
@@ -617,6 +617,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Calibration tone level</source>
       <translation>Рівень калібрувального тону</translation>
+    </message>
+    <message>
+      <source>Calibration works with the graph views. Choose a view other than Tuner.</source>
+      <translation>Калібрування працює з графічними видами. Виберіть вид, відмінний від тюнера.</translation>
     </message>
     <message>
       <source>Cancel</source>
@@ -2779,6 +2783,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Output has no volume channels</source>
       <translation>Вихід не має каналів керування гучністю</translation>
+    </message>
+    <message>
+      <source>Output, buffering, appearance, language, startup and updates</source>
+      <translation>Виведення, буферизація, вигляд, мова, запуск і оновлення</translation>
     </message>
     <message>
       <source>Overall output</source>

@@ -329,8 +329,8 @@ Mindenképp törölni szeretné?</translation>
       <translation>Alkalmazásfrissítés lett telepítve. Betöltéséhez válassza a Kilépés lehetőséget, majd nyissa meg újra; az ablak bezárása futva hagyja a régi verziót.</translation>
     </message>
     <message>
-      <source>Analysis</source>
-      <translation>Elemzés</translation>
+      <source>Analysis &amp;&amp; calibration</source>
+      <translation>Elemzés &amp;&amp; kalibrálás</translation>
     </message>
     <message>
       <source>Analysis sample rate</source>
@@ -617,6 +617,10 @@ Mindenképp törölni szeretné?</translation>
     <message>
       <source>Calibration tone level</source>
       <translation>Kalibrációs hang szintje</translation>
+    </message>
+    <message>
+      <source>Calibration works with the graph views. Choose a view other than Tuner.</source>
+      <translation>A kalibrálás a grafikonnézetekkel működik. Válasszon a Hangolótól eltérő nézetet.</translation>
     </message>
     <message>
       <source>Cancel</source>
@@ -2779,6 +2783,10 @@ Mindenképp törölni szeretné?</translation>
     <message>
       <source>Output has no volume channels</source>
       <translation>A kimenetnek nincs hangerőcsatornája</translation>
+    </message>
+    <message>
+      <source>Output, buffering, appearance, language, startup and updates</source>
+      <translation>Kimenet, pufferelés, megjelenés, nyelv, indítás és frissítések</translation>
     </message>
     <message>
       <source>Overall output</source>

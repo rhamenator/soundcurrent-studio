@@ -329,8 +329,8 @@ Do you want to delete it anyway?</source>
       <translation>Se ha instalado una actualización de la aplicación. Use Salir y vuelva a abrirla para cargarla; cerrar esta ventana mantiene en ejecución la versión anterior.</translation>
     </message>
     <message>
-      <source>Analysis</source>
-      <translation>Análisis</translation>
+      <source>Analysis &amp;&amp; calibration</source>
+      <translation>Análisis &amp;&amp; calibración</translation>
     </message>
     <message>
       <source>Analysis sample rate</source>
@@ -617,6 +617,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Calibration tone level</source>
       <translation>Nivel del tono de calibración</translation>
+    </message>
+    <message>
+      <source>Calibration works with the graph views. Choose a view other than Tuner.</source>
+      <translation>La calibración funciona con las vistas de gráfico. Elija una vista distinta de Afinador.</translation>
     </message>
     <message>
       <source>Cancel</source>
@@ -2779,6 +2783,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Output has no volume channels</source>
       <translation>La salida no tiene canales de volumen</translation>
+    </message>
+    <message>
+      <source>Output, buffering, appearance, language, startup and updates</source>
+      <translation>Salida, búfer, apariencia, idioma, inicio y actualizaciones</translation>
     </message>
     <message>
       <source>Overall output</source>

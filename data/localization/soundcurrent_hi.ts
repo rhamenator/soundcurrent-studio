@@ -329,8 +329,8 @@ Do you want to delete it anyway?</source>
       <translation>ऐप अपडेट इंस्टॉल हो गया है। उसे लोड करने के लिए ऐप से बाहर निकलें और दोबारा खोलें; केवल यह विंडो बंद करने से पुराना संस्करण चलता रहता है।</translation>
     </message>
     <message>
-      <source>Analysis</source>
-      <translation>विश्लेषण</translation>
+      <source>Analysis &amp;&amp; calibration</source>
+      <translation>विश्लेषण &amp;&amp; कैलिब्रेशन</translation>
     </message>
     <message>
       <source>Analysis sample rate</source>
@@ -617,6 +617,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Calibration tone level</source>
       <translation>कैलिब्रेशन टोन स्तर</translation>
+    </message>
+    <message>
+      <source>Calibration works with the graph views. Choose a view other than Tuner.</source>
+      <translation>कैलिब्रेशन ग्राफ़ दृश्यों के साथ काम करता है। ट्यूनर के अलावा कोई दृश्य चुनें।</translation>
     </message>
     <message>
       <source>Cancel</source>
@@ -2779,6 +2783,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Output has no volume channels</source>
       <translation>आउटपुट में वॉल्यूम चैनल नहीं हैं</translation>
+    </message>
+    <message>
+      <source>Output, buffering, appearance, language, startup and updates</source>
+      <translation>आउटपुट, बफ़रिंग, रूप-रंग, भाषा, स्टार्टअप और अपडेट</translation>
     </message>
     <message>
       <source>Overall output</source>

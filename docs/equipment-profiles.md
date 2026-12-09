@@ -1,6 +1,6 @@
 # Equipment profiles
 
-Open **Settings & calibration → Equipment profile library / editor**.
+Open **Analysis & calibration → Speaker/amplifier model correction** for the equipment profile library and editor.
 The library filters by equipment type, brand and family, then displays individual models.
 Search also matches measurement conditions. There are 1,092 adapted published speaker EQ
 profiles from 255 brands, plus a qualified Pyle PDA29BU electrical reference.
@@ -157,8 +157,8 @@ a custom profile on a live microphone require separate verification.
 
 ## Managing profiles
 
-In Settings & calibration, choose **Manage profiles** in the speaker, microphone,
-or amplifier section. The shared management dialog starts on that equipment type;
+On the Analysis & calibration page, open the speaker or microphone setup and
+choose **Manage profiles** in the speaker, microphone, or amplifier section. The shared management dialog starts on that equipment type;
 you can also browse other types, manufacturers, families, and models.
 
 Use **Create profile** to enter your own equipment and correction filters, or import

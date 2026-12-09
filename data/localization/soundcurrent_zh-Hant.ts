@@ -329,8 +329,8 @@ Do you want to delete it anyway?</source>
       <translation>已安裝應用程式更新。請使用「結束」並重新開啟以載入更新；關閉此視窗會讓舊版本繼續執行。</translation>
     </message>
     <message>
-      <source>Analysis</source>
-      <translation>分析</translation>
+      <source>Analysis &amp;&amp; calibration</source>
+      <translation>分析 &amp;&amp; 校準</translation>
     </message>
     <message>
       <source>Analysis sample rate</source>
@@ -617,6 +617,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Calibration tone level</source>
       <translation>校正音調位準</translation>
+    </message>
+    <message>
+      <source>Calibration works with the graph views. Choose a view other than Tuner.</source>
+      <translation>校準適用於圖表檢視。請選擇調音器以外的檢視。</translation>
     </message>
     <message>
       <source>Cancel</source>
@@ -2779,6 +2783,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Output has no volume channels</source>
       <translation>輸出沒有音量控制聲道</translation>
+    </message>
+    <message>
+      <source>Output, buffering, appearance, language, startup and updates</source>
+      <translation>輸出、緩衝、外觀、語言、啟動與更新</translation>
     </message>
     <message>
       <source>Overall output</source>

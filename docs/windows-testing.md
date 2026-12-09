@@ -87,7 +87,7 @@ settings, then verifies that the decorated window fits the desktop working area,
 closing to the notification area, restoring the
 existing instance and gracefully quitting through the app's activation channel.
 The shared UI check also verifies that the Equalizer tab opens first with the
-bands at the top, that device and sweep controls belong to Settings & calibration,
+bands at the top, that the output device sits in the playback strip and the sweep in calibration,
 and that wheel movement scrolls the active page without changing a control.
 It backs up the Windows registry settings before the desktop check and
 restores them after successful exit. Use only disposable test settings; on failure it leaves

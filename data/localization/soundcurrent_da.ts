@@ -329,8 +329,8 @@ Vil du slette den alligevel?</translation>
       <translation>En appopdatering er installeret. Brug Afslut og åbn appen igen for at indlæse den; hvis du lukker dette vindue, fortsætter den gamle version med at køre.</translation>
     </message>
     <message>
-      <source>Analysis</source>
-      <translation>Analyse</translation>
+      <source>Analysis &amp;&amp; calibration</source>
+      <translation>Analyse &amp;&amp; kalibrering</translation>
     </message>
     <message>
       <source>Analysis sample rate</source>
@@ -617,6 +617,10 @@ Vil du slette den alligevel?</translation>
     <message>
       <source>Calibration tone level</source>
       <translation>Kalibreringstonens niveau</translation>
+    </message>
+    <message>
+      <source>Calibration works with the graph views. Choose a view other than Tuner.</source>
+      <translation>Kalibrering fungerer med grafvisningerne. Vælg en anden visning end Stemmeapparat.</translation>
     </message>
     <message>
       <source>Cancel</source>
@@ -2779,6 +2783,10 @@ Vil du slette den alligevel?</translation>
     <message>
       <source>Output has no volume channels</source>
       <translation>Udgangen har ingen lydstyrkekanaler</translation>
+    </message>
+    <message>
+      <source>Output, buffering, appearance, language, startup and updates</source>
+      <translation>Output, buffer, udseende, sprog, opstart og opdateringer</translation>
     </message>
     <message>
       <source>Overall output</source>

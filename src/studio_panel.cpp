@@ -45,6 +45,25 @@
 #include <filesystem>
 #include <numbers>
 
+namespace {
+// QTabWidget is as tall as its tallest page, which leaves short pages (Effects) with empty space below.
+// This one asks for the frame and tab bar plus the page being shown.
+class CurrentPageTabs : public QTabWidget {
+public:
+    QSize sizeHint() const override { return fit(QTabWidget::sizeHint(), &QWidget::sizeHint); }
+    QSize minimumSizeHint() const override { return fit(QTabWidget::minimumSizeHint(), &QWidget::minimumSizeHint); }
+    // Qt's height-for-width also answers for the tallest page, so layouts use the hints above instead.
+    bool hasHeightForWidth() const override { return false; }
+private:
+    QSize fit(QSize all, QSize (QWidget::*hint)() const) const {
+        auto *shown = currentWidget(); if (!shown) return all;
+        int tallest = 0; for (int i = 0; i < count(); ++i) if (isTabVisible(i)) tallest = std::max(tallest, (widget(i)->*hint)().height());
+        all.setHeight(all.height() - tallest + (shown->*hint)().height());
+        return all;
+    }
+};
+}
+
 namespace soundcurrent::studio {
 namespace {
 class MixerGainSpin final : public soundcurrent::AcceleratingDoubleSpinBox {
@@ -149,7 +168,7 @@ StudioPanel::StudioPanel(bool persist, QWidget *parent, bool testControls) : QWi
         setLocked(wasLocked); // Center is an explicit reset, including in test mode.
     });
     editRoot->addWidget(roomBalanceBox_);
-    pages_=new QTabWidget;pages_->setObjectName("studioWorkPages");pages_->setUsesScrollButtons(true);pages_->setElideMode(Qt::ElideRight);pages_->setSizePolicy(QSizePolicy::Ignored,QSizePolicy::Expanding);editRoot->addWidget(pages_);
+    pages_=new CurrentPageTabs;pages_->setObjectName("studioWorkPages");pages_->setUsesScrollButtons(true);pages_->setElideMode(Qt::ElideRight);pages_->setSizePolicy(QSizePolicy::Ignored,QSizePolicy::Expanding);editRoot->addWidget(pages_);
     auto *effectsPage=new QWidget;auto *effectsLayout=new QVBoxLayout(effectsPage);effectsLayout->setAlignment(Qt::AlignTop);pages_->addTab(effectsPage,SC_TR("Effects"));
     auto *inputRow=new soundcurrent::ui::ResponsiveRow;inputRow->addWidget(new QLabel(SC_TR("Input gain")));
     preGain_=slider(-6000,2400,0);preGain_->setSingleStep(50);preGain_->setPageStep(100);preGain_->setObjectName("inputGain");preGain_->setAccessibleName(SC_TR("Input gain"));inputRow->addWidget(preGain_,1);
@@ -219,6 +238,9 @@ StudioPanel::StudioPanel(bool persist, QWidget *parent, bool testControls) : QWi
     renderRow->addWidget(render_); renderRow->addWidget(cancel_); rf->addRow(renderRow);
     progress_ = new QProgressBar; progress_->setRange(0,100); rf->addRow(progress_);
     pages_->addTab(renderBox,SC_TR("Offline WAVE rendering"));
+    // Hidden pages must not hold the tab widget at their minimum height either.
+    const auto fitPages=[this]{for(int i=0;i<pages_->count();++i){auto *page=pages_->widget(i);page->setSizePolicy(page->sizePolicy().horizontalPolicy(),i==pages_->currentIndex()?QSizePolicy::Preferred:QSizePolicy::Ignored);}pages_->updateGeometry();};
+    connect(pages_,&QTabWidget::currentChanged,pages_,fitPages);fitPages();
     monitorDialog_=new QDialog(this);monitorDialog_->setObjectName("channelMonitoring");monitorDialog_->setWindowModality(Qt::ApplicationModal);monitorDialog_->setWindowTitle(SC_TR("Channel meters")+(testControls_?QStringLiteral(" · ")+SC_TR("Test mode"):QString()));
     auto *monitorRoot=new QVBoxLayout(monitorDialog_);auto *monitorScroll=new QScrollArea;monitorScroll->setWidgetResizable(true);monitorRoot->addWidget(monitorScroll);
     auto *monitorPage=new QWidget;auto *monitorLayout=new QVBoxLayout(monitorPage);monitorScroll->setWidget(monitorPage);

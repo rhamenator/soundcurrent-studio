@@ -329,8 +329,8 @@ Do you want to delete it anyway?</source>
       <translation>به‌روزرسانی برنامه نصب شد. برای بارگذاری آن از خروج استفاده کنید و برنامه را دوباره باز کنید؛ بستن این پنجره نسخه قدیمی را در حال اجرا نگه می‌دارد.</translation>
     </message>
     <message>
-      <source>Analysis</source>
-      <translation>تحلیل</translation>
+      <source>Analysis &amp;&amp; calibration</source>
+      <translation>تحلیل &amp;&amp; کالیبراسیون</translation>
     </message>
     <message>
       <source>Analysis sample rate</source>
@@ -617,6 +617,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Calibration tone level</source>
       <translation>سطح صدای کالیبراسیون</translation>
+    </message>
+    <message>
+      <source>Calibration works with the graph views. Choose a view other than Tuner.</source>
+      <translation>کالیبراسیون با نماهای نموداری کار می‌کند. نمایی غیر از کوک‌سنج انتخاب کنید.</translation>
     </message>
     <message>
       <source>Cancel</source>
@@ -2779,6 +2783,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Output has no volume channels</source>
       <translation>خروجی کانال کنترل بلندی صدا ندارد</translation>
+    </message>
+    <message>
+      <source>Output, buffering, appearance, language, startup and updates</source>
+      <translation>خروجی، بافر، ظاهر، زبان، راه‌اندازی و به‌روزرسانی‌ها</translation>
     </message>
     <message>
       <source>Overall output</source>

@@ -329,8 +329,8 @@ Czy na pewno chcesz go usunąć?</translation>
       <translation>Zainstalowano aktualizację aplikacji. Wybierz Zakończ i otwórz aplikację ponownie, aby ją wczytać; zamknięcie tego okna pozostawia starą wersję uruchomioną.</translation>
     </message>
     <message>
-      <source>Analysis</source>
-      <translation>Analiza</translation>
+      <source>Analysis &amp;&amp; calibration</source>
+      <translation>Analiza &amp;&amp; kalibracja</translation>
     </message>
     <message>
       <source>Analysis sample rate</source>
@@ -617,6 +617,10 @@ Czy na pewno chcesz go usunąć?</translation>
     <message>
       <source>Calibration tone level</source>
       <translation>Poziom tonu kalibracji</translation>
+    </message>
+    <message>
+      <source>Calibration works with the graph views. Choose a view other than Tuner.</source>
+      <translation>Kalibracja działa z widokami wykresów. Wybierz widok inny niż Stroik.</translation>
     </message>
     <message>
       <source>Cancel</source>
@@ -2779,6 +2783,10 @@ Czy na pewno chcesz go usunąć?</translation>
     <message>
       <source>Output has no volume channels</source>
       <translation>Wyjście nie ma kanałów głośności</translation>
+    </message>
+    <message>
+      <source>Output, buffering, appearance, language, startup and updates</source>
+      <translation>Wyjście, buforowanie, wygląd, język, uruchamianie i aktualizacje</translation>
     </message>
     <message>
       <source>Overall output</source>
