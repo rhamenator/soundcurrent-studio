@@ -133,7 +133,7 @@ inline void selfTestThemes(QWidget *root, QWidget *sample) {
     mode->setCurrentIndex(mode->findData(int(Mode::System)));
     QApplication::processEvents();
     const auto system = Manager::systemHighContrast() ? highContrastPalette()
-                      : QGuiApplication::styleHints()->colorScheme() == Qt::ColorScheme::Light ? lightPalette() : darkPalette();
+                      : manager.systemPrefersLight() ? lightPalette() : darkPalette();
     if (current().name != system.name) qFatal("Follow system did not match the system color scheme");
     if (QSettings().value("appearance/theme").toString() != "system") qFatal("Follow system was not remembered");
     qInfo("Theme self-test passed: %s by system, contrast checked for %d accents in 3 themes",

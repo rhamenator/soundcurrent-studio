@@ -188,8 +188,17 @@ public:
     Mode effectiveMode() const {
         if (mode_ != Mode::System) return mode_;
         if (systemHighContrast()) return Mode::HighContrast;
-        const auto scheme = QGuiApplication::styleHints()->colorScheme();
-        return scheme == Qt::ColorScheme::Light ? Mode::Light : Mode::Dark;
+        return systemPrefersLight() ? Mode::Light : Mode::Dark;
+    }
+    // Whether the system asks for a light interface. Qt 6.5 and later report the
+    // system color scheme (and its changes); older Qt is judged by the palette the
+    // platform gave before SoundCurrent set its own.
+    bool systemPrefersLight() const {
+#if QT_VERSION >= QT_VERSION_CHECK(6, 5, 0)
+        return QGuiApplication::styleHints()->colorScheme() == Qt::ColorScheme::Light;
+#else
+        return systemLightPalette_;
+#endif
     }
     static bool systemHighContrast() {
 #ifdef Q_OS_WIN
@@ -232,10 +241,13 @@ public:
             if (ok) systemAccent_ = QColor(int(value & 0xff), int((value >> 8) & 0xff), int((value >> 16) & 0xff));
         }
 #endif
+        systemLightPalette_ = QGuiApplication::palette().color(QPalette::Window).lightness() > 128;
         load();
+#if QT_VERSION >= QT_VERSION_CHECK(6, 5, 0)
         connect(QGuiApplication::styleHints(), &QStyleHints::colorSchemeChanged, this, [this] {
             if (mode_ == Mode::System) apply();
         });
+#endif
         apply();
     }
 
@@ -342,6 +354,7 @@ private:
     Accent accent_ = Accent::Default;
     QColor custom_, systemAccent_;
     bool started_ = false;
+    bool systemLightPalette_ = false;
     std::vector<std::pair<QPointer<QObject>, std::function<void()>>> listeners_;
 };
 
