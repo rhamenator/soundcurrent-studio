@@ -35,6 +35,30 @@ function Read-ShortcutData([string]$Path) {
  }
 }
 function Assert($value,$message){if(!$value){throw $message}}
+# An install that loses or empties a file shows up much later, so check the folder
+# after every step and say which file went wrong and when.
+function Test-InstallIntact([string]$Directory){
+ $problems=@()
+ if(!(Test-Path -LiteralPath $Directory)){return @('install folder is missing: '+$Directory)}
+ if(!(Test-Path -LiteralPath (Join-Path $Directory 'uninstall.exe'))){$problems+='uninstall.exe is missing'}
+ Get-ChildItem -LiteralPath $Directory -Recurse -File -Force -ErrorAction SilentlyContinue | Where-Object {$_.Length -eq 0} |
+  ForEach-Object {$problems+=('zero-length file '+$_.FullName.Substring($Directory.Length)+' (last written '+$_.LastWriteTimeUtc.ToString('o')+')')}
+ $problems
+}
+function Assert-InstallIntact([string]$Directory,[string]$Step){
+ $problems=@(Test-InstallIntact $Directory)
+ if($problems.Count){throw ('Install damaged after '+$Step+' at '+[DateTime]::UtcNow.ToString('o')+': '+($problems -join '; '))}
+ Write-Output ('Install intact after '+$Step+' at '+[DateTime]::UtcNow.ToString('o'))
+}
+function Write-DefenderEvidence {
+ try{$found=@(Get-MpThreatDetection -ErrorAction Stop);Write-Output ('Defender threat detections: '+$found.Count)
+  $found | Select-Object -First 5 | ForEach-Object {Write-Output ('  '+$_.InitialDetectionTime.ToUniversalTime().ToString('o')+' '+(@($_.Resources) -join ', '))}
+ }catch{Write-Output ('Defender detections unavailable: '+$_.Exception.Message)}
+ try{$events=@(Get-WinEvent -FilterHashtable @{LogName='Microsoft-Windows-Windows Defender/Operational';Id=1116,1117,1119,1121,1127;StartTime=(Get-Date).AddMinutes(-30)} -MaxEvents 10 -ErrorAction Stop)
+  Write-Output ('Defender events in the last 30 minutes: '+$events.Count)
+  $events | ForEach-Object {Write-Output ('  '+$_.TimeCreated.ToUniversalTime().ToString('o')+' event '+$_.Id)}
+ }catch{Write-Output 'Defender events in the last 30 minutes: none, or the log is unavailable'}
+}
 function Execute([string]$file,[string]$arguments){
  $p=Start-Process -FilePath $file -ArgumentList $arguments -PassThru
  try {if(!$p.WaitForExit(90000)){Stop-Process -Id $p.Id -Force;throw 'Installer timed out'}
@@ -86,6 +110,7 @@ try {
   $directory=Split-Path (Get-ItemProperty $uninstallKey).DisplayIcon -Parent
   $exe=Join-Path $directory "$name.exe"
   Assert (Test-Path $exe) 'Installed executable missing'
+  Assert-InstallIntact $directory ('install or update step '+($steps.Count+1)+' ('+$expected.tag+')')
   # Verify cable route before any uninstaller can run. Native ownership release is excluded.
   $helper=Get-Content -LiteralPath (Join-Path $directory 'audio-setup.ps1') -Raw -Encoding UTF8
   Assert ($helper.Contains('soundcurrent-cable-setup-guard') -and !$helper.Contains('soundcurrent-driver-manager')) 'This lifecycle test requires the cable variant'
@@ -132,6 +157,7 @@ try {
   }
   Assert ($installedUi.Count -eq 34) 'Installed UI qualification requires all catalog languages'
  }
+ Assert-InstallIntact $directory 'all install steps and installed-app launches'
  Execute (Join-Path $directory 'uninstall.exe') '/S'
  $deadline=[DateTime]::UtcNow.AddSeconds(30)
  while((Test-Path $uninstallKey) -and [DateTime]::UtcNow -lt $deadline){Start-Sleep -Milliseconds 100}
@@ -144,6 +170,9 @@ try {
  Assert ((AudioState) -eq $before) 'Silent cable uninstall changed audio device identities/status'
  @{product=$Product;installerSha256=(Get-FileHash $InstallerPath).Hash;steps=$steps;uninstall='passed';installedUiLocales=$installedUi;installedExecutableSha256=$(if($QualifyInstalledUi){(Get-FileHash -LiteralPath $ExpectedExecutablePath).Hash}else{$null});scope='Silent cable app lifecycle on a disposable Windows VM; installed UI catalog fixtures optional, chooser rendering and native-driver lifecycle excluded';nativeSpeakerVerified=$false} | ConvertTo-Json -Depth 8 | Set-Content -Encoding UTF8 (Join-Path $ResultDirectory 'installer-locale-lifecycle.json')
  Write-Output "PASS: $Product locale install/update/uninstall and preservation checks"
+}catch {
+ if($directory){Write-Output ('Install folder: '+$directory);Write-DefenderEvidence}
+ throw
 }finally {
  if(Test-Path $settings){Remove-ItemProperty $settings -Name $sentinel -ErrorAction SilentlyContinue}
  if($marker){Remove-Item -LiteralPath $marker -ErrorAction SilentlyContinue}
