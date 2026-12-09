@@ -164,14 +164,35 @@ Section "SoundCurrent Studio" main
   File "${SOURCE_ROOT}\packaging\windows\VB-CABLE-NOTICE.txt"
   WriteUninstaller "$StageRoot\uninstall.exe"
   StrCpy $MoveFailed ""
+  ; A running app keeps its program file open. Find that out before anything is
+  ; replaced, so a failure does not leave a mix of old and new files.
+  IfFileExists "$INSTDIR\soundcurrent-studio.exe" 0 preflight_done
+  ClearErrors
+  FileOpen $0 "$INSTDIR\soundcurrent-studio.exe" a
+  IfErrors preflight_locked
+  FileClose $0
+  Goto preflight_done
+  preflight_locked:
+  StrCpy $MoveFailed "soundcurrent-studio.exe"
+  Goto stage_check
+  preflight_done:
   ${Locate} "$StageRoot" "/L=D" "SCStageDir"
   ${Locate} "$StageRoot" "/L=F" "SCStageFile"
+  ; The program file and the uninstaller go last: uninstall.exe in place means
+  ; the whole install is.
+  StrCmp $MoveFailed "" 0 stage_check
+  StrCpy $1 "soundcurrent-studio.exe"
+  Call SCMoveRel
+  StrCmp $MoveFailed "" 0 stage_check
+  StrCpy $1 "uninstall.exe"
+  Call SCMoveRel
+  stage_check:
   SetOutPath "$INSTDIR"
   RMDir /r "$StageRoot"
   StrCmp $MoveFailed "" stage_moved
-    ; Most likely a file in use. Every file is whole, so running setup again is safe.
+    ; Usually a file in use. Each file is whole, so running setup again is safe.
     DetailPrint "$MoveFailed"
-    MessageBox MB_ICONEXCLAMATION "$(SCQuitBeforeUpdate)" /SD IDOK
+    MessageBox MB_ICONEXCLAMATION "$(SCQuitBeforeUpdate)$\r$\n$MoveFailed" /SD IDOK
     Abort
   stage_moved:
   ; Do not remove a native driver or its ownership while changing app variants.
@@ -332,26 +353,41 @@ Function SCStageDir
   Push ""
 FunctionEnd
 
-; MoveFileEx with MOVEFILE_REPLACE_EXISTING replaces the destination in one
-; step on the same volume. A virus scanner can hold a file for a moment, so
-; retry briefly before giving up.
+; The program file and uninstall.exe are moved last, by the install section.
 Function SCStageFile
   StrLen $0 "$StageRoot\"
   StrCpy $1 $R9 "" $0
-  StrCpy $2 0
-  stage_file_retry:
-  System::Call 'kernel32::MoveFileExW(w "$R9", w "$INSTDIR\$1", i 1) i .r3'
-  IntCmp $3 0 0 stage_file_done stage_file_done
-  IntOp $2 $2 + 1
-  IntCmp $2 8 stage_file_failed 0 stage_file_failed
-  Sleep 250
-  Goto stage_file_retry
-  stage_file_failed:
-  StrCpy $MoveFailed "$1"
+  StrCmp $1 "soundcurrent-studio.exe" stage_file_continue
+  StrCmp $1 "uninstall.exe" stage_file_continue
+  Call SCMoveRel
+  StrCmp $MoveFailed "" stage_file_continue
   Push StopLocate
   Return
-  stage_file_done:
+  stage_file_continue:
   Push ""
+FunctionEnd
+
+; Move the staged file named in $1 (a path below the staging folder) into
+; place. MoveFileEx with MOVEFILE_REPLACE_EXISTING replaces the destination in
+; one step on the same volume. A virus scanner can hold a file for a moment, so
+; retry briefly before giving up and record the file in $MoveFailed.
+Function SCMoveRel
+  StrCpy $2 0
+  move_retry:
+  System::Call 'kernel32::MoveFileExW(w "$StageRoot\$1", w "$INSTDIR\$1", i 1) i .r3'
+  IntCmp $3 0 0 move_done move_done
+  IntOp $2 $2 + 1
+  IntCmp $2 8 move_failed 0 move_failed
+  Sleep 250
+  Goto move_retry
+  move_failed:
+  StrCpy $MoveFailed "$1"
+  move_done:
+FunctionEnd
+
+; A setup that stops partway must not leave its staging folder behind.
+Function .onInstFailed
+  RMDir /r "$INSTDIR\.setup-staging"
 FunctionEnd
 
 ; The language prompt can leave the setup window minimized or behind other
