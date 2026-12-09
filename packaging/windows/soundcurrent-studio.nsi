@@ -169,7 +169,29 @@ Section "SoundCurrent Studio" main
   WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\SoundCurrentStudio" "DisplayIcon" "$INSTDIR\soundcurrent-studio.exe"
   WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\SoundCurrentStudio" "Publisher" "SoundCurrent Studio contributors"
   WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\SoundCurrentStudio" "DisplayVersion" "${APP_VERSION}"
+  ; Keep a copy of this setup outside the install folder and register it as
+  ; the Modify action in Windows' installed apps. Running it again repairs the
+  ; installation even when the app's own files, including uninstall.exe, are
+  ; damaged. A setup started from that copy has nothing to copy.
+  StrCpy $R8 "$LOCALAPPDATA\SoundCurrent\repair"
+  StrCpy $R9 "$R8\SoundCurrent-Studio-setup.exe"
+  StrCmp $EXEPATH $R9 repair_copy_ready
+  CreateDirectory "$R8"
+  ClearErrors
+  CopyFiles /SILENT "$EXEPATH" "$R9.new"
+  IfErrors repair_copy_failed
+  Delete "$R9"
+  Rename "$R9.new" "$R9"
+  IfErrors repair_copy_failed
+  repair_copy_ready:
+  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\SoundCurrentStudio" "ModifyPath" '"$R9"'
+  WriteRegDWORD HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\SoundCurrentStudio" "NoModify" 0
+  Goto repair_copy_done
+  repair_copy_failed:
+  Delete "$R9.new"
+  DeleteRegValue HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\SoundCurrentStudio" "ModifyPath"
   WriteRegDWORD HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\SoundCurrentStudio" "NoModify" 1
+  repair_copy_done:
   WriteRegDWORD HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\SoundCurrentStudio" "NoRepair" 1
   ${If} $InstallDriver == ${BST_CHECKED}
     DetailPrint "$(SCCableSetupProgress)"
@@ -268,6 +290,12 @@ Section "Uninstall"
   Delete "$INSTDIR\VB-CABLE-NOTICE.txt"
   Delete "$INSTDIR\uninstall.exe"
   RMDir "$INSTDIR"
+  ; The repair copy of setup. RMDir removes the folders only when empty, so the
+  ; other SoundCurrent app's copy is left alone.
+  Delete "$LOCALAPPDATA\SoundCurrent\repair\SoundCurrent-Studio-setup.exe"
+  Delete "$LOCALAPPDATA\SoundCurrent\repair\SoundCurrent-Studio-setup.exe.new"
+  RMDir "$LOCALAPPDATA\SoundCurrent\repair"
+  RMDir "$LOCALAPPDATA\SoundCurrent"
   DeleteRegKey HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\SoundCurrentStudio"
 SectionEnd
 
