@@ -2199,12 +2199,27 @@ public:
         settingsRoot->setContentsMargins(14, 22, 14, 24);
         settingsRoot->setSpacing(16);
         settingsScroll->setWidget(settingsContainer);
-        tabs_->addTab(settingsScroll, SC_TR("Settings && calibration"));
+        // Set-once preferences live in a Settings dialog opened from the top row;
+        // calibration moved beside the Analysis views that measure the same things.
+        settingsDialog_ = new QDialog(this);
+        settingsDialog_->setObjectName("applicationSettings");
+        settingsDialog_->setProperty("soundcurrentSetupDialog", true);
+        settingsDialog_->setWindowTitle(SC_TR("Settings"));
+        settingsDialog_->setWindowModality(Qt::NonModal);
+        {
+            auto *dialogLayout = new QVBoxLayout(settingsDialog_);
+            settingsScroll->setObjectName("applicationSettingsScroll");
+            dialogLayout->addWidget(settingsScroll, 1);
+            auto *closeSettings = new QPushButton(SC_TR("Close"));
+            closeSettings->setObjectName("applicationSettingsClose");
+            dialogLayout->addWidget(closeSettings);
+            connect(closeSettings, &QPushButton::clicked, settingsDialog_, &QDialog::close);
+        }
         auto *studioScroll=new QScrollArea;studioScroll->setWidgetResizable(true);
         studio_=new soundcurrent::studio::StudioPanel(startEnabled,nullptr,testControls);studioScroll->setWidget(studio_);
         tabs_->insertTab(1,studioScroll,SC_TR("Studio channels && effects"));
         tabs_->setCurrentIndex(0);
-        // Most-used sections first: devices and calibration; set-once preferences (language, startup) last.
+        // Settings dialog: audio output details first; set-once preferences (appearance, language, startup, updates) last.
         auto *appearancePanel = soundcurrent::appearancePanel();
         auto *languagePanel = soundcurrent::i18n::settingsPanel();
         auto *startupPanel = soundcurrent::startupPanel();
@@ -2219,7 +2234,6 @@ public:
         outputCombo_->setAccessibleName(SC_TR("Output device"));
         outputCombo_->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Preferred);
         auto *deviceRow = new soundcurrent::ui::ResponsiveRow;
-        deviceRow->addWidget(outputCombo_, 1);
         auto *refresh = new QPushButton(SC_TR("Refresh devices"));
         deviceRow->addWidget(refresh);
         deviceLayout->addWidget(deviceRow);
@@ -2244,6 +2258,11 @@ public:
         power_->setAccessibleName(SC_TR("Equalizer on or off"));
         power_->setToolTip(SC_TR("Click to turn the equalizer on or off"));
         outputRow->addWidget(power_);
+        outputCombo_->setObjectName("outputDevice");
+        outputCombo_->setToolTip(SC_TR("Output device"));
+        outputCombo_->setMinimumContentsLength(14);
+        outputCombo_->setSizeAdjustPolicy(QComboBox::AdjustToMinimumContentsLengthWithIcon);
+        outputRow->addWidget(outputCombo_, 1);
         auto *updateNow = new QPushButton(SC_TR("Update"));
         updateNow->setObjectName("availableUpdate");
         updateNow->setToolTip(SC_TR("Open release downloads"));
@@ -2266,7 +2285,7 @@ public:
         auto *commandRow=new QHBoxLayout;
         auto *commands=new QToolBar;commands->setObjectName("applicationCommands");commands->setMovable(false);commands->setFloatable(false);commands->setToolButtonStyle(Qt::ToolButtonTextOnly);
         for(auto *button:{openStudio,saveStudio,openAll,saveAll,saveAllAs,undoAll,redoAll,resetAll})commands->addWidget(button);
-        commandRow->addWidget(commands,1);commandRow->addWidget(updateNow);commandRow->addWidget(quit);appActionLayout->addLayout(commandRow);
+        auto *openSettings=new QPushButton(SC_TR("Settings"));openSettings->setObjectName("openApplicationSettings");openSettings->setToolTip(SC_TR("Output, buffering, appearance, language, startup and updates"));connect(openSettings,&QPushButton::clicked,this,[this]{showSettings();});commandRow->addWidget(commands,1);commandRow->addWidget(openSettings);commandRow->addWidget(updateNow);commandRow->addWidget(quit);appActionLayout->addLayout(commandRow);
         auto *processingHeader=new QWidget;processingHeader->setObjectName("processingHeader");auto *processingHeaderLayout=new QHBoxLayout(processingHeader);processingHeaderLayout->setContentsMargins(6,0,6,0);
         processingHeaderLayout->addWidget(studio_->automaticHeadroomControl());processingHeaderLayout->addWidget(studio_->bypassControl());processingHeaderLayout->addStretch(1);appActionLayout->addWidget(processingHeader);
         shellLayout->insertWidget(0,appActions);
@@ -2364,7 +2383,9 @@ public:
         reservePeakStatusSpace();
         peakStatus_->installEventFilter(this);
         playbackLayout->addLayout(meterRow);
-        playbackLayout->addWidget(peakStatus_);
+        auto *statusRow = new QHBoxLayout;
+        statusRow->addWidget(peakStatus_, 1);
+        playbackLayout->addLayout(statusRow);
         auto *refreshRow = new QHBoxLayout;
         refreshRow->addWidget(new QLabel(SC_TR("Level refresh")));
         levelRefresh_ = new soundcurrent::AcceleratingSpinBox;
@@ -2386,7 +2407,8 @@ public:
         status_ = new QLabel(SC_TR("Equalizer is off. Your audio uses its normal output."));
         status_->setWordWrap(true);
         status_->setObjectName("status");
-        outputLayout->addWidget(status_);
+        status_->setSizePolicy(QSizePolicy::Ignored, QSizePolicy::Preferred);
+        statusRow->insertWidget(0, status_, 1);
 #ifdef Q_OS_WIN
         auto *driverSetup = new QPushButton(SC_TR("Audio driver setup"));
         driverSetup->setObjectName("audioDriverSetup");
@@ -2675,7 +2697,30 @@ public:
         settingsRoot->addStretch();
         analysis_ = new soundcurrent::analysis::Panel;
         auto *analysisScroll=new QScrollArea;analysisScroll->setWidgetResizable(true);analysisScroll->setWidget(analysis_);
-        tabs_->addTab(analysisScroll, SC_TR("Analysis"));
+        auto *analysisPage=new QWidget;analysisPage->setObjectName("analysisCalibrationPage");
+        auto *analysisPageLayout=new QVBoxLayout(analysisPage);analysisPageLayout->setContentsMargins(0,6,0,0);analysisPageLayout->setSpacing(4);
+        auto *calibrationTools=new soundcurrent::ui::ResponsiveRow;calibrationTools->setObjectName("calibrationTools");
+        for(const auto *id:{"calibrationSetupOpen","microphoneSetupOpen","equipmentSetupOpen"}){
+            auto *launch=findChild<QPushButton *>(id);if(!launch)continue;
+            settingsRoot->removeWidget(launch);calibrationTools->addWidget(launch);
+        }
+        auto *toolsHolder=new QWidget;auto *toolsLayout=new QHBoxLayout(toolsHolder);toolsLayout->setContentsMargins(12,0,12,0);
+        toolsLayout->addWidget(calibrationTools);toolsLayout->addStretch(1);
+        analysisPageLayout->addWidget(toolsHolder);analysisPageLayout->addWidget(analysisScroll,1);
+        tabs_->addTab(analysisPage, SC_TR("Analysis && calibration"));
+        if(auto *calibrate=findChild<QPushButton *>("calibrationSetupOpen")){
+            // Calibration measures a frequency response, which the graph views show; the Tuner has no graph.
+            const auto calibrationTip=calibrate->toolTip();
+            auto followView=[calibrate,calibrationTip](int view){
+                const bool graph=view!=int(soundcurrent::analysis::View::Tuner);
+                calibrate->setEnabled(graph);
+                calibrate->setToolTip(graph?calibrationTip:SC_TR("Calibration works with the graph views. Choose a view other than Tuner."));
+            };
+            if(auto *view=analysis_->findChild<QComboBox *>("analysisView")){
+                connect(view,&QComboBox::currentIndexChanged,calibrate,[view,followView]{followView(view->currentData().toInt());});
+                followView(view->currentData().toInt());
+            }
+        }
         analysisCapture_ = new soundcurrent::analysis::Capture(this);
         analysis_->microphoneSources = [] {
             QVector<QPair<QString,QString>> result;
@@ -4007,6 +4052,16 @@ private:
         peakStatus_->setToolTip(peakStatus_->text());
     }
 
+    void showSettings() {
+        if (!settingsDialog_->isVisible()) {
+            const auto area = (screen() ? screen() : QGuiApplication::primaryScreen())->availableGeometry();
+            settingsDialog_->resize(std::min(820, area.width() - 30), std::min(760, area.height() - 40));
+        }
+        settingsDialog_->show();
+        settingsDialog_->raise();
+        settingsDialog_->activateWindow();
+    }
+
     void setPeakTone(const char *tone) {
         if (peakStatus_->property("tone").toString() == QLatin1String(tone)) return;
         peakStatus_->setProperty("tone", QString::fromLatin1(tone));
@@ -4848,6 +4903,7 @@ private:
     QScrollArea *scroll_ = nullptr;
     QComboBox *outputCombo_ = nullptr;
     QTimer inputHotplug_;
+    QDialog *settingsDialog_ = nullptr;
     QString calibrationInput_;
     bool captureStartsEnabled_=false;
     soundcurrent::microphone::AccessPolicy microphoneAccess_;
@@ -5781,15 +5837,17 @@ int main(int argc, char **argv) {
         testWindow.show();
         app.processEvents();
         auto *tabs = testWindow.findChild<QTabWidget *>();
-        if (!tabs || tabs->count() != 4 || tabs->currentIndex() != 0 || tabs->tabText(0) != "Equalizer")
-            qFatal("Equalizer must be the first and initially selected tab");
+        if (!tabs || tabs->count() != 3 || tabs->currentIndex() != 0 || tabs->tabText(0) != "Equalizer" ||
+            tabs->tabText(3-1) != "Analysis && calibration")
+            qFatal("Expected Equalizer first and selected, and Analysis && calibration last");
         auto *updateShortcut=testWindow.findChild<QPushButton *>("availableUpdate");
         if(!updateShortcut || !updateShortcut->isHidden())qFatal("Update shortcut is visible without an available update");
         updateShortcut->show();app.processEvents();
         if(updateShortcut->mapTo(&testWindow,QPoint()).x()>=quit->mapTo(&testWindow,QPoint()).x())qFatal("Update shortcut is not left of Quit");
         updateShortcut->hide();app.processEvents();
         auto *outer = qobject_cast<QScrollArea *>(tabs->widget(0));
-        auto *settingsPage = qobject_cast<QScrollArea *>(tabs->widget(2));
+        auto *settingsPage = testWindow.findChild<QScrollArea *>("applicationSettingsScroll");
+        auto *playbackStrip = testWindow.findChild<QWidget *>("persistentPlaybackControls");
         auto *equipmentSetup=testWindow.findChild<QDialog *>("equipmentSetup");
         auto *calibrationSetup=testWindow.findChild<QDialog *>("calibrationSetup");
         auto *microphoneSetup=testWindow.findChild<QDialog *>("microphoneSetup");
@@ -5803,9 +5861,9 @@ int main(int argc, char **argv) {
         if (!firstGroup || firstGroup->title() != "Equalizer")
             qFatal("Equalizer must be at the top of the first page");
         for (auto *combo : testWindow.findChildren<QComboBox *>()) {
-            if ((combo->accessibleName() == "Output device" && !settingsPage->isAncestorOf(combo)) ||
+            if ((combo->accessibleName() == "Output device" && !playbackStrip->isAncestorOf(combo)) ||
                 (combo->accessibleName() == "Calibration test signal" && !calibrationSetup->isAncestorOf(combo)))
-                qFatal("Device or sweep configuration is outside the settings tab");
+                qFatal("The output device is not in the playback strip, or the sweep is outside calibration");
         }
         const auto screenshotDirectory = qEnvironmentVariable("SOUNDCURRENT_UI_SCREENSHOT_DIR");
         auto settleUi=[&]{
@@ -5835,8 +5893,8 @@ int main(int argc, char **argv) {
         tabs->setCurrentIndex(2);
         settleUi();
         if (!screenshotDirectory.isEmpty() &&
-            !testWindow.grab().save(QDir(screenshotDirectory).filePath("settings.png")))
-            qFatal("Cannot save settings UI test screenshot");
+            !testWindow.grab().save(QDir(screenshotDirectory).filePath("analysis.png")))
+            qFatal("Cannot save analysis UI test screenshot");
         tabs->setCurrentIndex(1);settleUi();
         auto *studioLayout=testWindow.findChild<QComboBox *>("studioLayoutSelector");
         if(!studioLayout || !studioLayout->isVisible() || studioLayout->currentText().isEmpty() ||
@@ -5852,7 +5910,41 @@ int main(int argc, char **argv) {
             workPages->setCurrentIndex(0);
         }
         tabs->setCurrentIndex(2);app.processEvents();
-        if (!testWindow.findChild<QPushButton *>("equipmentSetupOpen")->isVisible())qFatal("Equipment setup launcher is missing");
+        for (const auto *id : {"calibrationSetupOpen", "microphoneSetupOpen", "equipmentSetupOpen"}) {
+            auto *launch = testWindow.findChild<QPushButton *>(id);
+            auto *tools = testWindow.findChild<QWidget *>("calibrationTools");
+            if (!launch || !tools || !tools->isAncestorOf(launch) || !launch->isVisible())
+                qFatal("Setup launcher %s is not on the Analysis && calibration page", id);
+        }
+        {   // Calibration follows the Analysis view: available for graphs, not for the Tuner.
+            auto *view = testWindow.findChild<QComboBox *>("analysisView");
+            auto *calibrate = testWindow.findChild<QPushButton *>("calibrationSetupOpen");
+            const int before = view->currentIndex();
+            view->setCurrentIndex(view->findData(int(soundcurrent::analysis::View::Tuner)));app.processEvents();
+            if (calibrate->isEnabled() || calibrate->toolTip().isEmpty()) qFatal("Calibration stayed available in the Tuner");
+            view->setCurrentIndex(view->findData(int(soundcurrent::analysis::View::Spectrum)));app.processEvents();
+            if (!calibrate->isEnabled()) qFatal("Calibration is unavailable in a graph view");
+            view->setCurrentIndex(before);app.processEvents();
+        }
+        {   // Settings opens from the top row as a dialog that leaves the window usable.
+            auto *open = testWindow.findChild<QPushButton *>("openApplicationSettings");
+            auto *settings = testWindow.findChild<QDialog *>("applicationSettings");
+            if (!open || !settings || !open->isVisible() || open->mapTo(&testWindow, QPoint()).x() >= quit->mapTo(&testWindow, QPoint()).x())
+                qFatal("Settings button is missing from the top row");
+            open->click();app.processEvents();
+            if (!settings->isVisible() || settings->isModal()) qFatal("Settings did not open as a non-modal dialog");
+            for (const auto *name : {"appearancePanel", "uiLanguage", "startAtLogin", "loopbackSource"}) {
+                auto *part = testWindow.findChild<QWidget *>(name);
+                if (part && !settings->isAncestorOf(part)) qFatal("%s is not in the Settings dialog", name);
+                if (!part && QByteArray(name) != "loopbackSource") qFatal("%s is missing", name);
+            }
+            if (!settings->findChild<QPushButton *>("openReleaseDownloads"))
+                qFatal("Settings dialog has no update controls");
+            if (!screenshotDirectory.isEmpty() && !settings->grab().save(QDir(screenshotDirectory).filePath("settings.png")))
+                qFatal("Cannot save settings UI test screenshot");
+            settings->findChild<QPushButton *>("applicationSettingsClose")->click();app.processEvents();
+            if (settings->isVisible()) qFatal("Settings dialog did not close");
+        }
         for(auto *setup:{equipmentSetup,microphoneSetup,calibrationSetup}){
             setup->show();app.processEvents();
             if(!setup->isModal() || !setup->isVisible())qFatal("Setup dialog did not open modally");
