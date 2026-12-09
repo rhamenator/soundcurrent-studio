@@ -329,8 +329,8 @@ Voulez-vous quand même le supprimer ?</translation>
       <translation>Une mise à jour de l’application a été installée. Quittez puis relancez l’application pour la charger ; fermer cette fenêtre laisse l’ancienne version en cours d’exécution.</translation>
     </message>
     <message>
-      <source>Analysis</source>
-      <translation>Analyse</translation>
+      <source>Analysis &amp;&amp; calibration</source>
+      <translation>Analyse &amp;&amp; étalonnage</translation>
     </message>
     <message>
       <source>Analysis sample rate</source>
@@ -617,6 +617,10 @@ Voulez-vous quand même le supprimer ?</translation>
     <message>
       <source>Calibration tone level</source>
       <translation>Niveau du signal d’étalonnage</translation>
+    </message>
+    <message>
+      <source>Calibration works with the graph views. Choose a view other than Tuner.</source>
+      <translation>L’étalonnage fonctionne avec les vues graphiques. Choisissez une vue autre que l’accordeur.</translation>
     </message>
     <message>
       <source>Cancel</source>
@@ -2779,6 +2783,10 @@ Voulez-vous quand même le supprimer ?</translation>
     <message>
       <source>Output has no volume channels</source>
       <translation>La sortie n’a aucun canal de volume</translation>
+    </message>
+    <message>
+      <source>Output, buffering, appearance, language, startup and updates</source>
+      <translation>Sortie, mise en mémoire tampon, apparence, langue, démarrage et mises à jour</translation>
     </message>
     <message>
       <source>Overall output</source>

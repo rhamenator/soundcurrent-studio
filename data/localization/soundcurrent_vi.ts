@@ -329,8 +329,8 @@ Bạn vẫn muốn xóa không?</translation>
       <translation>Bản cập nhật ứng dụng đã được cài đặt. Chọn Thoát rồi mở lại để tải bản mới; chỉ đóng cửa sổ này thì phiên bản cũ vẫn chạy.</translation>
     </message>
     <message>
-      <source>Analysis</source>
-      <translation>Phân tích</translation>
+      <source>Analysis &amp;&amp; calibration</source>
+      <translation>Phân tích &amp;&amp; hiệu chuẩn</translation>
     </message>
     <message>
       <source>Analysis sample rate</source>
@@ -617,6 +617,10 @@ Bạn vẫn muốn xóa không?</translation>
     <message>
       <source>Calibration tone level</source>
       <translation>Mức âm thử hiệu chuẩn</translation>
+    </message>
+    <message>
+      <source>Calibration works with the graph views. Choose a view other than Tuner.</source>
+      <translation>Hiệu chuẩn hoạt động với các chế độ xem đồ thị. Hãy chọn chế độ xem khác ngoài Bộ chỉnh âm.</translation>
     </message>
     <message>
       <source>Cancel</source>
@@ -2779,6 +2783,10 @@ Bạn vẫn muốn xóa không?</translation>
     <message>
       <source>Output has no volume channels</source>
       <translation>Đầu ra không có kênh âm lượng</translation>
+    </message>
+    <message>
+      <source>Output, buffering, appearance, language, startup and updates</source>
+      <translation>Đầu ra, bộ đệm, giao diện, ngôn ngữ, khởi động và cập nhật</translation>
     </message>
     <message>
       <source>Overall output</source>

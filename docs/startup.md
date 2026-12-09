@@ -1,6 +1,6 @@
 # Start at sign-in
 
-The Settings and calibration page contains **Start when I sign in**, disabled unless this installation already owns the login registration. Selecting it configures a per-user launch after desktop sign-in, without administrator privileges. It is not a boot-time system service.
+The Settings dialog (top row) contains **Start when I sign in**, disabled unless this installation already owns the login registration. Selecting it configures a per-user launch after desktop sign-in, without administrator privileges. It is not a boot-time system service.
 
 EQ and Studio use one shared entry: enabling either replaces the other, so they do not both launch at sign-in. Disabling or uninstalling one must not remove the other application's registration. The existing runtime processing guard also remains active.
 

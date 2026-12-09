@@ -329,8 +329,8 @@ Chcete ho aj tak zmazať?</translation>
       <translation>Bola nainštalovaná aktualizácia aplikácie. Použite Ukončiť a aplikáciu znovu otvorte, aby sa aktualizácia načítala; zatvorením tohto okna zostane stará verzia spustená.</translation>
     </message>
     <message>
-      <source>Analysis</source>
-      <translation>Analýza</translation>
+      <source>Analysis &amp;&amp; calibration</source>
+      <translation>Analýza &amp;&amp; kalibrácia</translation>
     </message>
     <message>
       <source>Analysis sample rate</source>
@@ -617,6 +617,10 @@ Chcete ho aj tak zmazať?</translation>
     <message>
       <source>Calibration tone level</source>
       <translation>Úroveň kalibračného tónu</translation>
+    </message>
+    <message>
+      <source>Calibration works with the graph views. Choose a view other than Tuner.</source>
+      <translation>Kalibrácia funguje so zobrazeniami grafu. Vyberte iné zobrazenie ako Ladička.</translation>
     </message>
     <message>
       <source>Cancel</source>
@@ -2779,6 +2783,10 @@ Chcete ho aj tak zmazať?</translation>
     <message>
       <source>Output has no volume channels</source>
       <translation>Výstup nemá kanály ovládania hlasitosti</translation>
+    </message>
+    <message>
+      <source>Output, buffering, appearance, language, startup and updates</source>
+      <translation>Výstup, vyrovnávacia pamäť, vzhľad, jazyk, spúšťanie a aktualizácie</translation>
     </message>
     <message>
       <source>Overall output</source>

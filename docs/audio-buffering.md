@@ -1,6 +1,6 @@
 # Audio buffering
 
-Both desktop apps expose **Settings & calibration → Audio buffering** on Linux
+Both desktop apps expose **Settings → Audio buffering** (top row) on Linux
 and Windows. Select Automatic or 5, 10, 20, 40, 80, 120, or 200 ms, then Apply.
 The change is staged until Apply; applying briefly restarts active playback and
 microphone processing. Settings are disabled while controls are locked or a

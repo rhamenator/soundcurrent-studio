@@ -329,8 +329,8 @@ Doriți să îl ștergeți totuși?</translation>
       <translation>A fost instalată o actualizare a aplicației. Folosiți Ieșire și redeschideți pentru a o încărca; închiderea acestei ferestre păstrează versiunea veche în funcțiune.</translation>
     </message>
     <message>
-      <source>Analysis</source>
-      <translation>Analiză</translation>
+      <source>Analysis &amp;&amp; calibration</source>
+      <translation>Analiză &amp;&amp; calibrare</translation>
     </message>
     <message>
       <source>Analysis sample rate</source>
@@ -617,6 +617,10 @@ Doriți să îl ștergeți totuși?</translation>
     <message>
       <source>Calibration tone level</source>
       <translation>Nivelul tonului de calibrare</translation>
+    </message>
+    <message>
+      <source>Calibration works with the graph views. Choose a view other than Tuner.</source>
+      <translation>Calibrarea funcționează cu vizualizările de grafic. Alegeți altă vizualizare decât Acordorul.</translation>
     </message>
     <message>
       <source>Cancel</source>
@@ -2779,6 +2783,10 @@ Doriți să îl ștergeți totuși?</translation>
     <message>
       <source>Output has no volume channels</source>
       <translation>Ieșirea nu are canale de volum</translation>
+    </message>
+    <message>
+      <source>Output, buffering, appearance, language, startup and updates</source>
+      <translation>Ieșire, memorie tampon, aspect, limbă, pornire și actualizări</translation>
     </message>
     <message>
       <source>Overall output</source>

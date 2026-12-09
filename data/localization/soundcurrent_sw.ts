@@ -329,8 +329,8 @@ Unataka kuifuta hata hivyo?</translation>
       <translation>Sasisho la programu limesakinishwa. Tumia Toka na ufungue tena ili kulipakia; kufunga dirisha hili huacha toleo la zamani likiendelea kufanya kazi.</translation>
     </message>
     <message>
-      <source>Analysis</source>
-      <translation>Uchambuzi</translation>
+      <source>Analysis &amp;&amp; calibration</source>
+      <translation>Uchambuzi &amp;&amp; urekebishaji</translation>
     </message>
     <message>
       <source>Analysis sample rate</source>
@@ -617,6 +617,10 @@ Unataka kuifuta hata hivyo?</translation>
     <message>
       <source>Calibration tone level</source>
       <translation>Kiwango cha toni ya urekebishaji</translation>
+    </message>
+    <message>
+      <source>Calibration works with the graph views. Choose a view other than Tuner.</source>
+      <translation>Urekebishaji hufanya kazi na mionekano ya grafu. Chagua mwonekano mwingine isipokuwa Kitunishi.</translation>
     </message>
     <message>
       <source>Cancel</source>
@@ -2779,6 +2783,10 @@ Unataka kuifuta hata hivyo?</translation>
     <message>
       <source>Output has no volume channels</source>
       <translation>Tokeo halina chaneli za kiwango cha sauti</translation>
+    </message>
+    <message>
+      <source>Output, buffering, appearance, language, startup and updates</source>
+      <translation>Toleo, uakibishaji, mwonekano, lugha, kuanza na masasisho</translation>
     </message>
     <message>
       <source>Overall output</source>

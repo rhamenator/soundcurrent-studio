@@ -329,8 +329,8 @@ Wilt u het toch verwijderen?</translation>
       <translation>Er is een app-update geïnstalleerd. Gebruik Afsluiten en open de app opnieuw om deze te laden; bij het sluiten van dit venster blijft de oude versie actief.</translation>
     </message>
     <message>
-      <source>Analysis</source>
-      <translation>Analyse</translation>
+      <source>Analysis &amp;&amp; calibration</source>
+      <translation>Analyse &amp;&amp; kalibratie</translation>
     </message>
     <message>
       <source>Analysis sample rate</source>
@@ -617,6 +617,10 @@ Wilt u het toch verwijderen?</translation>
     <message>
       <source>Calibration tone level</source>
       <translation>Niveau van kalibratietoon</translation>
+    </message>
+    <message>
+      <source>Calibration works with the graph views. Choose a view other than Tuner.</source>
+      <translation>Kalibratie werkt met de grafiekweergaven. Kies een andere weergave dan Stemapparaat.</translation>
     </message>
     <message>
       <source>Cancel</source>
@@ -2779,6 +2783,10 @@ Wilt u het toch verwijderen?</translation>
     <message>
       <source>Output has no volume channels</source>
       <translation>Uitgang heeft geen volumekanalen</translation>
+    </message>
+    <message>
+      <source>Output, buffering, appearance, language, startup and updates</source>
+      <translation>Uitvoer, buffering, weergave, taal, opstarten en updates</translation>
     </message>
     <message>
       <source>Overall output</source>

@@ -329,8 +329,8 @@ Do you want to delete it anyway?</source>
       <translation>הותקן עדכון לאפליקציה. יש לבחור יציאה ולפתוח מחדש כדי לטעון אותו; סגירת חלון זה משאירה את הגרסה הישנה פועלת.</translation>
     </message>
     <message>
-      <source>Analysis</source>
-      <translation>ניתוח</translation>
+      <source>Analysis &amp;&amp; calibration</source>
+      <translation>ניתוח &amp;&amp; כיול</translation>
     </message>
     <message>
       <source>Analysis sample rate</source>
@@ -617,6 +617,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Calibration tone level</source>
       <translation>עוצמת צליל הכיול</translation>
+    </message>
+    <message>
+      <source>Calibration works with the graph views. Choose a view other than Tuner.</source>
+      <translation>הכיול פועל עם תצוגות הגרף. בחרו תצוגה שאינה הטיונר.</translation>
     </message>
     <message>
       <source>Cancel</source>
@@ -2779,6 +2783,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Output has no volume channels</source>
       <translation>ליציאה אין ערוצי עוצמה</translation>
+    </message>
+    <message>
+      <source>Output, buffering, appearance, language, startup and updates</source>
+      <translation>פלט, אגירה, מראה, שפה, הפעלה ועדכונים</translation>
     </message>
     <message>
       <source>Overall output</source>

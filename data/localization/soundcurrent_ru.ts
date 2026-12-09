@@ -329,8 +329,8 @@ Do you want to delete it anyway?</source>
       <translation>Установлено обновление приложения. Воспользуйтесь командой выхода и откройте приложение снова, чтобы загрузить его; закрытие этого окна оставляет прежнюю версию запущенной.</translation>
     </message>
     <message>
-      <source>Analysis</source>
-      <translation>Анализ</translation>
+      <source>Analysis &amp;&amp; calibration</source>
+      <translation>Анализ &amp;&amp; калибровка</translation>
     </message>
     <message>
       <source>Analysis sample rate</source>
@@ -617,6 +617,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Calibration tone level</source>
       <translation>Уровень калибровочного тона</translation>
+    </message>
+    <message>
+      <source>Calibration works with the graph views. Choose a view other than Tuner.</source>
+      <translation>Калибровка работает с графическими видами. Выберите вид, отличный от тюнера.</translation>
     </message>
     <message>
       <source>Cancel</source>
@@ -2779,6 +2783,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Output has no volume channels</source>
       <translation>Выход не имеет каналов управления громкостью</translation>
+    </message>
+    <message>
+      <source>Output, buffering, appearance, language, startup and updates</source>
+      <translation>Вывод, буферизация, оформление, язык, запуск и обновления</translation>
     </message>
     <message>
       <source>Overall output</source>

@@ -329,8 +329,8 @@ Yine de silmek istiyor musunuz?</translation>
       <translation>Bir uygulama güncellemesi yüklendi. Yüklemek için uygulamadan çıkıp yeniden açın; bu pencereyi kapatmak eski sürümü çalışır durumda bırakır.</translation>
     </message>
     <message>
-      <source>Analysis</source>
-      <translation>Analiz</translation>
+      <source>Analysis &amp;&amp; calibration</source>
+      <translation>Analiz &amp;&amp; kalibrasyon</translation>
     </message>
     <message>
       <source>Analysis sample rate</source>
@@ -617,6 +617,10 @@ Yine de silmek istiyor musunuz?</translation>
     <message>
       <source>Calibration tone level</source>
       <translation>Kalibrasyon tonu seviyesi</translation>
+    </message>
+    <message>
+      <source>Calibration works with the graph views. Choose a view other than Tuner.</source>
+      <translation>Kalibrasyon grafik görünümleriyle çalışır. Akort cihazı dışında bir görünüm seçin.</translation>
     </message>
     <message>
       <source>Cancel</source>
@@ -2779,6 +2783,10 @@ Yine de silmek istiyor musunuz?</translation>
     <message>
       <source>Output has no volume channels</source>
       <translation>Çıkışta ses düzeyi kanalları yok</translation>
+    </message>
+    <message>
+      <source>Output, buffering, appearance, language, startup and updates</source>
+      <translation>Çıkış, arabellek, görünüm, dil, başlangıç ve güncellemeler</translation>
     </message>
     <message>
       <source>Overall output</source>

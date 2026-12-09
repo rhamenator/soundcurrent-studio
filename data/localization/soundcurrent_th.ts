@@ -329,8 +329,8 @@ Do you want to delete it anyway?</source>
       <translation>ติดตั้งอัปเดตแอปแล้ว ใช้ ออกจากแอป แล้วเปิดใหม่เพื่อโหลดอัปเดต การปิดหน้าต่างนี้จะทำให้เวอร์ชันเก่ายังคงทำงานอยู่</translation>
     </message>
     <message>
-      <source>Analysis</source>
-      <translation>การวิเคราะห์</translation>
+      <source>Analysis &amp;&amp; calibration</source>
+      <translation>การวิเคราะห์ &amp;&amp; การปรับเทียบ</translation>
     </message>
     <message>
       <source>Analysis sample rate</source>
@@ -617,6 +617,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Calibration tone level</source>
       <translation>ระดับเสียงทดสอบสำหรับปรับเทียบ</translation>
+    </message>
+    <message>
+      <source>Calibration works with the graph views. Choose a view other than Tuner.</source>
+      <translation>การปรับเทียบใช้ได้กับมุมมองกราฟ เลือกมุมมองอื่นที่ไม่ใช่ตัวตั้งเสียง</translation>
     </message>
     <message>
       <source>Cancel</source>
@@ -2779,6 +2783,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Output has no volume channels</source>
       <translation>เอาต์พุตไม่มีแชนเนลควบคุมระดับเสียง</translation>
+    </message>
+    <message>
+      <source>Output, buffering, appearance, language, startup and updates</source>
+      <translation>เอาต์พุต บัฟเฟอร์ ลักษณะที่ปรากฏ ภาษา การเริ่มต้น และการอัปเดต</translation>
     </message>
     <message>
       <source>Overall output</source>

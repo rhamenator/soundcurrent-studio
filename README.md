@@ -98,7 +98,10 @@ automatic device selection, background operation and Quit are retained.
 
 The **Equalizer** tab opens first, with the frequency controls at the top.
 **Studio channels & effects** contains the Studio controls;
-**Settings & calibration** contains devices and measurements.
+**Analysis & calibration** holds the analysis views and the calibration,
+microphone and speaker-correction setups. **Settings** in the top row opens
+output, buffering, appearance, language, startup and update preferences;
+the output device list stays at the bottom of the window.
 
 1. Use the shared EQ for the general listening curve. Per-channel filters add
    channel-specific corrections. Their combined limit is 96 filters per channel.

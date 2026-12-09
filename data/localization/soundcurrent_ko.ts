@@ -329,8 +329,8 @@ Do you want to delete it anyway?</source>
       <translation>앱 업데이트가 설치되었습니다. 적용하려면 종료한 후 다시 여세요. 이 창만 닫으면 이전 버전이 계속 실행됩니다.</translation>
     </message>
     <message>
-      <source>Analysis</source>
-      <translation>분석</translation>
+      <source>Analysis &amp;&amp; calibration</source>
+      <translation>분석 &amp;&amp; 보정</translation>
     </message>
     <message>
       <source>Analysis sample rate</source>
@@ -617,6 +617,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Calibration tone level</source>
       <translation>캘리브레이션 톤 레벨</translation>
+    </message>
+    <message>
+      <source>Calibration works with the graph views. Choose a view other than Tuner.</source>
+      <translation>보정은 그래프 보기에서 작동합니다. 튜너가 아닌 보기를 선택하세요.</translation>
     </message>
     <message>
       <source>Cancel</source>
@@ -2779,6 +2783,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Output has no volume channels</source>
       <translation>출력에 음량 채널이 없습니다</translation>
+    </message>
+    <message>
+      <source>Output, buffering, appearance, language, startup and updates</source>
+      <translation>출력, 버퍼링, 모양, 언어, 시작 및 업데이트</translation>
     </message>
     <message>
       <source>Overall output</source>

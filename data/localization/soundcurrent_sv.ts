@@ -329,8 +329,8 @@ Vill du ta bort den ändå?</translation>
       <translation>En appuppdatering har installerats. Använd Avsluta och öppna appen igen för att läsa in den; om du stänger detta fönster fortsätter den gamla versionen att köras.</translation>
     </message>
     <message>
-      <source>Analysis</source>
-      <translation>Analys</translation>
+      <source>Analysis &amp;&amp; calibration</source>
+      <translation>Analys &amp;&amp; kalibrering</translation>
     </message>
     <message>
       <source>Analysis sample rate</source>
@@ -617,6 +617,10 @@ Vill du ta bort den ändå?</translation>
     <message>
       <source>Calibration tone level</source>
       <translation>Kalibreringstonens nivå</translation>
+    </message>
+    <message>
+      <source>Calibration works with the graph views. Choose a view other than Tuner.</source>
+      <translation>Kalibrering fungerar med diagramvyerna. Välj en annan vy än Stämapparat.</translation>
     </message>
     <message>
       <source>Cancel</source>
@@ -2779,6 +2783,10 @@ Vill du ta bort den ändå?</translation>
     <message>
       <source>Output has no volume channels</source>
       <translation>Utgången har inga volymkanaler</translation>
+    </message>
+    <message>
+      <source>Output, buffering, appearance, language, startup and updates</source>
+      <translation>Utdata, buffring, utseende, språk, start och uppdateringar</translation>
     </message>
     <message>
       <source>Overall output</source>

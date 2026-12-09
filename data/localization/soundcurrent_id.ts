@@ -329,8 +329,8 @@ Apakah Anda tetap ingin menghapusnya?</translation>
       <translation>Pembaruan aplikasi telah diinstal. Gunakan Keluar lalu buka kembali untuk memuatnya; menutup jendela ini membuat versi lama tetap berjalan.</translation>
     </message>
     <message>
-      <source>Analysis</source>
-      <translation>Analisis</translation>
+      <source>Analysis &amp;&amp; calibration</source>
+      <translation>Analisis &amp;&amp; kalibrasi</translation>
     </message>
     <message>
       <source>Analysis sample rate</source>
@@ -617,6 +617,10 @@ Apakah Anda tetap ingin menghapusnya?</translation>
     <message>
       <source>Calibration tone level</source>
       <translation>Level nada kalibrasi</translation>
+    </message>
+    <message>
+      <source>Calibration works with the graph views. Choose a view other than Tuner.</source>
+      <translation>Kalibrasi berfungsi dengan tampilan grafik. Pilih tampilan selain Penyetem.</translation>
     </message>
     <message>
       <source>Cancel</source>
@@ -2779,6 +2783,10 @@ Apakah Anda tetap ingin menghapusnya?</translation>
     <message>
       <source>Output has no volume channels</source>
       <translation>Keluaran tidak memiliki kanal volume</translation>
+    </message>
+    <message>
+      <source>Output, buffering, appearance, language, startup and updates</source>
+      <translation>Output, buffering, tampilan, bahasa, startup, dan pembaruan</translation>
     </message>
     <message>
       <source>Overall output</source>
