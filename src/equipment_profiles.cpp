@@ -288,10 +288,26 @@ class Plot : public QWidget {
         }
     }
 };
-QString curveLegend(const Profile &p) {
-    if(p.estimated) return "<span style='color:" + ::soundcurrent::theme::current().accent.name() + "'>●</span> " + SC_TR("Correction filters:").toHtmlEscaped() +
-        " &nbsp; <span style='color:" + ::soundcurrent::theme::current().warning.name() + "'>●</span> " + SC_TR("Estimated profile").toHtmlEscaped() + " · dB";
-    return SC_TR("Teal: correction EQ. Orange: measured response, when supplied. Vertical scale is relative dB.");
+// Legend dots use the same theme roles as the curves they name.
+QString curveLegend(bool estimated) {
+    const auto &theme = ::soundcurrent::theme::current();
+    const auto dot = [](const QColor &color) { return "<span style='color:" + color.name() + "'>●</span> "; };
+    if(estimated) return dot(theme.accent) + SC_TR("Correction filters:").toHtmlEscaped() +
+        " &nbsp; " + dot(theme.warning) + SC_TR("Estimated profile").toHtmlEscaped() + " · dB";
+    return dot(theme.accent) + SC_TR("Correction EQ").toHtmlEscaped() + " &nbsp; " + dot(theme.warning) +
+        SC_TR("Measured response, when supplied. Vertical scale is relative dB.").toHtmlEscaped();
+}
+QString curveLegend(const Profile &p) { return curveLegend(p.estimated); }
+// Show a profile's legend and keep its colors in step with theme changes.
+void showLegend(QLabel *legend, bool estimated) {
+    legend->setProperty("estimatedProfile", estimated);
+    legend->setText(curveLegend(estimated));
+}
+void themeLegend(QLabel *legend) {
+    legend->setTextFormat(Qt::RichText);
+    ::soundcurrent::theme::Manager::instance().onChanged(legend, [legend] {
+        legend->setText(curveLegend(legend->property("estimatedProfile").toBool()));
+    });
 }
 class Editor : public QDialog {
   public:
@@ -351,7 +367,9 @@ class Editor : public QDialog {
                          SC_TR("Arrow keys adjust the selected point; Delete removes it."));
         plot->setAccessibleDescription(plot->toolTip());
         layout->addWidget(plot);
-        auto *legend = new QLabel(curveLegend(draft));
+        auto *legend = new QLabel;
+        themeLegend(legend);
+        showLegend(legend, draft.estimated);
         legend->setWordWrap(true);
         layout->addWidget(legend);
         auto *notice =
@@ -1071,7 +1089,9 @@ void openLibrary(QWidget *parent, const std::function<void(const Profile &)> &ap
     details->setTextInteractionFlags(Qt::TextSelectableByMouse | Qt::TextSelectableByKeyboard);
     layout->addWidget(details);
         layout->addStretch();
-    auto *legend = new QLabel(curveLegend({}));
+    auto *legend = new QLabel;
+    themeLegend(legend);
+    showLegend(legend, false);
     legend->setWordWrap(true);
     layout->addWidget(legend);
     auto *plot = new Plot;
@@ -1195,7 +1215,7 @@ void openLibrary(QWidget *parent, const std::function<void(const Profile &)> &ap
         const auto &p = profiles[list->currentData().toInt()];
         details->setText((p.estimated ? SC_TR("Estimated profile") + "\n" : QString()) + p.source + "\n" + p.conditions + "\n" + p.provenance + (p.estimated ? "\n" + p.estimation.value("limitations").toString() : QString()));
         plot->profile = p;
-        legend->setText(curveLegend(p));
+        showLegend(legend, p.estimated);
         plot->setAccessibleName(p.estimated ? SC_TR("Estimated profile") : SC_TR("Published response and editable correction curves"));
         plot->show();
         plot->update();

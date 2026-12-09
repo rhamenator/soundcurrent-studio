@@ -954,6 +954,10 @@ Voulez-vous quand même le supprimer ?</translation>
       <extracomment>Qt text-editing context-menu action; operates on text selection and clipboard, not files or audio processing.</extracomment>
     </message>
     <message>
+      <source>Correction EQ</source>
+      <translation>Égaliseur de correction</translation>
+    </message>
+    <message>
       <source>Correction filters:</source>
       <translation>Filtres de correction :</translation>
       <extracomment>Heading for the actual bounded EQ correction filters in the imported profile; JSON identifiers below remain unchanged.</extracomment>
@@ -2319,6 +2323,10 @@ Voulez-vous quand même le supprimer ?</translation>
       <source>Measured response</source>
       <translation>Réponse mesurée</translation>
       <extracomment>Editable family default for imported relative frequency-response measurements; not the already-inverted correction EQ.</extracomment>
+    </message>
+    <message>
+      <source>Measured response, when supplied. Vertical scale is relative dB.</source>
+      <translation>Réponse mesurée, si elle est fournie. L’échelle verticale est en dB relatifs.</translation>
     </message>
     <message>
       <source>Measured responses must overlap by at least two octaves.</source>
@@ -3983,10 +3991,6 @@ Voulez-vous quand même le supprimer ?</translation>
     <message>
       <source>Teal</source>
       <translation>Bleu-vert</translation>
-    </message>
-    <message>
-      <source>Teal: correction EQ. Orange: measured response, when supplied. Vertical scale is relative dB.</source>
-      <translation>Turquoise : correction d’égalisation. Orange : réponse mesurée, si fournie. L’échelle verticale est relative, en dB.</translation>
     </message>
     <message>
       <source>Test channel meters with a silent generated signal</source>

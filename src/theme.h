@@ -11,6 +11,8 @@
 #include <QPalette>
 #include <QSettings>
 #include <QPointer>
+#include <QRegularExpression>
+#include <QTimer>
 #include <QStyle>
 #include <QStyleHints>
 #if QT_VERSION >= QT_VERSION_CHECK(6, 10, 0)
@@ -133,7 +135,10 @@ inline Palette highContrastPalette() {
 inline void useAccent(Palette &p, const QColor &chosen) {
     if (!chosen.isValid()) return;
     const QColor light(Qt::white), dark(Qt::black);
-    p.accent = withContrast(chosen, p.plot, 3.0, p.dark ? light : dark);
+    p.accent = chosen;
+    p.accent.setAlpha(255);
+    for (const auto &background : {p.plot, p.window})
+        p.accent = withContrast(p.accent, background, 3.0, p.dark ? light : dark);
     p.onAccent = readableOn(p.accent);
     if (p.name == "high-contrast") {
         p.accentFill = p.accent;
@@ -169,7 +174,9 @@ public:
         const auto mode = settings.value("appearance/theme", "system").toString();
         mode_ = mode == "dark" ? Mode::Dark : mode == "light" ? Mode::Light : mode == "high-contrast" ? Mode::HighContrast : Mode::System;
         const auto accent = settings.value("appearance/accent", "default").toString();
-        custom_ = QColor(settings.value("appearance/customAccent").toString());
+        const auto saved = settings.value("appearance/customAccent").toString();
+        static const QRegularExpression code(QStringLiteral("^#[0-9A-Fa-f]{6}$"));
+        custom_ = code.match(saved).hasMatch() ? QColor(saved) : QColor();
         accent_ = accent == "system" && systemAccentAvailable() ? Accent::System
                 : accent == "custom" && custom_.isValid() ? Accent::Custom : Accent::Default;
     }
@@ -195,10 +202,10 @@ public:
     // platform gave before SoundCurrent set its own.
     bool systemPrefersLight() const {
 #if QT_VERSION >= QT_VERSION_CHECK(6, 5, 0)
-        return QGuiApplication::styleHints()->colorScheme() == Qt::ColorScheme::Light;
-#else
-        return systemLightPalette_;
+        const auto scheme = QGuiApplication::styleHints()->colorScheme();
+        if (scheme != Qt::ColorScheme::Unknown) return scheme == Qt::ColorScheme::Light;
 #endif
+        return systemLightPalette_;
     }
     static bool systemHighContrast() {
 #ifdef Q_OS_WIN
@@ -232,15 +239,7 @@ public:
         const auto accent = QGuiApplication::palette().color(QPalette::Accent);
         if (accent.isValid() && accent != QGuiApplication::palette().color(QPalette::Highlight)) systemAccent_ = accent;
 #endif
-#ifdef Q_OS_WIN
-        if (!systemAccent_.isValid()) {
-            // The Windows accent color, stored as 0xAABBGGRR.
-            const QSettings dwm(QStringLiteral("HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\DWM"), QSettings::NativeFormat);
-            bool ok = false;
-            const auto value = dwm.value(QStringLiteral("AccentColor")).toUInt(&ok);
-            if (ok) systemAccent_ = QColor(int(value & 0xff), int((value >> 8) & 0xff), int((value >> 16) & 0xff));
-        }
-#endif
+        if (!systemAccent_.isValid()) systemAccent_ = windowsAccent();
         systemLightPalette_ = QGuiApplication::palette().color(QPalette::Window).lightness() > 128;
         load();
 #if QT_VERSION >= QT_VERSION_CHECK(6, 5, 0)
@@ -248,7 +247,35 @@ public:
             if (mode_ == Mode::System) apply();
         });
 #endif
+#if QT_VERSION >= QT_VERSION_CHECK(6, 10, 0)
+        connect(QGuiApplication::styleHints()->accessibility(), &QAccessibilityHints::contrastPreferenceChanged, this,
+                [this] { systemChanged(); });
+#endif
+        // High contrast and accent changes reach widgets as theme-change events; coalesce them.
+        refresh_.setSingleShot(true);
+        refresh_.setInterval(200);
+        connect(&refresh_, &QTimer::timeout, this, [this] {
+            const auto accent = windowsAccent();
+            if (accent.isValid()) systemAccent_ = accent;
+            if (mode_ == Mode::System || accent_ == Accent::System) apply();
+        });
+        QCoreApplication::instance()->installEventFilter(this);
         apply();
+    }
+    void systemChanged() { refresh_.start(); }
+    bool eventFilter(QObject *watched, QEvent *event) override {
+        if (event->type() == QEvent::ThemeChange) systemChanged();
+        return QObject::eventFilter(watched, event);
+    }
+    // The Windows accent color (stored as 0xAABBGGRR), or invalid elsewhere.
+    static QColor windowsAccent() {
+#ifdef Q_OS_WIN
+        const QSettings dwm(QStringLiteral("HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\DWM"), QSettings::NativeFormat);
+        bool ok = false;
+        const auto value = dwm.value(QStringLiteral("AccentColor")).toUInt(&ok);
+        if (ok) return QColor(int(value & 0xff), int((value >> 8) & 0xff), int((value >> 16) & 0xff));
+#endif
+        return {};
     }
 
     static QPalette qtPalette(const Palette &p) {
@@ -260,6 +287,10 @@ public:
         q.setColor(QPalette::PlaceholderText, p.muted); q.setColor(QPalette::BrightText, p.strong);
         q.setColor(QPalette::Highlight, p.accentFill); q.setColor(QPalette::HighlightedText, p.onAccentFill);
         q.setColor(QPalette::Link, p.dark ? p.accent : p.accentFill);
+        q.setColor(QPalette::LinkVisited, p.dark ? p.accent : p.accentFill);
+        q.setColor(QPalette::Light, p.controlHover); q.setColor(QPalette::Midlight, p.control);
+        q.setColor(QPalette::Mid, p.controlBorder); q.setColor(QPalette::Dark, p.border);
+        q.setColor(QPalette::Shadow, p.dark ? QColor(Qt::black) : p.gridStrong);
 #if QT_VERSION >= QT_VERSION_CHECK(6, 6, 0)
         q.setColor(QPalette::Accent, p.accentFill);
 #endif
@@ -354,6 +385,7 @@ private:
     Accent accent_ = Accent::Default;
     QColor custom_, systemAccent_;
     bool started_ = false;
+    QTimer refresh_;
     bool systemLightPalette_ = false;
     std::vector<std::pair<QPointer<QObject>, std::function<void()>>> listeners_;
 };

@@ -954,6 +954,10 @@ Doriți să îl ștergeți totuși?</translation>
       <extracomment>Qt text-editing context-menu action; operates on text selection and clipboard, not files or audio processing.</extracomment>
     </message>
     <message>
+      <source>Correction EQ</source>
+      <translation>EQ de corecție</translation>
+    </message>
+    <message>
       <source>Correction filters:</source>
       <translation>Filtre de corecție:</translation>
       <extracomment>Heading for the actual bounded EQ correction filters in the imported profile; JSON identifiers below remain unchanged.</extracomment>
@@ -2319,6 +2323,10 @@ Doriți să îl ștergeți totuși?</translation>
       <source>Measured response</source>
       <translation>Răspuns măsurat</translation>
       <extracomment>Editable family default for imported relative frequency-response measurements; not the already-inverted correction EQ.</extracomment>
+    </message>
+    <message>
+      <source>Measured response, when supplied. Vertical scale is relative dB.</source>
+      <translation>Răspunsul măsurat, când este furnizat. Scara verticală este în dB relativi.</translation>
     </message>
     <message>
       <source>Measured responses must overlap by at least two octaves.</source>
@@ -3983,10 +3991,6 @@ Doriți să îl ștergeți totuși?</translation>
     <message>
       <source>Teal</source>
       <translation>Turcoaz închis</translation>
-    </message>
-    <message>
-      <source>Teal: correction EQ. Orange: measured response, when supplied. Vertical scale is relative dB.</source>
-      <translation>Turcoaz: EQ de corecție. Portocaliu: răspuns măsurat, dacă este furnizat. Scara verticală este în dB relativi.</translation>
     </message>
     <message>
       <source>Test channel meters with a silent generated signal</source>

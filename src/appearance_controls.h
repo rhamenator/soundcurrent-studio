@@ -141,13 +141,12 @@ inline QGroupBox *appearancePanel() {
         auto &m = theme::Manager::instance();
         m.set(Mode(mode->currentData().toInt()), m.accent());
     });
-    QObject::connect(accent, &QComboBox::currentIndexChanged, box, [accent, hex] {
+    QObject::connect(accent, &QComboBox::currentIndexChanged, box, [accent] {
         auto &m = theme::Manager::instance();
         auto chosen = Accent(accent->currentData().toInt());
         auto color = m.customAccent();
         if (chosen == Accent::Custom && !color.isValid()) color = QColor(accentSwatchColors[0]);
         m.set(m.mode(), chosen, color);
-        if (chosen == Accent::Custom) hex->setFocus();
     });
     QObject::connect(reset, &QPushButton::clicked, box, [] {
         auto &m = theme::Manager::instance();
@@ -158,6 +157,11 @@ inline QGroupBox *appearancePanel() {
             auto &m = theme::Manager::instance();
             m.set(m.mode(), Accent::Custom, QColor(button->property("accentColor").toString()));
         });
+    // An unfinished code is replaced by the accent in use when the field is left.
+    QObject::connect(hex, &QLineEdit::editingFinished, box, [hex] {
+        const auto chosen = theme::Manager::instance().customAccent();
+        hex->setText(chosen.isValid() ? chosen.name() : QString());
+    });
     QObject::connect(hex, &QLineEdit::textEdited, box, [hex] {
         auto text = hex->text().trimmed();
         if (!text.startsWith('#')) text.prepend('#');

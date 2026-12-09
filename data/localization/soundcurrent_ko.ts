@@ -954,6 +954,10 @@ Do you want to delete it anyway?</source>
       <extracomment>Qt text-editing context-menu action; operates on text selection and clipboard, not files or audio processing.</extracomment>
     </message>
     <message>
+      <source>Correction EQ</source>
+      <translation>보정 EQ</translation>
+    </message>
+    <message>
       <source>Correction filters:</source>
       <translation>보정 필터:</translation>
       <extracomment>Heading for the actual bounded EQ correction filters in the imported profile; JSON identifiers below remain unchanged.</extracomment>
@@ -2319,6 +2323,10 @@ Do you want to delete it anyway?</source>
       <source>Measured response</source>
       <translation>측정된 응답</translation>
       <extracomment>Editable family default for imported relative frequency-response measurements; not the already-inverted correction EQ.</extracomment>
+    </message>
+    <message>
+      <source>Measured response, when supplied. Vertical scale is relative dB.</source>
+      <translation>측정된 응답(제공된 경우). 세로 눈금은 상대 dB입니다.</translation>
     </message>
     <message>
       <source>Measured responses must overlap by at least two octaves.</source>
@@ -3983,10 +3991,6 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Teal</source>
       <translation>청록</translation>
-    </message>
-    <message>
-      <source>Teal: correction EQ. Orange: measured response, when supplied. Vertical scale is relative dB.</source>
-      <translation>청록색: 보정 EQ. 주황색: 제공된 측정 응답. 세로축은 상대 dB입니다.</translation>
     </message>
     <message>
       <source>Test channel meters with a silent generated signal</source>

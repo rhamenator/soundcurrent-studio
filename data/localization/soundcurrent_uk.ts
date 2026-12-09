@@ -954,6 +954,10 @@ Do you want to delete it anyway?</source>
       <extracomment>Qt text-editing context-menu action; operates on text selection and clipboard, not files or audio processing.</extracomment>
     </message>
     <message>
+      <source>Correction EQ</source>
+      <translation>Коригувальний еквалайзер</translation>
+    </message>
+    <message>
       <source>Correction filters:</source>
       <translation>Фільтри корекції:</translation>
       <extracomment>Heading for the actual bounded EQ correction filters in the imported profile; JSON identifiers below remain unchanged.</extracomment>
@@ -2319,6 +2323,10 @@ Do you want to delete it anyway?</source>
       <source>Measured response</source>
       <translation>Виміряна характеристика</translation>
       <extracomment>Editable family default for imported relative frequency-response measurements; not the already-inverted correction EQ.</extracomment>
+    </message>
+    <message>
+      <source>Measured response, when supplied. Vertical scale is relative dB.</source>
+      <translation>Виміряна характеристика, якщо є. Вертикальна шкала — у відносних дБ.</translation>
     </message>
     <message>
       <source>Measured responses must overlap by at least two octaves.</source>
@@ -3983,10 +3991,6 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Teal</source>
       <translation>Бірюзовий</translation>
-    </message>
-    <message>
-      <source>Teal: correction EQ. Orange: measured response, when supplied. Vertical scale is relative dB.</source>
-      <translation>Бірюзова: корекційний EQ. Помаранчева: виміряна характеристика, якщо надана. Вертикальна шкала показує відносні значення в dB.</translation>
     </message>
     <message>
       <source>Test channel meters with a silent generated signal</source>
