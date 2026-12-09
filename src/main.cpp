@@ -3334,7 +3334,7 @@ public:
         if(sliders_.size()!=16 || frequencyButtons_.size()!=16)qFatal("Sixteenth band was not added");
         fitBandControls();QCoreApplication::processEvents();
         {   const int visible=bandScroll_->width()-2*bandScroll_->frameWidth();
-            int column=kMinBandColumn;auto *row=bandScroll_->widget()->layout();for(int i=0;i<row->count();++i)column=std::max(column,row->itemAt(i)->minimumSize().width()+row->spacing());
+            int column=kMinBandColumn;auto *row=bandScroll_->widget()->layout();for(int i=0;i<row->count();++i)column=std::max(column,row->itemAt(i)->minimumSize().width()+row->spacing());for(auto *caption:frequencyButtons_)column=std::max(column,caption->fontMetrics().horizontalAdvance(caption->text())+kBandCaptionPadding);
             const int expected=std::max(16*column,visible);
             if(std::abs(bandScroll_->widget()->width()-expected)>1){qWarning()<<"Band widths"<<width15<<bandScroll_->widget()->width()<<"expected"<<expected;qFatal("The band strip does not fit the window width");}
             if(visible>=16*column && bandScroll_->horizontalScrollBar()->maximum()>0)qFatal("The band strip scrolls although the bands fit");
@@ -3359,10 +3359,11 @@ public:
         if(!bandScroll_->viewport()->rect().intersects(last))qFatal("Band 16 cannot be reached by scrolling");
         if(curve_->geometry()!=curveGeometry || outputGain_->geometry()!=outputGeometry)qFatal("Band-count change moved unrelated controls");
         bar->setValue(0);countBox_->setValue(31);QCoreApplication::processEvents();fitBandControls();QCoreApplication::processEvents();
-        {   int column=kMinBandColumn;auto *row=bandScroll_->widget()->layout();for(int i=0;i<row->count();++i)column=std::max(column,row->itemAt(i)->minimumSize().width()+row->spacing());
+        {   int column=kMinBandColumn;auto *row=bandScroll_->widget()->layout();for(int i=0;i<row->count();++i)column=std::max(column,row->itemAt(i)->minimumSize().width()+row->spacing());for(auto *caption:frequencyButtons_)column=std::max(column,caption->fontMetrics().horizontalAdvance(caption->text())+kBandCaptionPadding);
             const int visible=bandScroll_->width()-2*bandScroll_->frameWidth();
             if((visible<31*column)!=(bandScroll_->horizontalScrollBar()->maximum()>0))qFatal("31 bands scroll sideways when they fit, or do not when they do not fit");
             for(auto *slider:sliders_)if(slider->width()!=sliders_.front()->width())qFatal("31-band columns are uneven");
+            for(auto *caption:frequencyButtons_)if(caption->fontMetrics().horizontalAdvance(caption->text())+4>caption->width()){qWarning()<<caption->text()<<caption->width();qFatal("A band caption is cut off at 31 bands");}
         }
         countBox_->setValue(original);QCoreApplication::processEvents();
     }
@@ -4064,6 +4065,7 @@ private:
             auto *frequency = new QPushButton;
             frequency->setMinimumWidth(0);
             frequency->setSizePolicy(QSizePolicy::Ignored, QSizePolicy::Fixed);
+            frequency->setStyleSheet(QStringLiteral("padding-left:2px;padding-right:2px;"));
             frequency->setToolTip(SC_TR("Select this band to edit frequency, gain, and Q"));
             frequency->setAccessibleName(QString(SC_TR("Select band %1")).arg(QLocale().toString(i + 1)));
             frequencyButtons_.append(frequency);
@@ -4164,6 +4166,8 @@ private:
         // column would be narrower than kMinBandColumn or than its own contents.
         int column=kMinBandColumn;
         if(auto *row=body->layout())for(int i=0;i<row->count();++i)column=std::max(column,row->itemAt(i)->minimumSize().width()+row->spacing());
+        // Captions must fit too (fonts differ: Noto Sans on Linux is wider than Segoe UI).
+        for(auto *caption:frequencyButtons_)column=std::max(column,caption->fontMetrics().horizontalAdvance(caption->text())+kBandCaptionPadding);
         const int visible=std::max(0,bandScroll_->width()-frame);
         const int width=std::max(int(bands_.size())*column,visible);
         // Taller windows give taller sliders: take the page's spare height, and at
@@ -5070,6 +5074,7 @@ private:
     static constexpr int kMinBandColumn = 44;   // narrowest band column before the strip scrolls
     static constexpr int kMinBandStrip = 210;
     static constexpr int kMaxBandStrip = 520;
+    static constexpr int kBandCaptionPadding = 14; // caption button side padding, border and column spacing
     QVector<BandLevelMeter *> levelBars_;
     QTimer monitor_;
     QProcess volumeEvents_;
