@@ -3342,11 +3342,29 @@ public:
         for(auto *slider:sliders_)if(slider->size()!=sliders_.front()->size() || (bandScroll_->horizontalScrollBar()->maximum()==0 && slider->height()!=slider15.height()))qFatal("Adding band 16 changed the slider height or made columns uneven");
         if(sliders_.front()->maximum()!=12*kBandSliderSteps || sliders_.front()->singleStep()!=1)qFatal("Band sliders do not move in 0.1 dB steps");
         if(!bandScale_ || !bandScale_->isVisible() || bandScale_->width()<=0)qFatal("The dB scale beside the band sliders is missing");
+        {   // Fitting settles: a second fit changes nothing, and resizing narrow, wide, short or tall does not make the strip creep.
+            const auto settle=[this]{fitBandControls();QCoreApplication::processEvents();fitBandControls();QCoreApplication::processEvents();};
+            settle();const QSize fitted=bandScroll_->widget()->size();fitBandControls();QCoreApplication::processEvents();
+            if(bandScroll_->widget()->size()!=fitted)qFatal("The band strip keeps resizing after it was fitted");
+            const QSize was=size();
+            for(const QSize trial:{QSize(700,620),QSize(1400,620),QSize(1400,1000),QSize(700,1000),was}){
+                resize(trial);settle();const QSize first=bandScroll_->widget()->size();settle();
+                if(bandScroll_->widget()->size()!=first){qWarning()<<"Band strip"<<first<<bandScroll_->widget()->size()<<"window"<<trial;qFatal("The band strip creeps after a resize");}
+                if(bandScroll_->widget()->height()>kMaxBandStrip && bandScroll_->widget()->height()>bandScroll_->widget()->minimumSizeHint().height())qFatal("The band strip grew past its maximum");
+            }
+            if(sliders_.front()->pageStep()!=kBandSliderSteps)qFatal("Page Up/Down does not move a band 1 dB");
+        }
         auto *bar=bandScroll_->horizontalScrollBar();bar->setValue(bar->maximum());QCoreApplication::processEvents();
         const QRect last(frequencyButtons_.back()->mapTo(bandScroll_->viewport(),QPoint()),frequencyButtons_.back()->size());
         if(!bandScroll_->viewport()->rect().intersects(last))qFatal("Band 16 cannot be reached by scrolling");
         if(curve_->geometry()!=curveGeometry || outputGain_->geometry()!=outputGeometry)qFatal("Band-count change moved unrelated controls");
-        bar->setValue(0);countBox_->setValue(original);QCoreApplication::processEvents();
+        bar->setValue(0);countBox_->setValue(31);QCoreApplication::processEvents();fitBandControls();QCoreApplication::processEvents();
+        {   int column=kMinBandColumn;auto *row=bandScroll_->widget()->layout();for(int i=0;i<row->count();++i)column=std::max(column,row->itemAt(i)->minimumSize().width()+row->spacing());
+            const int visible=bandScroll_->width()-2*bandScroll_->frameWidth();
+            if((visible<31*column)!=(bandScroll_->horizontalScrollBar()->maximum()>0))qFatal("31 bands scroll sideways when they fit, or do not when they do not fit");
+            for(auto *slider:sliders_)if(slider->width()!=sliders_.front()->width())qFatal("31-band columns are uneven");
+        }
+        countBox_->setValue(original);QCoreApplication::processEvents();
     }
     void selfTestCompleteSetup() {
         auto *toolbar=findChild<QToolBar *>("applicationCommands");auto *open=findChild<QPushButton *>("openCompleteSetup"),*save=findChild<QPushButton *>("saveCompleteSetup"),*saveAs=findChild<QPushButton *>("saveCompleteSetupAs"),*reset=findChild<QPushButton *>("resetApplication");
@@ -4160,6 +4178,8 @@ private:
             height=std::max(height+page-needed,page*2/5);
         }
         height=std::max(std::min(height,kMaxBandStrip),std::max(kMinBandStrip,body->minimumSizeHint().height()));
+        // Ignore one- or two-pixel differences from rounding so the strip settles.
+        if(bandStripHeight_>0 && std::abs(height-bandStripHeight_)<=2)height=bandStripHeight_;
         bandStripHeight_=height;
         if(body->width()!=width || body->height()!=height)body->setFixedSize(width,height);
         const int bar=width>visible?bandScroll_->horizontalScrollBar()->sizeHint().height():0;
