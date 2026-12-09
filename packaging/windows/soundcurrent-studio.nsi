@@ -31,6 +31,8 @@ Unicode true
 Var DriverCheck
 Var DriverChoice
 Var InstallDriver
+Var StageRoot
+Var MoveFailed
 
 Name "SoundCurrent Studio"
 OutFile "${OUTPUT}"
@@ -140,7 +142,12 @@ Section "SoundCurrent Studio" main
   StrCmp $0 0 +3
     MessageBox MB_ICONEXCLAMATION "$(SCQuitBeforeUpdate)"
     Abort
-  SetOutPath "$INSTDIR"
+  ; Unpack into a staging folder first, then move each file into place with an
+  ; atomic replace. A setup that is killed or crashes then leaves every
+  ; installed file as it was or complete, never empty or partly written.
+  StrCpy $StageRoot "$INSTDIR\.setup-staging"
+  RMDir /r "$StageRoot"
+  SetOutPath "$StageRoot"
 !ifdef DLL_DIR
   File /r "${DLL_DIR}\*"
 !else
@@ -155,9 +162,20 @@ Section "SoundCurrent Studio" main
   File "/oname=cable-setup.ps1" "${SOURCE_ROOT}\packaging\windows\cable-setup.ps1"
   File "/oname=VBCABLE_Driver_Pack45.zip" "${CABLE_ZIP}"
   File "${SOURCE_ROOT}\packaging\windows\VB-CABLE-NOTICE.txt"
+  WriteUninstaller "$StageRoot\uninstall.exe"
+  StrCpy $MoveFailed ""
+  ${Locate} "$StageRoot" "/L=D" "SCStageDir"
+  ${Locate} "$StageRoot" "/L=F" "SCStageFile"
+  SetOutPath "$INSTDIR"
+  RMDir /r "$StageRoot"
+  StrCmp $MoveFailed "" stage_moved
+    ; Most likely a file in use. Every file is whole, so running setup again is safe.
+    DetailPrint "$MoveFailed"
+    MessageBox MB_ICONEXCLAMATION "$(SCQuitBeforeUpdate)" /SD IDOK
+    Abort
+  stage_moved:
   ; Do not remove a native driver or its ownership while changing app variants.
   WriteRegStr HKCU "Software\SoundCurrent\SoundCurrent Studio" "InstallDir" "$INSTDIR"
-  WriteUninstaller "$INSTDIR\uninstall.exe"
   CreateDirectory "$SMPROGRAMS\SoundCurrent Studio"
   CreateShortcut "$SMPROGRAMS\SoundCurrent Studio\SoundCurrent Studio.lnk" "$INSTDIR\soundcurrent-studio.exe"
   CreateShortcut "$SMPROGRAMS\SoundCurrent Studio\Uninstall.lnk" "$INSTDIR\uninstall.exe"
@@ -186,9 +204,8 @@ Section "SoundCurrent Studio" main
   ClearErrors
   CopyFiles /SILENT "$EXEPATH" "$R9.new"
   IfErrors repair_copy_failed
-  Delete "$R9"
-  Rename "$R9.new" "$R9"
-  IfErrors repair_copy_failed
+  System::Call 'kernel32::MoveFileExW(w "$R9.new", w "$R9", i 1) i .r0'
+  IntCmp $0 0 repair_copy_failed
   repair_copy_ready:
   WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\SoundCurrentStudio" "ModifyPath" '"$R9"'
   WriteRegDWORD HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\SoundCurrentStudio" "NoModify" 0
@@ -295,6 +312,8 @@ Section "Uninstall"
   Delete "$INSTDIR\VBCABLE_Driver_Pack45.zip"
   Delete "$INSTDIR\VB-CABLE-NOTICE.txt"
   Delete "$INSTDIR\uninstall.exe"
+  ; Left behind only by a setup that was interrupted.
+  RMDir /r "$INSTDIR\.setup-staging"
   RMDir "$INSTDIR"
   ; The repair copy of setup. RMDir removes the folders only when empty, so the
   ; other SoundCurrent app's copy is left alone.
@@ -304,6 +323,36 @@ Section "Uninstall"
   RMDir "$LOCALAPPDATA\SoundCurrent"
   DeleteRegKey HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\SoundCurrentStudio"
 SectionEnd
+
+; Callbacks for the staged move. Locate passes the item's full path in $R9.
+Function SCStageDir
+  StrLen $0 "$StageRoot\"
+  StrCpy $1 $R9 "" $0
+  CreateDirectory "$INSTDIR\$1"
+  Push ""
+FunctionEnd
+
+; MoveFileEx with MOVEFILE_REPLACE_EXISTING replaces the destination in one
+; step on the same volume. A virus scanner can hold a file for a moment, so
+; retry briefly before giving up.
+Function SCStageFile
+  StrLen $0 "$StageRoot\"
+  StrCpy $1 $R9 "" $0
+  StrCpy $2 0
+  stage_file_retry:
+  System::Call 'kernel32::MoveFileExW(w "$R9", w "$INSTDIR\$1", i 1) i .r3'
+  IntCmp $3 0 0 stage_file_done stage_file_done
+  IntOp $2 $2 + 1
+  IntCmp $2 8 stage_file_failed 0 stage_file_failed
+  Sleep 250
+  Goto stage_file_retry
+  stage_file_failed:
+  StrCpy $MoveFailed "$1"
+  Push StopLocate
+  Return
+  stage_file_done:
+  Push ""
+FunctionEnd
 
 ; The language prompt can leave the setup window minimized or behind other
 ; windows, which also sends the VB-CABLE administrator prompt to the taskbar.
