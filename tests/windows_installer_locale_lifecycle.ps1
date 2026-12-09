@@ -43,6 +43,7 @@ function Test-InstallIntact([string]$Directory){
  if(!(Test-Path -LiteralPath (Join-Path $Directory 'uninstall.exe'))){$problems+='uninstall.exe is missing'}
  Get-ChildItem -LiteralPath $Directory -Recurse -File -Force -ErrorAction SilentlyContinue | Where-Object {$_.Length -eq 0} |
   ForEach-Object {$problems+=('zero-length file '+$_.FullName.Substring($Directory.Length)+' (last written '+$_.LastWriteTimeUtc.ToString('o')+')')}
+ if(Test-Path -LiteralPath (Join-Path $Directory '.setup-staging')){$problems+='staging folder of an interrupted setup remains'}
  $problems
 }
 function Assert-InstallIntact([string]$Directory,[string]$Step){
