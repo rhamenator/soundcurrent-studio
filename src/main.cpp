@@ -5349,8 +5349,10 @@ int main(int argc, char **argv) {
         for (int y = 0; y < withMarker.height(); ++y)
             for (int x = 0; x < withMarker.width(); ++x) {
                 const auto color = withMarker.pixelColor(x, y);
-                if (color != withoutMarker.pixelColor(x, y) &&
-                    color.red() > 200 && color.green() > 200 && color.blue() > 200)
+                // The marker is drawn in the theme's strongest text color.
+                const auto marker = ::soundcurrent::theme::current().strong;
+                if (color != withoutMarker.pixelColor(x, y) && std::abs(color.red() - marker.red()) < 56 &&
+                    std::abs(color.green() - marker.green()) < 56 && std::abs(color.blue() - marker.blue()) < 56)
                     markerVisible = true;
             }
         if (!markerVisible) qFatal("Peak marker did not follow its toggle");
