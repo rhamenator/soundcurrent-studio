@@ -1816,7 +1816,7 @@ protected:
         painter.fillRect(rect(), ::soundcurrent::theme::current().track);
         const auto colorFor = [](double db) {
             const auto &theme = ::soundcurrent::theme::current();
-            return db >= -3.0 ? theme.danger : db >= -12.0 ? theme.warning : theme.ok;
+            return db >= -3.0 ? theme.danger : db >= -12.0 ? theme.warning : theme.meterNormal;
         };
         const auto heightFor = [this](double db) {
             return std::clamp(int(std::lround((db + 60.0) * height() / 60.0)), 0, height());
@@ -1871,7 +1871,7 @@ protected:
         const int filled = xFor(levelDb_);
         const int normalEnd = std::min(filled, xFor(-12.0));
         const int warningEnd = std::min(filled, xFor(-3.0));
-        if (normalEnd > 0) painter.fillRect(0, 0, normalEnd, height(), ::soundcurrent::theme::current().ok);
+        if (normalEnd > 0) painter.fillRect(0, 0, normalEnd, height(), ::soundcurrent::theme::current().meterNormal);
         if (warningEnd > normalEnd)
             painter.fillRect(normalEnd, 0, warningEnd - normalEnd, height(), ::soundcurrent::theme::current().warning);
         if (filled > warningEnd)

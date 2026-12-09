@@ -523,6 +523,10 @@ Yine de silmek istiyor musunuz?</translation>
       <extracomment>Qt fallback file chooser caption. Navigation refers to folders/files, never audio playback or signal routing. User filenames and paths must remain unchanged.</extracomment>
     </message>
     <message>
+      <source>Background color</source>
+      <translation>Arka plan rengi</translation>
+    </message>
+    <message>
       <source>Balance</source>
       <extracomment>Left/right audio channel balance. Not bank balance or physical equilibrium.</extracomment>
       <translation>Denge</translation>
@@ -566,6 +570,10 @@ Yine de silmek istiyor musunuz?</translation>
       <extracomment>Instrument tuner preset for standard bass-guitar strings.</extracomment>
     </message>
     <message>
+      <source>Black</source>
+      <translation>Siyah</translation>
+    </message>
+    <message>
       <source>Blue</source>
       <translation>Mavi</translation>
     </message>
@@ -591,12 +599,20 @@ Yine de silmek istiyor musunuz?</translation>
       <translation>Parlak</translation>
     </message>
     <message>
+      <source>Brown</source>
+      <translation>Kahverengi</translation>
+    </message>
+    <message>
       <source>Brown noise</source>
       <translation>Kahverengi gürültü</translation>
     </message>
     <message>
       <source>Browse all equipment profiles / editor</source>
       <translation>Tüm ekipman profillerine göz at / düzenleyici</translation>
+    </message>
+    <message>
+      <source>Burgundy</source>
+      <translation>Bordo</translation>
     </message>
     <message>
       <source>Bypass Studio processing</source>
@@ -791,6 +807,10 @@ Yine de silmek istiyor musunuz?</translation>
       <source>Changes apply immediately</source>
       <translation>Değişiklikler hemen uygulanır</translation>
       <extracomment>Studio is in live-editing mode. Effect/mixer changes update the configured engine immediately, audible when playback is enabled. The staged Apply settings button is hidden in this mode. Native review unverified.</extracomment>
+    </message>
+    <message>
+      <source>Changes take effect at once. Dark is SoundCurrent's original look. Follow system switches between Dark and Light with your system setting, and uses High contrast when it is turned on. Any accent color can go with any theme, and is adjusted where needed so text stays readable.</source>
+      <translation>Değişiklikler hemen uygulanır. Koyu, SoundCurrent'ın özgün görünümüdür. Sistemi izle, sistem ayarınıza göre Koyu ve Açık arasında geçiş yapar ve açık olduğunda Yüksek karşıtlık kullanır. Her vurgu rengi her temayla kullanılabilir ve metnin okunur kalması için gerektiğinde ayarlanır.</translation>
     </message>
     <message>
       <source>Channel</source>
@@ -1136,6 +1156,14 @@ Yine de silmek istiyor musunuz?</translation>
       <translation>#RRGGBB biçiminde özel vurgu rengi</translation>
     </message>
     <message>
+      <source>Custom background</source>
+      <translation>Özel arka plan</translation>
+    </message>
+    <message>
+      <source>Custom background color, as #RRGGBB</source>
+      <translation>#RRGGBB biçiminde özel arka plan rengi</translation>
+    </message>
+    <message>
       <source>Custom color</source>
       <translation>Özel renk</translation>
     </message>
@@ -1206,6 +1234,10 @@ Yine de silmek istiyor musunuz?</translation>
     <message>
       <source>Delete this saved custom profile.</source>
       <translation>Bu kayıtlı özel profili silin.</translation>
+    </message>
+    <message>
+      <source>Denim</source>
+      <translation>Kot</translation>
     </message>
     <message>
       <source>Derivation metadata exceeds 32 KiB.</source>
@@ -1297,6 +1329,10 @@ Yine de silmek istiyor musunuz?</translation>
       <source>Duplicate Studio route</source>
       <translation>Yinelenen Studio ses bağlantısı</translation>
       <extracomment>Same input/output routing edge appears more than once; not duplicated media or road route.</extracomment>
+    </message>
+    <message>
+      <source>Dusk</source>
+      <translation>Alacakaranlık</translation>
     </message>
     <message>
       <source>Dynamic Boost</source>
@@ -1456,6 +1492,10 @@ Yine de silmek istiyor musunuz?</translation>
     <message>
       <source>Equipment type</source>
       <translation>Ekipman türü</translation>
+    </message>
+    <message>
+      <source>Espresso</source>
+      <translation>Espresso</translation>
     </message>
     <message>
       <source>Estimate profile</source>
@@ -1642,8 +1682,8 @@ Yine de silmek istiyor musunuz?</translation>
       <translation>Sistemi izle</translation>
     </message>
     <message>
-      <source>Follow system switches between light and dark with your system setting, and uses high contrast when it is turned on. Accent colors are adjusted where needed so text stays readable.</source>
-      <translation>Sistemi izle seçeneği, sistem ayarınıza göre açık ve koyu arasında geçiş yapar ve yüksek karşıtlık açıkken onu kullanır. Metnin okunabilir kalması için vurgu renkleri gerektiğinde ayarlanır.</translation>
+      <source>Forest</source>
+      <translation>Orman</translation>
     </message>
     <message>
       <source>Forward</source>
@@ -1722,6 +1762,10 @@ Yine de silmek istiyor musunuz?</translation>
       <translation>Altın</translation>
     </message>
     <message>
+      <source>Graphite</source>
+      <translation>Grafit</translation>
+    </message>
+    <message>
       <source>Gray</source>
       <translation>Gri</translation>
     </message>
@@ -1740,6 +1784,10 @@ Yine de silmek istiyor musunuz?</translation>
     <message>
       <source>Headphones</source>
       <translation>Kulaklık</translation>
+    </message>
+    <message>
+      <source>Heather</source>
+      <translation>Funda</translation>
     </message>
     <message>
       <source>Help</source>
@@ -2161,6 +2209,10 @@ Yine de silmek istiyor musunuz?</translation>
       <translation>Büyük salon</translation>
     </message>
     <message>
+      <source>Lavender</source>
+      <translation>Lavanta</translation>
+    </message>
+    <message>
       <source>Layout</source>
       <translation>Düzen</translation>
     </message>
@@ -2450,8 +2502,16 @@ Yine de silmek istiyor musunuz?</translation>
       <translation>Mikrofon başlatma zaman aşımına uğradı</translation>
     </message>
     <message>
+      <source>Midnight</source>
+      <translation>Gece yarısı</translation>
+    </message>
+    <message>
       <source>Minimum frequency</source>
       <translation>En düşük frekans</translation>
+    </message>
+    <message>
+      <source>Mint</source>
+      <translation>Nane</translation>
     </message>
     <message>
       <source>Missing RIFF padding byte</source>
@@ -2490,6 +2550,10 @@ Yine de silmek istiyor musunuz?</translation>
       <source>Mono</source>
       <translation>Mono</translation>
       <extracomment>Generated audio channel display name only, backed by explicit saved role provenance. Direction is the loudspeaker/channel position from the listener perspective. Center is the center audio channel, not a UI alignment or political meaning. Mono is single-channel audio. Generic channel placeholder is a regional one-based index. Never translate arbitrary saved/custom names.</extracomment>
+    </message>
+    <message>
+      <source>Moss</source>
+      <translation>Yosun</translation>
     </message>
     <message>
       <source>Move right for a broader adjustment.</source>
@@ -2538,6 +2602,10 @@ Yine de silmek istiyor musunuz?</translation>
     <message>
       <source>Natural microphone equalizer on or off</source>
       <translation>Doğal ses mikrofon ekolayzırını aç veya kapat</translation>
+    </message>
+    <message>
+      <source>Navy</source>
+      <translation>Lacivert</translation>
     </message>
     <message>
       <source>New folder</source>
@@ -2624,6 +2692,10 @@ Yine de silmek istiyor musunuz?</translation>
     <message>
       <source>OK</source>
       <translation>Tamam</translation>
+    </message>
+    <message>
+      <source>Ocean</source>
+      <translation>Okyanus</translation>
     </message>
     <message>
       <source>Octave</source>
@@ -2793,6 +2865,14 @@ Yine de silmek istiyor musunuz?</translation>
       <translation>Genel çıkış</translation>
     </message>
     <message>
+      <source>Pale blue</source>
+      <translation>Açık mavi</translation>
+    </message>
+    <message>
+      <source>Pale green</source>
+      <translation>Açık yeşil</translation>
+    </message>
+    <message>
       <source>Palette</source>
       <translation>Palet</translation>
     </message>
@@ -2800,6 +2880,10 @@ Yine de silmek istiyor musunuz?</translation>
       <source>Panel speaker</source>
       <translation>Panel hoparlör</translation>
       <extracomment>Panel-format speaker category, including planar/electrostatic models; not an application UI panel.</extracomment>
+    </message>
+    <message>
+      <source>Paper</source>
+      <translation>Kâğıt</translation>
     </message>
     <message>
       <source>Parent directory</source>
@@ -2840,6 +2924,10 @@ Yine de silmek istiyor musunuz?</translation>
       <source>Peaking filter</source>
       <translation>Çan filtresi</translation>
       <extracomment>Bell-shaped parametric EQ filter centered at its frequency; this is not a peak/clipping indicator.</extracomment>
+    </message>
+    <message>
+      <source>Phosphor</source>
+      <translation>Fosfor</translation>
     </message>
     <message>
       <source>Piano</source>
@@ -2906,6 +2994,10 @@ Yine de silmek istiyor musunuz?</translation>
     <message>
       <source>Plug in your microphone to select a microphone profile</source>
       <translation>Mikrofon profili seçmek için mikrofonunuzu bağlayın</translation>
+    </message>
+    <message>
+      <source>Plum</source>
+      <translation>Erik</translation>
     </message>
     <message>
       <source>Podcast</source>
@@ -3423,6 +3515,10 @@ Yine de silmek istiyor musunuz?</translation>
       <translation>Rock</translation>
     </message>
     <message>
+      <source>Rose</source>
+      <translation>Gül</translation>
+    </message>
+    <message>
       <source>Route gain must be between -120 and +12 dB</source>
       <extracomment>Standalone --route OUT:IN:DB matrix entry gain, inclusive -120 to +12 dB; machine numeric syntax and dB identifier unchanged. Not post gain or channel trim, whose ranges differ.</extracomment>
       <translation>Yönlendirme kazancı -120 ile +12 dB arasında olmalıdır</translation>
@@ -3430,6 +3526,14 @@ Yine de silmek istiyor musunuz?</translation>
     <message>
       <source>Routes into selected output channel</source>
       <translation>Seçili çıkış kanalına giden ses yolları</translation>
+    </message>
+    <message>
+      <source>Sage</source>
+      <translation>Adaçayı</translation>
+    </message>
+    <message>
+      <source>Sand</source>
+      <translation>Kum</translation>
     </message>
     <message>
       <source>Save</source>
@@ -3720,8 +3824,16 @@ Yine de silmek istiyor musunuz?</translation>
       <translation>Test sesi oynatma tamponunun boyutunu belirleme</translation>
     </message>
     <message>
+      <source>Sky</source>
+      <translation>Gökyüzü</translation>
+    </message>
+    <message>
       <source>Slapback echo</source>
       <translation>Kısa slapback yankısı</translation>
+    </message>
+    <message>
+      <source>Slate</source>
+      <translation>Arduvaz</translation>
     </message>
     <message>
       <source>Small Speakers</source>
@@ -3886,6 +3998,10 @@ Yine de silmek istiyor musunuz?</translation>
       <translation>Başlangıç</translation>
     </message>
     <message>
+      <source>Steel</source>
+      <translation>Çelik</translation>
+    </message>
+    <message>
       <source>Step down</source>
       <translation>Değeri azalt</translation>
       <extracomment>Decrease the numeric spin-box value by one step; not physical movement.</extracomment>
@@ -3898,6 +4014,10 @@ Yine de silmek istiyor musunuz?</translation>
     <message>
       <source>Stereo</source>
       <translation>Stereo</translation>
+    </message>
+    <message>
+      <source>Stone</source>
+      <translation>Taş</translation>
     </message>
     <message>
       <source>Stop the microphone calibration before changing the audio driver.</source>
@@ -4544,6 +4664,10 @@ Yine de silmek istiyor musunuz?</translation>
     <message>
       <source>Windows will request administrator approval for the signed driver manager. Setup will tell you if a restart is required.</source>
       <translation>Windows, imzalı sürücü yöneticisi için yönetici onayı isteyecektir. Kurulum programı yeniden başlatma gerekip gerekmediğini bildirecektir.</translation>
+    </message>
+    <message>
+      <source>Wine</source>
+      <translation>Şarap</translation>
     </message>
     <message>
       <source>Write speaker buffer</source>

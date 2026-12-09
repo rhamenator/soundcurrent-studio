@@ -523,6 +523,10 @@ Wilt u het toch verwijderen?</translation>
       <extracomment>Qt fallback file chooser caption. Navigation refers to folders/files, never audio playback or signal routing. User filenames and paths must remain unchanged.</extracomment>
     </message>
     <message>
+      <source>Background color</source>
+      <translation>Achtergrondkleur</translation>
+    </message>
+    <message>
       <source>Balance</source>
       <extracomment>Left/right audio channel balance. Not bank balance or physical equilibrium.</extracomment>
       <translation>Balans</translation>
@@ -566,6 +570,10 @@ Wilt u het toch verwijderen?</translation>
       <extracomment>Instrument tuner preset for standard bass-guitar strings.</extracomment>
     </message>
     <message>
+      <source>Black</source>
+      <translation>Zwart</translation>
+    </message>
+    <message>
       <source>Blue</source>
       <translation>Blauw</translation>
     </message>
@@ -591,12 +599,20 @@ Wilt u het toch verwijderen?</translation>
       <translation>Helder</translation>
     </message>
     <message>
+      <source>Brown</source>
+      <translation>Bruin</translation>
+    </message>
+    <message>
       <source>Brown noise</source>
       <translation>Bruine ruis</translation>
     </message>
     <message>
       <source>Browse all equipment profiles / editor</source>
       <translation>Alle apparatuurprofielen bekijken / bewerken</translation>
+    </message>
+    <message>
+      <source>Burgundy</source>
+      <translation>Bordeaux</translation>
     </message>
     <message>
       <source>Bypass Studio processing</source>
@@ -791,6 +807,10 @@ Wilt u het toch verwijderen?</translation>
       <source>Changes apply immediately</source>
       <translation>Wijzigingen worden direct toegepast</translation>
       <extracomment>Studio is in live-editing mode. Effect/mixer changes update the configured engine immediately, audible when playback is enabled. The staged Apply settings button is hidden in this mode. Native review unverified.</extracomment>
+    </message>
+    <message>
+      <source>Changes take effect at once. Dark is SoundCurrent's original look. Follow system switches between Dark and Light with your system setting, and uses High contrast when it is turned on. Any accent color can go with any theme, and is adjusted where needed so text stays readable.</source>
+      <translation>Wijzigingen werken meteen. Donker is het oorspronkelijke uiterlijk van SoundCurrent. Systeem volgen wisselt tussen Donker en Licht volgens je systeeminstelling en gebruikt Hoog contrast als dat aan staat. Elke accentkleur past bij elk thema en wordt waar nodig aangepast zodat tekst leesbaar blijft.</translation>
     </message>
     <message>
       <source>Channel</source>
@@ -1136,6 +1156,14 @@ Wilt u het toch verwijderen?</translation>
       <translation>Aangepaste accentkleur, als #RRGGBB</translation>
     </message>
     <message>
+      <source>Custom background</source>
+      <translation>Eigen achtergrond</translation>
+    </message>
+    <message>
+      <source>Custom background color, as #RRGGBB</source>
+      <translation>Eigen achtergrondkleur, als #RRGGBB</translation>
+    </message>
+    <message>
       <source>Custom color</source>
       <translation>Aangepaste kleur</translation>
     </message>
@@ -1206,6 +1234,10 @@ Wilt u het toch verwijderen?</translation>
     <message>
       <source>Delete this saved custom profile.</source>
       <translation>Verwijder dit opgeslagen aangepaste profiel.</translation>
+    </message>
+    <message>
+      <source>Denim</source>
+      <translation>Denim</translation>
     </message>
     <message>
       <source>Derivation metadata exceeds 32 KiB.</source>
@@ -1297,6 +1329,10 @@ Wilt u het toch verwijderen?</translation>
       <source>Duplicate Studio route</source>
       <translation>Dubbele Studio-audioverbinding</translation>
       <extracomment>Same input/output routing edge appears more than once; not duplicated media or road route.</extracomment>
+    </message>
+    <message>
+      <source>Dusk</source>
+      <translation>Schemer</translation>
     </message>
     <message>
       <source>Dynamic Boost</source>
@@ -1456,6 +1492,10 @@ Wilt u het toch verwijderen?</translation>
     <message>
       <source>Equipment type</source>
       <translation>Apparatuurtype</translation>
+    </message>
+    <message>
+      <source>Espresso</source>
+      <translation>Espresso</translation>
     </message>
     <message>
       <source>Estimate profile</source>
@@ -1642,8 +1682,8 @@ Wilt u het toch verwijderen?</translation>
       <translation>Systeem volgen</translation>
     </message>
     <message>
-      <source>Follow system switches between light and dark with your system setting, and uses high contrast when it is turned on. Accent colors are adjusted where needed so text stays readable.</source>
-      <translation>Systeem volgen wisselt tussen licht en donker volgens je systeeminstelling en gebruikt hoog contrast als dat is ingeschakeld. Accentkleuren worden zo nodig aangepast zodat tekst leesbaar blijft.</translation>
+      <source>Forest</source>
+      <translation>Bos</translation>
     </message>
     <message>
       <source>Forward</source>
@@ -1722,6 +1762,10 @@ Wilt u het toch verwijderen?</translation>
       <translation>Goud</translation>
     </message>
     <message>
+      <source>Graphite</source>
+      <translation>Grafiet</translation>
+    </message>
+    <message>
       <source>Gray</source>
       <translation>Grijs</translation>
     </message>
@@ -1740,6 +1784,10 @@ Wilt u het toch verwijderen?</translation>
     <message>
       <source>Headphones</source>
       <translation>Hoofdtelefoon</translation>
+    </message>
+    <message>
+      <source>Heather</source>
+      <translation>Heide</translation>
     </message>
     <message>
       <source>Help</source>
@@ -2161,6 +2209,10 @@ Wilt u het toch verwijderen?</translation>
       <translation>Grote zaal</translation>
     </message>
     <message>
+      <source>Lavender</source>
+      <translation>Lavendel</translation>
+    </message>
+    <message>
       <source>Layout</source>
       <translation>Kanaalindeling</translation>
     </message>
@@ -2450,8 +2502,16 @@ Wilt u het toch verwijderen?</translation>
       <translation>Time-out bij het starten van de microfoon</translation>
     </message>
     <message>
+      <source>Midnight</source>
+      <translation>Middernacht</translation>
+    </message>
+    <message>
       <source>Minimum frequency</source>
       <translation>Minimumfrequentie</translation>
+    </message>
+    <message>
+      <source>Mint</source>
+      <translation>Munt</translation>
     </message>
     <message>
       <source>Missing RIFF padding byte</source>
@@ -2490,6 +2550,10 @@ Wilt u het toch verwijderen?</translation>
       <source>Mono</source>
       <translation>Mono</translation>
       <extracomment>Generated audio channel display name only, backed by explicit saved role provenance. Direction is the loudspeaker/channel position from the listener perspective. Center is the center audio channel, not a UI alignment or political meaning. Mono is single-channel audio. Generic channel placeholder is a regional one-based index. Never translate arbitrary saved/custom names.</extracomment>
+    </message>
+    <message>
+      <source>Moss</source>
+      <translation>Mos</translation>
     </message>
     <message>
       <source>Move right for a broader adjustment.</source>
@@ -2538,6 +2602,10 @@ Wilt u het toch verwijderen?</translation>
     <message>
       <source>Natural microphone equalizer on or off</source>
       <translation>Natuurlijke microfoonequalizer aan of uit</translation>
+    </message>
+    <message>
+      <source>Navy</source>
+      <translation>Marineblauw</translation>
     </message>
     <message>
       <source>New folder</source>
@@ -2624,6 +2692,10 @@ Wilt u het toch verwijderen?</translation>
     <message>
       <source>OK</source>
       <translation>OK</translation>
+    </message>
+    <message>
+      <source>Ocean</source>
+      <translation>Oceaan</translation>
     </message>
     <message>
       <source>Octave</source>
@@ -2793,6 +2865,14 @@ Wilt u het toch verwijderen?</translation>
       <translation>Totale uitgang</translation>
     </message>
     <message>
+      <source>Pale blue</source>
+      <translation>Lichtblauw</translation>
+    </message>
+    <message>
+      <source>Pale green</source>
+      <translation>Lichtgroen</translation>
+    </message>
+    <message>
       <source>Palette</source>
       <translation>Palet</translation>
     </message>
@@ -2800,6 +2880,10 @@ Wilt u het toch verwijderen?</translation>
       <source>Panel speaker</source>
       <translation>Paneelluidspreker</translation>
       <extracomment>Panel-format speaker category, including planar/electrostatic models; not an application UI panel.</extracomment>
+    </message>
+    <message>
+      <source>Paper</source>
+      <translation>Papier</translation>
     </message>
     <message>
       <source>Parent directory</source>
@@ -2840,6 +2924,10 @@ Wilt u het toch verwijderen?</translation>
       <source>Peaking filter</source>
       <translation>Klokfilter</translation>
       <extracomment>Bell-shaped parametric EQ filter centered at its frequency; this is not a peak/clipping indicator.</extracomment>
+    </message>
+    <message>
+      <source>Phosphor</source>
+      <translation>Fosfor</translation>
     </message>
     <message>
       <source>Piano</source>
@@ -2906,6 +2994,10 @@ Wilt u het toch verwijderen?</translation>
     <message>
       <source>Plug in your microphone to select a microphone profile</source>
       <translation>Sluit uw microfoon aan om een microfoonprofiel te selecteren</translation>
+    </message>
+    <message>
+      <source>Plum</source>
+      <translation>Pruim</translation>
     </message>
     <message>
       <source>Podcast</source>
@@ -3423,6 +3515,10 @@ Wilt u het toch verwijderen?</translation>
       <translation>Rock</translation>
     </message>
     <message>
+      <source>Rose</source>
+      <translation>Roos</translation>
+    </message>
+    <message>
       <source>Route gain must be between -120 and +12 dB</source>
       <extracomment>Standalone --route OUT:IN:DB matrix entry gain, inclusive -120 to +12 dB; machine numeric syntax and dB identifier unchanged. Not post gain or channel trim, whose ranges differ.</extracomment>
       <translation>De versterking van de route moet tussen -120 en +12 dB liggen</translation>
@@ -3430,6 +3526,14 @@ Wilt u het toch verwijderen?</translation>
     <message>
       <source>Routes into selected output channel</source>
       <translation>Routes naar geselecteerd uitgangskanaal</translation>
+    </message>
+    <message>
+      <source>Sage</source>
+      <translation>Salie</translation>
+    </message>
+    <message>
+      <source>Sand</source>
+      <translation>Zand</translation>
     </message>
     <message>
       <source>Save</source>
@@ -3720,8 +3824,16 @@ Wilt u het toch verwijderen?</translation>
       <translation>Grootte van buffer voor testweergave bepalen</translation>
     </message>
     <message>
+      <source>Sky</source>
+      <translation>Hemel</translation>
+    </message>
+    <message>
       <source>Slapback echo</source>
       <translation>Korte echo</translation>
+    </message>
+    <message>
+      <source>Slate</source>
+      <translation>Leisteen</translation>
     </message>
     <message>
       <source>Small Speakers</source>
@@ -3886,6 +3998,10 @@ Wilt u het toch verwijderen?</translation>
       <translation>Opstarten</translation>
     </message>
     <message>
+      <source>Steel</source>
+      <translation>Staal</translation>
+    </message>
+    <message>
       <source>Step down</source>
       <translation>Waarde verlagen</translation>
       <extracomment>Decrease the numeric spin-box value by one step; not physical movement.</extracomment>
@@ -3898,6 +4014,10 @@ Wilt u het toch verwijderen?</translation>
     <message>
       <source>Stereo</source>
       <translation>Stereo</translation>
+    </message>
+    <message>
+      <source>Stone</source>
+      <translation>Steen</translation>
     </message>
     <message>
       <source>Stop the microphone calibration before changing the audio driver.</source>
@@ -4544,6 +4664,10 @@ Wilt u het toch verwijderen?</translation>
     <message>
       <source>Windows will request administrator approval for the signed driver manager. Setup will tell you if a restart is required.</source>
       <translation>Windows vraagt om goedkeuring van de beheerder voor de ondertekende stuurprogrammabeheerder. Het installatieprogramma meldt of opnieuw opstarten nodig is.</translation>
+    </message>
+    <message>
+      <source>Wine</source>
+      <translation>Wijn</translation>
     </message>
     <message>
       <source>Write speaker buffer</source>

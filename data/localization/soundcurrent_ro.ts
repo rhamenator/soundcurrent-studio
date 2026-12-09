@@ -523,6 +523,10 @@ Doriți să îl ștergeți totuși?</translation>
       <extracomment>Qt fallback file chooser caption. Navigation refers to folders/files, never audio playback or signal routing. User filenames and paths must remain unchanged.</extracomment>
     </message>
     <message>
+      <source>Background color</source>
+      <translation>Culoare de fundal</translation>
+    </message>
+    <message>
       <source>Balance</source>
       <extracomment>Left/right audio channel balance. Not bank balance or physical equilibrium.</extracomment>
       <translation>Balans</translation>
@@ -566,6 +570,10 @@ Doriți să îl ștergeți totuși?</translation>
       <extracomment>Instrument tuner preset for standard bass-guitar strings.</extracomment>
     </message>
     <message>
+      <source>Black</source>
+      <translation>Negru</translation>
+    </message>
+    <message>
       <source>Blue</source>
       <translation>Albastru</translation>
     </message>
@@ -591,12 +599,20 @@ Doriți să îl ștergeți totuși?</translation>
       <translation>Strălucitor</translation>
     </message>
     <message>
+      <source>Brown</source>
+      <translation>Maro</translation>
+    </message>
+    <message>
       <source>Brown noise</source>
       <translation>Zgomot maro</translation>
     </message>
     <message>
       <source>Browse all equipment profiles / editor</source>
       <translation>Răsfoiți toate profilurile de echipament / editor</translation>
+    </message>
+    <message>
+      <source>Burgundy</source>
+      <translation>Vișiniu</translation>
     </message>
     <message>
       <source>Bypass Studio processing</source>
@@ -791,6 +807,10 @@ Doriți să îl ștergeți totuși?</translation>
       <source>Changes apply immediately</source>
       <translation>Modificările se aplică imediat</translation>
       <extracomment>Studio is in live-editing mode. Effect/mixer changes update the configured engine immediately, audible when playback is enabled. The staged Apply settings button is hidden in this mode. Native review unverified.</extracomment>
+    </message>
+    <message>
+      <source>Changes take effect at once. Dark is SoundCurrent's original look. Follow system switches between Dark and Light with your system setting, and uses High contrast when it is turned on. Any accent color can go with any theme, and is adjusted where needed so text stays readable.</source>
+      <translation>Modificările se aplică imediat. Întunecat este aspectul original al SoundCurrent. Ca sistemul comută între Întunecat și Luminos după setarea sistemului și folosește Contrast ridicat când este activat. Orice culoare de accent merge cu orice temă și este ajustată când e nevoie, ca textul să rămână lizibil.</translation>
     </message>
     <message>
       <source>Channel</source>
@@ -1136,6 +1156,14 @@ Doriți să îl ștergeți totuși?</translation>
       <translation>Culoare de accent personalizată, ca #RRGGBB</translation>
     </message>
     <message>
+      <source>Custom background</source>
+      <translation>Fundal personalizat</translation>
+    </message>
+    <message>
+      <source>Custom background color, as #RRGGBB</source>
+      <translation>Culoare de fundal personalizată, ca #RRGGBB</translation>
+    </message>
+    <message>
       <source>Custom color</source>
       <translation>Culoare personalizată</translation>
     </message>
@@ -1206,6 +1234,10 @@ Doriți să îl ștergeți totuși?</translation>
     <message>
       <source>Delete this saved custom profile.</source>
       <translation>Șterge acest profil personalizat salvat.</translation>
+    </message>
+    <message>
+      <source>Denim</source>
+      <translation>Denim</translation>
     </message>
     <message>
       <source>Derivation metadata exceeds 32 KiB.</source>
@@ -1297,6 +1329,10 @@ Doriți să îl ștergeți totuși?</translation>
       <source>Duplicate Studio route</source>
       <translation>Conexiune audio Studio duplicată</translation>
       <extracomment>Same input/output routing edge appears more than once; not duplicated media or road route.</extracomment>
+    </message>
+    <message>
+      <source>Dusk</source>
+      <translation>Amurg</translation>
     </message>
     <message>
       <source>Dynamic Boost</source>
@@ -1456,6 +1492,10 @@ Doriți să îl ștergeți totuși?</translation>
     <message>
       <source>Equipment type</source>
       <translation>Tip echipament</translation>
+    </message>
+    <message>
+      <source>Espresso</source>
+      <translation>Espresso</translation>
     </message>
     <message>
       <source>Estimate profile</source>
@@ -1642,8 +1682,8 @@ Doriți să îl ștergeți totuși?</translation>
       <translation>Ca sistemul</translation>
     </message>
     <message>
-      <source>Follow system switches between light and dark with your system setting, and uses high contrast when it is turned on. Accent colors are adjusted where needed so text stays readable.</source>
-      <translation>Opțiunea Ca sistemul comută între luminos și întunecat după setarea sistemului și folosește contrastul ridicat când este activat. Culorile de accent sunt ajustate când este nevoie, ca textul să rămână lizibil.</translation>
+      <source>Forest</source>
+      <translation>Pădure</translation>
     </message>
     <message>
       <source>Forward</source>
@@ -1722,6 +1762,10 @@ Doriți să îl ștergeți totuși?</translation>
       <translation>Auriu</translation>
     </message>
     <message>
+      <source>Graphite</source>
+      <translation>Grafit</translation>
+    </message>
+    <message>
       <source>Gray</source>
       <translation>Gri</translation>
     </message>
@@ -1740,6 +1784,10 @@ Doriți să îl ștergeți totuși?</translation>
     <message>
       <source>Headphones</source>
       <translation>Căști</translation>
+    </message>
+    <message>
+      <source>Heather</source>
+      <translation>Iarbă-neagră</translation>
     </message>
     <message>
       <source>Help</source>
@@ -2161,6 +2209,10 @@ Doriți să îl ștergeți totuși?</translation>
       <translation>Sală mare</translation>
     </message>
     <message>
+      <source>Lavender</source>
+      <translation>Lavandă</translation>
+    </message>
+    <message>
       <source>Layout</source>
       <translation>Configurație</translation>
     </message>
@@ -2450,8 +2502,16 @@ Doriți să îl ștergeți totuși?</translation>
       <translation>A expirat timpul de așteptare pentru pornirea microfonului</translation>
     </message>
     <message>
+      <source>Midnight</source>
+      <translation>Miez de noapte</translation>
+    </message>
+    <message>
       <source>Minimum frequency</source>
       <translation>Frecvență minimă</translation>
+    </message>
+    <message>
+      <source>Mint</source>
+      <translation>Mentă</translation>
     </message>
     <message>
       <source>Missing RIFF padding byte</source>
@@ -2490,6 +2550,10 @@ Doriți să îl ștergeți totuși?</translation>
       <source>Mono</source>
       <translation>Mono</translation>
       <extracomment>Generated audio channel display name only, backed by explicit saved role provenance. Direction is the loudspeaker/channel position from the listener perspective. Center is the center audio channel, not a UI alignment or political meaning. Mono is single-channel audio. Generic channel placeholder is a regional one-based index. Never translate arbitrary saved/custom names.</extracomment>
+    </message>
+    <message>
+      <source>Moss</source>
+      <translation>Mușchi</translation>
     </message>
     <message>
       <source>Move right for a broader adjustment.</source>
@@ -2538,6 +2602,10 @@ Doriți să îl ștergeți totuși?</translation>
     <message>
       <source>Natural microphone equalizer on or off</source>
       <translation>Egalizator natural de microfon pornit sau oprit</translation>
+    </message>
+    <message>
+      <source>Navy</source>
+      <translation>Bleumarin</translation>
     </message>
     <message>
       <source>New folder</source>
@@ -2624,6 +2692,10 @@ Doriți să îl ștergeți totuși?</translation>
     <message>
       <source>OK</source>
       <translation>OK</translation>
+    </message>
+    <message>
+      <source>Ocean</source>
+      <translation>Ocean</translation>
     </message>
     <message>
       <source>Octave</source>
@@ -2793,6 +2865,14 @@ Doriți să îl ștergeți totuși?</translation>
       <translation>Ieșire generală</translation>
     </message>
     <message>
+      <source>Pale blue</source>
+      <translation>Albastru pal</translation>
+    </message>
+    <message>
+      <source>Pale green</source>
+      <translation>Verde pal</translation>
+    </message>
+    <message>
       <source>Palette</source>
       <translation>Paletă</translation>
     </message>
@@ -2800,6 +2880,10 @@ Doriți să îl ștergeți totuși?</translation>
       <source>Panel speaker</source>
       <translation>Boxă tip panou</translation>
       <extracomment>Panel-format speaker category, including planar/electrostatic models; not an application UI panel.</extracomment>
+    </message>
+    <message>
+      <source>Paper</source>
+      <translation>Hârtie</translation>
     </message>
     <message>
       <source>Parent directory</source>
@@ -2840,6 +2924,10 @@ Doriți să îl ștergeți totuși?</translation>
       <source>Peaking filter</source>
       <translation>Filtru de tip clopot</translation>
       <extracomment>Bell-shaped parametric EQ filter centered at its frequency; this is not a peak/clipping indicator.</extracomment>
+    </message>
+    <message>
+      <source>Phosphor</source>
+      <translation>Fosfor</translation>
     </message>
     <message>
       <source>Piano</source>
@@ -2906,6 +2994,10 @@ Doriți să îl ștergeți totuși?</translation>
     <message>
       <source>Plug in your microphone to select a microphone profile</source>
       <translation>Conectați microfonul pentru a selecta un profil de microfon</translation>
+    </message>
+    <message>
+      <source>Plum</source>
+      <translation>Prună</translation>
     </message>
     <message>
       <source>Podcast</source>
@@ -3423,6 +3515,10 @@ Doriți să îl ștergeți totuși?</translation>
       <translation>Rock</translation>
     </message>
     <message>
+      <source>Rose</source>
+      <translation>Roz</translation>
+    </message>
+    <message>
       <source>Route gain must be between -120 and +12 dB</source>
       <extracomment>Standalone --route OUT:IN:DB matrix entry gain, inclusive -120 to +12 dB; machine numeric syntax and dB identifier unchanged. Not post gain or channel trim, whose ranges differ.</extracomment>
       <translation>Câștigul rutei trebuie să fie între -120 și +12 dB</translation>
@@ -3430,6 +3526,14 @@ Doriți să îl ștergeți totuși?</translation>
     <message>
       <source>Routes into selected output channel</source>
       <translation>Rute către canalul de ieșire selectat</translation>
+    </message>
+    <message>
+      <source>Sage</source>
+      <translation>Salvie</translation>
+    </message>
+    <message>
+      <source>Sand</source>
+      <translation>Nisip</translation>
     </message>
     <message>
       <source>Save</source>
@@ -3720,8 +3824,16 @@ Doriți să îl ștergeți totuși?</translation>
       <translation>Determinarea dimensiunii memoriei tampon pentru redarea de test</translation>
     </message>
     <message>
+      <source>Sky</source>
+      <translation>Cer</translation>
+    </message>
+    <message>
       <source>Slapback echo</source>
       <translation>Ecou slapback</translation>
+    </message>
+    <message>
+      <source>Slate</source>
+      <translation>Ardezie</translation>
     </message>
     <message>
       <source>Small Speakers</source>
@@ -3886,6 +3998,10 @@ Doriți să îl ștergeți totuși?</translation>
       <translation>Pornire</translation>
     </message>
     <message>
+      <source>Steel</source>
+      <translation>Oțel</translation>
+    </message>
+    <message>
       <source>Step down</source>
       <translation>Micșorează valoarea</translation>
       <extracomment>Decrease the numeric spin-box value by one step; not physical movement.</extracomment>
@@ -3898,6 +4014,10 @@ Doriți să îl ștergeți totuși?</translation>
     <message>
       <source>Stereo</source>
       <translation>Stereo</translation>
+    </message>
+    <message>
+      <source>Stone</source>
+      <translation>Piatră</translation>
     </message>
     <message>
       <source>Stop the microphone calibration before changing the audio driver.</source>
@@ -4544,6 +4664,10 @@ Doriți să îl ștergeți totuși?</translation>
     <message>
       <source>Windows will request administrator approval for the signed driver manager. Setup will tell you if a restart is required.</source>
       <translation>Windows va solicita aprobare de administrator pentru managerul de drivere semnat. Programul de instalare vă va informa dacă este necesară o repornire.</translation>
+    </message>
+    <message>
+      <source>Wine</source>
+      <translation>Vin</translation>
     </message>
     <message>
       <source>Write speaker buffer</source>

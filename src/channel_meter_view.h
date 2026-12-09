@@ -73,7 +73,7 @@ protected:
             p.drawText(r.adjusted(2,0,-2,-34),Qt::AlignCenter,fontMetrics().elidedText(names_[c],Qt::ElideRight,int(r.width()-4)));
             const QRectF bar(r.left()+4,r.top()+23,r.width()-8,12);p.fillRect(bar,::soundcurrent::theme::current().track);
             const auto fraction=[](float a){return std::clamp((20.*std::log10(std::max(1e-6,double(a)))+60)/60,0.,1.);};
-            const double f=fraction(levels_[std::size_t(c)]);const auto color=levels_[std::size_t(c)]>=.89125f? ::soundcurrent::theme::current().danger:levels_[std::size_t(c)]>=.5f? ::soundcurrent::theme::current().warning: ::soundcurrent::theme::current().ok;
+            const double f=fraction(levels_[std::size_t(c)]);const auto color=levels_[std::size_t(c)]>=.89125f? ::soundcurrent::theme::current().danger:levels_[std::size_t(c)]>=.5f? ::soundcurrent::theme::current().warning: ::soundcurrent::theme::current().meterNormal;
             p.fillRect(QRectF(bar.left(),bar.top(),bar.width()*f,bar.height()),color);
             const auto hold=held_[std::size_t(c)];p.setPen(hold>=1? ::soundcurrent::theme::current().danger:palette().text().color());
             const double x=bar.left()+bar.width()*fraction(hold);p.drawLine(QPointF(x,bar.top()),QPointF(x,bar.bottom()));

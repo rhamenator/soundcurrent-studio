@@ -523,6 +523,10 @@ Bạn vẫn muốn xóa không?</translation>
       <extracomment>Qt fallback file chooser caption. Navigation refers to folders/files, never audio playback or signal routing. User filenames and paths must remain unchanged.</extracomment>
     </message>
     <message>
+      <source>Background color</source>
+      <translation>Màu nền</translation>
+    </message>
+    <message>
       <source>Balance</source>
       <extracomment>Left/right audio channel balance. Not bank balance or physical equilibrium.</extracomment>
       <translation>Cân bằng</translation>
@@ -566,6 +570,10 @@ Bạn vẫn muốn xóa không?</translation>
       <extracomment>Instrument tuner preset for standard bass-guitar strings.</extracomment>
     </message>
     <message>
+      <source>Black</source>
+      <translation>Đen</translation>
+    </message>
+    <message>
       <source>Blue</source>
       <translation>Xanh dương</translation>
     </message>
@@ -591,12 +599,20 @@ Bạn vẫn muốn xóa không?</translation>
       <translation>Âm sáng</translation>
     </message>
     <message>
+      <source>Brown</source>
+      <translation>Nâu</translation>
+    </message>
+    <message>
       <source>Brown noise</source>
       <translation>Nhiễu nâu</translation>
     </message>
     <message>
       <source>Browse all equipment profiles / editor</source>
       <translation>Duyệt tất cả cấu hình thiết bị / trình chỉnh sửa</translation>
+    </message>
+    <message>
+      <source>Burgundy</source>
+      <translation>Đỏ đô</translation>
     </message>
     <message>
       <source>Bypass Studio processing</source>
@@ -791,6 +807,10 @@ Bạn vẫn muốn xóa không?</translation>
       <source>Changes apply immediately</source>
       <translation>Thay đổi có hiệu lực ngay lập tức</translation>
       <extracomment>Studio is in live-editing mode. Effect/mixer changes update the configured engine immediately, audible when playback is enabled. The staged Apply settings button is hidden in this mode. Native review unverified.</extracomment>
+    </message>
+    <message>
+      <source>Changes take effect at once. Dark is SoundCurrent's original look. Follow system switches between Dark and Light with your system setting, and uses High contrast when it is turned on. Any accent color can go with any theme, and is adjusted where needed so text stays readable.</source>
+      <translation>Thay đổi có hiệu lực ngay. Tối là giao diện gốc của SoundCurrent. Theo hệ thống chuyển giữa Tối và Sáng theo cài đặt hệ thống, và dùng Độ tương phản cao khi được bật. Màu nhấn nào cũng dùng được với chủ đề nào, và được điều chỉnh khi cần để chữ vẫn dễ đọc.</translation>
     </message>
     <message>
       <source>Channel</source>
@@ -1136,6 +1156,14 @@ Bạn vẫn muốn xóa không?</translation>
       <translation>Màu nhấn tùy chỉnh, dạng #RRGGBB</translation>
     </message>
     <message>
+      <source>Custom background</source>
+      <translation>Nền tùy chỉnh</translation>
+    </message>
+    <message>
+      <source>Custom background color, as #RRGGBB</source>
+      <translation>Màu nền tùy chỉnh, dạng #RRGGBB</translation>
+    </message>
+    <message>
       <source>Custom color</source>
       <translation>Màu tùy chỉnh</translation>
     </message>
@@ -1206,6 +1234,10 @@ Bạn vẫn muốn xóa không?</translation>
     <message>
       <source>Delete this saved custom profile.</source>
       <translation>Xóa hồ sơ tùy chỉnh đã lưu này.</translation>
+    </message>
+    <message>
+      <source>Denim</source>
+      <translation>Vải bò</translation>
     </message>
     <message>
       <source>Derivation metadata exceeds 32 KiB.</source>
@@ -1297,6 +1329,10 @@ Bạn vẫn muốn xóa không?</translation>
       <source>Duplicate Studio route</source>
       <translation>Kết nối âm thanh Studio bị trùng</translation>
       <extracomment>Same input/output routing edge appears more than once; not duplicated media or road route.</extracomment>
+    </message>
+    <message>
+      <source>Dusk</source>
+      <translation>Hoàng hôn</translation>
     </message>
     <message>
       <source>Dynamic Boost</source>
@@ -1456,6 +1492,10 @@ Bạn vẫn muốn xóa không?</translation>
     <message>
       <source>Equipment type</source>
       <translation>Loại thiết bị</translation>
+    </message>
+    <message>
+      <source>Espresso</source>
+      <translation>Espresso</translation>
     </message>
     <message>
       <source>Estimate profile</source>
@@ -1642,8 +1682,8 @@ Bạn vẫn muốn xóa không?</translation>
       <translation>Theo hệ thống</translation>
     </message>
     <message>
-      <source>Follow system switches between light and dark with your system setting, and uses high contrast when it is turned on. Accent colors are adjusted where needed so text stays readable.</source>
-      <translation>Theo hệ thống sẽ chuyển giữa sáng và tối theo cài đặt hệ thống của bạn, và dùng độ tương phản cao khi chế độ này được bật. Màu nhấn được điều chỉnh khi cần để chữ vẫn dễ đọc.</translation>
+      <source>Forest</source>
+      <translation>Rừng</translation>
     </message>
     <message>
       <source>Forward</source>
@@ -1722,6 +1762,10 @@ Bạn vẫn muốn xóa không?</translation>
       <translation>Vàng kim</translation>
     </message>
     <message>
+      <source>Graphite</source>
+      <translation>Than chì</translation>
+    </message>
+    <message>
       <source>Gray</source>
       <translation>Xám</translation>
     </message>
@@ -1740,6 +1784,10 @@ Bạn vẫn muốn xóa không?</translation>
     <message>
       <source>Headphones</source>
       <translation>Tai nghe</translation>
+    </message>
+    <message>
+      <source>Heather</source>
+      <translation>Thạch nam</translation>
     </message>
     <message>
       <source>Help</source>
@@ -2161,6 +2209,10 @@ Bạn vẫn muốn xóa không?</translation>
       <translation>Sảnh lớn</translation>
     </message>
     <message>
+      <source>Lavender</source>
+      <translation>Oải hương</translation>
+    </message>
+    <message>
       <source>Layout</source>
       <translation>Bố cục</translation>
     </message>
@@ -2450,8 +2502,16 @@ Bạn vẫn muốn xóa không?</translation>
       <translation>Đã hết thời gian chờ khởi động micrô</translation>
     </message>
     <message>
+      <source>Midnight</source>
+      <translation>Nửa đêm</translation>
+    </message>
+    <message>
       <source>Minimum frequency</source>
       <translation>Tần số tối thiểu</translation>
+    </message>
+    <message>
+      <source>Mint</source>
+      <translation>Bạc hà</translation>
     </message>
     <message>
       <source>Missing RIFF padding byte</source>
@@ -2490,6 +2550,10 @@ Bạn vẫn muốn xóa không?</translation>
       <source>Mono</source>
       <translation>Mono</translation>
       <extracomment>Generated audio channel display name only, backed by explicit saved role provenance. Direction is the loudspeaker/channel position from the listener perspective. Center is the center audio channel, not a UI alignment or political meaning. Mono is single-channel audio. Generic channel placeholder is a regional one-based index. Never translate arbitrary saved/custom names.</extracomment>
+    </message>
+    <message>
+      <source>Moss</source>
+      <translation>Rêu</translation>
     </message>
     <message>
       <source>Move right for a broader adjustment.</source>
@@ -2538,6 +2602,10 @@ Bạn vẫn muốn xóa không?</translation>
     <message>
       <source>Natural microphone equalizer on or off</source>
       <translation>Bật hoặc tắt cân bằng âm micrô tự nhiên</translation>
+    </message>
+    <message>
+      <source>Navy</source>
+      <translation>Xanh hải quân</translation>
     </message>
     <message>
       <source>New folder</source>
@@ -2624,6 +2692,10 @@ Bạn vẫn muốn xóa không?</translation>
     <message>
       <source>OK</source>
       <translation>OK</translation>
+    </message>
+    <message>
+      <source>Ocean</source>
+      <translation>Đại dương</translation>
     </message>
     <message>
       <source>Octave</source>
@@ -2793,6 +2865,14 @@ Bạn vẫn muốn xóa không?</translation>
       <translation>Đầu ra tổng thể</translation>
     </message>
     <message>
+      <source>Pale blue</source>
+      <translation>Xanh lam nhạt</translation>
+    </message>
+    <message>
+      <source>Pale green</source>
+      <translation>Xanh lục nhạt</translation>
+    </message>
+    <message>
       <source>Palette</source>
       <translation>Bảng màu</translation>
     </message>
@@ -2800,6 +2880,10 @@ Bạn vẫn muốn xóa không?</translation>
       <source>Panel speaker</source>
       <translation>Loa dạng tấm</translation>
       <extracomment>Panel-format speaker category, including planar/electrostatic models; not an application UI panel.</extracomment>
+    </message>
+    <message>
+      <source>Paper</source>
+      <translation>Giấy</translation>
     </message>
     <message>
       <source>Parent directory</source>
@@ -2840,6 +2924,10 @@ Bạn vẫn muốn xóa không?</translation>
       <source>Peaking filter</source>
       <translation>Bộ lọc hình chuông</translation>
       <extracomment>Bell-shaped parametric EQ filter centered at its frequency; this is not a peak/clipping indicator.</extracomment>
+    </message>
+    <message>
+      <source>Phosphor</source>
+      <translation>Lân quang</translation>
     </message>
     <message>
       <source>Piano</source>
@@ -2906,6 +2994,10 @@ Bạn vẫn muốn xóa không?</translation>
     <message>
       <source>Plug in your microphone to select a microphone profile</source>
       <translation>Kết nối micrô để chọn cấu hình micrô</translation>
+    </message>
+    <message>
+      <source>Plum</source>
+      <translation>Mận</translation>
     </message>
     <message>
       <source>Podcast</source>
@@ -3423,6 +3515,10 @@ Bạn vẫn muốn xóa không?</translation>
       <translation>Rock</translation>
     </message>
     <message>
+      <source>Rose</source>
+      <translation>Hồng</translation>
+    </message>
+    <message>
       <source>Route gain must be between -120 and +12 dB</source>
       <extracomment>Standalone --route OUT:IN:DB matrix entry gain, inclusive -120 to +12 dB; machine numeric syntax and dB identifier unchanged. Not post gain or channel trim, whose ranges differ.</extracomment>
       <translation>Độ lợi tuyến phải nằm trong khoảng -120 đến +12 dB</translation>
@@ -3430,6 +3526,14 @@ Bạn vẫn muốn xóa không?</translation>
     <message>
       <source>Routes into selected output channel</source>
       <translation>Định tuyến vào kênh đầu ra đã chọn</translation>
+    </message>
+    <message>
+      <source>Sage</source>
+      <translation>Xô thơm</translation>
+    </message>
+    <message>
+      <source>Sand</source>
+      <translation>Cát</translation>
     </message>
     <message>
       <source>Save</source>
@@ -3720,8 +3824,16 @@ Bạn vẫn muốn xóa không?</translation>
       <translation>Xác định kích thước bộ đệm phát thử nghiệm</translation>
     </message>
     <message>
+      <source>Sky</source>
+      <translation>Bầu trời</translation>
+    </message>
+    <message>
       <source>Slapback echo</source>
       <translation>Tiếng vọng ngắn</translation>
+    </message>
+    <message>
+      <source>Slate</source>
+      <translation>Xám đá</translation>
     </message>
     <message>
       <source>Small Speakers</source>
@@ -3886,6 +3998,10 @@ Bạn vẫn muốn xóa không?</translation>
       <translation>Khởi động</translation>
     </message>
     <message>
+      <source>Steel</source>
+      <translation>Thép</translation>
+    </message>
+    <message>
       <source>Step down</source>
       <translation>Giảm giá trị</translation>
       <extracomment>Decrease the numeric spin-box value by one step; not physical movement.</extracomment>
@@ -3898,6 +4014,10 @@ Bạn vẫn muốn xóa không?</translation>
     <message>
       <source>Stereo</source>
       <translation>Stereo</translation>
+    </message>
+    <message>
+      <source>Stone</source>
+      <translation>Đá</translation>
     </message>
     <message>
       <source>Stop the microphone calibration before changing the audio driver.</source>
@@ -4544,6 +4664,10 @@ Bạn vẫn muốn xóa không?</translation>
     <message>
       <source>Windows will request administrator approval for the signed driver manager. Setup will tell you if a restart is required.</source>
       <translation>Windows sẽ yêu cầu quản trị viên chấp thuận cho trình quản lý trình điều khiển đã ký. Trình cài đặt sẽ cho biết có cần khởi động lại hay không.</translation>
+    </message>
+    <message>
+      <source>Wine</source>
+      <translation>Rượu vang</translation>
     </message>
     <message>
       <source>Write speaker buffer</source>

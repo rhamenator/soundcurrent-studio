@@ -523,6 +523,10 @@ Do you want to delete it anyway?</translation>
       <extracomment>Qt fallback file chooser caption. Navigation refers to folders/files, never audio playback or signal routing. User filenames and paths must remain unchanged.</extracomment>
     </message>
     <message>
+      <source>Background color</source>
+      <translation>Background color</translation>
+    </message>
+    <message>
       <source>Balance</source>
       <extracomment>Left/right audio channel balance. Not bank balance or physical equilibrium.</extracomment>
       <translation>Balance</translation>
@@ -566,6 +570,10 @@ Do you want to delete it anyway?</translation>
       <extracomment>Instrument tuner preset for standard bass-guitar strings.</extracomment>
     </message>
     <message>
+      <source>Black</source>
+      <translation>Black</translation>
+    </message>
+    <message>
       <source>Blue</source>
       <translation>Blue</translation>
     </message>
@@ -591,12 +599,20 @@ Do you want to delete it anyway?</translation>
       <translation>Bright</translation>
     </message>
     <message>
+      <source>Brown</source>
+      <translation>Brown</translation>
+    </message>
+    <message>
       <source>Brown noise</source>
       <translation>Brown noise</translation>
     </message>
     <message>
       <source>Browse all equipment profiles / editor</source>
       <translation>Browse all equipment profiles / editor</translation>
+    </message>
+    <message>
+      <source>Burgundy</source>
+      <translation>Burgundy</translation>
     </message>
     <message>
       <source>Bypass Studio processing</source>
@@ -791,6 +807,10 @@ Do you want to delete it anyway?</translation>
       <source>Changes apply immediately</source>
       <translation>Changes apply immediately</translation>
       <extracomment>Studio is in live-editing mode. Effect/mixer changes update the configured engine immediately, audible when playback is enabled. The staged Apply settings button is hidden in this mode. Native review unverified.</extracomment>
+    </message>
+    <message>
+      <source>Changes take effect at once. Dark is SoundCurrent's original look. Follow system switches between Dark and Light with your system setting, and uses High contrast when it is turned on. Any accent color can go with any theme, and is adjusted where needed so text stays readable.</source>
+      <translation>Changes take effect at once. Dark is SoundCurrent's original look. Follow system switches between Dark and Light with your system setting, and uses High contrast when it is turned on. Any accent color can go with any theme, and is adjusted where needed so text stays readable.</translation>
     </message>
     <message>
       <source>Channel</source>
@@ -1136,6 +1156,14 @@ Do you want to delete it anyway?</translation>
       <translation>Custom accent color, as #RRGGBB</translation>
     </message>
     <message>
+      <source>Custom background</source>
+      <translation>Custom background</translation>
+    </message>
+    <message>
+      <source>Custom background color, as #RRGGBB</source>
+      <translation>Custom background color, as #RRGGBB</translation>
+    </message>
+    <message>
       <source>Custom color</source>
       <translation>Custom color</translation>
     </message>
@@ -1206,6 +1234,10 @@ Do you want to delete it anyway?</translation>
     <message>
       <source>Delete this saved custom profile.</source>
       <translation>Delete this saved custom profile.</translation>
+    </message>
+    <message>
+      <source>Denim</source>
+      <translation>Denim</translation>
     </message>
     <message>
       <source>Derivation metadata exceeds 32 KiB.</source>
@@ -1297,6 +1329,10 @@ Do you want to delete it anyway?</translation>
       <source>Duplicate Studio route</source>
       <translation>Duplicate Studio route</translation>
       <extracomment>Same input/output routing edge appears more than once; not duplicated media or road route.</extracomment>
+    </message>
+    <message>
+      <source>Dusk</source>
+      <translation>Dusk</translation>
     </message>
     <message>
       <source>Dynamic Boost</source>
@@ -1456,6 +1492,10 @@ Do you want to delete it anyway?</translation>
     <message>
       <source>Equipment type</source>
       <translation>Equipment type</translation>
+    </message>
+    <message>
+      <source>Espresso</source>
+      <translation>Espresso</translation>
     </message>
     <message>
       <source>Estimate profile</source>
@@ -1642,8 +1682,8 @@ Do you want to delete it anyway?</translation>
       <translation>Follow system</translation>
     </message>
     <message>
-      <source>Follow system switches between light and dark with your system setting, and uses high contrast when it is turned on. Accent colors are adjusted where needed so text stays readable.</source>
-      <translation>Follow system switches between light and dark with your system setting, and uses high contrast when it is turned on. Accent colors are adjusted where needed so text stays readable.</translation>
+      <source>Forest</source>
+      <translation>Forest</translation>
     </message>
     <message>
       <source>Forward</source>
@@ -1722,6 +1762,10 @@ Do you want to delete it anyway?</translation>
       <translation>Gold</translation>
     </message>
     <message>
+      <source>Graphite</source>
+      <translation>Graphite</translation>
+    </message>
+    <message>
       <source>Gray</source>
       <translation>Gray</translation>
     </message>
@@ -1740,6 +1784,10 @@ Do you want to delete it anyway?</translation>
     <message>
       <source>Headphones</source>
       <translation>Headphones</translation>
+    </message>
+    <message>
+      <source>Heather</source>
+      <translation>Heather</translation>
     </message>
     <message>
       <source>Help</source>
@@ -2161,6 +2209,10 @@ Do you want to delete it anyway?</translation>
       <translation>Large hall</translation>
     </message>
     <message>
+      <source>Lavender</source>
+      <translation>Lavender</translation>
+    </message>
+    <message>
       <source>Layout</source>
       <translation>Layout</translation>
     </message>
@@ -2450,8 +2502,16 @@ Do you want to delete it anyway?</translation>
       <translation>Microphone start timed out</translation>
     </message>
     <message>
+      <source>Midnight</source>
+      <translation>Midnight</translation>
+    </message>
+    <message>
       <source>Minimum frequency</source>
       <translation>Minimum frequency</translation>
+    </message>
+    <message>
+      <source>Mint</source>
+      <translation>Mint</translation>
     </message>
     <message>
       <source>Missing RIFF padding byte</source>
@@ -2490,6 +2550,10 @@ Do you want to delete it anyway?</translation>
       <source>Mono</source>
       <translation>Mono</translation>
       <extracomment>Generated audio channel display name only, backed by explicit saved role provenance. Direction is the loudspeaker/channel position from the listener perspective. Center is the center audio channel, not a UI alignment or political meaning. Mono is single-channel audio. Generic channel placeholder is a regional one-based index. Never translate arbitrary saved/custom names.</extracomment>
+    </message>
+    <message>
+      <source>Moss</source>
+      <translation>Moss</translation>
     </message>
     <message>
       <source>Move right for a broader adjustment.</source>
@@ -2538,6 +2602,10 @@ Do you want to delete it anyway?</translation>
     <message>
       <source>Natural microphone equalizer on or off</source>
       <translation>Natural microphone equalizer on or off</translation>
+    </message>
+    <message>
+      <source>Navy</source>
+      <translation>Navy</translation>
     </message>
     <message>
       <source>New folder</source>
@@ -2624,6 +2692,10 @@ Do you want to delete it anyway?</translation>
     <message>
       <source>OK</source>
       <translation>OK</translation>
+    </message>
+    <message>
+      <source>Ocean</source>
+      <translation>Ocean</translation>
     </message>
     <message>
       <source>Octave</source>
@@ -2793,6 +2865,14 @@ Do you want to delete it anyway?</translation>
       <translation>Overall output</translation>
     </message>
     <message>
+      <source>Pale blue</source>
+      <translation>Pale blue</translation>
+    </message>
+    <message>
+      <source>Pale green</source>
+      <translation>Pale green</translation>
+    </message>
+    <message>
       <source>Palette</source>
       <translation>Palette</translation>
     </message>
@@ -2800,6 +2880,10 @@ Do you want to delete it anyway?</translation>
       <source>Panel speaker</source>
       <translation>Panel speaker</translation>
       <extracomment>Panel-format speaker category, including planar/electrostatic models; not an application UI panel.</extracomment>
+    </message>
+    <message>
+      <source>Paper</source>
+      <translation>Paper</translation>
     </message>
     <message>
       <source>Parent directory</source>
@@ -2840,6 +2924,10 @@ Do you want to delete it anyway?</translation>
       <source>Peaking filter</source>
       <translation>Peaking filter</translation>
       <extracomment>Bell-shaped parametric EQ filter centered at its frequency; this is not a peak/clipping indicator.</extracomment>
+    </message>
+    <message>
+      <source>Phosphor</source>
+      <translation>Phosphor</translation>
     </message>
     <message>
       <source>Piano</source>
@@ -2906,6 +2994,10 @@ Do you want to delete it anyway?</translation>
     <message>
       <source>Plug in your microphone to select a microphone profile</source>
       <translation>Plug in your microphone to select a microphone profile</translation>
+    </message>
+    <message>
+      <source>Plum</source>
+      <translation>Plum</translation>
     </message>
     <message>
       <source>Podcast</source>
@@ -3423,6 +3515,10 @@ Do you want to delete it anyway?</translation>
       <translation>Rock</translation>
     </message>
     <message>
+      <source>Rose</source>
+      <translation>Rose</translation>
+    </message>
+    <message>
       <source>Route gain must be between -120 and +12 dB</source>
       <extracomment>Standalone --route OUT:IN:DB matrix entry gain, inclusive -120 to +12 dB; machine numeric syntax and dB identifier unchanged. Not post gain or channel trim, whose ranges differ.</extracomment>
       <translation>Route gain must be between -120 and +12 dB</translation>
@@ -3430,6 +3526,14 @@ Do you want to delete it anyway?</translation>
     <message>
       <source>Routes into selected output channel</source>
       <translation>Routes into selected output channel</translation>
+    </message>
+    <message>
+      <source>Sage</source>
+      <translation>Sage</translation>
+    </message>
+    <message>
+      <source>Sand</source>
+      <translation>Sand</translation>
     </message>
     <message>
       <source>Save</source>
@@ -3720,8 +3824,16 @@ Do you want to delete it anyway?</translation>
       <translation>Size test playback buffer</translation>
     </message>
     <message>
+      <source>Sky</source>
+      <translation>Sky</translation>
+    </message>
+    <message>
       <source>Slapback echo</source>
       <translation>Slapback echo</translation>
+    </message>
+    <message>
+      <source>Slate</source>
+      <translation>Slate</translation>
     </message>
     <message>
       <source>Small Speakers</source>
@@ -3886,6 +3998,10 @@ Do you want to delete it anyway?</translation>
       <translation>Startup</translation>
     </message>
     <message>
+      <source>Steel</source>
+      <translation>Steel</translation>
+    </message>
+    <message>
       <source>Step down</source>
       <translation>Step down</translation>
       <extracomment>Decrease the numeric spin-box value by one step; not physical movement.</extracomment>
@@ -3898,6 +4014,10 @@ Do you want to delete it anyway?</translation>
     <message>
       <source>Stereo</source>
       <translation>Stereo</translation>
+    </message>
+    <message>
+      <source>Stone</source>
+      <translation>Stone</translation>
     </message>
     <message>
       <source>Stop the microphone calibration before changing the audio driver.</source>
@@ -4544,6 +4664,10 @@ Do you want to delete it anyway?</translation>
     <message>
       <source>Windows will request administrator approval for the signed driver manager. Setup will tell you if a restart is required.</source>
       <translation>Windows will request administrator approval for the signed driver manager. Setup will tell you if a restart is required.</translation>
+    </message>
+    <message>
+      <source>Wine</source>
+      <translation>Wine</translation>
     </message>
     <message>
       <source>Write speaker buffer</source>

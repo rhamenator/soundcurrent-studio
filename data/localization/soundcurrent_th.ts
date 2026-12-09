@@ -523,6 +523,10 @@ Do you want to delete it anyway?</source>
       <extracomment>Qt fallback file chooser caption. Navigation refers to folders/files, never audio playback or signal routing. User filenames and paths must remain unchanged.</extracomment>
     </message>
     <message>
+      <source>Background color</source>
+      <translation>สีพื้นหลัง</translation>
+    </message>
+    <message>
       <source>Balance</source>
       <extracomment>Left/right audio channel balance. Not bank balance or physical equilibrium.</extracomment>
       <translation>สมดุลซ้าย–ขวา</translation>
@@ -566,6 +570,10 @@ Do you want to delete it anyway?</source>
       <extracomment>Instrument tuner preset for standard bass-guitar strings.</extracomment>
     </message>
     <message>
+      <source>Black</source>
+      <translation>ดำ</translation>
+    </message>
+    <message>
       <source>Blue</source>
       <translation>น้ำเงิน</translation>
     </message>
@@ -591,12 +599,20 @@ Do you want to delete it anyway?</source>
       <translation>เสียงสว่าง</translation>
     </message>
     <message>
+      <source>Brown</source>
+      <translation>น้ำตาล</translation>
+    </message>
+    <message>
       <source>Brown noise</source>
       <translation>บราวน์นอยส์</translation>
     </message>
     <message>
       <source>Browse all equipment profiles / editor</source>
       <translation>เรียกดูโปรไฟล์อุปกรณ์ทั้งหมด / ตัวแก้ไข</translation>
+    </message>
+    <message>
+      <source>Burgundy</source>
+      <translation>เบอร์กันดี</translation>
     </message>
     <message>
       <source>Bypass Studio processing</source>
@@ -791,6 +807,10 @@ Do you want to delete it anyway?</source>
       <source>Changes apply immediately</source>
       <translation>การเปลี่ยนแปลงมีผลทันที</translation>
       <extracomment>Studio is in live-editing mode. Effect/mixer changes update the configured engine immediately, audible when playback is enabled. The staged Apply settings button is hidden in this mode. Native review unverified.</extracomment>
+    </message>
+    <message>
+      <source>Changes take effect at once. Dark is SoundCurrent's original look. Follow system switches between Dark and Light with your system setting, and uses High contrast when it is turned on. Any accent color can go with any theme, and is adjusted where needed so text stays readable.</source>
+      <translation>การเปลี่ยนแปลงมีผลทันที มืดคือรูปลักษณ์ดั้งเดิมของ SoundCurrent ตามระบบจะสลับระหว่างมืดและสว่างตามการตั้งค่าระบบ และใช้ความคมชัดสูงเมื่อเปิดอยู่ สีเน้นใดก็ใช้กับธีมใดก็ได้ และจะปรับเมื่อจำเป็นเพื่อให้ข้อความยังอ่านได้</translation>
     </message>
     <message>
       <source>Channel</source>
@@ -1136,6 +1156,14 @@ Do you want to delete it anyway?</source>
       <translation>สีเน้นแบบกำหนดเอง ในรูปแบบ #RRGGBB</translation>
     </message>
     <message>
+      <source>Custom background</source>
+      <translation>พื้นหลังแบบกำหนดเอง</translation>
+    </message>
+    <message>
+      <source>Custom background color, as #RRGGBB</source>
+      <translation>สีพื้นหลังแบบกำหนดเอง ในรูปแบบ #RRGGBB</translation>
+    </message>
+    <message>
       <source>Custom color</source>
       <translation>สีที่กำหนดเอง</translation>
     </message>
@@ -1206,6 +1234,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Delete this saved custom profile.</source>
       <translation>ลบโปรไฟล์กำหนดเองที่บันทึกไว้นี้</translation>
+    </message>
+    <message>
+      <source>Denim</source>
+      <translation>เดนิม</translation>
     </message>
     <message>
       <source>Derivation metadata exceeds 32 KiB.</source>
@@ -1297,6 +1329,10 @@ Do you want to delete it anyway?</source>
       <source>Duplicate Studio route</source>
       <translation>การเชื่อมต่อเสียง Studio ซ้ำกัน</translation>
       <extracomment>Same input/output routing edge appears more than once; not duplicated media or road route.</extracomment>
+    </message>
+    <message>
+      <source>Dusk</source>
+      <translation>สนธยา</translation>
     </message>
     <message>
       <source>Dynamic Boost</source>
@@ -1456,6 +1492,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Equipment type</source>
       <translation>ประเภทอุปกรณ์</translation>
+    </message>
+    <message>
+      <source>Espresso</source>
+      <translation>เอสเพรสโซ</translation>
     </message>
     <message>
       <source>Estimate profile</source>
@@ -1642,8 +1682,8 @@ Do you want to delete it anyway?</source>
       <translation>ตามระบบ</translation>
     </message>
     <message>
-      <source>Follow system switches between light and dark with your system setting, and uses high contrast when it is turned on. Accent colors are adjusted where needed so text stays readable.</source>
-      <translation>ตัวเลือก "ตามระบบ" จะสลับระหว่างสว่างและมืดตามการตั้งค่าระบบของคุณ และใช้ความคมชัดสูงเมื่อเปิดอยู่ สีเน้นจะได้รับการปรับเมื่อจำเป็นเพื่อให้ข้อความยังอ่านได้ง่าย</translation>
+      <source>Forest</source>
+      <translation>ป่า</translation>
     </message>
     <message>
       <source>Forward</source>
@@ -1722,6 +1762,10 @@ Do you want to delete it anyway?</source>
       <translation>ทอง</translation>
     </message>
     <message>
+      <source>Graphite</source>
+      <translation>กราไฟต์</translation>
+    </message>
+    <message>
       <source>Gray</source>
       <translation>เทา</translation>
     </message>
@@ -1740,6 +1784,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Headphones</source>
       <translation>หูฟัง</translation>
+    </message>
+    <message>
+      <source>Heather</source>
+      <translation>เฮเทอร์</translation>
     </message>
     <message>
       <source>Help</source>
@@ -2161,6 +2209,10 @@ Do you want to delete it anyway?</source>
       <translation>โถงใหญ่</translation>
     </message>
     <message>
+      <source>Lavender</source>
+      <translation>ลาเวนเดอร์</translation>
+    </message>
+    <message>
       <source>Layout</source>
       <translation>โครงร่าง</translation>
     </message>
@@ -2450,8 +2502,16 @@ Do you want to delete it anyway?</source>
       <translation>หมดเวลารอเริ่มไมโครโฟน</translation>
     </message>
     <message>
+      <source>Midnight</source>
+      <translation>เที่ยงคืน</translation>
+    </message>
+    <message>
       <source>Minimum frequency</source>
       <translation>ความถี่ต่ำสุด</translation>
+    </message>
+    <message>
+      <source>Mint</source>
+      <translation>มินต์</translation>
     </message>
     <message>
       <source>Missing RIFF padding byte</source>
@@ -2490,6 +2550,10 @@ Do you want to delete it anyway?</source>
       <source>Mono</source>
       <translation>โมโน</translation>
       <extracomment>Generated audio channel display name only, backed by explicit saved role provenance. Direction is the loudspeaker/channel position from the listener perspective. Center is the center audio channel, not a UI alignment or political meaning. Mono is single-channel audio. Generic channel placeholder is a regional one-based index. Never translate arbitrary saved/custom names.</extracomment>
+    </message>
+    <message>
+      <source>Moss</source>
+      <translation>มอส</translation>
     </message>
     <message>
       <source>Move right for a broader adjustment.</source>
@@ -2538,6 +2602,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Natural microphone equalizer on or off</source>
       <translation>เปิดหรือปิดอีควอไลเซอร์ไมโครโฟนเสียงธรรมชาติ</translation>
+    </message>
+    <message>
+      <source>Navy</source>
+      <translation>กรมท่า</translation>
     </message>
     <message>
       <source>New folder</source>
@@ -2624,6 +2692,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>OK</source>
       <translation>ตกลง</translation>
+    </message>
+    <message>
+      <source>Ocean</source>
+      <translation>มหาสมุทร</translation>
     </message>
     <message>
       <source>Octave</source>
@@ -2793,6 +2865,14 @@ Do you want to delete it anyway?</source>
       <translation>เอาต์พุตรวม</translation>
     </message>
     <message>
+      <source>Pale blue</source>
+      <translation>ฟ้าอ่อน</translation>
+    </message>
+    <message>
+      <source>Pale green</source>
+      <translation>เขียวอ่อน</translation>
+    </message>
+    <message>
       <source>Palette</source>
       <translation>ชุดสี</translation>
     </message>
@@ -2800,6 +2880,10 @@ Do you want to delete it anyway?</source>
       <source>Panel speaker</source>
       <translation>ลำโพงแบบแผง</translation>
       <extracomment>Panel-format speaker category, including planar/electrostatic models; not an application UI panel.</extracomment>
+    </message>
+    <message>
+      <source>Paper</source>
+      <translation>กระดาษ</translation>
     </message>
     <message>
       <source>Parent directory</source>
@@ -2840,6 +2924,10 @@ Do you want to delete it anyway?</source>
       <source>Peaking filter</source>
       <translation>ตัวกรองรูปทรงระฆัง</translation>
       <extracomment>Bell-shaped parametric EQ filter centered at its frequency; this is not a peak/clipping indicator.</extracomment>
+    </message>
+    <message>
+      <source>Phosphor</source>
+      <translation>ฟอสฟอร์</translation>
     </message>
     <message>
       <source>Piano</source>
@@ -2906,6 +2994,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Plug in your microphone to select a microphone profile</source>
       <translation>เสียบไมโครโฟนเพื่อเลือกโปรไฟล์ไมโครโฟน</translation>
+    </message>
+    <message>
+      <source>Plum</source>
+      <translation>พลัม</translation>
     </message>
     <message>
       <source>Podcast</source>
@@ -3423,6 +3515,10 @@ Do you want to delete it anyway?</source>
       <translation>ร็อก</translation>
     </message>
     <message>
+      <source>Rose</source>
+      <translation>กุหลาบ</translation>
+    </message>
+    <message>
       <source>Route gain must be between -120 and +12 dB</source>
       <extracomment>Standalone --route OUT:IN:DB matrix entry gain, inclusive -120 to +12 dB; machine numeric syntax and dB identifier unchanged. Not post gain or channel trim, whose ranges differ.</extracomment>
       <translation>เกนของเส้นทางต้องอยู่ระหว่าง -120 ถึง +12 dB</translation>
@@ -3430,6 +3526,14 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Routes into selected output channel</source>
       <translation>ส่งเข้าแชนเนลเอาต์พุตที่เลือก</translation>
+    </message>
+    <message>
+      <source>Sage</source>
+      <translation>เสจ</translation>
+    </message>
+    <message>
+      <source>Sand</source>
+      <translation>ทราย</translation>
     </message>
     <message>
       <source>Save</source>
@@ -3720,8 +3824,16 @@ Do you want to delete it anyway?</source>
       <translation>หาขนาดบัฟเฟอร์การเล่นเสียงทดสอบ</translation>
     </message>
     <message>
+      <source>Sky</source>
+      <translation>ท้องฟ้า</translation>
+    </message>
+    <message>
       <source>Slapback echo</source>
       <translation>เสียงสะท้อนสั้นแบบสแลปแบ็ก</translation>
+    </message>
+    <message>
+      <source>Slate</source>
+      <translation>เทาหินชนวน</translation>
     </message>
     <message>
       <source>Small Speakers</source>
@@ -3886,6 +3998,10 @@ Do you want to delete it anyway?</source>
       <translation>การเริ่มต้น</translation>
     </message>
     <message>
+      <source>Steel</source>
+      <translation>เหล็ก</translation>
+    </message>
+    <message>
       <source>Step down</source>
       <translation>ลดค่า</translation>
       <extracomment>Decrease the numeric spin-box value by one step; not physical movement.</extracomment>
@@ -3898,6 +4014,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Stereo</source>
       <translation>สเตอริโอ</translation>
+    </message>
+    <message>
+      <source>Stone</source>
+      <translation>หิน</translation>
     </message>
     <message>
       <source>Stop the microphone calibration before changing the audio driver.</source>
@@ -4544,6 +4664,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Windows will request administrator approval for the signed driver manager. Setup will tell you if a restart is required.</source>
       <translation>Windows จะขออนุมัติจากผู้ดูแลระบบสำหรับโปรแกรมจัดการไดรเวอร์ที่มีลายเซ็นดิจิทัล โปรแกรมติดตั้งจะแจ้งว่าจำเป็นต้องรีสตาร์ตหรือไม่</translation>
+    </message>
+    <message>
+      <source>Wine</source>
+      <translation>ไวน์</translation>
     </message>
     <message>
       <source>Write speaker buffer</source>
