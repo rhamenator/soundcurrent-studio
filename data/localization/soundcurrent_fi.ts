@@ -199,6 +199,10 @@ Haluatko silti poistaa sen?</translation>
       <translation>Keskeytä</translation>
     </message>
     <message>
+      <source>Accent color</source>
+      <translation>Korostusväri</translation>
+    </message>
+    <message>
       <source>Acoustic</source>
       <translation>Akustinen</translation>
     </message>
@@ -351,6 +355,10 @@ Haluatko silti poistaa sen?</translation>
     <message>
       <source>Another equalizer route is present: %1. Quit it before using SoundCurrent.</source>
       <translation>Toinen taajuuskorjainreitti on käytössä: %1. Lopeta se ennen SoundCurrentin käyttöä.</translation>
+    </message>
+    <message>
+      <source>Appearance</source>
+      <translation>Ulkoasu</translation>
     </message>
     <message>
       <source>Application mixer</source>
@@ -1116,6 +1124,14 @@ Haluatko silti poistaa sen?</translation>
       <translation>Oma</translation>
     </message>
     <message>
+      <source>Custom accent color, as #RRGGBB</source>
+      <translation>Mukautettu korostusväri muodossa #RRGGBB</translation>
+    </message>
+    <message>
+      <source>Custom color</source>
+      <translation>Mukautettu väri</translation>
+    </message>
+    <message>
       <source>Custom copy of %1</source>
       <translation>Mukautettu kopio profiilista %1</translation>
       <extracomment>App-authored editable defaults or provenance for a newly created/imported profile or explicitly saved copy. Existing saved/imported metadata remains verbatim. Never translate filenames, hashes or source IDs substituted for placeholders.</extracomment>
@@ -1132,6 +1148,10 @@ Haluatko silti poistaa sen?</translation>
     <message>
       <source>Dance</source>
       <translation>Tanssi</translation>
+    </message>
+    <message>
+      <source>Dark</source>
+      <translation>Tumma</translation>
     </message>
     <message>
       <source>Date modified</source>
@@ -1610,6 +1630,14 @@ Haluatko silti poistaa sen?</translation>
       <extracomment>Qt fallback file chooser caption. Navigation refers to folders/files, never audio playback or signal routing. User filenames and paths must remain unchanged.</extracomment>
     </message>
     <message>
+      <source>Follow system</source>
+      <translation>Järjestelmän mukaan</translation>
+    </message>
+    <message>
+      <source>Follow system switches between light and dark with your system setting, and uses high contrast when it is turned on. Accent colors are adjusted where needed so text stays readable.</source>
+      <translation>Järjestelmän mukaan -valinta vaihtaa vaalean ja tumman välillä järjestelmäasetuksesi mukaan ja käyttää suurta kontrastia, kun se on käytössä. Korostusvärejä säädetään tarvittaessa, jotta teksti pysyy luettavana.</translation>
+    </message>
+    <message>
       <source>Forward</source>
       <translation>Eteenpäin</translation>
       <extracomment>Qt fallback file chooser caption. Navigation refers to folders/files, never audio playback or signal routing. User filenames and paths must remain unchanged.</extracomment>
@@ -1682,6 +1710,10 @@ Haluatko silti poistaa sen?</translation>
       <extracomment>Qt fallback file chooser caption. Navigation refers to folders/files, never audio playback or signal routing. User filenames and paths must remain unchanged.</extracomment>
     </message>
     <message>
+      <source>Gold</source>
+      <translation>Kulta</translation>
+    </message>
+    <message>
       <source>Gray</source>
       <translation>Harmaa</translation>
     </message>
@@ -1708,6 +1740,10 @@ Haluatko silti poistaa sen?</translation>
     <message>
       <source>Hide advanced controls</source>
       <translation>Piilota lisäsäätimet</translation>
+    </message>
+    <message>
+      <source>High contrast</source>
+      <translation>Suuri kontrasti</translation>
     </message>
     <message>
       <source>High pass</source>
@@ -2140,6 +2176,10 @@ Haluatko silti poistaa sen?</translation>
     <message>
       <source>Library exceeds 16 MiB.</source>
       <translation>Kirjasto on suurempi kuin 16 MiB.</translation>
+    </message>
+    <message>
+      <source>Light</source>
+      <translation>Vaalea</translation>
     </message>
     <message>
       <source>Limiter</source>
@@ -2698,6 +2738,10 @@ Haluatko silti poistaa sen?</translation>
       <extracomment>Cable setup launch progress. %1 is stable VB-CABLE name. Opening installer, not claim of successful installation.</extracomment>
     </message>
     <message>
+      <source>Orange</source>
+      <translation>Oranssi</translation>
+    </message>
+    <message>
       <source>Outdoor speaker</source>
       <translation>Ulkokaiutin</translation>
       <extracomment>Speaker designed for outdoor use; not an output device selector.</extracomment>
@@ -2784,6 +2828,10 @@ Haluatko silti poistaa sen?</translation>
     <message>
       <source>Piano</source>
       <translation>Piano</translation>
+    </message>
+    <message>
+      <source>Pink</source>
+      <translation>Vaaleanpunainen</translation>
     </message>
     <message>
       <source>Pink noise</source>
@@ -2949,6 +2997,10 @@ Haluatko silti poistaa sen?</translation>
     <message>
       <source>Punchy Bass</source>
       <translation>Iskevä basso</translation>
+    </message>
+    <message>
+      <source>Purple</source>
+      <translation>Violetti</translation>
     </message>
     <message>
       <source>Quiet logarithmic sweep</source>
@@ -3122,6 +3174,10 @@ Haluatko silti poistaa sen?</translation>
       <extracomment>Qt fallback file chooser caption. Navigation refers to folders/files, never audio playback or signal routing. User filenames and paths must remain unchanged.</extracomment>
     </message>
     <message>
+      <source>Red</source>
+      <translation>Punainen</translation>
+    </message>
+    <message>
       <source>Redo</source>
       <translation>Tee uudelleen</translation>
       <extracomment>Reapply the last undone text edit; does not reset the audio profile.</extracomment>
@@ -3231,6 +3287,10 @@ Haluatko silti poistaa sen?</translation>
     <message>
       <source>Reset</source>
       <translation>Palauta</translation>
+    </message>
+    <message>
+      <source>Reset accent</source>
+      <translation>Palauta korostusväri</translation>
     </message>
     <message>
       <source>Reset all</source>
@@ -3899,6 +3959,10 @@ Haluatko silti poistaa sen?</translation>
       <extracomment>Speaker used for surround audio channels; not an app surround-mode toggle.</extracomment>
     </message>
     <message>
+      <source>System accent color</source>
+      <translation>Järjestelmän korostusväri</translation>
+    </message>
+    <message>
       <source>System response profile editor opened. Saved profiles are available in the equipment library.</source>
       <translation>Järjestelmän taajuusvasteprofiilin muokkain avattiin. Tallennetut profiilit ovat saatavilla laitekirjastossa.</translation>
     </message>
@@ -3915,6 +3979,10 @@ Haluatko silti poistaa sen?</translation>
       <source>Tail must be between 0 and 30 seconds</source>
       <extracomment>Standalone CLI --tail appends this many seconds of zero input after the source to render delay/reverb decay. Inclusive range 0–30 seconds; not animal anatomy, input duration or reverb decay parameter. Audio processing and flag syntax stay invariant.</extracomment>
       <translation>Efektien jälkisoinnin keston on oltava 0–30 sekuntia</translation>
+    </message>
+    <message>
+      <source>Teal</source>
+      <translation>Sinivihreä</translation>
     </message>
     <message>
       <source>Teal: correction EQ. Orange: measured response, when supplied. Vertical scale is relative dB.</source>
@@ -4017,6 +4085,14 @@ Haluatko silti poistaa sen?</translation>
     <message>
       <source>The update's release signature is missing or invalid. Nothing was installed.</source>
       <translation>Päivityksen julkaisuallekirjoitus puuttuu tai on virheellinen. Mitään ei asennettu.</translation>
+    </message>
+    <message>
+      <source>Theme</source>
+      <translation>Teema</translation>
+    </message>
+    <message>
+      <source>Theme default</source>
+      <translation>Teeman oletus</translation>
     </message>
     <message>
       <source>This Studio layout has more channels than the output device. Use offline editing or select a compatible device.</source>

@@ -199,6 +199,10 @@ Přesto chcete soubor smazat?</translation>
       <translation>Přerušit</translation>
     </message>
     <message>
+      <source>Accent color</source>
+      <translation>Barva zvýraznění</translation>
+    </message>
+    <message>
       <source>Acoustic</source>
       <translation>Akustický</translation>
     </message>
@@ -351,6 +355,10 @@ Přesto chcete soubor smazat?</translation>
     <message>
       <source>Another equalizer route is present: %1. Quit it before using SoundCurrent.</source>
       <translation>Je přítomna signálová cesta jiného ekvalizéru: %1. Před použitím SoundCurrent jej ukončete.</translation>
+    </message>
+    <message>
+      <source>Appearance</source>
+      <translation>Vzhled</translation>
     </message>
     <message>
       <source>Application mixer</source>
@@ -1116,6 +1124,14 @@ Přesto chcete soubor smazat?</translation>
       <translation>Vlastní</translation>
     </message>
     <message>
+      <source>Custom accent color, as #RRGGBB</source>
+      <translation>Vlastní barva zvýraznění ve tvaru #RRGGBB</translation>
+    </message>
+    <message>
+      <source>Custom color</source>
+      <translation>Vlastní barva</translation>
+    </message>
+    <message>
       <source>Custom copy of %1</source>
       <translation>Vlastní kopie %1</translation>
       <extracomment>App-authored editable defaults or provenance for a newly created/imported profile or explicitly saved copy. Existing saved/imported metadata remains verbatim. Never translate filenames, hashes or source IDs substituted for placeholders.</extracomment>
@@ -1132,6 +1148,10 @@ Přesto chcete soubor smazat?</translation>
     <message>
       <source>Dance</source>
       <translation>Taneční hudba</translation>
+    </message>
+    <message>
+      <source>Dark</source>
+      <translation>Tmavý</translation>
     </message>
     <message>
       <source>Date modified</source>
@@ -1610,6 +1630,14 @@ Přesto chcete soubor smazat?</translation>
       <extracomment>Qt fallback file chooser caption. Navigation refers to folders/files, never audio playback or signal routing. User filenames and paths must remain unchanged.</extracomment>
     </message>
     <message>
+      <source>Follow system</source>
+      <translation>Podle systému</translation>
+    </message>
+    <message>
+      <source>Follow system switches between light and dark with your system setting, and uses high contrast when it is turned on. Accent colors are adjusted where needed so text stays readable.</source>
+      <translation>Volba Podle systému přepíná mezi světlým a tmavým vzhledem podle nastavení systému a při zapnutém vysokém kontrastu použije vysoký kontrast. Barvy zvýraznění se v případě potřeby upraví, aby text zůstal čitelný.</translation>
+    </message>
+    <message>
       <source>Forward</source>
       <translation>Dopředu</translation>
       <extracomment>Qt fallback file chooser caption. Navigation refers to folders/files, never audio playback or signal routing. User filenames and paths must remain unchanged.</extracomment>
@@ -1682,6 +1710,10 @@ Přesto chcete soubor smazat?</translation>
       <extracomment>Qt fallback file chooser caption. Navigation refers to folders/files, never audio playback or signal routing. User filenames and paths must remain unchanged.</extracomment>
     </message>
     <message>
+      <source>Gold</source>
+      <translation>Zlatá</translation>
+    </message>
+    <message>
       <source>Gray</source>
       <translation>Šedá</translation>
     </message>
@@ -1708,6 +1740,10 @@ Přesto chcete soubor smazat?</translation>
     <message>
       <source>Hide advanced controls</source>
       <translation>Skrýt pokročilé ovládání</translation>
+    </message>
+    <message>
+      <source>High contrast</source>
+      <translation>Vysoký kontrast</translation>
     </message>
     <message>
       <source>High pass</source>
@@ -2140,6 +2176,10 @@ Přesto chcete soubor smazat?</translation>
     <message>
       <source>Library exceeds 16 MiB.</source>
       <translation>Knihovna přesahuje 16 MiB.</translation>
+    </message>
+    <message>
+      <source>Light</source>
+      <translation>Světlý</translation>
     </message>
     <message>
       <source>Limiter</source>
@@ -2698,6 +2738,10 @@ Přesto chcete soubor smazat?</translation>
       <extracomment>Cable setup launch progress. %1 is stable VB-CABLE name. Opening installer, not claim of successful installation.</extracomment>
     </message>
     <message>
+      <source>Orange</source>
+      <translation>Oranžová</translation>
+    </message>
+    <message>
       <source>Outdoor speaker</source>
       <translation>Venkovní reproduktor</translation>
       <extracomment>Speaker designed for outdoor use; not an output device selector.</extracomment>
@@ -2784,6 +2828,10 @@ Přesto chcete soubor smazat?</translation>
     <message>
       <source>Piano</source>
       <translation>Klavír</translation>
+    </message>
+    <message>
+      <source>Pink</source>
+      <translation>Růžová</translation>
     </message>
     <message>
       <source>Pink noise</source>
@@ -2949,6 +2997,10 @@ Přesto chcete soubor smazat?</translation>
     <message>
       <source>Punchy Bass</source>
       <translation>Úderné basy</translation>
+    </message>
+    <message>
+      <source>Purple</source>
+      <translation>Fialová</translation>
     </message>
     <message>
       <source>Quiet logarithmic sweep</source>
@@ -3122,6 +3174,10 @@ Přesto chcete soubor smazat?</translation>
       <extracomment>Qt fallback file chooser caption. Navigation refers to folders/files, never audio playback or signal routing. User filenames and paths must remain unchanged.</extracomment>
     </message>
     <message>
+      <source>Red</source>
+      <translation>Červená</translation>
+    </message>
+    <message>
       <source>Redo</source>
       <translation>Znovu</translation>
       <extracomment>Reapply the last undone text edit; does not reset the audio profile.</extracomment>
@@ -3231,6 +3287,10 @@ Přesto chcete soubor smazat?</translation>
     <message>
       <source>Reset</source>
       <translation>Obnovit výchozí</translation>
+    </message>
+    <message>
+      <source>Reset accent</source>
+      <translation>Obnovit barvu zvýraznění</translation>
     </message>
     <message>
       <source>Reset all</source>
@@ -3899,6 +3959,10 @@ Přesto chcete soubor smazat?</translation>
       <extracomment>Speaker used for surround audio channels; not an app surround-mode toggle.</extracomment>
     </message>
     <message>
+      <source>System accent color</source>
+      <translation>Systémová barva zvýraznění</translation>
+    </message>
+    <message>
       <source>System response profile editor opened. Saved profiles are available in the equipment library.</source>
       <translation>Editor profilu odezvy systému otevřen. Uložené profily jsou dostupné v knihovně zařízení.</translation>
     </message>
@@ -3915,6 +3979,10 @@ Přesto chcete soubor smazat?</translation>
       <source>Tail must be between 0 and 30 seconds</source>
       <extracomment>Standalone CLI --tail appends this many seconds of zero input after the source to render delay/reverb decay. Inclusive range 0–30 seconds; not animal anatomy, input duration or reverb decay parameter. Audio processing and flag syntax stay invariant.</extracomment>
       <translation>Doba doznívání efektů musí být mezi 0 a 30 sekundami</translation>
+    </message>
+    <message>
+      <source>Teal</source>
+      <translation>Modrozelená</translation>
     </message>
     <message>
       <source>Teal: correction EQ. Orange: measured response, when supplied. Vertical scale is relative dB.</source>
@@ -4017,6 +4085,14 @@ Přesto chcete soubor smazat?</translation>
     <message>
       <source>The update's release signature is missing or invalid. Nothing was installed.</source>
       <translation>Podpis vydání aktualizace chybí nebo je neplatný. Nic nebylo nainstalováno.</translation>
+    </message>
+    <message>
+      <source>Theme</source>
+      <translation>Motiv</translation>
+    </message>
+    <message>
+      <source>Theme default</source>
+      <translation>Výchozí podle motivu</translation>
     </message>
     <message>
       <source>This Studio layout has more channels than the output device. Use offline editing or select a compatible device.</source>

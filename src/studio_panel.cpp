@@ -9,6 +9,7 @@
 #include "audio_error_text.h"
 #include "responsive_ui.h"
 #include "wav.h"
+#include "theme.h"
 #include <QCheckBox>
 #include <QButtonGroup>
 #include <QDialog>
@@ -331,11 +332,8 @@ void StudioPanel::loadChannel() {
     rebuilding_=false;syncMixer();
 }
 void StudioPanel::updateApplyState() {
-    modePanel_->setStyleSheet(QStringLiteral("QPushButton { padding: 8px 20px; border-radius: 4px; } "
-        "QPushButton#studioLiveEditing:checked { background-color: #55d7c3; color: #101820; font-weight: 700; } "
-        "QPushButton#studioOfflineEditing:checked { background-color: #f4c46a; color: #101820; font-weight: 700; } "
-        "QPushButton#studioLiveEditing:checked:disabled { background-color: #1d3f44; color: #9db4b2; } "
-        "QPushButton#studioOfflineEditing:checked:disabled { background-color: #4d442f; color: #bdb196; }"));
+    // Colors for the Live and Offline buttons come from the theme style sheet.
+    modePanel_->setStyleSheet(QStringLiteral("QPushButton { padding: 8px 20px; border-radius: 4px; }"));
     showMeters_->setEnabled(monitoringAvailable());
     apply_->setVisible(session_.offline);apply_->setEnabled(!locked_&&session_.offline);
     modeHint_->setText(session_.offline?SC_TR("Offline editing. Current playback keeps its last live Studio setup."):SC_TR("Changes apply immediately"));
@@ -411,7 +409,7 @@ void StudioPanel::updateDisplayedLevels(std::span<const float> levels) {
     meterView_->setLevels(levels);
     for(int c=0;c<meters_->rowCount();++c){const float value=std::size_t(c)<levels.size()?levels[std::size_t(c)]:0;
         auto *item=meters_->item(c,1);item->setText(value>1e-8?QLocale().toString(20*std::log10(value),'f',1)+SC_TR(" dBFS"):SC_TR("−∞ dBFS"));
-        item->setForeground(value>=1?QColor("#ff6868"):value>=.7?QColor("#ffc66d"):QColor("#55d7c3"));}
+        item->setForeground(value>=1? ::soundcurrent::theme::current().danger:value>=.7? ::soundcurrent::theme::current().warning: ::soundcurrent::theme::current().ok);}
 }
 void StudioPanel::liveStatus(const QString &message,bool rejected) {
     // Mode guidance already has a dedicated, always-visible label. Keep the

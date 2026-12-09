@@ -199,6 +199,10 @@ Doriți să îl ștergeți totuși?</translation>
       <translation>Abandonați</translation>
     </message>
     <message>
+      <source>Accent color</source>
+      <translation>Culoare de accent</translation>
+    </message>
+    <message>
       <source>Acoustic</source>
       <translation>Acustic</translation>
     </message>
@@ -351,6 +355,10 @@ Doriți să îl ștergeți totuși?</translation>
     <message>
       <source>Another equalizer route is present: %1. Quit it before using SoundCurrent.</source>
       <translation>Există o altă rută de egalizator: %1. Închideți-o înainte de a utiliza SoundCurrent.</translation>
+    </message>
+    <message>
+      <source>Appearance</source>
+      <translation>Aspect</translation>
     </message>
     <message>
       <source>Application mixer</source>
@@ -1116,6 +1124,14 @@ Doriți să îl ștergeți totuși?</translation>
       <translation>Personalizat</translation>
     </message>
     <message>
+      <source>Custom accent color, as #RRGGBB</source>
+      <translation>Culoare de accent personalizată, ca #RRGGBB</translation>
+    </message>
+    <message>
+      <source>Custom color</source>
+      <translation>Culoare personalizată</translation>
+    </message>
+    <message>
       <source>Custom copy of %1</source>
       <translation>Copie personalizată a %1</translation>
       <extracomment>App-authored editable defaults or provenance for a newly created/imported profile or explicitly saved copy. Existing saved/imported metadata remains verbatim. Never translate filenames, hashes or source IDs substituted for placeholders.</extracomment>
@@ -1132,6 +1148,10 @@ Doriți să îl ștergeți totuși?</translation>
     <message>
       <source>Dance</source>
       <translation>Dance</translation>
+    </message>
+    <message>
+      <source>Dark</source>
+      <translation>Întunecat</translation>
     </message>
     <message>
       <source>Date modified</source>
@@ -1610,6 +1630,14 @@ Doriți să îl ștergeți totuși?</translation>
       <extracomment>Qt fallback file chooser caption. Navigation refers to folders/files, never audio playback or signal routing. User filenames and paths must remain unchanged.</extracomment>
     </message>
     <message>
+      <source>Follow system</source>
+      <translation>Ca sistemul</translation>
+    </message>
+    <message>
+      <source>Follow system switches between light and dark with your system setting, and uses high contrast when it is turned on. Accent colors are adjusted where needed so text stays readable.</source>
+      <translation>Opțiunea Ca sistemul comută între luminos și întunecat după setarea sistemului și folosește contrastul ridicat când este activat. Culorile de accent sunt ajustate când este nevoie, ca textul să rămână lizibil.</translation>
+    </message>
+    <message>
       <source>Forward</source>
       <translation>Înainte</translation>
       <extracomment>Qt fallback file chooser caption. Navigation refers to folders/files, never audio playback or signal routing. User filenames and paths must remain unchanged.</extracomment>
@@ -1682,6 +1710,10 @@ Doriți să îl ștergeți totuși?</translation>
       <extracomment>Qt fallback file chooser caption. Navigation refers to folders/files, never audio playback or signal routing. User filenames and paths must remain unchanged.</extracomment>
     </message>
     <message>
+      <source>Gold</source>
+      <translation>Auriu</translation>
+    </message>
+    <message>
       <source>Gray</source>
       <translation>Gri</translation>
     </message>
@@ -1708,6 +1740,10 @@ Doriți să îl ștergeți totuși?</translation>
     <message>
       <source>Hide advanced controls</source>
       <translation>Ascundeți controalele avansate</translation>
+    </message>
+    <message>
+      <source>High contrast</source>
+      <translation>Contrast ridicat</translation>
     </message>
     <message>
       <source>High pass</source>
@@ -2140,6 +2176,10 @@ Doriți să îl ștergeți totuși?</translation>
     <message>
       <source>Library exceeds 16 MiB.</source>
       <translation>Biblioteca depășește 16 MiB.</translation>
+    </message>
+    <message>
+      <source>Light</source>
+      <translation>Luminos</translation>
     </message>
     <message>
       <source>Limiter</source>
@@ -2698,6 +2738,10 @@ Doriți să îl ștergeți totuși?</translation>
       <extracomment>Cable setup launch progress. %1 is stable VB-CABLE name. Opening installer, not claim of successful installation.</extracomment>
     </message>
     <message>
+      <source>Orange</source>
+      <translation>Portocaliu</translation>
+    </message>
+    <message>
       <source>Outdoor speaker</source>
       <translation>Boxă de exterior</translation>
       <extracomment>Speaker designed for outdoor use; not an output device selector.</extracomment>
@@ -2784,6 +2828,10 @@ Doriți să îl ștergeți totuși?</translation>
     <message>
       <source>Piano</source>
       <translation>Pian</translation>
+    </message>
+    <message>
+      <source>Pink</source>
+      <translation>Roz</translation>
     </message>
     <message>
       <source>Pink noise</source>
@@ -2949,6 +2997,10 @@ Doriți să îl ștergeți totuși?</translation>
     <message>
       <source>Punchy Bass</source>
       <translation>Bas incisiv</translation>
+    </message>
+    <message>
+      <source>Purple</source>
+      <translation>Violet</translation>
     </message>
     <message>
       <source>Quiet logarithmic sweep</source>
@@ -3122,6 +3174,10 @@ Doriți să îl ștergeți totuși?</translation>
       <extracomment>Qt fallback file chooser caption. Navigation refers to folders/files, never audio playback or signal routing. User filenames and paths must remain unchanged.</extracomment>
     </message>
     <message>
+      <source>Red</source>
+      <translation>Roșu</translation>
+    </message>
+    <message>
       <source>Redo</source>
       <translation>Refă</translation>
       <extracomment>Reapply the last undone text edit; does not reset the audio profile.</extracomment>
@@ -3231,6 +3287,10 @@ Doriți să îl ștergeți totuși?</translation>
     <message>
       <source>Reset</source>
       <translation>Resetați</translation>
+    </message>
+    <message>
+      <source>Reset accent</source>
+      <translation>Resetează culoarea de accent</translation>
     </message>
     <message>
       <source>Reset all</source>
@@ -3899,6 +3959,10 @@ Doriți să îl ștergeți totuși?</translation>
       <extracomment>Speaker used for surround audio channels; not an app surround-mode toggle.</extracomment>
     </message>
     <message>
+      <source>System accent color</source>
+      <translation>Culoarea de accent a sistemului</translation>
+    </message>
+    <message>
       <source>System response profile editor opened. Saved profiles are available in the equipment library.</source>
       <translation>Editorul profilului răspunsului sistemului a fost deschis. Profilurile salvate sunt disponibile în biblioteca de echipament.</translation>
     </message>
@@ -3915,6 +3979,10 @@ Doriți să îl ștergeți totuși?</translation>
       <source>Tail must be between 0 and 30 seconds</source>
       <extracomment>Standalone CLI --tail appends this many seconds of zero input after the source to render delay/reverb decay. Inclusive range 0–30 seconds; not animal anatomy, input duration or reverb decay parameter. Audio processing and flag syntax stay invariant.</extracomment>
       <translation>Durata cozii efectelor trebuie să fie între 0 și 30 de secunde</translation>
+    </message>
+    <message>
+      <source>Teal</source>
+      <translation>Turcoaz închis</translation>
     </message>
     <message>
       <source>Teal: correction EQ. Orange: measured response, when supplied. Vertical scale is relative dB.</source>
@@ -4017,6 +4085,14 @@ Doriți să îl ștergeți totuși?</translation>
     <message>
       <source>The update's release signature is missing or invalid. Nothing was installed.</source>
       <translation>Semnătura versiunii actualizării lipsește sau nu este validă. Nu s-a instalat nimic.</translation>
+    </message>
+    <message>
+      <source>Theme</source>
+      <translation>Temă</translation>
+    </message>
+    <message>
+      <source>Theme default</source>
+      <translation>Implicit pentru temă</translation>
     </message>
     <message>
       <source>This Studio layout has more channels than the output device. Use offline editing or select a compatible device.</source>

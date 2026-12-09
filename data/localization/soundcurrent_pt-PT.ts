@@ -199,6 +199,10 @@ Pretende eliminá-lo mesmo assim?</translation>
       <translation>Interromper</translation>
     </message>
     <message>
+      <source>Accent color</source>
+      <translation>Cor de destaque</translation>
+    </message>
+    <message>
       <source>Acoustic</source>
       <translation>Acústico</translation>
     </message>
@@ -351,6 +355,10 @@ Pretende eliminá-lo mesmo assim?</translation>
     <message>
       <source>Another equalizer route is present: %1. Quit it before using SoundCurrent.</source>
       <translation>Existe outro percurso de equalização: %1. Feche-o antes de usar o SoundCurrent.</translation>
+    </message>
+    <message>
+      <source>Appearance</source>
+      <translation>Aspeto</translation>
     </message>
     <message>
       <source>Application mixer</source>
@@ -1116,6 +1124,14 @@ Pretende eliminá-lo mesmo assim?</translation>
       <translation>Personalizado</translation>
     </message>
     <message>
+      <source>Custom accent color, as #RRGGBB</source>
+      <translation>Cor de destaque personalizada, como #RRGGBB</translation>
+    </message>
+    <message>
+      <source>Custom color</source>
+      <translation>Cor personalizada</translation>
+    </message>
+    <message>
       <source>Custom copy of %1</source>
       <translation>Cópia personalizada de %1</translation>
       <extracomment>App-authored editable defaults or provenance for a newly created/imported profile or explicitly saved copy. Existing saved/imported metadata remains verbatim. Never translate filenames, hashes or source IDs substituted for placeholders.</extracomment>
@@ -1132,6 +1148,10 @@ Pretende eliminá-lo mesmo assim?</translation>
     <message>
       <source>Dance</source>
       <translation>Dança</translation>
+    </message>
+    <message>
+      <source>Dark</source>
+      <translation>Escuro</translation>
     </message>
     <message>
       <source>Date modified</source>
@@ -1610,6 +1630,14 @@ Pretende eliminá-lo mesmo assim?</translation>
       <extracomment>Qt fallback file chooser caption. Navigation refers to folders/files, never audio playback or signal routing. User filenames and paths must remain unchanged.</extracomment>
     </message>
     <message>
+      <source>Follow system</source>
+      <translation>Seguir o sistema</translation>
+    </message>
+    <message>
+      <source>Follow system switches between light and dark with your system setting, and uses high contrast when it is turned on. Accent colors are adjusted where needed so text stays readable.</source>
+      <translation>Seguir o sistema alterna entre claro e escuro de acordo com a definição do sistema e utiliza o contraste elevado quando este está ativado. As cores de destaque são ajustadas quando necessário para que o texto continue legível.</translation>
+    </message>
+    <message>
       <source>Forward</source>
       <translation>Seguinte</translation>
       <extracomment>Qt fallback file chooser caption. Navigation refers to folders/files, never audio playback or signal routing. User filenames and paths must remain unchanged.</extracomment>
@@ -1682,6 +1710,10 @@ Pretende eliminá-lo mesmo assim?</translation>
       <extracomment>Qt fallback file chooser caption. Navigation refers to folders/files, never audio playback or signal routing. User filenames and paths must remain unchanged.</extracomment>
     </message>
     <message>
+      <source>Gold</source>
+      <translation>Dourado</translation>
+    </message>
+    <message>
       <source>Gray</source>
       <translation>Cinzento</translation>
     </message>
@@ -1708,6 +1740,10 @@ Pretende eliminá-lo mesmo assim?</translation>
     <message>
       <source>Hide advanced controls</source>
       <translation>Ocultar controlos avançados</translation>
+    </message>
+    <message>
+      <source>High contrast</source>
+      <translation>Contraste elevado</translation>
     </message>
     <message>
       <source>High pass</source>
@@ -2140,6 +2176,10 @@ Pretende eliminá-lo mesmo assim?</translation>
     <message>
       <source>Library exceeds 16 MiB.</source>
       <translation>A biblioteca excede 16 MiB.</translation>
+    </message>
+    <message>
+      <source>Light</source>
+      <translation>Claro</translation>
     </message>
     <message>
       <source>Limiter</source>
@@ -2698,6 +2738,10 @@ Pretende eliminá-lo mesmo assim?</translation>
       <extracomment>Cable setup launch progress. %1 is stable VB-CABLE name. Opening installer, not claim of successful installation.</extracomment>
     </message>
     <message>
+      <source>Orange</source>
+      <translation>Laranja</translation>
+    </message>
+    <message>
       <source>Outdoor speaker</source>
       <translation>Coluna de exterior</translation>
       <extracomment>Speaker designed for outdoor use; not an output device selector.</extracomment>
@@ -2784,6 +2828,10 @@ Pretende eliminá-lo mesmo assim?</translation>
     <message>
       <source>Piano</source>
       <translation>Piano</translation>
+    </message>
+    <message>
+      <source>Pink</source>
+      <translation>Cor-de-rosa</translation>
     </message>
     <message>
       <source>Pink noise</source>
@@ -2949,6 +2997,10 @@ Pretende eliminá-lo mesmo assim?</translation>
     <message>
       <source>Punchy Bass</source>
       <translation>Graves incisivos</translation>
+    </message>
+    <message>
+      <source>Purple</source>
+      <translation>Roxo</translation>
     </message>
     <message>
       <source>Quiet logarithmic sweep</source>
@@ -3122,6 +3174,10 @@ Pretende eliminá-lo mesmo assim?</translation>
       <extracomment>Qt fallback file chooser caption. Navigation refers to folders/files, never audio playback or signal routing. User filenames and paths must remain unchanged.</extracomment>
     </message>
     <message>
+      <source>Red</source>
+      <translation>Vermelho</translation>
+    </message>
+    <message>
       <source>Redo</source>
       <translation>Refazer</translation>
       <extracomment>Reapply the last undone text edit; does not reset the audio profile.</extracomment>
@@ -3231,6 +3287,10 @@ Pretende eliminá-lo mesmo assim?</translation>
     <message>
       <source>Reset</source>
       <translation>Repor</translation>
+    </message>
+    <message>
+      <source>Reset accent</source>
+      <translation>Repor cor de destaque</translation>
     </message>
     <message>
       <source>Reset all</source>
@@ -3899,6 +3959,10 @@ Pretende eliminá-lo mesmo assim?</translation>
       <extracomment>Speaker used for surround audio channels; not an app surround-mode toggle.</extracomment>
     </message>
     <message>
+      <source>System accent color</source>
+      <translation>Cor de destaque do sistema</translation>
+    </message>
+    <message>
       <source>System response profile editor opened. Saved profiles are available in the equipment library.</source>
       <translation>Editor do perfil de resposta do sistema aberto. Os perfis guardados estão disponíveis na biblioteca de equipamentos.</translation>
     </message>
@@ -3915,6 +3979,10 @@ Pretende eliminá-lo mesmo assim?</translation>
       <source>Tail must be between 0 and 30 seconds</source>
       <extracomment>Standalone CLI --tail appends this many seconds of zero input after the source to render delay/reverb decay. Inclusive range 0–30 seconds; not animal anatomy, input duration or reverb decay parameter. Audio processing and flag syntax stay invariant.</extracomment>
       <translation>A duração da cauda dos efeitos deve estar entre 0 e 30 segundos</translation>
+    </message>
+    <message>
+      <source>Teal</source>
+      <translation>Verde-azulado</translation>
     </message>
     <message>
       <source>Teal: correction EQ. Orange: measured response, when supplied. Vertical scale is relative dB.</source>
@@ -4017,6 +4085,14 @@ Pretende eliminá-lo mesmo assim?</translation>
     <message>
       <source>The update's release signature is missing or invalid. Nothing was installed.</source>
       <translation>A assinatura da versão da atualização está em falta ou é inválida. Nada foi instalado.</translation>
+    </message>
+    <message>
+      <source>Theme</source>
+      <translation>Tema</translation>
+    </message>
+    <message>
+      <source>Theme default</source>
+      <translation>Predefinição do tema</translation>
     </message>
     <message>
       <source>This Studio layout has more channels than the output device. Use offline editing or select a compatible device.</source>

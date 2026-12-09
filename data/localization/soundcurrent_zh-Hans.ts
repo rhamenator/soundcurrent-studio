@@ -199,6 +199,10 @@ Do you want to delete it anyway?</source>
       <translation>中止</translation>
     </message>
     <message>
+      <source>Accent color</source>
+      <translation>强调色</translation>
+    </message>
+    <message>
       <source>Acoustic</source>
       <translation>原声</translation>
     </message>
@@ -351,6 +355,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Another equalizer route is present: %1. Quit it before using SoundCurrent.</source>
       <translation>存在另一个均衡器路由：%1。使用 SoundCurrent 前请先退出它。</translation>
+    </message>
+    <message>
+      <source>Appearance</source>
+      <translation>外观</translation>
     </message>
     <message>
       <source>Application mixer</source>
@@ -1116,6 +1124,14 @@ Do you want to delete it anyway?</source>
       <translation>自定义</translation>
     </message>
     <message>
+      <source>Custom accent color, as #RRGGBB</source>
+      <translation>自定义强调色，格式为 #RRGGBB</translation>
+    </message>
+    <message>
+      <source>Custom color</source>
+      <translation>自定义颜色</translation>
+    </message>
+    <message>
       <source>Custom copy of %1</source>
       <translation>%1 的自定义副本</translation>
       <extracomment>App-authored editable defaults or provenance for a newly created/imported profile or explicitly saved copy. Existing saved/imported metadata remains verbatim. Never translate filenames, hashes or source IDs substituted for placeholders.</extracomment>
@@ -1132,6 +1148,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Dance</source>
       <translation>舞曲</translation>
+    </message>
+    <message>
+      <source>Dark</source>
+      <translation>深色</translation>
     </message>
     <message>
       <source>Date modified</source>
@@ -1610,6 +1630,14 @@ Do you want to delete it anyway?</source>
       <extracomment>Qt fallback file chooser caption. Navigation refers to folders/files, never audio playback or signal routing. User filenames and paths must remain unchanged.</extracomment>
     </message>
     <message>
+      <source>Follow system</source>
+      <translation>跟随系统</translation>
+    </message>
+    <message>
+      <source>Follow system switches between light and dark with your system setting, and uses high contrast when it is turned on. Accent colors are adjusted where needed so text stays readable.</source>
+      <translation>“跟随系统”会根据系统设置在浅色和深色之间切换，并在开启高对比度时使用高对比度。必要时会调整强调色，使文字保持清晰易读。</translation>
+    </message>
+    <message>
       <source>Forward</source>
       <translation>前进</translation>
       <extracomment>Qt fallback file chooser caption. Navigation refers to folders/files, never audio playback or signal routing. User filenames and paths must remain unchanged.</extracomment>
@@ -1682,6 +1710,10 @@ Do you want to delete it anyway?</source>
       <extracomment>Qt fallback file chooser caption. Navigation refers to folders/files, never audio playback or signal routing. User filenames and paths must remain unchanged.</extracomment>
     </message>
     <message>
+      <source>Gold</source>
+      <translation>金色</translation>
+    </message>
+    <message>
       <source>Gray</source>
       <translation>灰色</translation>
     </message>
@@ -1708,6 +1740,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Hide advanced controls</source>
       <translation>隐藏高级控制</translation>
+    </message>
+    <message>
+      <source>High contrast</source>
+      <translation>高对比度</translation>
     </message>
     <message>
       <source>High pass</source>
@@ -2140,6 +2176,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Library exceeds 16 MiB.</source>
       <translation>资料库大小超过 16 MiB。</translation>
+    </message>
+    <message>
+      <source>Light</source>
+      <translation>浅色</translation>
     </message>
     <message>
       <source>Limiter</source>
@@ -2698,6 +2738,10 @@ Do you want to delete it anyway?</source>
       <extracomment>Cable setup launch progress. %1 is stable VB-CABLE name. Opening installer, not claim of successful installation.</extracomment>
     </message>
     <message>
+      <source>Orange</source>
+      <translation>橙色</translation>
+    </message>
+    <message>
       <source>Outdoor speaker</source>
       <translation>户外音箱</translation>
       <extracomment>Speaker designed for outdoor use; not an output device selector.</extracomment>
@@ -2784,6 +2828,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Piano</source>
       <translation>钢琴</translation>
+    </message>
+    <message>
+      <source>Pink</source>
+      <translation>粉色</translation>
     </message>
     <message>
       <source>Pink noise</source>
@@ -2949,6 +2997,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Punchy Bass</source>
       <translation>有力低音</translation>
+    </message>
+    <message>
+      <source>Purple</source>
+      <translation>紫色</translation>
     </message>
     <message>
       <source>Quiet logarithmic sweep</source>
@@ -3122,6 +3174,10 @@ Do you want to delete it anyway?</source>
       <extracomment>Qt fallback file chooser caption. Navigation refers to folders/files, never audio playback or signal routing. User filenames and paths must remain unchanged.</extracomment>
     </message>
     <message>
+      <source>Red</source>
+      <translation>红色</translation>
+    </message>
+    <message>
       <source>Redo</source>
       <translation>重做</translation>
       <extracomment>Reapply the last undone text edit; does not reset the audio profile.</extracomment>
@@ -3231,6 +3287,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Reset</source>
       <translation>重置</translation>
+    </message>
+    <message>
+      <source>Reset accent</source>
+      <translation>重置强调色</translation>
     </message>
     <message>
       <source>Reset all</source>
@@ -3899,6 +3959,10 @@ Do you want to delete it anyway?</source>
       <extracomment>Speaker used for surround audio channels; not an app surround-mode toggle.</extracomment>
     </message>
     <message>
+      <source>System accent color</source>
+      <translation>系统强调色</translation>
+    </message>
+    <message>
       <source>System response profile editor opened. Saved profiles are available in the equipment library.</source>
       <translation>已打开系统响应配置编辑器。保存的配置可在设备资料库中找到。</translation>
     </message>
@@ -3915,6 +3979,10 @@ Do you want to delete it anyway?</source>
       <source>Tail must be between 0 and 30 seconds</source>
       <extracomment>Standalone CLI --tail appends this many seconds of zero input after the source to render delay/reverb decay. Inclusive range 0–30 seconds; not animal anatomy, input duration or reverb decay parameter. Audio processing and flag syntax stay invariant.</extracomment>
       <translation>效果尾音时长必须介于 0 到 30 秒之间</translation>
+    </message>
+    <message>
+      <source>Teal</source>
+      <translation>青色</translation>
     </message>
     <message>
       <source>Teal: correction EQ. Orange: measured response, when supplied. Vertical scale is relative dB.</source>
@@ -4017,6 +4085,14 @@ Do you want to delete it anyway?</source>
     <message>
       <source>The update's release signature is missing or invalid. Nothing was installed.</source>
       <translation>更新的发布签名缺失或无效。未安装任何内容。</translation>
+    </message>
+    <message>
+      <source>Theme</source>
+      <translation>主题</translation>
+    </message>
+    <message>
+      <source>Theme default</source>
+      <translation>主题默认</translation>
     </message>
     <message>
       <source>This Studio layout has more channels than the output device. Use offline editing or select a compatible device.</source>

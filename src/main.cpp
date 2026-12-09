@@ -42,6 +42,9 @@
 #ifdef _WIN32
 #include "windows_audio.h"
 #include "windows_managed_route.h"
+#include "theme.h"
+#include "appearance_controls.h"
+#include "theme_self_test.h"
 #endif
 #include <QApplication>
 #include <QAction>
@@ -1644,25 +1647,25 @@ protected:
         QPainter painter(this);
         painter.setLayoutDirection(Qt::LeftToRight);
         painter.setRenderHint(QPainter::Antialiasing);
-        painter.fillRect(rect(), QColor("#172337"));
+        painter.fillRect(rect(), ::soundcurrent::theme::current().plot);
         const QRectF plot(50, 12, width() - 66, height() - 31);
-        painter.setPen(QPen(QColor("#334862"), 1));
+        painter.setPen(QPen(::soundcurrent::theme::current().grid, 1));
         for (const auto gain : {-axisLimit_, -axisLimit_/2, 0.0, axisLimit_/2, axisLimit_}) {
             const auto y = yForGain(gain, plot);
             painter.drawLine(QPointF(plot.left(), y), QPointF(plot.right(), y));
-            painter.setPen(QColor("#8fa2bb"));
+            painter.setPen(::soundcurrent::theme::current().muted);
             painter.drawText(QRectF(1, y - 9, 43, 18), Qt::AlignRight | Qt::AlignVCenter,
                              QLocale().toString(gain, 'g', 2));
-            painter.setPen(QPen(QColor("#334862"), 1));
+            painter.setPen(QPen(::soundcurrent::theme::current().grid, 1));
         }
         for (const auto frequency : {100.0, 1000.0, 10000.0}) {
             const auto x = xForFrequency(frequency, plot);
             painter.drawLine(QPointF(x, plot.top()), QPointF(x, plot.bottom()));
-            painter.setPen(QColor("#8fa2bb"));
+            painter.setPen(::soundcurrent::theme::current().muted);
             painter.drawText(QRectF(x - 22, plot.bottom() + 2, 44, 17), Qt::AlignCenter,
                              frequency >= 1000 ? QLocale().toString(frequency / 1000, 'g', 2) + "k"
                                                : QLocale().toString(frequency, 'g', 3));
-            painter.setPen(QPen(QColor("#334862"), 1));
+            painter.setPen(QPen(::soundcurrent::theme::current().grid, 1));
         }
         if (bands_.isEmpty()) return;
         painter.save();painter.setClipRect(plot.adjusted(-7,-7,7,7));
@@ -1673,12 +1676,12 @@ protected:
             if (x == 0) curve.moveTo(plot.left(), y);
             else curve.lineTo(plot.left() + x, y);
         }
-        painter.setPen(QPen(QColor("#55d7c3"), 2.5));
+        painter.setPen(QPen(::soundcurrent::theme::current().accent, 2.5));
         painter.drawPath(curve);
         for (qsizetype i = 0; i < bands_.size(); ++i) {
             const auto point = QPointF(xForFrequency(bands_[i].frequency, plot), yForGain(bands_[i].gain, plot));
-            painter.setPen(QPen(i == selected_ ? QColor("#ffffff") : QColor("#55d7c3"), 2));
-            painter.setBrush(i == selected_ ? QColor("#55d7c3") : QColor("#172337"));
+            painter.setPen(QPen(i == selected_ ? ::soundcurrent::theme::current().strong : ::soundcurrent::theme::current().accent, 2));
+            painter.setBrush(i == selected_ ? ::soundcurrent::theme::current().accent : ::soundcurrent::theme::current().plot);
             painter.drawEllipse(point, i == selected_ ? 6.5 : 4.5, i == selected_ ? 6.5 : 4.5);
         }
         painter.restore();
@@ -1810,9 +1813,10 @@ protected:
     void paintEvent(QPaintEvent *) override {
         QPainter painter(this);
         painter.setLayoutDirection(Qt::LeftToRight);
-        painter.fillRect(rect(), QColor("#30425c"));
+        painter.fillRect(rect(), ::soundcurrent::theme::current().track);
         const auto colorFor = [](double db) {
-            return QColor(db >= -3.0 ? "#f16b76" : db >= -12.0 ? "#e6b450" : "#50d1ba");
+            const auto &theme = ::soundcurrent::theme::current();
+            return db >= -3.0 ? theme.danger : db >= -12.0 ? theme.warning : theme.ok;
         };
         const auto heightFor = [this](double db) {
             return std::clamp(int(std::lround((db + 60.0) * height() / 60.0)), 0, height());
@@ -1821,7 +1825,7 @@ protected:
         if (filled > 0) painter.fillRect(0, height() - filled, width(), filled, colorFor(levelDb_));
         if (peakMarkersEnabled_ && peakDb_ > -60.0) {
             const int y = std::clamp(height() - heightFor(peakDb_), 1, height() - 1);
-            painter.setPen(QPen(QColor("#f4f8ff"), 2));
+            painter.setPen(QPen(::soundcurrent::theme::current().strong, 2));
             painter.drawLine(0, y, width() - 1, y);
         }
     }
@@ -1860,21 +1864,21 @@ protected:
     void paintEvent(QPaintEvent *) override {
         QPainter painter(this);
         painter.setLayoutDirection(Qt::LeftToRight);
-        painter.fillRect(rect(), QColor("#30425c"));
+        painter.fillRect(rect(), ::soundcurrent::theme::current().track);
         const auto xFor = [this](double db) {
             return std::clamp(int(std::lround((db + 60.0) * width() / 60.0)), 0, width());
         };
         const int filled = xFor(levelDb_);
         const int normalEnd = std::min(filled, xFor(-12.0));
         const int warningEnd = std::min(filled, xFor(-3.0));
-        if (normalEnd > 0) painter.fillRect(0, 0, normalEnd, height(), QColor("#50d1ba"));
+        if (normalEnd > 0) painter.fillRect(0, 0, normalEnd, height(), ::soundcurrent::theme::current().ok);
         if (warningEnd > normalEnd)
-            painter.fillRect(normalEnd, 0, warningEnd - normalEnd, height(), QColor("#e6b450"));
+            painter.fillRect(normalEnd, 0, warningEnd - normalEnd, height(), ::soundcurrent::theme::current().warning);
         if (filled > warningEnd)
-            painter.fillRect(warningEnd, 0, filled - warningEnd, height(), QColor("#f16b76"));
+            painter.fillRect(warningEnd, 0, filled - warningEnd, height(), ::soundcurrent::theme::current().danger);
         if (peakMarkersEnabled_ && peakDb_ > -60.0) {
             const int x = std::clamp(xFor(peakDb_), 1, width() - 1);
-            painter.setPen(QPen(QColor("#f4f8ff"), 2));
+            painter.setPen(QPen(::soundcurrent::theme::current().strong, 2));
             painter.drawLine(x, 0, x, height() - 1);
         }
     }
@@ -2201,6 +2205,7 @@ public:
         tabs_->insertTab(1,studioScroll,SC_TR("Studio channels && effects"));
         tabs_->setCurrentIndex(0);
         // Most-used sections first: devices and calibration; set-once preferences (language, startup) last.
+        auto *appearancePanel = soundcurrent::appearancePanel();
         auto *languagePanel = soundcurrent::i18n::settingsPanel();
         auto *startupPanel = soundcurrent::startupPanel();
 
@@ -2663,6 +2668,7 @@ public:
         updates->onReminder=[this](const QString &message){if(tray_)tray_->showMessage(SC_TR("Application update"),message,QSystemTrayIcon::Information,10000);};
         updates->onAvailabilityChanged = [updateNow, updates](bool available) { updateNow->setVisible(available); updateNow->setToolTip(updates->updateNowToolTip()); };
         connect(updateNow, &QPushButton::clicked, updates, &soundcurrent::UpdatePanel::updateNow);
+        settingsRoot->addWidget(appearancePanel);
         settingsRoot->addWidget(languagePanel);
         settingsRoot->addWidget(startupPanel);
         settingsRoot->addWidget(updates);
@@ -3974,7 +3980,7 @@ private:
             peakReadout_.reset();
             overallLevel_->reset();
             peakStatus_->setText(SC_TR("Estimated peak: EQ off"));
-            peakStatus_->setStyleSheet("color:#8fa2bb;");
+            setPeakTone("muted");
         } else {
             const double db = 20.0 * std::log10(std::max(peak, 0.000001));
             overallLevel_->setLevel(db);
@@ -3987,7 +3993,7 @@ private:
             const bool clipping = peakReadout_.clipping(now);
             if (readableDb <= -119) {
                 peakStatus_->setText(SC_TR("Estimated peak: waiting for audio"));
-                peakStatus_->setStyleSheet("color:#8fa2bb;");
+                setPeakTone("muted");
                 peakStatus_->setToolTip(peakStatus_->text());
                 return;
             }
@@ -3996,10 +4002,15 @@ private:
                                            QLocale().toString(readableDb, 'f', 1), QStringLiteral("dBFS"))
                                      : soundcurrent::i18n::numberWithUnit(SC_TR("Estimated peak %1 dBFS"),
                                            QLocale().toString(readableDb, 'f', 1), QStringLiteral("dBFS")));
-            peakStatus_->setStyleSheet(clipping ? "color:#f16b76;font-weight:700;"
-                                                    : readableDb >= -6.0 ? "color:#e6b450;" : "color:#50d1ba;");
+            setPeakTone(clipping ? "danger" : readableDb >= -6.0 ? "warning" : "ok");
         }
         peakStatus_->setToolTip(peakStatus_->text());
+    }
+
+    void setPeakTone(const char *tone) {
+        if (peakStatus_->property("tone").toString() == QLatin1String(tone)) return;
+        peakStatus_->setProperty("tone", QString::fromLatin1(tone));
+        ::soundcurrent::theme::repolish(peakStatus_);
     }
 
     void fitBandControls() {
@@ -4020,7 +4031,10 @@ private:
             sliders_[i]->setValue(std::lround(band.gain * 2));
             gainLabels_[i]->setText((band.gain > 0 ? "+" : "") + QLocale().toString(band.gain, 'g', 3));
             frequencyButtons_[i]->setText(frequencyLabel(band.frequency));
-            frequencyButtons_[i]->setStyleSheet(i == selected_ ? "background:#268f84;color:white;" : "");
+            if (frequencyButtons_[i]->property("selectedBand").toBool() != (i == selected_)) {
+                frequencyButtons_[i]->setProperty("selectedBand", i == selected_);
+                ::soundcurrent::theme::repolish(frequencyButtons_[i]);
+            }
         }
         changing_ = false;
         const auto &band = bands_[selected_];
@@ -5108,39 +5122,9 @@ int main(int argc, char **argv) {
         }
     }
 #endif
-    app.setStyleSheet(R"(
-        QWidget { background: #111827; color: #e8edf6; font-size: 13px; }
-        QGroupBox { background: #1c293c; border: 1px solid #33445e; border-radius: 12px;
-                    margin-top: 14px; padding: 14px; font-weight: 700; }
-        QGroupBox::title { subcontrol-origin: margin; left: 14px; padding: 0 5px; }
-        QLabel { background: transparent; }
-        QCheckBox { background: transparent; }
-        QCheckBox::indicator { width: 15px; height: 15px; border: 1px solid #7892af; background: #111827; border-radius: 3px; }
-        QCheckBox::indicator:checked { background: #55d7c3; border-color: #55d7c3; }
-        QCheckBox#powerToggle { background: #2d405a; border: 1px solid #4a5d77;
-                                border-radius: 7px; padding: 7px 10px; }
-        QCheckBox#powerToggle:hover { background: #385572; }
-        QCheckBox#powerToggle:checked { background: #1f746e; border-color: #55d7c3; }
-        QCheckBox#powerToggle::indicator { width: 16px; height: 16px; margin-right: 4px; }
-        QLabel#value { color: #90d9ce; font-weight: 700; }
-        QLabel#status { color: #90d9ce; }
-        QPushButton, QComboBox { background: #2d405a; border: 1px solid #4a5d77;
-                                border-radius: 7px; padding: 7px 10px; }
-        QPushButton:hover, QComboBox:hover { background: #385572; }
-        QPushButton:checked { background: #1f746e; border-color: #55d7c3; }
-        QPushButton:disabled, QComboBox:disabled { background: #1b2736; color: #7b8798;
-                                                  border-color: #334357; }
-        QPushButton:checked:disabled { background: #1d3f44; color: #9db4b2; border-color: #3d7a72; }
-        QComboBox QAbstractItemView { background: #26374d; selection-background-color: #2c9d91; }
-        QSlider::groove:vertical { background: #344762; width: 7px; border-radius: 3px; }
-        QSlider::handle:vertical { background: #eafbf7; height: 16px; margin: 0 -6px; border-radius: 8px; }
-        QScrollArea { border: none; }
-        QTabWidget::pane { border: none; }
-        QTabBar::tab { background: #1c293c; border: 1px solid #33445e;
-                      padding: 10px 20px; margin-right: 4px; }
-        QTabBar::tab:selected { background: #1f746e; border-color: #55d7c3; }
-        QTabBar::tab:hover { background: #385572; }
-    )");
+    // Colors follow the chosen theme (Settings > Appearance), or the system light or dark setting.
+    soundcurrent::theme::Manager::instance().start();
+
 #ifdef Q_OS_WIN
 #include "windows_audio_setup_test.inc"
 #include "windows_live_ui_test.inc"
@@ -5782,7 +5766,7 @@ int main(int argc, char **argv) {
             const auto *offline = testWindow.findChild<QPushButton *>("studioOfflineEditing");
             if (!live || !offline) qFatal("Studio mode buttons are missing");
             auto *mode = const_cast<QPushButton *>(live->isChecked() ? live : offline);
-            const QColor active(live->isChecked() ? "#55d7c3" : "#f4c46a");
+            const QColor active(live->isChecked() ? soundcurrent::theme::current().accent : soundcurrent::theme::current().warning);
             const auto image = mode->grab().toImage();
             int bright = 0;
             for (int y = 0; y < image.height(); ++y)
@@ -5903,6 +5887,15 @@ int main(int argc, char **argv) {
             qFatal("Mouse wheel changed sweep level instead of scrolling its setup dialog");
         calibrationSetup->hide();
         tabs->setCurrentIndex(0);
+        {   // Exactly one band shows as selected, through the theme rather than a fixed color.
+            int selectedBands = 0;
+            for (const auto *button : testWindow.findChildren<QPushButton *>())
+                selectedBands += button->property("selectedBand").toBool();
+            if (selectedBands != 1) qFatal("Expected one selected band button, found %d", selectedBands);
+            QFrame sample;
+            sample.resize(60, 40);
+            soundcurrent::theme::selfTestThemes(&testWindow, &sample);
+        }
         bool quitRequested = false;
         QObject::connect(&app, &QCoreApplication::aboutToQuit, &testWindow,
                          [&quitRequested] { quitRequested = true; });

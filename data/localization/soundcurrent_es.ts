@@ -199,6 +199,10 @@ Do you want to delete it anyway?</source>
       <translation>Interrumpir</translation>
     </message>
     <message>
+      <source>Accent color</source>
+      <translation>Color de énfasis</translation>
+    </message>
+    <message>
       <source>Acoustic</source>
       <translation>Acústico</translation>
     </message>
@@ -351,6 +355,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Another equalizer route is present: %1. Quit it before using SoundCurrent.</source>
       <translation>Hay otra ruta de ecualizador: %1. Ciérrela antes de usar SoundCurrent.</translation>
+    </message>
+    <message>
+      <source>Appearance</source>
+      <translation>Apariencia</translation>
     </message>
     <message>
       <source>Application mixer</source>
@@ -1116,6 +1124,14 @@ Do you want to delete it anyway?</source>
       <translation>Personalizado</translation>
     </message>
     <message>
+      <source>Custom accent color, as #RRGGBB</source>
+      <translation>Color de énfasis personalizado, como #RRGGBB</translation>
+    </message>
+    <message>
+      <source>Custom color</source>
+      <translation>Color personalizado</translation>
+    </message>
+    <message>
       <source>Custom copy of %1</source>
       <translation>Copia personalizada de %1</translation>
       <extracomment>App-authored editable defaults or provenance for a newly created/imported profile or explicitly saved copy. Existing saved/imported metadata remains verbatim. Never translate filenames, hashes or source IDs substituted for placeholders.</extracomment>
@@ -1132,6 +1148,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Dance</source>
       <translation>Baile</translation>
+    </message>
+    <message>
+      <source>Dark</source>
+      <translation>Oscuro</translation>
     </message>
     <message>
       <source>Date modified</source>
@@ -1610,6 +1630,14 @@ Do you want to delete it anyway?</source>
       <extracomment>Qt fallback file chooser caption. Navigation refers to folders/files, never audio playback or signal routing. User filenames and paths must remain unchanged.</extracomment>
     </message>
     <message>
+      <source>Follow system</source>
+      <translation>Seguir al sistema</translation>
+    </message>
+    <message>
+      <source>Follow system switches between light and dark with your system setting, and uses high contrast when it is turned on. Accent colors are adjusted where needed so text stays readable.</source>
+      <translation>Seguir al sistema cambia entre claro y oscuro según la configuración del sistema y usa contraste alto cuando está activado. Los colores de énfasis se ajustan cuando hace falta para que el texto siga siendo legible.</translation>
+    </message>
+    <message>
       <source>Forward</source>
       <translation>Siguiente</translation>
       <extracomment>Qt fallback file chooser caption. Navigation refers to folders/files, never audio playback or signal routing. User filenames and paths must remain unchanged.</extracomment>
@@ -1682,6 +1710,10 @@ Do you want to delete it anyway?</source>
       <extracomment>Qt fallback file chooser caption. Navigation refers to folders/files, never audio playback or signal routing. User filenames and paths must remain unchanged.</extracomment>
     </message>
     <message>
+      <source>Gold</source>
+      <translation>Dorado</translation>
+    </message>
+    <message>
       <source>Gray</source>
       <translation>Gris</translation>
     </message>
@@ -1708,6 +1740,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Hide advanced controls</source>
       <translation>Ocultar controles avanzados</translation>
+    </message>
+    <message>
+      <source>High contrast</source>
+      <translation>Contraste alto</translation>
     </message>
     <message>
       <source>High pass</source>
@@ -2140,6 +2176,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Library exceeds 16 MiB.</source>
       <translation>La biblioteca supera 16 MiB.</translation>
+    </message>
+    <message>
+      <source>Light</source>
+      <translation>Claro</translation>
     </message>
     <message>
       <source>Limiter</source>
@@ -2698,6 +2738,10 @@ Do you want to delete it anyway?</source>
       <extracomment>Cable setup launch progress. %1 is stable VB-CABLE name. Opening installer, not claim of successful installation.</extracomment>
     </message>
     <message>
+      <source>Orange</source>
+      <translation>Naranja</translation>
+    </message>
+    <message>
       <source>Outdoor speaker</source>
       <translation>Altavoz para exteriores</translation>
       <extracomment>Speaker designed for outdoor use; not an output device selector.</extracomment>
@@ -2784,6 +2828,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Piano</source>
       <translation>Piano</translation>
+    </message>
+    <message>
+      <source>Pink</source>
+      <translation>Rosa</translation>
     </message>
     <message>
       <source>Pink noise</source>
@@ -2949,6 +2997,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Punchy Bass</source>
       <translation>Graves contundentes</translation>
+    </message>
+    <message>
+      <source>Purple</source>
+      <translation>Morado</translation>
     </message>
     <message>
       <source>Quiet logarithmic sweep</source>
@@ -3122,6 +3174,10 @@ Do you want to delete it anyway?</source>
       <extracomment>Qt fallback file chooser caption. Navigation refers to folders/files, never audio playback or signal routing. User filenames and paths must remain unchanged.</extracomment>
     </message>
     <message>
+      <source>Red</source>
+      <translation>Rojo</translation>
+    </message>
+    <message>
       <source>Redo</source>
       <translation>Rehacer</translation>
       <extracomment>Reapply the last undone text edit; does not reset the audio profile.</extracomment>
@@ -3231,6 +3287,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Reset</source>
       <translation>Restablecer</translation>
+    </message>
+    <message>
+      <source>Reset accent</source>
+      <translation>Restablecer color de énfasis</translation>
     </message>
     <message>
       <source>Reset all</source>
@@ -3899,6 +3959,10 @@ Do you want to delete it anyway?</source>
       <extracomment>Speaker used for surround audio channels; not an app surround-mode toggle.</extracomment>
     </message>
     <message>
+      <source>System accent color</source>
+      <translation>Color de énfasis del sistema</translation>
+    </message>
+    <message>
       <source>System response profile editor opened. Saved profiles are available in the equipment library.</source>
       <translation>Se ha abierto el editor de perfiles de respuesta del sistema. Los perfiles guardados están disponibles en la biblioteca de equipos.</translation>
     </message>
@@ -3915,6 +3979,10 @@ Do you want to delete it anyway?</source>
       <source>Tail must be between 0 and 30 seconds</source>
       <extracomment>Standalone CLI --tail appends this many seconds of zero input after the source to render delay/reverb decay. Inclusive range 0–30 seconds; not animal anatomy, input duration or reverb decay parameter. Audio processing and flag syntax stay invariant.</extracomment>
       <translation>La duración de la cola de los efectos debe estar entre 0 y 30 segundos</translation>
+    </message>
+    <message>
+      <source>Teal</source>
+      <translation>Verde azulado</translation>
     </message>
     <message>
       <source>Teal: correction EQ. Orange: measured response, when supplied. Vertical scale is relative dB.</source>
@@ -4017,6 +4085,14 @@ Do you want to delete it anyway?</source>
     <message>
       <source>The update's release signature is missing or invalid. Nothing was installed.</source>
       <translation>La firma de la versión de la actualización falta o no es válida. No se instaló nada.</translation>
+    </message>
+    <message>
+      <source>Theme</source>
+      <translation>Tema</translation>
+    </message>
+    <message>
+      <source>Theme default</source>
+      <translation>Predeterminado del tema</translation>
     </message>
     <message>
       <source>This Studio layout has more channels than the output device. Use offline editing or select a compatible device.</source>

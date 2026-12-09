@@ -199,6 +199,10 @@ Do you want to delete it anyway?</source>
       <translation>إيقاف العملية</translation>
     </message>
     <message>
+      <source>Accent color</source>
+      <translation>لون التمييز</translation>
+    </message>
+    <message>
       <source>Acoustic</source>
       <translation>أكوستيك</translation>
     </message>
@@ -351,6 +355,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Another equalizer route is present: %1. Quit it before using SoundCurrent.</source>
       <translation>يوجد مسار معادل صوت آخر: %1. أنهه قبل استخدام SoundCurrent.</translation>
+    </message>
+    <message>
+      <source>Appearance</source>
+      <translation>المظهر</translation>
     </message>
     <message>
       <source>Application mixer</source>
@@ -1116,6 +1124,14 @@ Do you want to delete it anyway?</source>
       <translation>مخصص</translation>
     </message>
     <message>
+      <source>Custom accent color, as #RRGGBB</source>
+      <translation>لون تمييز مخصص بصيغة #RRGGBB</translation>
+    </message>
+    <message>
+      <source>Custom color</source>
+      <translation>لون مخصص</translation>
+    </message>
+    <message>
       <source>Custom copy of %1</source>
       <translation>نسخة مخصصة من %1</translation>
       <extracomment>App-authored editable defaults or provenance for a newly created/imported profile or explicitly saved copy. Existing saved/imported metadata remains verbatim. Never translate filenames, hashes or source IDs substituted for placeholders.</extracomment>
@@ -1132,6 +1148,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Dance</source>
       <translation>موسيقى رقص</translation>
+    </message>
+    <message>
+      <source>Dark</source>
+      <translation>داكن</translation>
     </message>
     <message>
       <source>Date modified</source>
@@ -1610,6 +1630,14 @@ Do you want to delete it anyway?</source>
       <extracomment>Qt fallback file chooser caption. Navigation refers to folders/files, never audio playback or signal routing. User filenames and paths must remain unchanged.</extracomment>
     </message>
     <message>
+      <source>Follow system</source>
+      <translation>اتباع النظام</translation>
+    </message>
+    <message>
+      <source>Follow system switches between light and dark with your system setting, and uses high contrast when it is turned on. Accent colors are adjusted where needed so text stays readable.</source>
+      <translation>يبدّل خيار «اتباع النظام» بين الفاتح والداكن حسب إعداد نظامك، ويستخدم التباين العالي عند تشغيله. تُعدَّل ألوان التمييز عند الحاجة ليبقى النص مقروءًا.</translation>
+    </message>
+    <message>
       <source>Forward</source>
       <translation>تقدّم</translation>
       <extracomment>Qt fallback file chooser caption. Navigation refers to folders/files, never audio playback or signal routing. User filenames and paths must remain unchanged.</extracomment>
@@ -1682,6 +1710,10 @@ Do you want to delete it anyway?</source>
       <extracomment>Qt fallback file chooser caption. Navigation refers to folders/files, never audio playback or signal routing. User filenames and paths must remain unchanged.</extracomment>
     </message>
     <message>
+      <source>Gold</source>
+      <translation>ذهبي</translation>
+    </message>
+    <message>
       <source>Gray</source>
       <translation>رمادي</translation>
     </message>
@@ -1708,6 +1740,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Hide advanced controls</source>
       <translation>إخفاء عناصر التحكم المتقدمة</translation>
+    </message>
+    <message>
+      <source>High contrast</source>
+      <translation>تباين عالٍ</translation>
     </message>
     <message>
       <source>High pass</source>
@@ -2140,6 +2176,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Library exceeds 16 MiB.</source>
       <translation>تتجاوز المكتبة 16 MiB.</translation>
+    </message>
+    <message>
+      <source>Light</source>
+      <translation>فاتح</translation>
     </message>
     <message>
       <source>Limiter</source>
@@ -2698,6 +2738,10 @@ Do you want to delete it anyway?</source>
       <extracomment>Cable setup launch progress. %1 is stable VB-CABLE name. Opening installer, not claim of successful installation.</extracomment>
     </message>
     <message>
+      <source>Orange</source>
+      <translation>برتقالي</translation>
+    </message>
+    <message>
       <source>Outdoor speaker</source>
       <translation>مكبر صوت للاستخدام الخارجي</translation>
       <extracomment>Speaker designed for outdoor use; not an output device selector.</extracomment>
@@ -2784,6 +2828,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Piano</source>
       <translation>بيانو</translation>
+    </message>
+    <message>
+      <source>Pink</source>
+      <translation>وردي</translation>
     </message>
     <message>
       <source>Pink noise</source>
@@ -2949,6 +2997,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Punchy Bass</source>
       <translation>جهير قوي</translation>
+    </message>
+    <message>
+      <source>Purple</source>
+      <translation>بنفسجي</translation>
     </message>
     <message>
       <source>Quiet logarithmic sweep</source>
@@ -3122,6 +3174,10 @@ Do you want to delete it anyway?</source>
       <extracomment>Qt fallback file chooser caption. Navigation refers to folders/files, never audio playback or signal routing. User filenames and paths must remain unchanged.</extracomment>
     </message>
     <message>
+      <source>Red</source>
+      <translation>أحمر</translation>
+    </message>
+    <message>
       <source>Redo</source>
       <translation>إعادة</translation>
       <extracomment>Reapply the last undone text edit; does not reset the audio profile.</extracomment>
@@ -3231,6 +3287,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Reset</source>
       <translation>إعادة الضبط</translation>
+    </message>
+    <message>
+      <source>Reset accent</source>
+      <translation>إعادة تعيين لون التمييز</translation>
     </message>
     <message>
       <source>Reset all</source>
@@ -3899,6 +3959,10 @@ Do you want to delete it anyway?</source>
       <extracomment>Speaker used for surround audio channels; not an app surround-mode toggle.</extracomment>
     </message>
     <message>
+      <source>System accent color</source>
+      <translation>لون تمييز النظام</translation>
+    </message>
+    <message>
       <source>System response profile editor opened. Saved profiles are available in the equipment library.</source>
       <translation>تم فتح محرر ملف تعريف استجابة النظام. تتوفر ملفات التعريف المحفوظة في مكتبة المعدات.</translation>
     </message>
@@ -3915,6 +3979,10 @@ Do you want to delete it anyway?</source>
       <source>Tail must be between 0 and 30 seconds</source>
       <extracomment>Standalone CLI --tail appends this many seconds of zero input after the source to render delay/reverb decay. Inclusive range 0–30 seconds; not animal anatomy, input duration or reverb decay parameter. Audio processing and flag syntax stay invariant.</extracomment>
       <translation>يجب أن تكون مدة تلاشي المؤثرات بين 0 و30 ثانية</translation>
+    </message>
+    <message>
+      <source>Teal</source>
+      <translation>أزرق مخضر</translation>
     </message>
     <message>
       <source>Teal: correction EQ. Orange: measured response, when supplied. Vertical scale is relative dB.</source>
@@ -4017,6 +4085,14 @@ Do you want to delete it anyway?</source>
     <message>
       <source>The update's release signature is missing or invalid. Nothing was installed.</source>
       <translation>توقيع إصدار التحديث مفقود أو غير صالح. لم يُثبَّت أي شيء.</translation>
+    </message>
+    <message>
+      <source>Theme</source>
+      <translation>السمة</translation>
+    </message>
+    <message>
+      <source>Theme default</source>
+      <translation>الافتراضي للسمة</translation>
     </message>
     <message>
       <source>This Studio layout has more channels than the output device. Use offline editing or select a compatible device.</source>

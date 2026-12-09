@@ -3,6 +3,7 @@
 #include "studio_model.h"
 #include "studio_name_text.h"
 #include "localization.h"
+#include "theme.h"
 #include <QWidget>
 #include <QPainter>
 #include <QMouseEvent>
@@ -67,14 +68,14 @@ protected:
     }
     void paintEvent(QPaintEvent *) override {
         QPainter p(this);p.setRenderHint(QPainter::Antialiasing);
-        if(spatial_){p.setPen(QColor("#43536a"));p.drawRoundedRect(rect().adjusted(width()*3/10,100,-width()*3/10,-100),8,8);}
+        if(spatial_){p.setPen(::soundcurrent::theme::current().outline);p.drawRoundedRect(rect().adjusted(width()*3/10,100,-width()*3/10,-100),8,8);}
         for(int c=0;c<names_.size();++c){const auto r=channelRect(c);if(r.isEmpty())continue;p.setPen(palette().text().color());
             p.drawText(r.adjusted(2,0,-2,-34),Qt::AlignCenter,fontMetrics().elidedText(names_[c],Qt::ElideRight,int(r.width()-4)));
-            const QRectF bar(r.left()+4,r.top()+23,r.width()-8,12);p.fillRect(bar,QColor("#273345"));
+            const QRectF bar(r.left()+4,r.top()+23,r.width()-8,12);p.fillRect(bar,::soundcurrent::theme::current().track);
             const auto fraction=[](float a){return std::clamp((20.*std::log10(std::max(1e-6,double(a)))+60)/60,0.,1.);};
-            const double f=fraction(levels_[std::size_t(c)]);const auto color=levels_[std::size_t(c)]>=.89125f?QColor("#f16b76"):levels_[std::size_t(c)]>=.5f?QColor("#e6b450"):QColor("#50d1ba");
+            const double f=fraction(levels_[std::size_t(c)]);const auto color=levels_[std::size_t(c)]>=.89125f? ::soundcurrent::theme::current().danger:levels_[std::size_t(c)]>=.5f? ::soundcurrent::theme::current().warning: ::soundcurrent::theme::current().ok;
             p.fillRect(QRectF(bar.left(),bar.top(),bar.width()*f,bar.height()),color);
-            const auto hold=held_[std::size_t(c)];p.setPen(hold>=1?QColor("#f16b76"):palette().text().color());
+            const auto hold=held_[std::size_t(c)];p.setPen(hold>=1? ::soundcurrent::theme::current().danger:palette().text().color());
             const double x=bar.left()+bar.width()*fraction(hold);p.drawLine(QPointF(x,bar.top()),QPointF(x,bar.bottom()));
             const QString text=hold>1e-6f?QLocale().toString(20*std::log10(hold),'f',1)+SC_TR(" dBFS"):SC_TR("−∞ dBFS");
             p.drawText(r.adjusted(2,36,-2,0),Qt::AlignRight|Qt::AlignVCenter,text);
@@ -103,10 +104,10 @@ public:
     std::function<void(double,double)> onEdited;
 protected:
     void paintEvent(QPaintEvent *) override {
-        QPainter p(this);p.setRenderHint(QPainter::Antialiasing);const auto r=field();p.setPen(QColor("#8fa2bb"));p.drawRect(r);p.drawLine(QPointF(r.center().x(),r.top()),QPointF(r.center().x(),r.bottom()));p.drawLine(QPointF(r.left(),r.center().y()),QPointF(r.right(),r.center().y()));
+        QPainter p(this);p.setRenderHint(QPainter::Antialiasing);const auto r=field();p.setPen(::soundcurrent::theme::current().muted);p.drawRect(r);p.drawLine(QPointF(r.center().x(),r.top()),QPointF(r.center().x(),r.bottom()));p.drawLine(QPointF(r.left(),r.center().y()),QPointF(r.right(),r.center().y()));
         p.setPen(palette().text().color());p.drawText(QRectF(0,0,width(),25),Qt::AlignCenter,SC_TR("Front left")+QStringLiteral(" / ")+SC_TR("Front right"));
         p.drawText(QRectF(0,height()-25,width(),25),Qt::AlignCenter,SC_TR("Rear left")+QStringLiteral(" / ")+SC_TR("Rear right"));
-        p.setBrush(QColor("#50d1ba"));p.drawEllipse(QPointF(r.center().x()+position_.x()*r.width()/2,r.center().y()+position_.y()*r.height()/2),7,7);
+        p.setBrush(::soundcurrent::theme::current().ok);p.drawEllipse(QPointF(r.center().x()+position_.x()*r.width()/2,r.center().y()+position_.y()*r.height()/2),7,7);
     }
     void mousePressEvent(QMouseEvent *e) override {if(e->button()==Qt::LeftButton){setFocus();moveTo(e->position());}}
     void mouseMoveEvent(QMouseEvent *e) override {if(e->buttons()&Qt::LeftButton)moveTo(e->position());}
