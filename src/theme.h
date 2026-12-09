@@ -53,6 +53,9 @@ struct Palette {
     // Meaning, not decoration: level ranges, channels and comparison traces.
     QColor ok, warning, onWarning, warningDisabledFill, warningDisabledText, danger;
     QColor peak, left, reference;
+    // The normal range of level meters: the accent, or `ok` where the accent
+    // could be mistaken for the warning or clipping colors. Set by meterNormalFor.
+    QColor meterNormal;
 };
 
 inline double luminance(const QColor &c) {
@@ -147,8 +150,8 @@ inline Palette derivedPalette(const char *name, bool dark, const QColor &window,
     p.dark = dark;
     p.window = window; p.panel = panel; p.text = text;
     p.border = mix(panel, text, 0.18);
-    p.control = mix(panel, text, dark ? 0.10 : 0.07);
-    p.controlHover = mix(panel, text, dark ? 0.17 : 0.13);
+    p.control = mix(panel, text, 0.10);
+    p.controlHover = mix(panel, text, dark ? 0.17 : 0.16);
     p.controlBorder = mix(panel, text, dark ? 0.28 : 0.34);
     p.popup = mix(panel, text, 0.05);
     p.strong = mix(text, away, 0.6);
@@ -158,6 +161,14 @@ inline Palette derivedPalette(const char *name, bool dark, const QColor &window,
     p.grid = mix(p.plot, text, 0.16); p.gridStrong = mix(p.plot, text, 0.30);
     p.track = mix(panel, text, 0.13); p.outline = mix(panel, text, 0.28); p.groove = mix(panel, text, 0.22);
     p.handle = dark ? mix(text, away, 0.5) : p.handle;
+    // Saturated colors change luminance slowly when mixed, so make sure shapes
+    // still stand out: outlines, buttons, slider grooves and graph grids.
+    p.border = withContrast(p.border, panel, 1.4, text);
+    p.controlBorder = withContrast(p.controlBorder, panel, 2.2, text);
+    p.control = withContrast(p.control, panel, 1.15, text);
+    p.controlHover = withContrast(p.controlHover, panel, 1.3, text);
+    p.groove = withContrast(p.groove, panel, 1.5, text);
+    p.grid = withContrast(p.grid, p.plot, 1.35, text);
     p.muted = mix(text, window, 0.38);
     for (const auto &background : {panel, window, p.plot, p.popup}) p.muted = withContrast(p.muted, background, 4.6, text);
     p.disabledControl = mix(window, panel, 0.5);
@@ -174,7 +185,7 @@ inline Palette derivedPalette(const char *name, bool dark, const QColor &window,
 
 // True black, for OLED screens and dark rooms.
 inline Palette blackPalette() {
-    return derivedPalette("black", true, QColor("#000000"), QColor("#111111"), QColor("#e8e8e8"), QColor("#55d7c3"));
+    return derivedPalette("black", true, QColor("#000000"), QColor("#141414"), QColor("#e8e8e8"), QColor("#55d7c3"));
 }
 // Neutral gray with no blue tint.
 inline Palette graphitePalette() {
@@ -196,19 +207,19 @@ inline Palette forestPalette() {
     return derivedPalette("forest", true, QColor("#0e1a12"), QColor("#18281d"), QColor("#e6f0e6"), QColor("#7ccf6a"));
 }
 inline Palette winePalette() {
-    return derivedPalette("wine", true, QColor("#1c0d13"), QColor("#2a151e"), QColor("#f4e6eb"), QColor("#f07a9e"));
+    return derivedPalette("wine", true, QColor("#1c0d13"), QColor("#2e1722"), QColor("#f4e6eb"), QColor("#f07a9e"));
 }
 inline Palette espressoPalette() {
     return derivedPalette("espresso", true, QColor("#1b1512"), QColor("#28201b"), QColor("#f1e8e1"), QColor("#e0a15a"));
 }
 inline Palette skyPalette() {
-    return derivedPalette("sky", false, QColor("#e8f1fb"), QColor("#f8fbff"), QColor("#0f1e33"), QColor("#1d6fd1"));
+    return derivedPalette("sky", false, QColor("#e2ecf8"), QColor("#f8fbff"), QColor("#0f1e33"), QColor("#1d6fd1"));
 }
 inline Palette mintPalette() {
-    return derivedPalette("mint", false, QColor("#e7f5ee"), QColor("#f7fdf9"), QColor("#10261b"), QColor("#14875a"));
+    return derivedPalette("mint", false, QColor("#ddefe5"), QColor("#f7fdf9"), QColor("#10261b"), QColor("#14875a"));
 }
 inline Palette rosePalette() {
-    return derivedPalette("rose", false, QColor("#fbecef"), QColor("#fff8f9"), QColor("#2e1219"), QColor("#c2335e"));
+    return derivedPalette("rose", false, QColor("#f6e2e7"), QColor("#fff8f9"), QColor("#2e1219"), QColor("#c2335e"));
 }
 inline Palette lavenderPalette() {
     return derivedPalette("lavender", false, QColor("#efebfa"), QColor("#fbf9ff"), QColor("#1d1733"), QColor("#6c4fd0"));
@@ -216,10 +227,10 @@ inline Palette lavenderPalette() {
 
 // Green and amber text on black, like an old terminal.
 inline Palette phosphorPalette() {
-    return derivedPalette("phosphor", true, QColor("#020a04"), QColor("#06150a"), QColor("#7dff9a"), QColor("#39ff6a"));
+    return derivedPalette("phosphor", true, QColor("#020a04"), QColor("#0b1f10"), QColor("#7dff9a"), QColor("#39ff6a"));
 }
 inline Palette amberPalette() {
-    return derivedPalette("amber", true, QColor("#0c0700"), QColor("#191004"), QColor("#ffc35c"), QColor("#ffb000"));
+    return derivedPalette("amber", true, QColor("#0c0700"), QColor("#21160a"), QColor("#ffc35c"), QColor("#ffb000"));
 }
 
 // A theme built around any background color: light or dark text is chosen to
@@ -229,10 +240,18 @@ inline Palette backgroundPalette(const char *name, const QColor &chosen, const Q
     background.setAlpha(255);
     const bool dark = readableOn(background) == QColor(Qt::white);
     const QColor away = dark ? QColor(Qt::black) : QColor(Qt::white);
-    const QColor text = dark ? mix(QColor(Qt::white), background, 0.06) : mix(QColor(Qt::black), background, 0.10);
-    const QColor window = withContrast(background, text, 8.0, away);
-    // Panels sit a little lighter than the window, as in the built-in themes.
-    const QColor panel = withContrast(mix(window, QColor(Qt::white), dark ? 0.06 : 0.45), text, 8.0, away);
+    const QColor text = dark ? mix(QColor(Qt::white), background, 0.03) : mix(QColor(Qt::black), background, 0.05);
+    QColor window = withContrast(background, text, 9.5, away);
+    // On a dark background, panels sit deeper than the window: lifting them
+    // would take away contrast the text needs. On a light one they sit lighter.
+    QColor panel = dark ? mix(window, QColor(Qt::black), 0.25)
+                        : withContrast(mix(window, QColor(Qt::white), 0.45), text, 9.5, away);
+    // At the extremes there is no room that way: a black window gets lifted
+    // panels, and a white window is toned down so white panels stand out.
+    if (contrast(panel, window) < 1.15) {
+        if (dark) panel = withContrast(window, window, 1.15, QColor(Qt::white));
+        else window = withContrast(window, panel, 1.15, QColor(Qt::black));
+    }
     QColor accent = accentWanted;
     if (!accent.isValid()) {
         // An accent across the color wheel from the background; teal for grays.
@@ -339,6 +358,18 @@ inline void useAccent(Palette &p, const QColor &chosen) {
     p.accentDisabledBorder = mix(p.accent, p.disabledBorder, 0.5);
 }
 
+// Level meters show the accent in their normal range, unless it could be read as
+// a warning or clipping level (red, orange, yellow, pink and the like) or is too
+// gray to read as a level; then they keep the theme's normal-level color.
+inline QColor meterNormalFor(const Palette &p) {
+    const QColor &accent = p.accent;
+    const auto hueGap = [](int a, int b) { const int d = std::abs(a - b) % 360; return std::min(d, 360 - d); };
+    if (accent.hsvHue() < 0 || accent.hsvSaturationF() < 0.35f || contrast(accent, p.track) < 2.0) return p.ok;
+    for (const auto &meaning : {p.warning, p.danger})
+        if (meaning.hsvHue() >= 0 && hueGap(accent.hsvHue(), meaning.hsvHue()) < 45) return p.ok;
+    return accent;
+}
+
 class Manager : public QObject {
 public:
     static Manager &instance() { static Manager manager; return manager; }
@@ -414,6 +445,7 @@ public:
         palette_ = paletteFor(effective, background_);
         if (accent_ == Accent::System) useAccent(palette_, systemAccent_);
         else if (accent_ == Accent::Custom) useAccent(palette_, custom_);
+        palette_.meterNormal = meterNormalFor(palette_);
         if (auto *app = qobject_cast<QApplication *>(QCoreApplication::instance())) {
             app->setPalette(qtPalette(palette_));
             app->setStyleSheet(styleSheet(palette_));

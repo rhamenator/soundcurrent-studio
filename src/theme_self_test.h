@@ -29,9 +29,16 @@ inline QString contrastProblem(const Palette &p) {
         {"text on warning", p.onWarning, p.warning, 4.5},
         {"disabled selected text", p.accentDisabledText, p.accentDisabledFill, 3},
         {"disabled warning text", p.warningDisabledText, p.warningDisabledFill, 3},
-        {"normal level", p.ok, p.window, 3}, {"warning level", p.warning, p.window, 3}, {"clip level", p.danger, p.window, 3},
+        {"normal level", p.ok, p.window, 3}, {"normal meter level", p.meterNormal, p.window, 3},
+        {"normal meter level on its track", p.meterNormal, p.track, 2}, {"warning level", p.warning, p.window, 3}, {"clip level", p.danger, p.window, 3},
         {"left channel on graph", p.left, p.plot, 3}, {"peak on graph", p.peak, p.plot, 3},
         {"reference on graph", p.reference, p.plot, 3}, {"warning on graph", p.warning, p.plot, 3},
+        // Shapes, not text: panels stand apart from the window and controls show their edges.
+        // High contrast keeps fills black and marks them with strong borders instead.
+        {"panel on window", p.panel, p.window, contrast(p.border, p.window) >= 3 ? 1 : 1.1},
+        {"control edge on panel", p.controlBorder, p.panel, 2},
+        {"control on panel", p.control, p.panel, contrast(p.controlBorder, p.panel) >= 3 ? 1 : 1.12}, {"slider groove on panel", p.groove, p.panel, 1.4},
+        {"graph grid", p.grid, p.plot, 1.3},
     };
     for (const auto &pair : pairs) {
         const double ratio = contrast(pair.fg, pair.bg);
@@ -67,6 +74,11 @@ inline void checkThemeContrast() {
         for (const auto &accent : accents) {
             auto p = base;
             useAccent(p, accent);
+            p.meterNormal = meterNormalFor(p);
+            // Accents that could be read as warning or clipping leave the meters' normal color alone.
+            for (const auto *confusable : {"#f0605d", "#f5913d", "#e8c33a", "#f06ab2", "#ff0000", "#ffff00", "#808080"})
+                if (accent == QColor(confusable) && p.meterNormal != p.ok)
+                    qFatal("%s theme: accent %s colors the meters' normal range", qPrintable(p.name), confusable);
             const auto problem = contrastProblem(p);
             if (!problem.isEmpty())
                 qFatal("%s (accent %s)", qPrintable(problem), qPrintable(accent.isValid() ? accent.name() : QStringLiteral("default")));
@@ -147,6 +159,7 @@ inline void selfTestThemes(QWidget *root, QWidget *sample) {
         !swatches[1]->isChecked() || swatches[0]->isChecked() || accent->currentData().toInt() != int(Accent::Custom) ||
         QSettings().value("appearance/customAccent").toString() != blue.name())
         qFatal("Choosing an accent swatch did not apply and remember it");
+    if (current().meterNormal != current().accent) qFatal("A blue accent did not reach the level meters");
     if (!qApp->styleSheet().contains(current().accentFill.name()))
         qFatal("The chosen accent did not reach the style sheet");
     // Color codes typed by a person, not interface text.
