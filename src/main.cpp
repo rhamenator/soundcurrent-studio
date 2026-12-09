@@ -1710,7 +1710,7 @@ protected:
         const auto minimum = dragging_ > 0 ? bands_[dragging_ - 1].frequency * 1.02 : 20.0;
         const auto maximum = dragging_ + 1 < bands_.size() ? bands_[dragging_ + 1].frequency / 1.02 : 20000.0;
         frequency = std::clamp(frequency, minimum, maximum);
-        const auto gain = std::clamp(std::round(gainForY(event->position().y(), plot) * 2) / 2, -12.0, 12.0);
+        const auto gain = std::clamp(std::round(gainForY(event->position().y(), plot) * 10) / 10, -12.0, 12.0);
         onMove(dragging_, std::round(frequency), gain);
     }
 
@@ -1744,7 +1744,7 @@ protected:
             const QPointF point(xForFrequency(band.frequency, plot), yForGain(band.gain, plot));
             if (std::hypot(event->position().x() - point.x(), event->position().y() - point.y()) < 22) return;
         }
-        const auto gain = std::clamp(std::round(gainForY(event->position().y(), plot) * 2) / 2, -12.0, 12.0);
+        const auto gain = std::clamp(std::round(gainForY(event->position().y(), plot) * 10) / 10, -12.0, 12.0);
         awaitingRelease_ = true;
         onAdd(std::round(frequencyForX(event->position().x(), plot)), gain);
     }
@@ -2102,6 +2102,7 @@ protected:
 
 class BandScrollArea : public QScrollArea {
 public:
+    std::function<void()> onResize;
     QSize minimumSizeHint() const override {
         auto hint = QScrollArea::minimumSizeHint();
         hint.setWidth(0);
@@ -2119,6 +2120,51 @@ protected:
         auto hint = QScrollArea::viewportSizeHint();
         hint.setWidth(0);
         return hint;
+    }
+    void resizeEvent(QResizeEvent *event) override {
+        QScrollArea::resizeEvent(event);
+        if (onResize) onResize();
+    }
+};
+
+// Gain scale beside the band sliders. Tick positions come from a band slider's own
+// handle positions, so they line up with the grooves in every style and theme.
+class BandScale : public QWidget {
+public:
+    std::function<QSlider *()> reference;
+    explicit BandScale(QWidget *parent = nullptr) : QWidget(parent) {
+        setFixedWidth(QFontMetrics(font()).horizontalAdvance(QLocale().toString(-12) + QStringLiteral("  ")) + 6);
+        setSizePolicy(QSizePolicy::Fixed, QSizePolicy::Expanding);
+    }
+protected:
+    void changeEvent(QEvent *event) override {
+        QWidget::changeEvent(event);
+        if (event->type() == QEvent::FontChange || event->type() == QEvent::LocaleChange)
+            setFixedWidth(QFontMetrics(font()).horizontalAdvance(QLocale().toString(-12) + QStringLiteral("  ")) + 6);
+    }
+    void paintEvent(QPaintEvent *) override {
+        auto *slider = reference ? reference() : nullptr;
+        if (!slider || !slider->isVisible()) return;
+        QStyleOptionSlider option;
+        option.initFrom(slider);
+        option.orientation = Qt::Vertical;
+        option.minimum = slider->minimum();
+        option.maximum = slider->maximum();
+        option.upsideDown = !slider->invertedAppearance();
+        option.subControls = QStyle::SC_SliderHandle | QStyle::SC_SliderGroove;
+        QPainter painter(this);
+        const auto &colors = ::soundcurrent::theme::current();
+        const int right = width() - 3;
+        for (const int db : {12, 6, 0, -6, -12}) {
+            option.sliderPosition = option.sliderValue = db * slider->maximum() / 12;
+            const QRect handle = slider->style()->subControlRect(QStyle::CC_Slider, &option, QStyle::SC_SliderHandle, slider);
+            const int y = mapFromGlobal(slider->mapToGlobal(handle.center())).y();
+            painter.setPen(db == 0 ? colors.strong : colors.muted);
+            painter.drawLine(right - 3, y, right, y);
+            const QString label = (db > 0 ? QStringLiteral("+") : QString()) + QLocale().toString(db);
+            const QRect box(0, y - fontMetrics().height() / 2, right - 5, fontMetrics().height());
+            painter.drawText(box, Qt::AlignRight | Qt::AlignVCenter, label);
+        }
     }
 };
 
@@ -2162,6 +2208,7 @@ public:
         scroll_ = new QScrollArea;
         scroll_->setLayoutDirection(Qt::LeftToRight);
         scroll_->setWidgetResizable(true);
+        scroll_->viewport()->installEventFilter(this);
         tabs_ = new QTabWidget;
         tabs_->setObjectName("mainPages");
         tabs_->setUsesScrollButtons(true);
@@ -2833,7 +2880,7 @@ public:
         gainBox_ = new soundcurrent::AcceleratingDoubleSpinBox;
         gainBox_->setRange(-12, 12);
         gainBox_->setDecimals(1);
-        gainBox_->setSingleStep(0.5);
+        gainBox_->setSingleStep(0.1);
         gainBox_->setSuffix(" dB");
         gainBox_->setAccessibleName(SC_TR("Selected band gain"));
         gainBox_->setSizePolicy(QSizePolicy::Expanding,QSizePolicy::Fixed);
@@ -2877,7 +2924,15 @@ public:
         bandScroll_->setHorizontalScrollBarPolicy(Qt::ScrollBarAsNeeded);
         bandScroll_->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
         bandScroll_->setFixedHeight(235);
-        eqLayout->addWidget(bandScroll_);
+        static_cast<BandScrollArea *>(bandScroll_)->onResize = [this] { scheduleBandFit(); };
+        bandScale_ = new BandScale;
+        bandScale_->setObjectName("bandGainScale");
+        bandScale_->reference = [this]() -> QSlider * { return sliders_.isEmpty() ? nullptr : sliders_.front(); };
+        auto *bandRow = new QHBoxLayout;
+        bandRow->setSpacing(0);
+        bandRow->addWidget(bandScale_);
+        bandRow->addWidget(bandScroll_, 1);
+        eqLayout->addLayout(bandRow);
         auto *meterHelp = new QLabel(SC_TR("Bars beside the sliders show estimated post-EQ levels. Red peak text warns of possible clipping."));
         meterHelp->setWordWrap(true);
         eqLayout->addWidget(meterHelp);
@@ -3135,6 +3190,7 @@ public:
 
 protected:
     bool eventFilter(QObject *watched, QEvent *event) override {
+        if (event->type() == QEvent::Resize && scroll_ && watched == scroll_->viewport()) scheduleBandFit();
         if (watched == peakStatus_ && event->type() == QEvent::FontChange) reservePeakStatusSpace();
         if (event->type() == QEvent::Wheel && scroll_ &&
             (!qobject_cast<QWidget *>(watched) || qobject_cast<QWidget *>(watched)->window()==this || qobject_cast<QWidget *>(watched)->window()->property("soundcurrentSetupDialog").toBool())) {
@@ -3276,13 +3332,40 @@ public:
         }
         countBox_->setValue(16);QCoreApplication::processEvents();
         if(sliders_.size()!=16 || frequencyButtons_.size()!=16)qFatal("Sixteenth band was not added");
-        if(bandScroll_->widget()->width()-width15!=63){qWarning()<<"Band widths"<<width15<<bandScroll_->widget()->width()<<"minimum"<<bandScroll_->widget()->minimumWidth()<<"sliders"<<sliders_.size();qFatal("15-to-16 band scaling changed by an unexpected amount");}
-        for(auto *slider:sliders_)if(slider->size()!=slider15 || slider->height()<140)qFatal("Adding band 16 resized existing sliders");
+        fitBandControls();QCoreApplication::processEvents();
+        {   const int visible=bandScroll_->width()-2*bandScroll_->frameWidth();
+            int column=kMinBandColumn;auto *row=bandScroll_->widget()->layout();for(int i=0;i<row->count();++i)column=std::max(column,row->itemAt(i)->minimumSize().width()+row->spacing());for(auto *caption:frequencyButtons_)column=std::max(column,caption->fontMetrics().horizontalAdvance(caption->text())+kBandCaptionPadding);
+            const int expected=std::max(16*column,visible);
+            if(std::abs(bandScroll_->widget()->width()-expected)>1){qWarning()<<"Band widths"<<width15<<bandScroll_->widget()->width()<<"expected"<<expected;qFatal("The band strip does not fit the window width");}
+            if(visible>=16*column && bandScroll_->horizontalScrollBar()->maximum()>0)qFatal("The band strip scrolls although the bands fit");
+        }
+        for(auto *slider:sliders_)if(slider->size()!=sliders_.front()->size() || (bandScroll_->horizontalScrollBar()->maximum()==0 && slider->height()!=slider15.height()))qFatal("Adding band 16 changed the slider height or made columns uneven");
+        if(sliders_.front()->maximum()!=12*kBandSliderSteps || sliders_.front()->singleStep()!=1)qFatal("Band sliders do not move in 0.1 dB steps");
+        if(!bandScale_ || !bandScale_->isVisible() || bandScale_->width()<=0)qFatal("The dB scale beside the band sliders is missing");
+        {   // Fitting settles: a second fit changes nothing, and resizing narrow, wide, short or tall does not make the strip creep.
+            const auto settle=[this]{fitBandControls();QCoreApplication::processEvents();fitBandControls();QCoreApplication::processEvents();};
+            settle();const QSize fitted=bandScroll_->widget()->size();fitBandControls();QCoreApplication::processEvents();
+            if(bandScroll_->widget()->size()!=fitted)qFatal("The band strip keeps resizing after it was fitted");
+            const QSize was=size();
+            for(const QSize trial:{QSize(700,620),QSize(1400,620),QSize(1400,1000),QSize(700,1000),was}){
+                resize(trial);settle();const QSize first=bandScroll_->widget()->size();settle();
+                if(bandScroll_->widget()->size()!=first){qWarning()<<"Band strip"<<first<<bandScroll_->widget()->size()<<"window"<<trial;qFatal("The band strip creeps after a resize");}
+                if(bandScroll_->widget()->height()>kMaxBandStrip && bandScroll_->widget()->height()>bandScroll_->widget()->minimumSizeHint().height())qFatal("The band strip grew past its maximum");
+            }
+            if(sliders_.front()->pageStep()!=kBandSliderSteps)qFatal("Page Up/Down does not move a band 1 dB");
+        }
         auto *bar=bandScroll_->horizontalScrollBar();bar->setValue(bar->maximum());QCoreApplication::processEvents();
         const QRect last(frequencyButtons_.back()->mapTo(bandScroll_->viewport(),QPoint()),frequencyButtons_.back()->size());
         if(!bandScroll_->viewport()->rect().intersects(last))qFatal("Band 16 cannot be reached by scrolling");
         if(curve_->geometry()!=curveGeometry || outputGain_->geometry()!=outputGeometry)qFatal("Band-count change moved unrelated controls");
-        bar->setValue(0);countBox_->setValue(original);QCoreApplication::processEvents();
+        bar->setValue(0);countBox_->setValue(31);QCoreApplication::processEvents();fitBandControls();QCoreApplication::processEvents();
+        {   int column=kMinBandColumn;auto *row=bandScroll_->widget()->layout();for(int i=0;i<row->count();++i)column=std::max(column,row->itemAt(i)->minimumSize().width()+row->spacing());for(auto *caption:frequencyButtons_)column=std::max(column,caption->fontMetrics().horizontalAdvance(caption->text())+kBandCaptionPadding);
+            const int visible=bandScroll_->width()-2*bandScroll_->frameWidth();
+            if((visible<31*column)!=(bandScroll_->horizontalScrollBar()->maximum()>0))qFatal("31 bands scroll sideways when they fit, or do not when they do not fit");
+            for(auto *slider:sliders_)if(slider->width()!=sliders_.front()->width())qFatal("31-band columns are uneven");
+            for(auto *caption:frequencyButtons_)if(caption->fontMetrics().horizontalAdvance(caption->text())+4>caption->width()){qWarning()<<caption->text()<<caption->width();qFatal("A band caption is cut off at 31 bands");}
+        }
+        countBox_->setValue(original);QCoreApplication::processEvents();
     }
     void selfTestCompleteSetup() {
         auto *toolbar=findChild<QToolBar *>("applicationCommands");auto *open=findChild<QPushButton *>("openCompleteSetup"),*save=findChild<QPushButton *>("saveCompleteSetup"),*saveAs=findChild<QPushButton *>("saveCompleteSetupAs"),*reset=findChild<QPushButton *>("resetApplication");
@@ -3962,9 +4045,9 @@ private:
             gainLabels_.append(value);
             column->addWidget(value);
             auto *slider = new QSlider(Qt::Vertical);
-            slider->setRange(-24, 24);
+            slider->setRange(-12 * kBandSliderSteps, 12 * kBandSliderSteps);
             slider->setSingleStep(1);
-            slider->setPageStep(2);
+            slider->setPageStep(kBandSliderSteps);
             slider->setMinimumHeight(140);
             slider->setAccessibleName(QString(SC_TR("Band %1 gain")).arg(QLocale().toString(i + 1)));
             slider->installEventFilter(this);
@@ -3980,6 +4063,9 @@ private:
             sliderRow->addWidget(level);
             column->addLayout(sliderRow, 1);
             auto *frequency = new QPushButton;
+            frequency->setMinimumWidth(0);
+            frequency->setSizePolicy(QSizePolicy::Ignored, QSizePolicy::Fixed);
+            frequency->setStyleSheet(QStringLiteral("padding-left:2px;padding-right:2px;"));
             frequency->setToolTip(SC_TR("Select this band to edit frequency, gain, and Q"));
             frequency->setAccessibleName(QString(SC_TR("Select band %1")).arg(QLocale().toString(i + 1)));
             frequencyButtons_.append(frequency);
@@ -3988,7 +4074,7 @@ private:
             connect(slider, &QSlider::valueChanged, this, [this, i](int value) {
                 if (changing_) return;
                 recordChange(sliders_[i]);
-                bands_[i].gain = value / 2.0;
+                bands_[i].gain = double(value) / kBandSliderSteps;
                 selectBand(int(i));
                 markCustom();
                 applyChanges();
@@ -3996,11 +4082,9 @@ private:
             });
             connect(frequency, &QPushButton::clicked, this, [this, i] { selectBand(int(i)); });
         }
-        const int bandStripWidth=std::max(760,int(bands_.size())*63);
-        container->setMinimumHeight(210);
+        container->setMinimumHeight(kMinBandStrip);
         bandScroll_->setWidget(container);
-        container->setFixedWidth(bandStripWidth);
-        container->resize(bandStripWidth,210);
+        fitBandControls();
         lastChangeSource_ = nullptr;
         if (lockButton_->isChecked()) updateControlsLock();
     }
@@ -4068,22 +4152,50 @@ private:
         ::soundcurrent::theme::repolish(peakStatus_);
     }
 
+    void scheduleBandFit() {
+        if (bandFitPending_) return;
+        bandFitPending_ = true;
+        QTimer::singleShot(0, this, [this] { bandFitPending_ = false; fitBandControls(); });
+    }
+
     void fitBandControls() {
         if(!bandScroll_ || !bandScroll_->widget())return;
         auto *body=bandScroll_->widget();body->layout()->invalidate();
-        const auto hint=body->sizeHint().expandedTo(body->minimumSizeHint());
-        // Keep one deterministic horizontal allocation per band. Platform font
-        // metrics must not make the strip jump when a sixteenth band is added;
-        // compact frequency captions fit inside the 63-pixel columns.
-        body->setFixedSize(std::max(760,int(bands_.size())*63),std::max(210,hint.height()));
-        bandScroll_->setFixedHeight(body->height()+bandScroll_->horizontalScrollBar()->sizeHint().height()+2*bandScroll_->frameWidth());
+        const int frame=2*bandScroll_->frameWidth();
+        // Columns share the visible width equally; the strip scrolls only when a
+        // column would be narrower than kMinBandColumn or than its own contents.
+        int column=kMinBandColumn;
+        if(auto *row=body->layout())for(int i=0;i<row->count();++i)column=std::max(column,row->itemAt(i)->minimumSize().width()+row->spacing());
+        // Captions must fit too (fonts differ: Noto Sans on Linux is wider than Segoe UI).
+        for(auto *caption:frequencyButtons_)column=std::max(column,caption->fontMetrics().horizontalAdvance(caption->text())+kBandCaptionPadding);
+        const int visible=std::max(0,bandScroll_->width()-frame);
+        const int width=std::max(int(bands_.size())*column,visible);
+        // Taller windows give taller sliders: take the page's spare height, and at
+        // least 40% of the page, within limits. The strip's own height is measured
+        // from what is shown now (bandStripHeight_), not from a freshly rebuilt body.
+        int height=bandStripHeight_>0?bandStripHeight_:kMinBandStrip;
+        if(scroll_ && scroll_->widget() && scroll_->viewport()->height()>0){
+            auto *content=scroll_->widget();
+            const int page=scroll_->viewport()->height();
+            const int needed=content->layout() && content->layout()->hasHeightForWidth()
+                ? content->layout()->totalHeightForWidth(scroll_->viewport()->width()) : content->sizeHint().height();
+            height=std::max(height+page-needed,page*2/5);
+        }
+        height=std::max(std::min(height,kMaxBandStrip),std::max(kMinBandStrip,body->minimumSizeHint().height()));
+        // Ignore one- or two-pixel differences from rounding so the strip settles.
+        if(bandStripHeight_>0 && std::abs(height-bandStripHeight_)<=2)height=bandStripHeight_;
+        bandStripHeight_=height;
+        if(body->width()!=width || body->height()!=height)body->setFixedSize(width,height);
+        const int bar=width>visible?bandScroll_->horizontalScrollBar()->sizeHint().height():0;
+        if(bandScroll_->height()!=height+bar+frame)bandScroll_->setFixedHeight(height+bar+frame);
+        if(bandScale_)bandScale_->update();
     }
 
     void syncBandControls() {
         changing_ = true;
         for (qsizetype i = 0; i < bands_.size(); ++i) {
             const auto &band = bands_[i];
-            sliders_[i]->setValue(std::lround(band.gain * 2));
+            sliders_[i]->setValue(int(std::lround(band.gain * kBandSliderSteps)));
             gainLabels_[i]->setText((band.gain > 0 ? "+" : "") + QLocale().toString(band.gain, 'g', 3));
             frequencyButtons_[i]->setText(frequencyLabel(band.frequency));
             if (frequencyButtons_[i]->property("selectedBand").toBool() != (i == selected_)) {
@@ -4955,6 +5067,14 @@ private:
     QVector<QSlider *> sliders_;
     QVector<QLabel *> gainLabels_;
     QVector<QPushButton *> frequencyButtons_;
+    BandScale *bandScale_ = nullptr;
+    bool bandFitPending_ = false;
+    int bandStripHeight_ = 0;
+    static constexpr int kBandSliderSteps = 10; // slider steps per dB
+    static constexpr int kMinBandColumn = 44;   // narrowest band column before the strip scrolls
+    static constexpr int kMinBandStrip = 210;
+    static constexpr int kMaxBandStrip = 520;
+    static constexpr int kBandCaptionPadding = 14; // caption button side padding, border and column spacing
     QVector<BandLevelMeter *> levelBars_;
     QTimer monitor_;
     QProcess volumeEvents_;
@@ -5641,7 +5761,7 @@ int main(int argc, char **argv) {
         band->setValue(2);
         band->setValue(4);
         band->setValue(6);
-        if (!undo->isEnabled() || gain->value() != 3.0) qFatal("EQ change was not recorded for Undo");
+        if (!undo->isEnabled() || std::abs(gain->value() - 0.6) > 0.01) qFatal("EQ change was not recorded for Undo");
         undo->click();
         band = firstBandSlider();
         if (!band || band->value() != 0 || presets->currentText() != "Flat")
