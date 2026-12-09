@@ -158,11 +158,29 @@ try {
   Assert ($installedUi.Count -eq 34) 'Installed UI qualification requires all catalog languages'
  }
  Assert-InstallIntact $directory 'all install steps and installed-app launches'
+ # Windows' installed apps run the registered Modify action: a copy of setup kept
+ # outside the install folder. It must repair a damaged install and be removed
+ # again by uninstalling.
+ $registration=Get-ItemProperty $uninstallKey
+ $repairSetup=([string]$registration.ModifyPath).Trim('"')
+ Assert ($registration.NoModify -eq 0 -and $repairSetup -and (Test-Path -LiteralPath $repairSetup)) 'Modify action does not point at a copy of setup'
+ Assert (-not $repairSetup.StartsWith($directory,[StringComparison]::OrdinalIgnoreCase)) 'Repair copy of setup must live outside the install folder'
+ $damaged=Join-Path $directory 'Qt6Core.dll'
+ $original=(Get-FileHash -LiteralPath $damaged).Hash
+ Set-Content -LiteralPath $damaged -Value $null -NoNewline
+ Remove-Item -LiteralPath (Join-Path $directory 'uninstall.exe') -Force
+ $fixture=@(Test-InstallIntact $directory)
+ Assert (($fixture -contains 'uninstall.exe is missing') -and @($fixture | Where-Object {$_ -like 'zero-length file \Qt6Core.dll *'}).Count -eq 1) ('Damage fixture did not damage the install: '+($fixture -join '; '))
+ Execute $repairSetup '/S'
+ Assert-InstallIntact $directory 'repair through the registered Modify action'
+ Assert ((Get-FileHash -LiteralPath $damaged).Hash -eq $original) 'Repair did not restore the emptied file'
+ Assert ((Get-Content -LiteralPath $marker) -eq 'preserve-file') 'Repair lost unknown user file'
  Execute (Join-Path $directory 'uninstall.exe') '/S'
  $deadline=[DateTime]::UtcNow.AddSeconds(30)
  while((Test-Path $uninstallKey) -and [DateTime]::UtcNow -lt $deadline){Start-Sleep -Milliseconds 100}
  Assert (!(Test-Path $uninstallKey)) 'Uninstaller registration remains'
  Assert (!(Test-Path $exe)) 'Application executable remains'
+ Assert (!(Test-Path -LiteralPath $repairSetup)) 'Uninstall left the repair copy of setup'
  foreach($caption in $owned){Assert (!(Test-Path -LiteralPath (Join-Path $shortcutFolder ($caption+'.lnk')))) 'Uninstaller left localized action shortcut'}
  Assert ((Get-ItemPropertyValue $settings $sentinel) -eq 'preserve-settings') 'Uninstall lost settings marker'
  Assert (Test-Path -LiteralPath $marker) 'Uninstall lost unknown user file'
