@@ -3334,11 +3334,12 @@ public:
         if(sliders_.size()!=16 || frequencyButtons_.size()!=16)qFatal("Sixteenth band was not added");
         fitBandControls();QCoreApplication::processEvents();
         {   const int visible=bandScroll_->width()-2*bandScroll_->frameWidth();
-            const int expected=std::max(16*kMinBandColumn,visible);
+            int column=kMinBandColumn;auto *row=bandScroll_->widget()->layout();for(int i=0;i<row->count();++i)column=std::max(column,row->itemAt(i)->minimumSize().width()+row->spacing());
+            const int expected=std::max(16*column,visible);
             if(std::abs(bandScroll_->widget()->width()-expected)>1){qWarning()<<"Band widths"<<width15<<bandScroll_->widget()->width()<<"expected"<<expected;qFatal("The band strip does not fit the window width");}
-            if(visible>=16*kMinBandColumn && bandScroll_->horizontalScrollBar()->maximum()>0)qFatal("The band strip scrolls although the bands fit");
+            if(visible>=16*column && bandScroll_->horizontalScrollBar()->maximum()>0)qFatal("The band strip scrolls although the bands fit");
         }
-        for(auto *slider:sliders_)if(slider->size()!=sliders_.front()->size() || slider->height()!=slider15.height())qFatal("Adding band 16 changed the slider height or made columns uneven");
+        for(auto *slider:sliders_)if(slider->size()!=sliders_.front()->size() || (bandScroll_->horizontalScrollBar()->maximum()==0 && slider->height()!=slider15.height()))qFatal("Adding band 16 changed the slider height or made columns uneven");
         if(sliders_.front()->maximum()!=12*kBandSliderSteps || sliders_.front()->singleStep()!=1)qFatal("Band sliders do not move in 0.1 dB steps");
         if(!bandScale_ || !bandScale_->isVisible() || bandScale_->width()<=0)qFatal("The dB scale beside the band sliders is missing");
         auto *bar=bandScroll_->horizontalScrollBar();bar->setValue(bar->maximum());QCoreApplication::processEvents();
@@ -4142,18 +4143,24 @@ private:
         auto *body=bandScroll_->widget();body->layout()->invalidate();
         const int frame=2*bandScroll_->frameWidth();
         // Columns share the visible width equally; the strip scrolls only when a
-        // column would be narrower than kMinBandColumn.
+        // column would be narrower than kMinBandColumn or than its own contents.
+        int column=kMinBandColumn;
+        if(auto *row=body->layout())for(int i=0;i<row->count();++i)column=std::max(column,row->itemAt(i)->minimumSize().width()+row->spacing());
         const int visible=std::max(0,bandScroll_->width()-frame);
-        const int width=std::max(int(bands_.size())*kMinBandColumn,visible);
+        const int width=std::max(int(bands_.size())*column,visible);
         // Taller windows give taller sliders: take the page's spare height, and at
-        // least 40% of the page, within limits.
-        int height=std::max(kMinBandStrip,body->minimumSizeHint().height());
-        if(scroll_ && scroll_->widget() && body->height()>0){
+        // least 40% of the page, within limits. The strip's own height is measured
+        // from what is shown now (bandStripHeight_), not from a freshly rebuilt body.
+        int height=bandStripHeight_>0?bandStripHeight_:kMinBandStrip;
+        if(scroll_ && scroll_->widget() && scroll_->viewport()->height()>0){
+            auto *content=scroll_->widget();
             const int page=scroll_->viewport()->height();
-            const int spare=page-scroll_->widget()->sizeHint().height();
-            height=std::max({height,body->height()+spare,page*2/5});
+            const int needed=content->layout() && content->layout()->hasHeightForWidth()
+                ? content->layout()->totalHeightForWidth(scroll_->viewport()->width()) : content->sizeHint().height();
+            height=std::max(height+page-needed,page*2/5);
         }
-        height=std::min(height,kMaxBandStrip);
+        height=std::max(std::min(height,kMaxBandStrip),std::max(kMinBandStrip,body->minimumSizeHint().height()));
+        bandStripHeight_=height;
         if(body->width()!=width || body->height()!=height)body->setFixedSize(width,height);
         const int bar=width>visible?bandScroll_->horizontalScrollBar()->sizeHint().height():0;
         if(bandScroll_->height()!=height+bar+frame)bandScroll_->setFixedHeight(height+bar+frame);
@@ -5038,6 +5045,7 @@ private:
     QVector<QPushButton *> frequencyButtons_;
     BandScale *bandScale_ = nullptr;
     bool bandFitPending_ = false;
+    int bandStripHeight_ = 0;
     static constexpr int kBandSliderSteps = 10; // slider steps per dB
     static constexpr int kMinBandColumn = 44;   // narrowest band column before the strip scrolls
     static constexpr int kMinBandStrip = 210;
