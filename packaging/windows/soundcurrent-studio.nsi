@@ -172,10 +172,16 @@ Section "SoundCurrent Studio" main
   ; Keep a copy of this setup outside the install folder and register it as
   ; the Modify action in Windows' installed apps. Running it again repairs the
   ; installation even when the app's own files, including uninstall.exe, are
-  ; damaged. A setup started from that copy has nothing to copy.
+  ; damaged. A setup started from the repair folder has nothing to copy, however
+  ; its path is spelled: it must never delete or replace itself.
   StrCpy $R8 "$LOCALAPPDATA\SoundCurrent\repair"
   StrCpy $R9 "$R8\SoundCurrent-Studio-setup.exe"
   StrCmp $EXEPATH $R9 repair_copy_ready
+  StrLen $R7 "$R8\"
+  StrCpy $R6 $EXEPATH $R7
+  StrCmp $R6 "$R8\" repair_copy_ready
+  ReadRegStr $R7 HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\SoundCurrentStudio" "ModifyPath"
+  StrCmp '"$EXEPATH"' $R7 repair_copy_ready
   CreateDirectory "$R8"
   ClearErrors
   CopyFiles /SILENT "$EXEPATH" "$R9.new"

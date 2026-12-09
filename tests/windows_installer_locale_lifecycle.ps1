@@ -169,7 +169,8 @@ try {
  $original=(Get-FileHash -LiteralPath $damaged).Hash
  Set-Content -LiteralPath $damaged -Value $null -NoNewline
  Remove-Item -LiteralPath (Join-Path $directory 'uninstall.exe') -Force
- Assert ((@(Test-InstallIntact $directory)).Count -eq 2) 'Damage fixture did not damage the install'
+ $fixture=@(Test-InstallIntact $directory)
+ Assert (($fixture -contains 'uninstall.exe is missing') -and @($fixture | Where-Object {$_ -like 'zero-length file \Qt6Core.dll *'}).Count -eq 1) ('Damage fixture did not damage the install: '+($fixture -join '; '))
  Execute $repairSetup '/S'
  Assert-InstallIntact $directory 'repair through the registered Modify action'
  Assert ((Get-FileHash -LiteralPath $damaged).Hash -eq $original) 'Repair did not restore the emptied file'
