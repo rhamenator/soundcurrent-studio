@@ -1878,27 +1878,6 @@ private:
     QList<QPushButton *> buttons_;
 };
 
-// Holds a scrolling footer at the height of its contents, capped at half its window.
-class FooterHeightKeeper final : public QObject {
-    QScrollArea *area_;
-public:
-    explicit FooterHeightKeeper(QScrollArea *area) : QObject(area), area_(area) {
-        area->widget()->installEventFilter(this);
-    }
-    bool eventFilter(QObject *, QEvent *event) override {
-        if (event->type() == QEvent::LayoutRequest || event->type() == QEvent::Resize || event->type() == QEvent::Show) {
-            auto *body = area_->widget();
-            auto *layout = body->layout();
-            const int width = area_->viewport()->width() > 0 ? area_->viewport()->width() : area_->width();
-            int needed = layout && layout->hasHeightForWidth() ? layout->totalHeightForWidth(width) : body->sizeHint().height();
-            if (area_->horizontalScrollBar()->isVisible()) needed += area_->horizontalScrollBar()->height();
-            if (auto *window = area_->window(); window && window->height() > 0) needed = std::min(needed, window->height() / 2);
-            if (needed > 0 && area_->minimumHeight() != needed) area_->setMinimumHeight(needed);
-        }
-        return false;
-    }
-};
-
 class BandLevelMeter : public QWidget {
 public:
     explicit BandLevelMeter(QWidget *parent = nullptr) : QWidget(parent) {
@@ -2346,9 +2325,6 @@ public:
         playbackScroll->setWidgetResizable(true);playbackScroll->setFrameShape(QFrame::NoFrame);
         playbackScroll->setWidget(playbackBar);playbackScroll->setSizePolicy(QSizePolicy::Expanding,QSizePolicy::Preferred);
         shellLayout->addWidget(playbackScroll);
-        // The footer keeps the height its controls need (up to half the window), so the page
-        // above shrinks first and output gain, balance and Quit stay in view in small windows.
-        playbackScroll->installEventFilter(new FooterHeightKeeper(playbackScroll));
         shellLayout->setSizeConstraint(QLayout::SetNoConstraint);
         auto *container = new ScrollPage;
         auto *root = new QVBoxLayout(container);
@@ -2455,7 +2431,9 @@ public:
         auto *commands=new CommandStrip({openStudio,saveStudio,openAll,saveAll,saveAllAs,undoAll,redoAll,resetAll});commands->setObjectName("applicationCommands");
         auto *openSettings=new QPushButton(SC_TR("Settings"));openSettings->setObjectName("openApplicationSettings");openSettings->setToolTip(SC_TR("Output, buffering, appearance, language, startup and updates"));connect(openSettings,&QPushButton::clicked,this,[this]{showSettings();});commandRow->addWidget(commands,1);commandRow->addWidget(openSettings);commandRow->addWidget(updateNow);commandRow->addWidget(quit);appActionLayout->addLayout(commandRow);
         auto *processingHeader=new QWidget;processingHeader->setObjectName("processingHeader");auto *processingHeaderLayout=new QHBoxLayout(processingHeader);processingHeaderLayout->setContentsMargins(6,0,6,0);
-        processingHeaderLayout->addWidget(studio_->automaticHeadroomControl());processingHeaderLayout->addWidget(studio_->bypassControl());processingHeaderLayout->addStretch(1);appActionLayout->addWidget(processingHeader);
+        processingHeaderLayout->addWidget(studio_->automaticHeadroomControl());processingHeaderLayout->addWidget(studio_->bypassControl());
+        // The processing switches sit at the right end of the tab bar, saving a header line.
+        tabs_->setCornerWidget(processingHeader, Qt::TopRightCorner);
         shellLayout->insertWidget(0,appActions);
         connect(openStudio,&QPushButton::clicked,studio_,&soundcurrent::studio::StudioPanel::openProfile);
         connect(saveStudio,&QPushButton::clicked,studio_,&soundcurrent::studio::StudioPanel::saveProfile);
@@ -3473,7 +3451,11 @@ public:
 public:
     void selfTestBandScaling() {
         const int original=countBox_->value();
-        for(int round=0;round<2;++round){fitBandControls();QCoreApplication::sendPostedEvents(nullptr,QEvent::LayoutRequest);QCoreApplication::processEvents();}
+        {   // Settle first: the page's scroll bar can still be showing from the previous size.
+            QSize last;QRect lastCurve;
+            for(int pass=0;pass<10;++pass){QCoreApplication::sendPostedEvents(nullptr,QEvent::LayoutRequest);QCoreApplication::processEvents();fitBandControls();QCoreApplication::sendPostedEvents(nullptr,QEvent::LayoutRequest);QCoreApplication::processEvents();
+                const QSize now=bandScroll_->widget()->size();const QRect curve=curve_->geometry();if(pass && now==last && curve==lastCurve)break;last=now;lastCurve=curve;}
+        }
         const QRect curveGeometry=curve_->geometry();
         const QRect outputGeometry=outputGain_->geometry();
         countBox_->setValue(15);
