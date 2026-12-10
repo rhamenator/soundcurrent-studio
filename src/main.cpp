@@ -1783,6 +1783,27 @@ private:
     bool awaitingRelease_ = false;
 };
 
+// Holds a scrolling footer at the height of its contents, capped at half its window.
+class FooterHeightKeeper final : public QObject {
+    QScrollArea *area_;
+public:
+    explicit FooterHeightKeeper(QScrollArea *area) : QObject(area), area_(area) {
+        area->widget()->installEventFilter(this);
+    }
+    bool eventFilter(QObject *, QEvent *event) override {
+        if (event->type() == QEvent::LayoutRequest || event->type() == QEvent::Resize || event->type() == QEvent::Show) {
+            auto *body = area_->widget();
+            auto *layout = body->layout();
+            const int width = area_->viewport()->width() > 0 ? area_->viewport()->width() : area_->width();
+            int needed = layout && layout->hasHeightForWidth() ? layout->totalHeightForWidth(width) : body->sizeHint().height();
+            if (area_->horizontalScrollBar()->isVisible()) needed += area_->horizontalScrollBar()->height();
+            if (auto *window = area_->window(); window && window->height() > 0) needed = std::min(needed, window->height() / 2);
+            if (needed > 0 && area_->minimumHeight() != needed) area_->setMinimumHeight(needed);
+        }
+        return false;
+    }
+};
+
 class BandLevelMeter : public QWidget {
 public:
     explicit BandLevelMeter(QWidget *parent = nullptr) : QWidget(parent) {
@@ -2230,6 +2251,9 @@ public:
         playbackScroll->setWidgetResizable(true);playbackScroll->setFrameShape(QFrame::NoFrame);
         playbackScroll->setWidget(playbackBar);playbackScroll->setSizePolicy(QSizePolicy::Expanding,QSizePolicy::Preferred);
         shellLayout->addWidget(playbackScroll);
+        // The footer keeps the height its controls need (up to half the window), so the page
+        // above shrinks first and output gain, balance and Quit stay in view in small windows.
+        playbackScroll->installEventFilter(new FooterHeightKeeper(playbackScroll));
         shellLayout->setSizeConstraint(QLayout::SetNoConstraint);
         auto *container = new ScrollPage;
         auto *root = new QVBoxLayout(container);
