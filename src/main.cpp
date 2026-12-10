@@ -1806,6 +1806,7 @@ public:
         buttonRow->setContentsMargins(0, 0, 0, 0);
         buttonRow->setSpacing(6);
         for (auto *button : buttons) {
+            buttons_.append(button);
             buttonRow->addWidget(button);
             button->installEventFilter(this);
         }
@@ -1823,7 +1824,12 @@ public:
         updateArrows();
     }
     QSize sizeHint() const override { return {area_->widget()->sizeHint().width(), area_->widget()->sizeHint().height()}; }
-    QSize minimumSizeHint() const override { return {back_->sizeHint().width() * 3, area_->widget()->sizeHint().height()}; }
+    // Never narrower than the widest command and both arrows, so one whole command always shows.
+    QSize minimumSizeHint() const override {
+        int widest = 0;
+        for (auto *button : buttons_) widest = std::max(widest, button->sizeHint().width());
+        return {widest + 2 * (back_->sizeHint().width() + layout()->spacing()), area_->widget()->sizeHint().height()};
+    }
     bool canScrollBack() const { return area_->horizontalScrollBar()->value() > 0; }
     bool canScrollForward() const { auto *bar = area_->horizontalScrollBar(); return bar->value() < bar->maximum(); }
     void scrollForward() { forward_->click(); }
@@ -1866,6 +1872,7 @@ private:
     }
     QScrollArea *area_ = nullptr;
     QToolButton *back_ = nullptr, *forward_ = nullptr;
+    QList<QPushButton *> buttons_;
 };
 
 // Holds a scrolling footer at the height of its contents, capped at half its window.
