@@ -217,7 +217,7 @@ int main(int argc,char **argv){soundcurrent::microphone::permit(true);QApplicati
      panel.applySettings(before);
  }
 // Settings live on the tab and apply as they change; invalid combinations are reported and keep the running analysis.
- {auto *low=panel.findChild<soundcurrent::ui::DetentSlider *>("analysisLow");auto *high=panel.findChild<soundcurrent::ui::DetentSlider *>("analysisHigh");auto *feedback=panel.findChild<QLabel *>("analysisFeedback");check(low && high && feedback,"settings controls missing");
+ {auto *low=dynamic_cast<soundcurrent::ui::DetentSlider *>(panel.findChild<QWidget *>("analysisLow"));auto *high=dynamic_cast<soundcurrent::ui::DetentSlider *>(panel.findChild<QWidget *>("analysisHigh"));auto *feedback=panel.findChild<QLabel *>("analysisFeedback");check(low && high && feedback,"settings controls missing");
   panel.toggleSettings();check(panel.settingsVisible(),"settings panel did not open");
   const auto old=panel.engine().settings.json();low->choose(10000);high->choose(1000);eventsUntil([&]{return !feedback->text().isEmpty();},5000);check(panel.engine().settings.json()==old && !feedback->text().isEmpty(),"invalid settings changed analyzer or failed silently");
   low->choose(100);high->choose(16000);eventsUntil([&]{return panel.engine().settings.low==100 && panel.engine().settings.high==16000 && feedback->text().isEmpty();},5000);check(panel.engine().settings.low==100 && panel.engine().settings.high==16000 && feedback->text().isEmpty(),"settings did not apply live");

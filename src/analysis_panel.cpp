@@ -271,7 +271,9 @@ protected:
         if(mode==View::Waveform){s.autoRange=false;s.ceiling=std::clamp(20*std::log10(waveLimit_)-3*steps,-120.,24.);onZoom(s);event->accept();return;}
         if(!frequencyAxisView()){event->ignore();return;}
         // Ctrl+wheel zooms the level axis: a smaller dB range shows detail, a larger one brings the noise floor into view.
-        if(event->modifiers()&Qt::ControlModifier){s.sensitivity=std::clamp(s.sensitivity-6*std::round(steps),24.,180.);if(s.sensitivity!=data->settings.sensitivity)onZoom(s);event->accept();return;}
+        // Touchpads and smooth wheels send small deltas: they add up to whole 6 dB steps.
+        if(event->modifiers()&Qt::ControlModifier){zoomSteps_+=steps;const double whole=std::trunc(zoomSteps_);event->accept();if(whole==0)return;zoomSteps_-=whole;
+            s.sensitivity=std::clamp(s.sensitivity-6*whole,24.,180.);if(s.sensitivity!=data->settings.sensitivity)onZoom(s);return;}
         const double z=std::pow(1.2,steps),f0=frequency(axisRatio(event->position())),low=s.low,upper=s.upper();
         if(s.scale==0){s.low=f0+(low-f0)/z;s.high=f0+(upper-f0)/z;}
         else{const double f=std::max(1.,f0);s.low=f*std::pow(std::max(1.,low)/f,1/z);s.high=f*std::pow(upper/f,1/z);}
@@ -512,6 +514,7 @@ private:
     static constexpr qint64 kStallMs=250; // no audio for this long = silence: the spectrogram keeps scrolling (black) in real time
     static constexpr double kTickSlackMs=4.;
     static constexpr qint64 kSpectrumLagFrames=1440; // 30 ms at 48 kHz: covers typical gaps between audio chunks
+    double zoomSteps_=0; // Ctrl+wheel movement not yet worth a whole zoom step
     std::deque<WaveColumn> waveCols_;int waveCap_=0;
     // Auto range grows at once (so nothing clips) but only shrinks after the signal has stayed lower for a while, so it cannot bounce.
     static double holdRange(double current,double target,QElapsedTimer &lowerSince){

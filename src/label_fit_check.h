@@ -67,7 +67,10 @@ inline QStringList unfittedText(QWidget *root, const QString &where) {
     for (auto *bar : root->findChildren<QTabBar *>()) {
         if (!bar->isVisible() || bar->window() != root->window()) continue;
         for (int i = 0; i < bar->count(); ++i) {
-            const int textWidth = bar->fontMetrics().horizontalAdvance(bar->tabText(i).remove(QLatin1Char('&')));
+            // "&&" shows one ampersand; a single "&" marks the shortcut letter and is not shown.
+            QString shown = bar->tabText(i);
+            shown.replace(QStringLiteral("&&"), QString(QChar(0x1))).remove(QLatin1Char('&')).replace(QChar(0x1), QLatin1Char('&'));
+            const int textWidth = bar->fontMetrics().horizontalAdvance(shown);
             if (bar->tabRect(i).width() < textWidth + 16)
                 problems << QStringLiteral("%1: tab \"%2\" is cut short").arg(where, bar->tabText(i));
         }

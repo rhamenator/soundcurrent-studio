@@ -6510,8 +6510,10 @@ int main(int argc, char **argv) {
     QLockFile instanceLock(QDir(runtime).filePath(previewInstance ? "soundcurrent-studio-preview.lock" : "soundcurrent-studio.lock"));
     instanceLock.setStaleLockTime(0);
     // A copy started by "Apply changes" waits for the previous copy to finish closing.
-    if (!instanceLock.tryLock(soundcurrent::i18n::restarted() ? 15000 : 200)) {
-        if (instanceLock.error() == QLockFile::LockFailedError) {
+    // It never hands off to the closing copy, which would leave nothing running.
+    const bool restartedCopy = soundcurrent::i18n::restarted();
+    if (!instanceLock.tryLock(restartedCopy ? 60000 : 200)) {
+        if (!restartedCopy && instanceLock.error() == QLockFile::LockFailedError) {
             QElapsedTimer timer;
             timer.start();
             while (timer.elapsed() < 2000) {
