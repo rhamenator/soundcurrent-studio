@@ -4302,8 +4302,8 @@ Unataka kuifuta hata hivyo?</translation>
       <translation>Alama za mpito</translation>
     </message>
     <message>
-      <source>Translation coverage: %1 of %2 messages. Missing translations use English. Language packs are unverified and await native-speaker review. Use Quit and reopen to apply changes.</source>
-      <translation>Ufunikaji wa tafsiri: ujumbe %1 kati ya %2. Tafsiri zinazokosekana hutumia Kiingereza. Vifurushi vya lugha havijathibitishwa na vinasubiri ukaguzi wa wazungumzaji wa asili. Tumia Toka na ufungue tena kutekeleza mabadiliko.</translation>
+      <source>Translation coverage: %1 of %2 messages. Missing translations use English. Language packs are unverified and await native-speaker review.</source>
+      <translation>Ufunikaji wa tafsiri: ujumbe %1 kati ya %2. Tafsiri zinazokosekana hutumia Kiingereza. Vifurushi vya lugha havijathibitishwa na vinasubiri ukaguzi wa wazungumzaji wa asili.</translation>
     </message>
     <message>
       <source>Treble Detail</source>

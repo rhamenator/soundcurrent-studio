@@ -4302,8 +4302,8 @@ Do you want to delete it anyway?</source>
       <translation>ट्रांज़िएंट चिह्न</translation>
     </message>
     <message>
-      <source>Translation coverage: %1 of %2 messages. Missing translations use English. Language packs are unverified and await native-speaker review. Use Quit and reopen to apply changes.</source>
-      <translation>अनुवाद कवरेज: %2 में से %1 संदेश। अनुपलब्ध अनुवाद के स्थान पर अंग्रेज़ी दिखाई जाती है। भाषा पैक असत्यापित हैं और मातृभाषी समीक्षा की प्रतीक्षा में हैं। बदलाव लागू करने के लिए ऐप से बाहर निकलें और दोबारा खोलें।</translation>
+      <source>Translation coverage: %1 of %2 messages. Missing translations use English. Language packs are unverified and await native-speaker review.</source>
+      <translation>अनुवाद कवरेज: %2 में से %1 संदेश। अनुपलब्ध अनुवाद के स्थान पर अंग्रेज़ी दिखाई जाती है। भाषा पैक असत्यापित हैं और मातृभाषी समीक्षा की प्रतीक्षा में हैं।</translation>
     </message>
     <message>
       <source>Treble Detail</source>

@@ -4302,8 +4302,8 @@ Apakah Anda tetap ingin menghapusnya?</translation>
       <translation>Penanda transien</translation>
     </message>
     <message>
-      <source>Translation coverage: %1 of %2 messages. Missing translations use English. Language packs are unverified and await native-speaker review. Use Quit and reopen to apply changes.</source>
-      <translation>Cakupan terjemahan: %1 dari %2 pesan. Terjemahan yang belum tersedia menggunakan bahasa Inggris. Paket bahasa belum diverifikasi dan menunggu peninjauan penutur asli. Gunakan Keluar lalu buka kembali untuk menerapkan perubahan.</translation>
+      <source>Translation coverage: %1 of %2 messages. Missing translations use English. Language packs are unverified and await native-speaker review.</source>
+      <translation>Cakupan terjemahan: %1 dari %2 pesan. Terjemahan yang belum tersedia menggunakan bahasa Inggris. Paket bahasa belum diverifikasi dan menunggu peninjauan penutur asli.</translation>
     </message>
     <message>
       <source>Treble Detail</source>

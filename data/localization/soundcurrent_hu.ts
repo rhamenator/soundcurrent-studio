@@ -4302,8 +4302,8 @@ Mindenképp törölni szeretné?</translation>
       <translation>Tranziensjelölők</translation>
     </message>
     <message>
-      <source>Translation coverage: %1 of %2 messages. Missing translations use English. Language packs are unverified and await native-speaker review. Use Quit and reopen to apply changes.</source>
-      <translation>Fordítási lefedettség: %1/%2 üzenet. A hiányzó fordítások angolul jelennek meg. A nyelvi csomagok nem ellenőrzöttek, anyanyelvi felülvizsgálatra várnak. A módosítások alkalmazásához lépjen ki és nyissa meg újra.</translation>
+      <source>Translation coverage: %1 of %2 messages. Missing translations use English. Language packs are unverified and await native-speaker review.</source>
+      <translation>Fordítási lefedettség: %1/%2 üzenet. A hiányzó fordítások angolul jelennek meg. A nyelvi csomagok nem ellenőrzöttek, anyanyelvi felülvizsgálatra várnak.</translation>
     </message>
     <message>
       <source>Treble Detail</source>

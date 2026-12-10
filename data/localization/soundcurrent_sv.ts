@@ -4302,8 +4302,8 @@ Vill du ta bort den ändå?</translation>
       <translation>Transientmarkörer</translation>
     </message>
     <message>
-      <source>Translation coverage: %1 of %2 messages. Missing translations use English. Language packs are unverified and await native-speaker review. Use Quit and reopen to apply changes.</source>
-      <translation>Översättningstäckning: %1 av %2 meddelanden. Saknade översättningar visas på engelska. Språkpaketen är overifierade och väntar på granskning av modersmålstalare. Använd Avsluta och öppna igen för att tillämpa ändringar.</translation>
+      <source>Translation coverage: %1 of %2 messages. Missing translations use English. Language packs are unverified and await native-speaker review.</source>
+      <translation>Översättningstäckning: %1 av %2 meddelanden. Saknade översättningar visas på engelska. Språkpaketen är overifierade och väntar på granskning av modersmålstalare.</translation>
     </message>
     <message>
       <source>Treble Detail</source>

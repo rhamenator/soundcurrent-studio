@@ -4302,8 +4302,8 @@ Do you want to delete it anyway?</source>
       <translation>Marcadores de transitorios</translation>
     </message>
     <message>
-      <source>Translation coverage: %1 of %2 messages. Missing translations use English. Language packs are unverified and await native-speaker review. Use Quit and reopen to apply changes.</source>
-      <translation>Cobertura de traducción: %1 de %2 mensajes. Las traducciones que faltan se muestran en inglés. Los paquetes de idioma no están verificados y esperan revisión por hablantes nativos. Use Salir y vuelva a abrir para aplicar los cambios.</translation>
+      <source>Translation coverage: %1 of %2 messages. Missing translations use English. Language packs are unverified and await native-speaker review.</source>
+      <translation>Cobertura de traducción: %1 de %2 mensajes. Las traducciones que faltan se muestran en inglés. Los paquetes de idioma no están verificados y esperan revisión por hablantes nativos.</translation>
     </message>
     <message>
       <source>Treble Detail</source>

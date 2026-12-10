@@ -4302,8 +4302,8 @@ Doriți să îl ștergeți totuși?</translation>
       <translation>Marcaje de tranzienți</translation>
     </message>
     <message>
-      <source>Translation coverage: %1 of %2 messages. Missing translations use English. Language packs are unverified and await native-speaker review. Use Quit and reopen to apply changes.</source>
-      <translation>Acoperirea traducerii: %1 din %2 mesaje. Traducerile lipsă folosesc engleza. Pachetele de limbă sunt neverificate și așteaptă revizuirea de către vorbitori nativi. Folosiți Ieșire și redeschideți pentru a aplica modificările.</translation>
+      <source>Translation coverage: %1 of %2 messages. Missing translations use English. Language packs are unverified and await native-speaker review.</source>
+      <translation>Acoperirea traducerii: %1 din %2 mesaje. Traducerile lipsă folosesc engleza. Pachetele de limbă sunt neverificate și așteaptă revizuirea de către vorbitori nativi.</translation>
     </message>
     <message>
       <source>Treble Detail</source>

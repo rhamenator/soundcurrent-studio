@@ -4302,8 +4302,8 @@ Do you want to delete it anyway?</source>
       <translation>Маркеры переходных процессов</translation>
     </message>
     <message>
-      <source>Translation coverage: %1 of %2 messages. Missing translations use English. Language packs are unverified and await native-speaker review. Use Quit and reopen to apply changes.</source>
-      <translation>Покрытие перевода: %1 из %2 сообщений. Отсутствующие переводы используют английский. Языковые пакеты не проверены и ожидают проверки носителем языка. Завершите работу и откройте приложение снова, чтобы применить изменения.</translation>
+      <source>Translation coverage: %1 of %2 messages. Missing translations use English. Language packs are unverified and await native-speaker review.</source>
+      <translation>Покрытие перевода: %1 из %2 сообщений. Отсутствующие переводы используют английский. Языковые пакеты не проверены и ожидают проверки носителем языка.</translation>
     </message>
     <message>
       <source>Treble Detail</source>

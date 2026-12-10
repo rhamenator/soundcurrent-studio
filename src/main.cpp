@@ -1878,27 +1878,6 @@ private:
     QList<QPushButton *> buttons_;
 };
 
-// Holds a scrolling footer at the height of its contents, capped at half its window.
-class FooterHeightKeeper final : public QObject {
-    QScrollArea *area_;
-public:
-    explicit FooterHeightKeeper(QScrollArea *area) : QObject(area), area_(area) {
-        area->widget()->installEventFilter(this);
-    }
-    bool eventFilter(QObject *, QEvent *event) override {
-        if (event->type() == QEvent::LayoutRequest || event->type() == QEvent::Resize || event->type() == QEvent::Show) {
-            auto *body = area_->widget();
-            auto *layout = body->layout();
-            const int width = area_->viewport()->width() > 0 ? area_->viewport()->width() : area_->width();
-            int needed = layout && layout->hasHeightForWidth() ? layout->totalHeightForWidth(width) : body->sizeHint().height();
-            if (area_->horizontalScrollBar()->isVisible()) needed += area_->horizontalScrollBar()->height();
-            if (auto *window = area_->window(); window && window->height() > 0) needed = std::min(needed, window->height() / 2);
-            if (needed > 0 && area_->minimumHeight() != needed) area_->setMinimumHeight(needed);
-        }
-        return false;
-    }
-};
-
 class BandLevelMeter : public QWidget {
 public:
     explicit BandLevelMeter(QWidget *parent = nullptr) : QWidget(parent) {
@@ -2346,9 +2325,6 @@ public:
         playbackScroll->setWidgetResizable(true);playbackScroll->setFrameShape(QFrame::NoFrame);
         playbackScroll->setWidget(playbackBar);playbackScroll->setSizePolicy(QSizePolicy::Expanding,QSizePolicy::Preferred);
         shellLayout->addWidget(playbackScroll);
-        // The footer keeps the height its controls need (up to half the window), so the page
-        // above shrinks first and output gain, balance and Quit stay in view in small windows.
-        playbackScroll->installEventFilter(new FooterHeightKeeper(playbackScroll));
         shellLayout->setSizeConstraint(QLayout::SetNoConstraint);
         auto *container = new ScrollPage;
         auto *root = new QVBoxLayout(container);
@@ -2454,8 +2430,14 @@ public:
         // arrows at either end scroll them back and forth.
         auto *commands=new CommandStrip({openStudio,saveStudio,openAll,saveAll,saveAllAs,undoAll,redoAll,resetAll});commands->setObjectName("applicationCommands");
         auto *openSettings=new QPushButton(SC_TR("Settings"));openSettings->setObjectName("openApplicationSettings");openSettings->setToolTip(SC_TR("Output, buffering, appearance, language, startup and updates"));connect(openSettings,&QPushButton::clicked,this,[this]{showSettings();});commandRow->addWidget(commands,1);commandRow->addWidget(openSettings);commandRow->addWidget(updateNow);commandRow->addWidget(quit);appActionLayout->addLayout(commandRow);
-        auto *processingHeader=new QWidget;processingHeader->setObjectName("processingHeader");auto *processingHeaderLayout=new QHBoxLayout(processingHeader);processingHeaderLayout->setContentsMargins(6,0,6,0);
-        processingHeaderLayout->addWidget(studio_->automaticHeadroomControl());processingHeaderLayout->addWidget(studio_->bypassControl());processingHeaderLayout->addStretch(1);appActionLayout->addWidget(processingHeader);
+        appActionLayout_=appActionLayout;
+        auto *processingHeader=new QWidget;processingHeader_=processingHeader;processingHeader->setObjectName("processingHeader");auto *processingHeaderLayout=new QHBoxLayout(processingHeader);processingHeaderLayout->setContentsMargins(6,0,6,0);
+        processingHeaderLayout->addWidget(studio_->automaticHeadroomControl());processingHeaderLayout->addWidget(studio_->bypassControl());
+        // The processing switches sit at the right end of the tab bar when the tab titles still fit
+        // at full width beside them, saving a header line; otherwise they take a line of their own.
+        tabs_->setCornerWidget(processingHeader, Qt::TopRightCorner);
+        tabs_->installEventFilter(this);tabs_->tabBar()->installEventFilter(this);
+        connect(tabs_,&QTabWidget::currentChanged,this,[this]{scheduleProcessingPlacement();});
         shellLayout->insertWidget(0,appActions);
         connect(openStudio,&QPushButton::clicked,studio_,&soundcurrent::studio::StudioPanel::openProfile);
         connect(saveStudio,&QPushButton::clicked,studio_,&soundcurrent::studio::StudioPanel::saveProfile);
@@ -2966,9 +2948,9 @@ public:
         countBox_->setAccessibleName(SC_TR("Number of equalizer bands"));
         toolbar->addWidget(countBox_);
         toolbar->addSpacing(14);
-        auto *curveHelp = new QLabel(SC_TR("Drag curve points or tune the selected band below."));
-        curveHelp->setWordWrap(true);
-        toolbar->addWidget(curveHelp, 1);
+        // The drag hint is the graph's tooltip; as a label it squeezed into a tall column in narrow windows.
+        const QString curveHelp = SC_TR("Drag curve points or tune the selected band below.");
+        toolbar->addStretch(1);
         // Band count, hint, headroom and the graph switch share one row to keep the section short.
         headroom_ = new QLabel;
         headroom_->setWordWrap(false);  // one line; the drag hint wraps instead
@@ -3031,6 +3013,8 @@ public:
         toolbar->addWidget(showCurve);
         curve_ = new CurveWidget;
         curve_->setObjectName("responseGraph");
+        curve_->setToolTip(curveHelp);
+        curve_->setAccessibleDescription(curveHelp);
         curve_->setVisible(showCurve->isChecked());
         connect(showCurve, &QCheckBox::toggled, curve_, [this](bool visible) {
             curve_->setVisible(visible);
@@ -3318,6 +3302,12 @@ public:
 protected:
     bool eventFilter(QObject *watched, QEvent *event) override {
         if (event->type() == QEvent::Resize && scroll_ && watched == scroll_->viewport()) scheduleBandFit();
+        if (tabs_ && (watched == tabs_ || watched == tabs_->tabBar()) &&
+            (event->type() == QEvent::Resize || event->type() == QEvent::LayoutRequest || event->type() == QEvent::FontChange ||
+             event->type() == QEvent::LanguageChange || event->type() == QEvent::StyleChange)) {
+            if (event->type() != QEvent::Resize && event->type() != QEvent::LayoutRequest) processingBlockedWidth_ = 0;
+            scheduleProcessingPlacement();
+        }
         if (watched == peakStatus_ && event->type() == QEvent::FontChange) reservePeakStatusSpace();
         if (event->type() == QEvent::Wheel && scroll_ &&
             (!qobject_cast<QWidget *>(watched) || qobject_cast<QWidget *>(watched)->window()==this || qobject_cast<QWidget *>(watched)->window()->property("soundcurrentSetupDialog").toBool())) {
@@ -3422,12 +3412,31 @@ public:
                 const QRect outputRect(outputGain_->mapTo(this,QPoint()),outputGain_->size());
                 if(!quit->isVisible() || !rect().contains(quitRect) || !rect().contains(outputRect)){qWarning()<<"Window"<<rect()<<"requested"<<size<<"page"<<page<<"quit"<<quitRect<<quit->isVisible()<<"output gain"<<outputRect<<"commands"<<findChild<QWidget *>("applicationCommands")->geometry();qFatal("Quit/output gain scrolled out of view");}
                 selfTestQuitVisibility();
+                {   // Let any deferred layout pass finish before taking the baseline; under load it can land late.
+                    QRect a,b,c;
+                    for(int pass=0;pass<20;++pass){
+                        QCoreApplication::sendPostedEvents(nullptr,QEvent::LayoutRequest);QCoreApplication::processEvents();
+                        const QRect m=overallLevel_->geometry(),t=peakStatus_->geometry(),g=systemVolume_->slider()->geometry();
+                        if(pass && m==a && t==b && g==c)break;
+                        a=m;b=t;c=g;
+                    }
+                }
                 const auto meterGeometry = overallLevel_->geometry();
                 const auto textGeometry = peakStatus_->geometry();
                 const auto gainGeometry = systemVolume_->slider()->geometry();
                 for (double peak : {0.0, 0.000002, 0.01, 0.5, 0.95, 1.2, 0.0}) {
                     showLevels({}, peak);
-                    QCoreApplication::processEvents();
+                    // Let any layout pass the new text triggers land before comparing (it can come late under load);
+                    // a real reflow still shows as moved geometry once settled.
+                    {   // Timers (peak throttling, deferred fits) can fire late under load: wait until the
+                        // footer geometry holds for three passes, up to half a second.
+                        QElapsedTimer waited;waited.start();QRect m,t,g;int steady=0;
+                        while(steady<3 && waited.elapsed()<500){
+                            QCoreApplication::sendPostedEvents(nullptr,QEvent::LayoutRequest);QCoreApplication::processEvents(QEventLoop::AllEvents,20);
+                            const QRect nm=overallLevel_->geometry(),nt=peakStatus_->geometry(),ng=systemVolume_->slider()->geometry();
+                            steady=(nm==m && nt==t && ng==g)?steady+1:0;m=nm;t=nt;g=ng;
+                        }
+                    }
                     auto normalFont = peakStatus_->font(); normalFont.setBold(false);
                     if (peakStatus_->height() < 2 * QFontMetrics(normalFont).lineSpacing())
                         qFatal("Peak readout reserved height does not fit its font");
@@ -3452,7 +3461,11 @@ public:
 public:
     void selfTestBandScaling() {
         const int original=countBox_->value();
-        for(int round=0;round<2;++round){fitBandControls();QCoreApplication::sendPostedEvents(nullptr,QEvent::LayoutRequest);QCoreApplication::processEvents();}
+        {   // Settle first: the page's scroll bar can still be showing from the previous size.
+            QSize last;QRect lastCurve;
+            for(int pass=0;pass<10;++pass){QCoreApplication::sendPostedEvents(nullptr,QEvent::LayoutRequest);QCoreApplication::processEvents();fitBandControls();QCoreApplication::sendPostedEvents(nullptr,QEvent::LayoutRequest);QCoreApplication::processEvents();
+                const QSize now=bandScroll_->widget()->size();const QRect curve=curve_->geometry();if(pass && now==last && curve==lastCurve)break;last=now;lastCurve=curve;}
+        }
         const QRect curveGeometry=curve_->geometry();
         const QRect outputGeometry=outputGain_->geometry();
         countBox_->setValue(15);
@@ -3478,7 +3491,9 @@ public:
         if(sliders_.front()->maximum()!=12*kBandSliderSteps || sliders_.front()->singleStep()!=1)qFatal("Band sliders do not move in 0.1 dB steps");
         if(!bandScale_ || !bandScale_->isVisible() || bandScale_->width()<=0)qFatal("The dB scale beside the band sliders is missing");
         {   // Fitting settles: a second fit changes nothing, and resizing narrow, wide, short or tall does not make the strip creep.
-            const auto settle=[this]{fitBandControls();QCoreApplication::processEvents();fitBandControls();QCoreApplication::processEvents();};
+            // Run pending layout passes and refits until the strip holds its size on two passes (capped):
+            // right after a resize the page's viewport can still report its old height.
+            const auto settle=[this]{QSize last;for(int pass=0;pass<10;++pass){QCoreApplication::sendPostedEvents(nullptr,QEvent::LayoutRequest);QCoreApplication::processEvents();fitBandControls();QCoreApplication::sendPostedEvents(nullptr,QEvent::LayoutRequest);QCoreApplication::processEvents();const QSize now=bandScroll_->widget()->size();if(pass && now==last)break;last=now;}};
             settle();const QSize fitted=bandScroll_->widget()->size();fitBandControls();QCoreApplication::processEvents();
             if(bandScroll_->widget()->size()!=fitted)qFatal("The band strip keeps resizing after it was fitted");
             const QSize was=size();
@@ -3521,6 +3536,17 @@ public:
                 if(!strip->shows(strip->lastCommand()))qFatal("Keyboard focus did not bring a hidden command into view");
             }
             resize(oldSize);QCoreApplication::processEvents();
+        }
+        {   // The processing switches never cut tab titles short: narrow (420 px), they take their own line.
+            const QSize was=size();
+            for(const QSize trial:{QSize(420,480),was}){
+                resize(trial);for(int pass=0;pass<6;++pass){QCoreApplication::sendPostedEvents(nullptr,QEvent::LayoutRequest);QCoreApplication::processEvents();}
+                auto *bar=tabs_->tabBar();
+                for(int i=0;i<bar->count();++i)if(tabs_->cornerWidget(Qt::TopRightCorner) && bar->tabRect(i).width()<shownTabTextWidth(bar,i)+16){qWarning()<<"Tab"<<bar->tabText(i)<<bar->tabRect(i)<<"window"<<size();qFatal("The processing switches cut a tab title short");}
+            }
+            resize(420,480);for(int pass=0;pass<6;++pass){QCoreApplication::sendPostedEvents(nullptr,QEvent::LayoutRequest);QCoreApplication::processEvents();}
+            if(tabs_->cornerWidget(Qt::TopRightCorner)==processingHeader_)qFatal("The processing switches stayed beside the tabs in a narrow window");
+            resize(was);for(int pass=0;pass<6;++pass){QCoreApplication::sendPostedEvents(nullptr,QEvent::LayoutRequest);QCoreApplication::processEvents();}
         }
         auto *processing=findChild<QWidget *>("processingHeader");auto *headroom=findChild<QCheckBox *>("automaticEqHeadroom"),*bypass=findChild<QCheckBox *>("bypassStudioProcessing");
         if(!processing||!headroom||!bypass||!processing->isAncestorOf(headroom)||!processing->isAncestorOf(bypass)||!headroom->isVisible()||bypass->isVisible())qFatal("Global processing header is incorrect outside Studio");
@@ -4304,6 +4330,44 @@ private:
         ::soundcurrent::theme::repolish(peakStatus_);
     }
 
+    void scheduleProcessingPlacement() {
+        if (processingPlacementPending_) return;
+        processingPlacementPending_ = true;
+        QTimer::singleShot(0, this, [this] { processingPlacementPending_ = false; placeProcessingSwitches(); });
+    }
+
+    static int shownTabTextWidth(const QTabBar *bar, int index) {
+        QString shown = bar->tabText(index);
+        shown.replace(QStringLiteral("&&"), QString(QChar(0x1))).remove(QLatin1Char('&')).replace(QChar(0x1), QLatin1Char('&'));
+        return bar->fontMetrics().horizontalAdvance(shown);
+    }
+
+    // Puts the processing switches in the tab bar's corner when every tab title fits there at full
+    // width, else on their own line under the commands. A title found cut short in the corner sends
+    // them back to their line until the window grows past that width.
+    void placeProcessingSwitches() {
+        if (!tabs_ || !processingHeader_ || !appActionLayout_) return;
+        auto *bar = tabs_->tabBar();
+        const bool inCorner = tabs_->cornerWidget(Qt::TopRightCorner) == processingHeader_;
+        const int needed = bar->sizeHint().width() + processingHeader_->sizeHint().width() + 24;
+        bool cutShort = false;
+        if (inCorner)
+            for (int i = 0; i < bar->count(); ++i)
+                if (bar->tabRect(i).width() < shownTabTextWidth(bar, i) + 16) cutShort = true;
+        bool wantCorner = inCorner ? (!cutShort && tabs_->width() >= needed) : (tabs_->width() >= needed + 16);
+        if (cutShort) processingBlockedWidth_ = tabs_->width();
+        if (!inCorner && processingBlockedWidth_ > 0 && tabs_->width() <= processingBlockedWidth_ + 16) wantCorner = false;
+        if (wantCorner == inCorner) return;
+        if (wantCorner) {
+            appActionLayout_->removeWidget(processingHeader_);
+            tabs_->setCornerWidget(processingHeader_, Qt::TopRightCorner);
+        } else {
+            tabs_->setCornerWidget(nullptr, Qt::TopRightCorner);
+            appActionLayout_->addWidget(processingHeader_);
+        }
+        processingHeader_->show();
+    }
+
     void scheduleBandFit() {
         if (bandFitPending_) return;
         bandFitPending_ = true;
@@ -4329,8 +4393,12 @@ private:
         if(scroll_ && scroll_->widget() && scroll_->viewport()->height()>0){
             auto *content=scroll_->widget();
             const int page=scroll_->viewport()->height();
+            // Measure at the width the page has without its vertical scroll bar: the aim is a page
+            // that fits, which hides the bar. Measuring at the current width made the strip flip
+            // between two sizes as the bar came and went.
+            const int fullWidth=std::max(1,scroll_->width()-2*scroll_->frameWidth());
             const int needed=content->layout() && content->layout()->hasHeightForWidth()
-                ? content->layout()->totalHeightForWidth(scroll_->viewport()->width()) : content->sizeHint().height();
+                ? content->layout()->totalHeightForWidth(fullWidth) : content->sizeHint().height();
             height=height+page-needed;  // only the spare height, so the page fits without scrolling
         }
         height=std::max(std::min(height,kMaxBandStrip),std::max(kMinBandStrip,body->minimumSizeHint().height()));
@@ -5164,6 +5232,10 @@ private:
     QString micDisconnectNotice_;
     QMap<QString, Bands> custom_;
     QTabWidget *tabs_ = nullptr;
+    QWidget *processingHeader_ = nullptr;
+    QBoxLayout *appActionLayout_ = nullptr;
+    bool processingPlacementPending_ = false;
+    int processingBlockedWidth_ = 0;
     QScrollArea *scroll_ = nullptr;
     QComboBox *outputCombo_ = nullptr;
     QTimer inputHotplug_;

@@ -4302,8 +4302,8 @@ Přesto chcete soubor smazat?</translation>
       <translation>Značky přechodových jevů</translation>
     </message>
     <message>
-      <source>Translation coverage: %1 of %2 messages. Missing translations use English. Language packs are unverified and await native-speaker review. Use Quit and reopen to apply changes.</source>
-      <translation>Pokrytí překladu: %1 z %2 zpráv. Chybějící překlady používají angličtinu. Jazykové balíčky jsou neověřené a čekají na kontrolu rodilým mluvčím. Změny použijete ukončením a opětovným otevřením aplikace.</translation>
+      <source>Translation coverage: %1 of %2 messages. Missing translations use English. Language packs are unverified and await native-speaker review.</source>
+      <translation>Pokrytí překladu: %1 z %2 zpráv. Chybějící překlady používají angličtinu. Jazykové balíčky jsou neověřené a čekají na kontrolu rodilým mluvčím.</translation>
     </message>
     <message>
       <source>Treble Detail</source>

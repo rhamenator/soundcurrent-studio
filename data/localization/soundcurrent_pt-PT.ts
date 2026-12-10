@@ -4302,8 +4302,8 @@ Pretende eliminá-lo mesmo assim?</translation>
       <translation>Marcadores de transientes</translation>
     </message>
     <message>
-      <source>Translation coverage: %1 of %2 messages. Missing translations use English. Language packs are unverified and await native-speaker review. Use Quit and reopen to apply changes.</source>
-      <translation>Cobertura da tradução: %1 de %2 mensagens. As traduções em falta usam inglês. Os pacotes de idioma não estão verificados e aguardam revisão por falantes nativos. Use Sair e volte a abrir para aplicar as alterações.</translation>
+      <source>Translation coverage: %1 of %2 messages. Missing translations use English. Language packs are unverified and await native-speaker review.</source>
+      <translation>Cobertura da tradução: %1 de %2 mensagens. As traduções em falta usam inglês. Os pacotes de idioma não estão verificados e aguardam revisão por falantes nativos.</translation>
     </message>
     <message>
       <source>Treble Detail</source>

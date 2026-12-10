@@ -4302,8 +4302,8 @@ Yine de silmek istiyor musunuz?</translation>
       <translation>Geçici ses işaretleri</translation>
     </message>
     <message>
-      <source>Translation coverage: %1 of %2 messages. Missing translations use English. Language packs are unverified and await native-speaker review. Use Quit and reopen to apply changes.</source>
-      <translation>Çeviri kapsamı: %2 iletinin %1 tanesi. Eksik çeviriler İngilizceyi kullanır. Dil paketleri doğrulanmamıştır ve ana dili konuşan kişilerin incelemesini bekler. Değişiklikleri uygulamak için çıkıp yeniden açın.</translation>
+      <source>Translation coverage: %1 of %2 messages. Missing translations use English. Language packs are unverified and await native-speaker review.</source>
+      <translation>Çeviri kapsamı: %2 iletinin %1 tanesi. Eksik çeviriler İngilizceyi kullanır. Dil paketleri doğrulanmamıştır ve ana dili konuşan kişilerin incelemesini bekler.</translation>
     </message>
     <message>
       <source>Treble Detail</source>
