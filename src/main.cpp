@@ -2430,10 +2430,14 @@ public:
         // arrows at either end scroll them back and forth.
         auto *commands=new CommandStrip({openStudio,saveStudio,openAll,saveAll,saveAllAs,undoAll,redoAll,resetAll});commands->setObjectName("applicationCommands");
         auto *openSettings=new QPushButton(SC_TR("Settings"));openSettings->setObjectName("openApplicationSettings");openSettings->setToolTip(SC_TR("Output, buffering, appearance, language, startup and updates"));connect(openSettings,&QPushButton::clicked,this,[this]{showSettings();});commandRow->addWidget(commands,1);commandRow->addWidget(openSettings);commandRow->addWidget(updateNow);commandRow->addWidget(quit);appActionLayout->addLayout(commandRow);
-        auto *processingHeader=new QWidget;processingHeader->setObjectName("processingHeader");auto *processingHeaderLayout=new QHBoxLayout(processingHeader);processingHeaderLayout->setContentsMargins(6,0,6,0);
+        appActionLayout_=appActionLayout;
+        auto *processingHeader=new QWidget;processingHeader_=processingHeader;processingHeader->setObjectName("processingHeader");auto *processingHeaderLayout=new QHBoxLayout(processingHeader);processingHeaderLayout->setContentsMargins(6,0,6,0);
         processingHeaderLayout->addWidget(studio_->automaticHeadroomControl());processingHeaderLayout->addWidget(studio_->bypassControl());
-        // The processing switches sit at the right end of the tab bar, saving a header line.
+        // The processing switches sit at the right end of the tab bar when the tab titles still fit
+        // at full width beside them, saving a header line; otherwise they take a line of their own.
         tabs_->setCornerWidget(processingHeader, Qt::TopRightCorner);
+        tabs_->installEventFilter(this);tabs_->tabBar()->installEventFilter(this);
+        connect(tabs_,&QTabWidget::currentChanged,this,[this]{scheduleProcessingPlacement();});
         shellLayout->insertWidget(0,appActions);
         connect(openStudio,&QPushButton::clicked,studio_,&soundcurrent::studio::StudioPanel::openProfile);
         connect(saveStudio,&QPushButton::clicked,studio_,&soundcurrent::studio::StudioPanel::saveProfile);
@@ -3298,6 +3302,12 @@ public:
 protected:
     bool eventFilter(QObject *watched, QEvent *event) override {
         if (event->type() == QEvent::Resize && scroll_ && watched == scroll_->viewport()) scheduleBandFit();
+        if (tabs_ && (watched == tabs_ || watched == tabs_->tabBar()) &&
+            (event->type() == QEvent::Resize || event->type() == QEvent::LayoutRequest || event->type() == QEvent::FontChange ||
+             event->type() == QEvent::LanguageChange || event->type() == QEvent::StyleChange)) {
+            if (event->type() != QEvent::Resize && event->type() != QEvent::LayoutRequest) processingBlockedWidth_ = 0;
+            scheduleProcessingPlacement();
+        }
         if (watched == peakStatus_ && event->type() == QEvent::FontChange) reservePeakStatusSpace();
         if (event->type() == QEvent::Wheel && scroll_ &&
             (!qobject_cast<QWidget *>(watched) || qobject_cast<QWidget *>(watched)->window()==this || qobject_cast<QWidget *>(watched)->window()->property("soundcurrentSetupDialog").toBool())) {
@@ -3526,6 +3536,17 @@ public:
                 if(!strip->shows(strip->lastCommand()))qFatal("Keyboard focus did not bring a hidden command into view");
             }
             resize(oldSize);QCoreApplication::processEvents();
+        }
+        {   // The processing switches never cut tab titles short: narrow (420 px), they take their own line.
+            const QSize was=size();
+            for(const QSize trial:{QSize(420,480),was}){
+                resize(trial);for(int pass=0;pass<6;++pass){QCoreApplication::sendPostedEvents(nullptr,QEvent::LayoutRequest);QCoreApplication::processEvents();}
+                auto *bar=tabs_->tabBar();
+                for(int i=0;i<bar->count();++i)if(tabs_->cornerWidget(Qt::TopRightCorner) && bar->tabRect(i).width()<shownTabTextWidth(bar,i)+16){qWarning()<<"Tab"<<bar->tabText(i)<<bar->tabRect(i)<<"window"<<size();qFatal("The processing switches cut a tab title short");}
+            }
+            resize(420,480);for(int pass=0;pass<6;++pass){QCoreApplication::sendPostedEvents(nullptr,QEvent::LayoutRequest);QCoreApplication::processEvents();}
+            if(tabs_->cornerWidget(Qt::TopRightCorner)==processingHeader_)qFatal("The processing switches stayed beside the tabs in a narrow window");
+            resize(was);for(int pass=0;pass<6;++pass){QCoreApplication::sendPostedEvents(nullptr,QEvent::LayoutRequest);QCoreApplication::processEvents();}
         }
         auto *processing=findChild<QWidget *>("processingHeader");auto *headroom=findChild<QCheckBox *>("automaticEqHeadroom"),*bypass=findChild<QCheckBox *>("bypassStudioProcessing");
         if(!processing||!headroom||!bypass||!processing->isAncestorOf(headroom)||!processing->isAncestorOf(bypass)||!headroom->isVisible()||bypass->isVisible())qFatal("Global processing header is incorrect outside Studio");
@@ -4307,6 +4328,44 @@ private:
         if (peakStatus_->property("tone").toString() == QLatin1String(tone)) return;
         peakStatus_->setProperty("tone", QString::fromLatin1(tone));
         ::soundcurrent::theme::repolish(peakStatus_);
+    }
+
+    void scheduleProcessingPlacement() {
+        if (processingPlacementPending_) return;
+        processingPlacementPending_ = true;
+        QTimer::singleShot(0, this, [this] { processingPlacementPending_ = false; placeProcessingSwitches(); });
+    }
+
+    static int shownTabTextWidth(const QTabBar *bar, int index) {
+        QString shown = bar->tabText(index);
+        shown.replace(QStringLiteral("&&"), QString(QChar(0x1))).remove(QLatin1Char('&')).replace(QChar(0x1), QLatin1Char('&'));
+        return bar->fontMetrics().horizontalAdvance(shown);
+    }
+
+    // Puts the processing switches in the tab bar's corner when every tab title fits there at full
+    // width, else on their own line under the commands. A title found cut short in the corner sends
+    // them back to their line until the window grows past that width.
+    void placeProcessingSwitches() {
+        if (!tabs_ || !processingHeader_ || !appActionLayout_) return;
+        auto *bar = tabs_->tabBar();
+        const bool inCorner = tabs_->cornerWidget(Qt::TopRightCorner) == processingHeader_;
+        const int needed = bar->sizeHint().width() + processingHeader_->sizeHint().width() + 24;
+        bool cutShort = false;
+        if (inCorner)
+            for (int i = 0; i < bar->count(); ++i)
+                if (bar->tabRect(i).width() < shownTabTextWidth(bar, i) + 16) cutShort = true;
+        bool wantCorner = inCorner ? (!cutShort && tabs_->width() >= needed) : (tabs_->width() >= needed + 16);
+        if (cutShort) processingBlockedWidth_ = tabs_->width();
+        if (!inCorner && processingBlockedWidth_ > 0 && tabs_->width() <= processingBlockedWidth_ + 16) wantCorner = false;
+        if (wantCorner == inCorner) return;
+        if (wantCorner) {
+            appActionLayout_->removeWidget(processingHeader_);
+            tabs_->setCornerWidget(processingHeader_, Qt::TopRightCorner);
+        } else {
+            tabs_->setCornerWidget(nullptr, Qt::TopRightCorner);
+            appActionLayout_->addWidget(processingHeader_);
+        }
+        processingHeader_->show();
     }
 
     void scheduleBandFit() {
@@ -5173,6 +5232,10 @@ private:
     QString micDisconnectNotice_;
     QMap<QString, Bands> custom_;
     QTabWidget *tabs_ = nullptr;
+    QWidget *processingHeader_ = nullptr;
+    QBoxLayout *appActionLayout_ = nullptr;
+    bool processingPlacementPending_ = false;
+    int processingBlockedWidth_ = 0;
     QScrollArea *scroll_ = nullptr;
     QComboBox *outputCombo_ = nullptr;
     QTimer inputHotplug_;
