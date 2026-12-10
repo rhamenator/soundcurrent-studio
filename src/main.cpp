@@ -96,6 +96,7 @@
 #include <QRegularExpression>
 #include <QScrollArea>
 #include <QScrollBar>
+#include <QFocusEvent>
 #include <QShortcut>
 #include <QSaveFile>
 #include <QScreen>
@@ -3514,9 +3515,10 @@ public:
                 if(!strip->shows(strip->lastCommand()))qFatal("The forward arrow did not reach the last command");
                 for(int i=0;i<20 && strip->canScrollBack();++i){strip->scrollBack();QCoreApplication::processEvents();}
                 if(!strip->shows(strip->firstCommand()))qFatal("The back arrow did not return to the first command");
-                reset->setFocus();QCoreApplication::processEvents();
-                if(!strip->shows(reset))qFatal("Keyboard focus did not bring a hidden command into view");
-                reset->clearFocus();
+                // Deliver the focus event directly: an inactive test window (no window manager) gets none from setFocus.
+                {QFocusEvent tabbedIn(QEvent::FocusIn,Qt::TabFocusReason);QCoreApplication::sendEvent(strip->lastCommand(),&tabbedIn);}
+                QCoreApplication::processEvents();
+                if(!strip->shows(strip->lastCommand()))qFatal("Keyboard focus did not bring a hidden command into view");
             }
             resize(oldSize);QCoreApplication::processEvents();
         }
