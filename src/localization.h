@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-only
 #pragma once
 #include "localization_text.h"
+#include <QPushButton>
+#include <QProcess>
 #include <QApplication>
 #include <QFileDialog>
 #include <QTreeView>
@@ -291,6 +293,17 @@ public:
     QString requested() const{return requested_;} QString loaded() const{return loaded_;}
 private: FileDialogCaptionFilter fileDialogCaptions_;QString requested_,loaded_;StandardActionTranslator standardActions_;std::unique_ptr<QTranslator> translator_;
 };
+// Applying a new language restarts the app: it quits through its normal path, then
+// main() starts a fresh copy, which waits for this one to release its locks.
+inline bool restarted() { return QCoreApplication::arguments().contains(QStringLiteral("--restarted")); }
+inline void requestRestart() { qApp->setProperty("soundcurrentRestart", true); QCoreApplication::quit(); }
+inline void restartIfRequested() {
+    if(!qApp->property("soundcurrentRestart").toBool())return;
+    auto arguments=QCoreApplication::arguments();arguments.removeFirst();
+    arguments.removeAll(QStringLiteral("--restarted"));arguments.removeAll(QStringLiteral("--background"));
+    arguments<<QStringLiteral("--restarted");
+    QProcess::startDetached(QCoreApplication::applicationFilePath(),arguments);
+}
 inline QGroupBox *settingsPanel() {
     auto *box=new QGroupBox(text("Language and regional settings"));
     auto *form=new QFormLayout(box);form->setRowWrapPolicy(QFormLayout::WrapLongRows);
@@ -337,6 +350,15 @@ inline QGroupBox *settingsPanel() {
     update();
     QObject::connect(language,&QComboBox::currentIndexChanged,box,[language,update]{QSettings().setValue("i18n/language",language->currentData());update();});
     QObject::connect(format,&QComboBox::currentIndexChanged,box,[format]{QSettings().setValue("i18n/formatLocale",format->currentData());});
+    // The interface is built in one language; a change takes effect when the app restarts.
+    auto *apply=new QPushButton(text("Apply changes"));apply->setObjectName("applyLanguage");
+    apply->setToolTip(text("Restart now in the selected language and formats. Audio pauses briefly while the app restarts."));
+    apply->setEnabled(false);form->addRow(apply);
+    const auto startLanguage=language->currentData(),startFormat=format->currentData();
+    auto changed=[language,format,apply,startLanguage,startFormat]{apply->setEnabled(language->currentData()!=startLanguage||format->currentData()!=startFormat);};
+    QObject::connect(language,&QComboBox::currentIndexChanged,box,changed);
+    QObject::connect(format,&QComboBox::currentIndexChanged,box,changed);
+    QObject::connect(apply,&QPushButton::clicked,box,[]{requestRestart();});
     return box;
 }
 } // namespace soundcurrent::i18n

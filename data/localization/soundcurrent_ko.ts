@@ -382,6 +382,10 @@ Do you want to delete it anyway?</source>
       <extracomment>Confirmation title before applying a measured amplifier frequency-response correction. Correction changes EQ, not hardware gain or firmware.</extracomment>
     </message>
     <message>
+      <source>Apply changes</source>
+      <translation>변경 사항 적용</translation>
+    </message>
+    <message>
       <source>Apply only if these conditions match your system.</source>
       <translation>이 조건이 사용 중인 시스템과 일치하는 경우에만 적용하세요.</translation>
       <extracomment>Only apply measured amplifier EQ correction if the measurement setup matches the user’s actual equipment. This prevents using a load-dependent curve indiscriminately.</extracomment>
@@ -3460,6 +3464,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Restart Windows before using the equalizer or VB-CABLE settings. Audio driver changes need a system restart.</source>
       <translation>이퀄라이저 또는 VB-CABLE 설정을 사용하기 전에 Windows를 다시 시작하세요. 오디오 드라이버 변경에는 시스템 다시 시작이 필요합니다.</translation>
+    </message>
+    <message>
+      <source>Restart now in the selected language and formats. Audio pauses briefly while the app restarts.</source>
+      <translation>선택한 언어와 형식으로 지금 다시 시작합니다. 앱이 다시 시작되는 동안 오디오가 잠시 끊깁니다.</translation>
     </message>
     <message>
       <source>Restore Defaults</source>

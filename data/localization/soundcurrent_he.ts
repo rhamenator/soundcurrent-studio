@@ -382,6 +382,10 @@ Do you want to delete it anyway?</source>
       <extracomment>Confirmation title before applying a measured amplifier frequency-response correction. Correction changes EQ, not hardware gain or firmware.</extracomment>
     </message>
     <message>
+      <source>Apply changes</source>
+      <translation>החלת השינויים</translation>
+    </message>
+    <message>
       <source>Apply only if these conditions match your system.</source>
       <translation>יש להחיל רק אם תנאים אלה תואמים למערכת שלך.</translation>
       <extracomment>Only apply measured amplifier EQ correction if the measurement setup matches the user’s actual equipment. This prevents using a load-dependent curve indiscriminately.</extracomment>
@@ -3460,6 +3464,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Restart Windows before using the equalizer or VB-CABLE settings. Audio driver changes need a system restart.</source>
       <translation>יש להפעיל מחדש את Windows לפני השימוש באקולייזר או בהגדרות VB-CABLE. שינויים במנהל התקן השמע דורשים הפעלה מחדש של המערכת.</translation>
+    </message>
+    <message>
+      <source>Restart now in the selected language and formats. Audio pauses briefly while the app restarts.</source>
+      <translation>הפעלה מחדש עכשיו בשפה ובתבניות שנבחרו. השמע נקטע לזמן קצר בזמן שהיישום מופעל מחדש.</translation>
     </message>
     <message>
       <source>Restore Defaults</source>

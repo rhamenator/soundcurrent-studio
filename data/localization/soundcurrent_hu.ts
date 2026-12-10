@@ -382,6 +382,10 @@ Mindenképp törölni szeretné?</translation>
       <extracomment>Confirmation title before applying a measured amplifier frequency-response correction. Correction changes EQ, not hardware gain or firmware.</extracomment>
     </message>
     <message>
+      <source>Apply changes</source>
+      <translation>Módosítások alkalmazása</translation>
+    </message>
+    <message>
       <source>Apply only if these conditions match your system.</source>
       <translation>Csak akkor alkalmazza, ha ezek a körülmények megfelelnek a rendszerének.</translation>
       <extracomment>Only apply measured amplifier EQ correction if the measurement setup matches the user’s actual equipment. This prevents using a load-dependent curve indiscriminately.</extracomment>
@@ -3460,6 +3464,10 @@ Mindenképp törölni szeretné?</translation>
     <message>
       <source>Restart Windows before using the equalizer or VB-CABLE settings. Audio driver changes need a system restart.</source>
       <translation>A hangszínszabályzó vagy a VB-CABLE-beállítások használata előtt indítsa újra a Windowst. A hangillesztőprogram változásai rendszer-újraindítást igényelnek.</translation>
+    </message>
+    <message>
+      <source>Restart now in the selected language and formats. Audio pauses briefly while the app restarts.</source>
+      <translation>Újraindítás most a kiválasztott nyelvvel és formátumokkal. Az alkalmazás újraindítása alatt a hang rövid időre megszakad.</translation>
     </message>
     <message>
       <source>Restore Defaults</source>

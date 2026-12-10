@@ -382,6 +382,10 @@ Bạn vẫn muốn xóa không?</translation>
       <extracomment>Confirmation title before applying a measured amplifier frequency-response correction. Correction changes EQ, not hardware gain or firmware.</extracomment>
     </message>
     <message>
+      <source>Apply changes</source>
+      <translation>Áp dụng thay đổi</translation>
+    </message>
+    <message>
       <source>Apply only if these conditions match your system.</source>
       <translation>Chỉ áp dụng nếu các điều kiện này phù hợp với hệ thống của bạn.</translation>
       <extracomment>Only apply measured amplifier EQ correction if the measurement setup matches the user’s actual equipment. This prevents using a load-dependent curve indiscriminately.</extracomment>
@@ -3460,6 +3464,10 @@ Bạn vẫn muốn xóa không?</translation>
     <message>
       <source>Restart Windows before using the equalizer or VB-CABLE settings. Audio driver changes need a system restart.</source>
       <translation>Khởi động lại Windows trước khi sử dụng bộ cân bằng âm hoặc cài đặt VB-CABLE. Thay đổi trình điều khiển âm thanh cần khởi động lại hệ thống.</translation>
+    </message>
+    <message>
+      <source>Restart now in the selected language and formats. Audio pauses briefly while the app restarts.</source>
+      <translation>Khởi động lại ngay với ngôn ngữ và định dạng đã chọn. Âm thanh tạm ngắt trong lúc ứng dụng khởi động lại.</translation>
     </message>
     <message>
       <source>Restore Defaults</source>

@@ -382,6 +382,10 @@ Do you want to delete it anyway?</source>
       <extracomment>Confirmation title before applying a measured amplifier frequency-response correction. Correction changes EQ, not hardware gain or firmware.</extracomment>
     </message>
     <message>
+      <source>Apply changes</source>
+      <translation>बदलाव लागू करें</translation>
+    </message>
+    <message>
       <source>Apply only if these conditions match your system.</source>
       <translation>केवल तभी लागू करें जब ये स्थितियाँ आपके सिस्टम से मेल खाती हों।</translation>
       <extracomment>Only apply measured amplifier EQ correction if the measurement setup matches the user’s actual equipment. This prevents using a load-dependent curve indiscriminately.</extracomment>
@@ -3460,6 +3464,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Restart Windows before using the equalizer or VB-CABLE settings. Audio driver changes need a system restart.</source>
       <translation>इक्वलाइज़र या VB-CABLE सेटिंग का उपयोग करने से पहले Windows पुनः प्रारंभ करें। ऑडियो ड्राइवर में बदलाव के लिए सिस्टम पुनः प्रारंभ करना आवश्यक है।</translation>
+    </message>
+    <message>
+      <source>Restart now in the selected language and formats. Audio pauses briefly while the app restarts.</source>
+      <translation>चुनी गई भाषा और प्रारूपों के साथ अभी पुनः आरंभ करें। ऐप के पुनः आरंभ होने के दौरान ऑडियो थोड़ी देर के लिए रुकता है।</translation>
     </message>
     <message>
       <source>Restore Defaults</source>

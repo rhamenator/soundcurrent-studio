@@ -2,341 +2,341 @@
   {
     "tag": "en",
     "name": "English",
-    "translated": 1120,
-    "total": 1120,
+    "translated": 1122,
+    "total": 1122,
     "status": "source",
     "nativeReviewed": false,
-    "tsSha256": "6536becbab417477e8410cf8b969c831387164409446c6f6ca120a3fe5df6a64",
-    "qmSha256": "7b4e8150c757906fbefcf3372c2644c6b6b3027cda5b6bd1a95f4826e2ab1ac0"
+    "tsSha256": "65b123b9d5740fd6085c27b1b0d26080782c227d4d39926f268a7119de16d4c4",
+    "qmSha256": "ef999ac04a852f5a604bc870e5b601c216cb28a39cb3cb3e77493ed3ddb34b96"
   },
   {
     "tag": "de",
     "name": "Deutsch",
-    "translated": 1120,
-    "total": 1120,
+    "translated": 1122,
+    "total": 1122,
     "status": "unverified",
     "nativeReviewed": false,
-    "tsSha256": "a3674a71b2e0e991e9be908e8bc4be67e0aafdd13fe7068e22ba5f132fef15d0",
-    "qmSha256": "52b6a19b623188ef5f8da20c450b3442841b5e44d91e5cb1f43962a7148ed13e"
+    "tsSha256": "5406f14a5746e122c2a499790152ff17eee656ec4c68c3a24bfce62ca0b2a021",
+    "qmSha256": "5410c7442f24353ed4df2134f6ba41c357740e1a94b22624d24e8ca1bdecaa6f"
   },
   {
     "tag": "fr",
     "name": "Français",
-    "translated": 1120,
-    "total": 1120,
+    "translated": 1122,
+    "total": 1122,
     "status": "unverified",
     "nativeReviewed": false,
-    "tsSha256": "8590c42fcc2b288b915e879a60bf397bc95841db06ecd2892f066a3edb4b235a",
-    "qmSha256": "e49d8097c0728a1168c998fd0e7c4653c5227d0a126ca83c1eb70f1749a32134"
+    "tsSha256": "026b3ad179f85170ddd02b45b62850cb51ed43b2de3849dc313c0c9fe4ab3bfa",
+    "qmSha256": "55a6d61a37a2b2e97962f46e012d76cd0977a5b68335bf35a8a191a8e6f17da9"
   },
   {
     "tag": "es",
     "name": "Español",
-    "translated": 1120,
-    "total": 1120,
+    "translated": 1122,
+    "total": 1122,
     "status": "unverified",
     "nativeReviewed": false,
-    "tsSha256": "40decddf03191789e400d4ead0c2ecbda627d292b3371c480a05ab4ea19861c8",
-    "qmSha256": "792079b5050dbe7f40ba4779f317b92789eb27853f32f68e03c74f76a1cc2df0"
+    "tsSha256": "bfd58c9590a8e8868e71cc25b749384332f1d20142ba4e5f58ef067dd86f91d8",
+    "qmSha256": "5d8e4b19e21fc3cc616addf29795db0c173cf3bf5044cbf48dd4c00473f6f499"
   },
   {
     "tag": "it",
     "name": "Italiano",
-    "translated": 1120,
-    "total": 1120,
+    "translated": 1122,
+    "total": 1122,
     "status": "unverified",
     "nativeReviewed": false,
-    "tsSha256": "93262aae639f8e3ff1e4668f4b03541f46d2eb4e7b8df325e1abb7f99c5f61ad",
-    "qmSha256": "9098600884977d8164a5795281605b8fff4c4e76c096c19454e40acba9f15802"
+    "tsSha256": "41777bfaa56a897998b416b508258669dbd557e814d714e712b68c22d926e774",
+    "qmSha256": "e3516e23e7db83207cf1bc96f8d70c7f508ab014f5d112887b196aff1ba0c6cc"
   },
   {
     "tag": "pt-PT",
     "name": "Português (Portugal)",
-    "translated": 1120,
-    "total": 1120,
+    "translated": 1122,
+    "total": 1122,
     "status": "unverified",
     "nativeReviewed": false,
-    "tsSha256": "dabf726d47804fb5ce6cb6ffff18a7a894803da8c4ec0729a04f66685a830353",
-    "qmSha256": "3f777f50d5ff570a0c1bcd9b0c3a7f7b80530702d812d632b5bb7ad101faa55b"
+    "tsSha256": "a088f13c12240ce60eca7cfc28830882118b0dda124e58fc261970828e8dfa6c",
+    "qmSha256": "dd61f10615dffae7af3670d3d476dfe98d8e5c878e373b7c52161a64883b7f28"
   },
   {
     "tag": "pt-BR",
     "name": "Português (Brasil)",
-    "translated": 1120,
-    "total": 1120,
+    "translated": 1122,
+    "total": 1122,
     "status": "unverified",
     "nativeReviewed": false,
-    "tsSha256": "66a909c644fd2f27064cbe925aa8d723125ea8f28dcf66a9ef1af386839a8ef1",
-    "qmSha256": "e18d5aa3557c17940a61954074bab8522ced4db0808b768fbd55600c0be80252"
+    "tsSha256": "358c0ad9e36a53db4389059dbfeb1188894d1c5d7db4890e06b58f37ec81332d",
+    "qmSha256": "3634f8b0dec8a20f0d11ff33aab231b10e13f32313b0b417d1bc123858d18f85"
   },
   {
     "tag": "nl",
     "name": "Nederlands",
-    "translated": 1120,
-    "total": 1120,
+    "translated": 1122,
+    "total": 1122,
     "status": "unverified",
     "nativeReviewed": false,
-    "tsSha256": "ba6f320fcf322aa116ed051da6c8a5cf40a3beda0385a672460f4c2a4a9e3977",
-    "qmSha256": "e9da59239a96304b4e3fa7dab89b97f172f51205e983f6f45d1851972f489c6b"
+    "tsSha256": "4bbf43bfbbeceb6a7d9a795f0cba6076aae8f1545cc79201107c8044b4a8f2df",
+    "qmSha256": "7fb21cccac7582606dda35181cd4a1d171a9daa053cd3d5602b0b0abc9ac99dd"
   },
   {
     "tag": "pl",
     "name": "Polski",
-    "translated": 1120,
-    "total": 1120,
+    "translated": 1122,
+    "total": 1122,
     "status": "unverified",
     "nativeReviewed": false,
-    "tsSha256": "7537e143b74bcfd19439ef82d0e8d575814c71a9649d88e51c32d8783934935f",
-    "qmSha256": "53ceba2d18c955749a58b791308163eac59f76be2aaaaeb1f82c6beb76e6af7e"
+    "tsSha256": "82d46e2cbb1b3085a2a1874714cce940e21e98a06da9410b8268e99d547455a1",
+    "qmSha256": "af81b87b569906492ac4d68abe33468369c26e51712119b8c9a3cbf51dc37576"
   },
   {
     "tag": "cs",
     "name": "Čeština",
-    "translated": 1120,
-    "total": 1120,
+    "translated": 1122,
+    "total": 1122,
     "status": "unverified",
     "nativeReviewed": false,
-    "tsSha256": "614dec7e6e6fec92703f48d00b8934951d259afdf12a9ff170ba57653b49caf0",
-    "qmSha256": "bf27f87b99e6570caa6c635cb34c5df5612ad393be7581101ede93a987135d2f"
+    "tsSha256": "01887676aae0d8a704cc0175e08d0b0066ecd86169cdce25735774c2644df21c",
+    "qmSha256": "bee3ffc64d3d3b3ae19ce3e9448163c2e3f699894711d2d16993467e29a0d3ab"
   },
   {
     "tag": "sk",
     "name": "Slovenčina",
-    "translated": 1120,
-    "total": 1120,
+    "translated": 1122,
+    "total": 1122,
     "status": "unverified",
     "nativeReviewed": false,
-    "tsSha256": "8fc2984c8d4d4c635a0c3eef47cb969b9a5a1a9357092b1cfeb4c49b5de9127f",
-    "qmSha256": "6efeb142b6a36b5f57d8b8588cb91761cade20907232dc39e5bdcff163cbe7c1"
+    "tsSha256": "bca68a93d33a1bd626b056bbf9eff554d258dd1436216a251d5777f201367bbf",
+    "qmSha256": "9da3e03d36fc75d0f385451de2c948c0294dca44623e79ee8c068421dd345899"
   },
   {
     "tag": "uk",
     "name": "Українська",
-    "translated": 1120,
-    "total": 1120,
+    "translated": 1122,
+    "total": 1122,
     "status": "unverified",
     "nativeReviewed": false,
-    "tsSha256": "f51cb720b017c6dfbb766c28e10cc8f6f4f1c2f4bc684f720ea0b1d1650939b9",
-    "qmSha256": "07a2f57beae95d1376805b9d26448bf28f8f9150bfa6a9b1e4275632305f4312"
+    "tsSha256": "af362857641ecc4c98a093d44aeecb2d1acff28dc44a768cbe1eebb1cc212de2",
+    "qmSha256": "0dd13be2122f373e09a81ba8ea0265adfb3b1eca78031f077ec7d3586b414092"
   },
   {
     "tag": "ru",
     "name": "Русский",
-    "translated": 1120,
-    "total": 1120,
+    "translated": 1122,
+    "total": 1122,
     "status": "unverified",
     "nativeReviewed": false,
-    "tsSha256": "88f5339350a92ecdd50b8332aaea67e001d85defc2580ddfc92889971f6f6f19",
-    "qmSha256": "9cb6dd419ce2d48e115872fd58b650cae0922c5b2e43c517adce326e31fdadb8"
+    "tsSha256": "3f30e8c1c0983d990920cc24878b55bfc4c0dc074e2319fecbfc3fe02941b58d",
+    "qmSha256": "fe061e84341fcc6f7f57b49c5a62c1a1d04345b0287adc0ff2f384451c741246"
   },
   {
     "tag": "el",
     "name": "Ελληνικά",
-    "translated": 1120,
-    "total": 1120,
+    "translated": 1122,
+    "total": 1122,
     "status": "unverified",
     "nativeReviewed": false,
-    "tsSha256": "a02f424aa455fdd6b56225f4c882e40fa7704d637dea3fbc51a1b703206f41c0",
-    "qmSha256": "a5203dd0dee9a798cab06db4b9bfbc2cebe654dcbf0b5cd25f9874614118c86f"
+    "tsSha256": "2aa2ff04f9f3bc46be849be9954df2407f554ef5d009f42ffb9a6a53ef3c34b7",
+    "qmSha256": "db01bbb71854215c314555b779a0e2721eb832a95dc533559c8a39ffd695f5bf"
   },
   {
     "tag": "tr",
     "name": "Türkçe",
-    "translated": 1120,
-    "total": 1120,
+    "translated": 1122,
+    "total": 1122,
     "status": "unverified",
     "nativeReviewed": false,
-    "tsSha256": "76794bfdaa6f170447c17a161120bf771b16f997680aeb4819756425ae61faa1",
-    "qmSha256": "f2291c56275782acf71ece642483eba6c2ecd68280d514bbabc876cc61248c41"
+    "tsSha256": "8e8b8ba0be1df993957792a44f5b085fe24f0fdb517ed91d46f0f7de4e98ad2a",
+    "qmSha256": "47c6b43c45a564be251aba89a56208c0ecda27eaa1a8c1e6c666eb6d5a7b31f2"
   },
   {
     "tag": "sv",
     "name": "Svenska",
-    "translated": 1120,
-    "total": 1120,
+    "translated": 1122,
+    "total": 1122,
     "status": "unverified",
     "nativeReviewed": false,
-    "tsSha256": "64f3777e5d90c8af9655f58984a3f078af187d5cc65b450c1a7fe036a44ebbfc",
-    "qmSha256": "af3eb1bd30f87b99de0e0ce4b945a6d97e2c8c2e2744cb2ec3aeb81d6f746f3b"
+    "tsSha256": "f131ebf3c36f5f4c59f3a2f3cad398491cb4df052fb8dfd3f2399b3ce69a5e26",
+    "qmSha256": "7db140b8166c011f7377a8ba0168534b8799ac60c56e14e13f7871eb5ecfe74d"
   },
   {
     "tag": "da",
     "name": "Dansk",
-    "translated": 1120,
-    "total": 1120,
+    "translated": 1122,
+    "total": 1122,
     "status": "unverified",
     "nativeReviewed": false,
-    "tsSha256": "ea55ee74ebc9163c08f009e0ce69cf44f039b381d77c3e77fbb926f3b055eb18",
-    "qmSha256": "e77ad77e94f98a8d146c2b1d9e41763c95da86bc5ff9695b75f9082524eda329"
+    "tsSha256": "5653087feb435a3cf29a166d1aef42fabc7579d915e40f82596fecc5725f3719",
+    "qmSha256": "c6aadca73f5956b6f9d639749bd04f3c09d9ef73f398036f8aa06df99cfe733e"
   },
   {
     "tag": "nb",
     "name": "Norsk bokmål",
-    "translated": 1120,
-    "total": 1120,
+    "translated": 1122,
+    "total": 1122,
     "status": "unverified",
     "nativeReviewed": false,
-    "tsSha256": "06970e0fc4626ddb711e16b09ab7497434f00992dc78833801b0d50e2ee04d6f",
-    "qmSha256": "a6f0328fa06d9ab7565fcf653c6cd5e62c35e76f3e181063d7f70cab6d382a8c"
+    "tsSha256": "13d4a8771ced97243a089ab748a79500a79a45dd4e165532caae4dc196f0fdaa",
+    "qmSha256": "882ee3399fd7e9223b471496e8d1db21c2b8cfd4312a58c80053cee4b01a8223"
   },
   {
     "tag": "fi",
     "name": "Suomi",
-    "translated": 1120,
-    "total": 1120,
+    "translated": 1122,
+    "total": 1122,
     "status": "unverified",
     "nativeReviewed": false,
-    "tsSha256": "5f1bfdbe912d852b1eec9cb91d2785b284a0e4182acbd513b896802c4b209c93",
-    "qmSha256": "a37a6d249c43244f55e5cc466cb95a21b84e29cc92782a185802923a0b1a53b3"
+    "tsSha256": "b7416963da7f73d27ce1574705ca7f76a2995e75c6cea3af4f4c28493685ac77",
+    "qmSha256": "036dea71e350f110faec4a225b4a382eb0b9a99dce066d62f3a5a6403c859c78"
   },
   {
     "tag": "ro",
     "name": "Română",
-    "translated": 1120,
-    "total": 1120,
+    "translated": 1122,
+    "total": 1122,
     "status": "unverified",
     "nativeReviewed": false,
-    "tsSha256": "0539b8c45f52d5159f589d024a5de1371f06b9a64bc54a12d15fceae07c0adab",
-    "qmSha256": "a0d20c989b94785f1a8802b8d335b1e03808859c2b4cbe2e5a63047525c04221"
+    "tsSha256": "b3d8d28d50dbe4a416cec69ba32627f3c985e1104a2415439bf7c404b33523b0",
+    "qmSha256": "8b66067f6db73ea6e389a4cfad9662af68f00b6f52067d7f5be2a9abeb583cec"
   },
   {
     "tag": "hu",
     "name": "Magyar",
-    "translated": 1120,
-    "total": 1120,
+    "translated": 1122,
+    "total": 1122,
     "status": "unverified",
     "nativeReviewed": false,
-    "tsSha256": "3dc50c4c831da1b74402600d4775ef93a825ee1751f9d5b4b86ebaad0a2bc9ad",
-    "qmSha256": "c41d5afdd84f224a38ab677aeef1a7d318e59d4f3a4270ffb8a6687b7fe80814"
+    "tsSha256": "68b059cf15a7787ef15dab6cf6e98dbb38a011793ed1928a408dc73c6aa26355",
+    "qmSha256": "e7f40dba6a0ed3162dea994ba3d72dc2cee159949ae453f5a88762871155737f"
   },
   {
     "tag": "ar",
     "name": "العربية",
-    "translated": 1120,
-    "total": 1120,
+    "translated": 1122,
+    "total": 1122,
     "status": "unverified",
     "nativeReviewed": false,
-    "tsSha256": "ff633ce3e6a21acecfb0b1179af66b4c99e1bc658e66dc4a83c01baf85299618",
-    "qmSha256": "15f6218b9b3ffdfc5ba217258d12aa2afbdec108c11ea38adaa02b06f1d2eb43"
+    "tsSha256": "ac5c20757cea24b53044ab8c60170685e5f9fc0e75180c4e0c113ac5ba2ea74e",
+    "qmSha256": "b2308aa3472dc2c3ffa8138932b232511e6e15e91ffbc9d87d32644141413bee"
   },
   {
     "tag": "he",
     "name": "עברית",
-    "translated": 1120,
-    "total": 1120,
+    "translated": 1122,
+    "total": 1122,
     "status": "unverified",
     "nativeReviewed": false,
-    "tsSha256": "f957951e68addbd9d49f4b62150b3d07360f90e41bc340d222a022276901a01d",
-    "qmSha256": "76dc12bb9da2f944b01d32e4ced975315e667c2c8a53cfc3f8a0de3cb29cb809"
+    "tsSha256": "b1fa5b7490463618923189410c03b80969171a6ae467031fdc1b8f979ac96c5b",
+    "qmSha256": "bbae4bde7e120f3d8f98ac048fad2f88189fa07f59c97c8b83b2189fa7d4c97c"
   },
   {
     "tag": "fa",
     "name": "فارسی",
-    "translated": 1120,
-    "total": 1120,
+    "translated": 1122,
+    "total": 1122,
     "status": "unverified",
     "nativeReviewed": false,
-    "tsSha256": "0d5dd24b7f42963eeec1c8fe1726400021401693459f6000c803b90cc03a6d75",
-    "qmSha256": "6733e4c8168847a4c91f7f7bbce2b2556bb9a5e68141dfc81ac11d7547145538"
+    "tsSha256": "a7db574b5bc390aa8b63e06fb89823a25202e57d4a857f80248313d9136afb99",
+    "qmSha256": "9cb4086f5f6826726989de24eba4a3bdb50b2ef45a45eca4aad2c7a209c86fce"
   },
   {
     "tag": "zh-Hans",
     "name": "简体中文",
-    "translated": 1120,
-    "total": 1120,
+    "translated": 1122,
+    "total": 1122,
     "status": "unverified",
     "nativeReviewed": false,
-    "tsSha256": "3f4c974f227ce0b5c5f13e4acdbb47d830b04e0686cfddcc2e34c921b0c2e5e6",
-    "qmSha256": "2aa4d3f7c75875d61f6506a40096f26d910d35f96ec69c9b628ab6d7ea3bfbee"
+    "tsSha256": "ed88f7bbc91a5861c8106461254aca8048f341216e194b5055a3042539fa55e6",
+    "qmSha256": "e3356dc27900ce47a0089a9e4b2a4c0df440bd65f3db2540abfa23c0227a47ea"
   },
   {
     "tag": "zh-Hant",
     "name": "繁體中文",
-    "translated": 1120,
-    "total": 1120,
+    "translated": 1122,
+    "total": 1122,
     "status": "unverified",
     "nativeReviewed": false,
-    "tsSha256": "3ee2da3c1f01bc52f9b833d295cf103b7b5a448c643da4f9fecdd9613fe963a2",
-    "qmSha256": "b59eec2268dbbf074d7ff64ddc956043804a882e7ba6228b680781facfed1d8f"
+    "tsSha256": "ba0648c84ff4fb5d90a1bab70803455d8f4a97933db8b4e16da51d4e776c9caf",
+    "qmSha256": "374386699bef7dcedeaa208906136ba1bc09618d6616a471c523ef6be887fc2f"
   },
   {
     "tag": "ja",
     "name": "日本語",
-    "translated": 1120,
-    "total": 1120,
+    "translated": 1122,
+    "total": 1122,
     "status": "unverified",
     "nativeReviewed": false,
-    "tsSha256": "70e444e13c1589a659c22777aba5fe1d1501ef0b21c168859bbfb7f322ab1ef0",
-    "qmSha256": "e79e3fc5f183618469d1023fecc46b2abc4d939210db681cd2e22e57dbde8afb"
+    "tsSha256": "0360aee7e8537e2c86a2a4cb262d1d8c6b470b48083360c4aebd719e42f4c5ef",
+    "qmSha256": "d357d4b0ecaddc4ae1093255c9bf0f00913faef07f32621ff5d9f0c747fe987e"
   },
   {
     "tag": "ko",
     "name": "한국어",
-    "translated": 1120,
-    "total": 1120,
+    "translated": 1122,
+    "total": 1122,
     "status": "unverified",
     "nativeReviewed": false,
-    "tsSha256": "c39ea9eff9f0278d2fedfb01284c6c1d36a8cb799fbd9cc6d0cd20d3d02f84af",
-    "qmSha256": "dad888e11d7d698ba005d0a6a83944efc8debb0a582a395854f2386577c775f5"
+    "tsSha256": "bb16b36cdae296469fb6171cec85e3457a34cecdc8f1b68c8aa1dd42754ade0c",
+    "qmSha256": "b64eaa0becf743b6e0a3b7bf3c4f5542813625ca8c93736401188389d5ffd903"
   },
   {
     "tag": "hi",
     "name": "हिन्दी",
-    "translated": 1120,
-    "total": 1120,
+    "translated": 1122,
+    "total": 1122,
     "status": "unverified",
     "nativeReviewed": false,
-    "tsSha256": "412d731513e750ec29145b46418097d5c903ab21680e9b0ccfd875adc7e3de7c",
-    "qmSha256": "a2416849eda2e7648039f8f4184c41a899f7fcdc6ca5f63e4f819c3e92f7721c"
+    "tsSha256": "84d71d0f02475916678694c2093c114cee5d69cac723c8ac574587bfcacbc5f8",
+    "qmSha256": "d571ed90ca3d4aeec573aebcb8c968e4ee6c13ff89c54d9d01e768ccedf4de50"
   },
   {
     "tag": "id",
     "name": "Bahasa Indonesia",
-    "translated": 1120,
-    "total": 1120,
+    "translated": 1122,
+    "total": 1122,
     "status": "unverified",
     "nativeReviewed": false,
-    "tsSha256": "494f2e0699e9d3358d0056bf1e69f9be31acc863a57468b528b69256ba3249d9",
-    "qmSha256": "669a0b18f7bbbb2e74b9dc9a838d477e7162a15dd4e13d56a4be0ccafd8ab7e9"
+    "tsSha256": "00f463556f354da22f5de53feb0710c9ebd1b9f06571c2978dab745a39915a90",
+    "qmSha256": "53f55ed4a7bb309f5b150e541f17d7d9299ee63968dc23b1c826e1bd6fda59d0"
   },
   {
     "tag": "vi",
     "name": "Tiếng Việt",
-    "translated": 1120,
-    "total": 1120,
+    "translated": 1122,
+    "total": 1122,
     "status": "unverified",
     "nativeReviewed": false,
-    "tsSha256": "4aea93a7c43008f0e7d6741744ffacce56d72f382b81034cbe541cf71f804cc6",
-    "qmSha256": "ff27fe09f7d4e847c5d965c86f3591b1bd286c6ac37e5a6069602446d9fa2d48"
+    "tsSha256": "2f65333c43246df08d37570057b5c82585747894e1bdf0c671da8b7af28e967e",
+    "qmSha256": "e4811654197c41084d89bb693410799646925ad6c8e69f1390e288c06f24c905"
   },
   {
     "tag": "th",
     "name": "ไทย",
-    "translated": 1120,
-    "total": 1120,
+    "translated": 1122,
+    "total": 1122,
     "status": "unverified",
     "nativeReviewed": false,
-    "tsSha256": "3f92bf97ee2c7ae326a5307e9d3c36d40e931d602a0d2f07abfe81d484c062d8",
-    "qmSha256": "33ac839a17f0cbd567b3ff3a0efa7e828304a749dcd33b0538f7af5999ba622b"
+    "tsSha256": "e7ceb9338106834cfb294574aed6cf3c338bc120c58d6fef89fad32028f47d72",
+    "qmSha256": "fe4147b107a1353c46c643cece889ca1f3d95d3b430b7160a95a00914bcc1279"
   },
   {
     "tag": "sw",
     "name": "Kiswahili",
-    "translated": 1120,
-    "total": 1120,
+    "translated": 1122,
+    "total": 1122,
     "status": "unverified",
     "nativeReviewed": false,
-    "tsSha256": "05f4c3bbfe3d8e767b1d89b0e7ce2d4769cbeddb33308915f4cbc5994874a691",
-    "qmSha256": "9cc3329e99101147e4511e51d320bbcc0266e850a38491cd0fc65c74f4700d52"
+    "tsSha256": "bce0a38eed90c9c465ae078ea41349bdb5c44f8cdff22ff094230ccf9abe9d9d",
+    "qmSha256": "3400fdf70636e8d8c3ecb1fea159f81d0221fc61f5ccdf5f595d3009c49c67db"
   },
   {
     "tag": "nn",
     "name": "Norsk nynorsk",
-    "translated": 1120,
-    "total": 1120,
+    "translated": 1122,
+    "total": 1122,
     "status": "unverified",
     "nativeReviewed": false,
-    "tsSha256": "7e020c028d4326e7b82763ad3af8b05bd955bbe16c15756bd45e54283891fd55",
-    "qmSha256": "aa754c08b245e47a80d50d51f671297ef520fc4736c4aa7cef1f2ede42602f2a"
+    "tsSha256": "4e5b8cce0e14467e33ec970e5ddf90a73fb549fa2c931d434992f14f9c027333",
+    "qmSha256": "adbea0757706c17f27983bccaedd8a87afb7110709f63a6ad498b8e563d09c4b"
   }
 ]
