@@ -3785,9 +3785,17 @@ Do you want to delete it anyway?</source>
       <extracomment>Whole file-list column visibility action. Show a filesystem size/type/modification-date column; not audio waveform size, effect type, or a date filter. Preserve full sentence grammar rather than joining Show to a noun.</extracomment>
     </message>
     <message>
+      <source>Show earlier commands</source>
+      <translation>前のコマンドを表示</translation>
+    </message>
+    <message>
       <source>Show hidden files</source>
       <translation>隠しファイルの表示(H)</translation>
       <extracomment>Qt fallback file chooser caption. Navigation refers to folders/files, never audio playback or signal routing. User filenames and paths must remain unchanged.</extracomment>
+    </message>
+    <message>
+      <source>Show more commands</source>
+      <translation>その他のコマンドを表示</translation>
     </message>
     <message>
       <source>Show now playing</source>

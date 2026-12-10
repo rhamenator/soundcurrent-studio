@@ -3785,9 +3785,17 @@ Haluatko silti poistaa sen?</translation>
       <extracomment>Whole file-list column visibility action. Show a filesystem size/type/modification-date column; not audio waveform size, effect type, or a date filter. Preserve full sentence grammar rather than joining Show to a noun.</extracomment>
     </message>
     <message>
+      <source>Show earlier commands</source>
+      <translation>Näytä edelliset komennot</translation>
+    </message>
+    <message>
       <source>Show hidden files</source>
       <translation>Näytä piilotiedostot</translation>
       <extracomment>Qt fallback file chooser caption. Navigation refers to folders/files, never audio playback or signal routing. User filenames and paths must remain unchanged.</extracomment>
+    </message>
+    <message>
+      <source>Show more commands</source>
+      <translation>Näytä lisää komentoja</translation>
     </message>
     <message>
       <source>Show now playing</source>

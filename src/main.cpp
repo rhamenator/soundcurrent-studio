@@ -1783,6 +1783,91 @@ private:
     bool awaitingRelease_ = false;
 };
 
+// A single row of command buttons. When they do not all fit, arrow buttons at
+// either end scroll the row left and right; keyboard focus also brings a button into view.
+class CommandStrip final : public QWidget {
+public:
+    explicit CommandStrip(std::initializer_list<QPushButton *> buttons, QWidget *parent = nullptr) : QWidget(parent) {
+        auto *row = new QHBoxLayout(this);
+        row->setContentsMargins(0, 0, 0, 0);
+        row->setSpacing(2);
+        back_ = arrow(QStringLiteral("\u00AB"), SC_TR("Show earlier commands"));
+        forward_ = arrow(QStringLiteral("\u00BB"), SC_TR("Show more commands"));
+        area_ = new QScrollArea;
+        area_->setProperty("scrollsSideways", true); // the arrows reach every command; the label-fit check allows it
+        area_->setFrameShape(QFrame::NoFrame);
+        area_->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+        area_->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+        area_->setWidgetResizable(true);
+        area_->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
+        area_->setMinimumWidth(0);
+        auto *body = new QWidget;
+        auto *buttonRow = new QHBoxLayout(body);
+        buttonRow->setContentsMargins(0, 0, 0, 0);
+        buttonRow->setSpacing(6);
+        for (auto *button : buttons) {
+            buttonRow->addWidget(button);
+            button->installEventFilter(this);
+        }
+        buttonRow->addStretch(1);
+        area_->setWidget(body);
+        row->addWidget(back_);
+        row->addWidget(area_, 1);
+        row->addWidget(forward_);
+        auto *bar = area_->horizontalScrollBar();
+        connect(back_, &QToolButton::clicked, this, [this, bar] { bar->setValue(bar->value() - step()); });
+        connect(forward_, &QToolButton::clicked, this, [this, bar] { bar->setValue(bar->value() + step()); });
+        connect(bar, &QScrollBar::rangeChanged, this, [this] { updateArrows(); });
+        connect(bar, &QScrollBar::valueChanged, this, [this] { updateArrows(); });
+        setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
+        updateArrows();
+    }
+    QSize sizeHint() const override { return {area_->widget()->sizeHint().width(), area_->widget()->sizeHint().height()}; }
+    QSize minimumSizeHint() const override { return {back_->sizeHint().width() * 3, area_->widget()->sizeHint().height()}; }
+    bool canScrollBack() const { return area_->horizontalScrollBar()->value() > 0; }
+    bool canScrollForward() const { auto *bar = area_->horizontalScrollBar(); return bar->value() < bar->maximum(); }
+    void scrollForward() { forward_->click(); }
+    void scrollBack() { back_->click(); }
+    // Whether `widget` is wholly inside the visible part of the row.
+    bool shows(QWidget *widget) const {
+        const QRect shown(widget->mapTo(area_->viewport(), QPoint()), widget->size());
+        return area_->viewport()->rect().contains(shown);
+    }
+
+protected:
+    bool eventFilter(QObject *watched, QEvent *event) override {
+        if (event->type() == QEvent::FocusIn)
+            if (auto *widget = qobject_cast<QWidget *>(watched)) area_->ensureWidgetVisible(widget, 8, 0);
+        return QWidget::eventFilter(watched, event);
+    }
+    void resizeEvent(QResizeEvent *event) override {
+        QWidget::resizeEvent(event);
+        area_->setFixedHeight(area_->widget()->sizeHint().height());
+        updateArrows();
+    }
+
+private:
+    QToolButton *arrow(const QString &glyph, const QString &name) {
+        auto *button = new QToolButton;
+        button->setText(glyph);
+        button->setAutoRaise(true);
+        button->setAccessibleName(name);
+        button->setToolTip(name);
+        button->setFocusPolicy(Qt::NoFocus); // keyboard users reach every command with Tab
+        return button;
+    }
+    int step() const { return std::max(40, area_->viewport()->width() * 3 / 4); }
+    void updateArrows() {
+        const bool overflow = area_->horizontalScrollBar()->maximum() > 0;
+        back_->setVisible(overflow);
+        forward_->setVisible(overflow);
+        back_->setEnabled(canScrollBack());
+        forward_->setEnabled(canScrollForward());
+    }
+    QScrollArea *area_ = nullptr;
+    QToolButton *back_ = nullptr, *forward_ = nullptr;
+};
+
 // Holds a scrolling footer at the height of its contents, capped at half its window.
 class FooterHeightKeeper final : public QObject {
     QScrollArea *area_;
@@ -2355,14 +2440,12 @@ public:
         appActions->setLayoutDirection(Qt::LeftToRight);
         auto *appActionLayout = new QVBoxLayout(appActions);appActionLayout->setContentsMargins(12,6,12,6);appActionLayout->setSpacing(4);
         auto *commandRow=new QHBoxLayout;
-        // The commands wrap onto a second line when the window is narrow (long translations),
-        // rather than hiding behind a toolbar overflow mark that cannot show push buttons.
-        auto *commands=new QWidget;commands->setObjectName("applicationCommands");auto *commandFlow=new soundcurrent::ui::FlowLayout(commands,6,4);
-        {QSizePolicy policy(QSizePolicy::Expanding,QSizePolicy::Preferred);policy.setHeightForWidth(true);commands->setSizePolicy(policy);}
-        for(auto *button:{openStudio,saveStudio,openAll,saveAll,saveAllAs,undoAll,redoAll,resetAll})commandFlow->addWidget(button);
+        // The commands stay on one line. When a narrow window or a long translation hides some,
+        // arrows at either end scroll them back and forth.
+        auto *commands=new CommandStrip({openStudio,saveStudio,openAll,saveAll,saveAllAs,undoAll,redoAll,resetAll});commands->setObjectName("applicationCommands");
         auto *openSettings=new QPushButton(SC_TR("Settings"));openSettings->setObjectName("openApplicationSettings");openSettings->setToolTip(SC_TR("Output, buffering, appearance, language, startup and updates"));connect(openSettings,&QPushButton::clicked,this,[this]{showSettings();});commandRow->addWidget(commands,1);commandRow->addWidget(openSettings);commandRow->addWidget(updateNow);commandRow->addWidget(quit);appActionLayout->addLayout(commandRow);
         auto *processingHeader=new QWidget;processingHeader->setObjectName("processingHeader");auto *processingHeaderLayout=new QHBoxLayout(processingHeader);processingHeaderLayout->setContentsMargins(6,0,6,0);
-        processingHeaderLayout->addWidget(studio_->automaticHeadroomControl());processingHeaderLayout->addWidget(studio_->bypassControl());commandFlow->addWidget(processingHeader); // the processing switches wrap with the commands, saving a header line
+        processingHeaderLayout->addWidget(studio_->automaticHeadroomControl());processingHeaderLayout->addWidget(studio_->bypassControl());processingHeaderLayout->addStretch(1);appActionLayout->addWidget(processingHeader);
         shellLayout->insertWidget(0,appActions);
         connect(openStudio,&QPushButton::clicked,studio_,&soundcurrent::studio::StudioPanel::openProfile);
         connect(saveStudio,&QPushButton::clicked,studio_,&soundcurrent::studio::StudioPanel::saveProfile);
@@ -3412,6 +3495,22 @@ public:
     void selfTestCompleteSetup() {
         auto *toolbar=findChild<QWidget *>("applicationCommands");auto *open=findChild<QPushButton *>("openCompleteSetup"),*save=findChild<QPushButton *>("saveCompleteSetup"),*saveAs=findChild<QPushButton *>("saveCompleteSetupAs"),*reset=findChild<QPushButton *>("resetApplication");
         if(!toolbar||!open||!save||!saveAs||!reset||!toolbar->isAncestorOf(open)||!toolbar->isAncestorOf(save)||!toolbar->isAncestorOf(saveAs)||!toolbar->isAncestorOf(reset)||!reset->shortcut().isEmpty())qFatal("Application command header or click-only reset is incomplete");
+        {   // In a narrow window the arrows scroll every command into view, and back again.
+            auto *strip=static_cast<CommandStrip *>(toolbar);const QSize oldSize=size();
+            resize(560,480);for(int i=0;i<4;++i){QCoreApplication::sendPostedEvents(nullptr,QEvent::LayoutRequest);QCoreApplication::processEvents();}
+            if(strip->canScrollBack())qFatal("Command row did not start at its first command");
+            if(strip->canScrollForward()){
+                if(!strip->shows(open))qFatal("First command hidden before scrolling");
+                for(int i=0;i<20 && strip->canScrollForward();++i){strip->scrollForward();QCoreApplication::processEvents();}
+                if(!strip->shows(reset))qFatal("The forward arrow did not reach the last command");
+                for(int i=0;i<20 && strip->canScrollBack();++i){strip->scrollBack();QCoreApplication::processEvents();}
+                if(!strip->shows(open))qFatal("The back arrow did not return to the first command");
+                reset->setFocus();QCoreApplication::processEvents();
+                if(!strip->shows(reset))qFatal("Keyboard focus did not bring a hidden command into view");
+                reset->clearFocus();
+            }
+            resize(oldSize);QCoreApplication::processEvents();
+        }
         auto *processing=findChild<QWidget *>("processingHeader");auto *headroom=findChild<QCheckBox *>("automaticEqHeadroom"),*bypass=findChild<QCheckBox *>("bypassStudioProcessing");
         if(!processing||!headroom||!bypass||!processing->isAncestorOf(headroom)||!processing->isAncestorOf(bypass)||!headroom->isVisible()||bypass->isVisible())qFatal("Global processing header is incorrect outside Studio");
         const int page=tabs_->currentIndex();tabs_->setCurrentIndex(1);QCoreApplication::processEvents();if(!headroom->isVisible()||!bypass->isVisible())qFatal("Studio processing controls are not visible on the Studio page");tabs_->setCurrentIndex(page);QCoreApplication::processEvents();

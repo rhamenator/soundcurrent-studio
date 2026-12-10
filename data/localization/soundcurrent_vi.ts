@@ -3785,9 +3785,17 @@ Bạn vẫn muốn xóa không?</translation>
       <extracomment>Whole file-list column visibility action. Show a filesystem size/type/modification-date column; not audio waveform size, effect type, or a date filter. Preserve full sentence grammar rather than joining Show to a noun.</extracomment>
     </message>
     <message>
+      <source>Show earlier commands</source>
+      <translation>Hiện các lệnh trước</translation>
+    </message>
+    <message>
       <source>Show hidden files</source>
       <translation>Hiện tệp ẩn</translation>
       <extracomment>Qt fallback file chooser caption. Navigation refers to folders/files, never audio playback or signal routing. User filenames and paths must remain unchanged.</extracomment>
+    </message>
+    <message>
+      <source>Show more commands</source>
+      <translation>Hiện thêm lệnh</translation>
     </message>
     <message>
       <source>Show now playing</source>
