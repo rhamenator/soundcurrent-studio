@@ -3422,6 +3422,15 @@ public:
                 const QRect outputRect(outputGain_->mapTo(this,QPoint()),outputGain_->size());
                 if(!quit->isVisible() || !rect().contains(quitRect) || !rect().contains(outputRect)){qWarning()<<"Window"<<rect()<<"requested"<<size<<"page"<<page<<"quit"<<quitRect<<quit->isVisible()<<"output gain"<<outputRect<<"commands"<<findChild<QWidget *>("applicationCommands")->geometry();qFatal("Quit/output gain scrolled out of view");}
                 selfTestQuitVisibility();
+                {   // Let any deferred layout pass finish before taking the baseline; under load it can land late.
+                    QRect a,b,c;
+                    for(int pass=0;pass<20;++pass){
+                        QCoreApplication::sendPostedEvents(nullptr,QEvent::LayoutRequest);QCoreApplication::processEvents();
+                        const QRect m=overallLevel_->geometry(),t=peakStatus_->geometry(),g=systemVolume_->slider()->geometry();
+                        if(pass && m==a && t==b && g==c)break;
+                        a=m;b=t;c=g;
+                    }
+                }
                 const auto meterGeometry = overallLevel_->geometry();
                 const auto textGeometry = peakStatus_->geometry();
                 const auto gainGeometry = systemVolume_->slider()->geometry();
@@ -4329,8 +4338,12 @@ private:
         if(scroll_ && scroll_->widget() && scroll_->viewport()->height()>0){
             auto *content=scroll_->widget();
             const int page=scroll_->viewport()->height();
+            // Measure at the width the page has without its vertical scroll bar: the aim is a page
+            // that fits, which hides the bar. Measuring at the current width made the strip flip
+            // between two sizes as the bar came and went.
+            const int fullWidth=std::max(1,scroll_->width()-2*scroll_->frameWidth());
             const int needed=content->layout() && content->layout()->hasHeightForWidth()
-                ? content->layout()->totalHeightForWidth(scroll_->viewport()->width()) : content->sizeHint().height();
+                ? content->layout()->totalHeightForWidth(fullWidth) : content->sizeHint().height();
             height=height+page-needed;  // only the spare height, so the page fits without scrolling
         }
         height=std::max(std::min(height,kMaxBandStrip),std::max(kMinBandStrip,body->minimumSizeHint().height()));
