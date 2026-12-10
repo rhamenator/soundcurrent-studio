@@ -2854,7 +2854,8 @@ public:
         toolbar->addWidget(curveHelp, 1);
         // Band count, hint, headroom and the graph switch share one row to keep the section short.
         headroom_ = new QLabel;
-        headroom_->setWordWrap(true);
+        headroom_->setWordWrap(false);  // one line; the drag hint wraps instead
+        headroom_->setObjectName("autoHeadroom");
         headroom_->setLayoutDirection(QApplication::layoutDirection());
         toolbar->addWidget(headroom_);
         eqLayout->addLayout(toolbar);
