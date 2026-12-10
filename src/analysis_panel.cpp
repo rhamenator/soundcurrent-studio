@@ -706,7 +706,7 @@ void Panel::buildSettings(QVBoxLayout *root){
     root->addWidget(quick);
 
     settingsPanel_=new QWidget;settingsPanel_->setObjectName("analysisSettingsPanel");auto *outer=new QVBoxLayout(settingsPanel_);outer->setContentsMargins(0,0,0,0);
-    auto *scroll=new QScrollArea;scroll->setWidgetResizable(true);scroll->setFrameShape(QFrame::NoFrame);auto *body=new QWidget;scroll->setWidget(body);outer->addWidget(scroll,1);
+    auto *scroll=new QScrollArea;scroll->setObjectName("analysisSettingsScroll");scroll->setWidgetResizable(true);scroll->setFrameShape(QFrame::NoFrame);auto *body=new QWidget;scroll->setWidget(body);outer->addWidget(scroll,1);
     // Compact layout: the check boxes share a wrapping row at the top, the sliders sit two to a row beneath them,
     // and the drop-downs (sample rate and FFT size last) share a wrapping row at the bottom.
     auto *bodyLayout=new QVBoxLayout(body);bodyLayout->setContentsMargins(0,0,0,0);bodyLayout->setSpacing(6);
@@ -725,7 +725,7 @@ void Panel::buildSettings(QVBoxLayout *root){
     // Sliders with stops. A value set by zooming or a preset is kept exactly; dragging moves between the stops.
     using Stops=std::vector<double>;
     auto stepped=[](double low,double high,double step){Stops stops;for(double v=low;v<=high+step/2;v+=step)stops.push_back(std::round(v*100)/100);return stops;};
-    auto slider=[&](const QString &label,const QString &name,double value,Stops stops,std::function<QString(double)> format){auto *w=new soundcurrent::ui::DetentSlider(std::move(stops),std::move(format));w->slider()->setMinimumWidth(120);w->setObjectName(name);w->setAccessibleName(label);w->setValue(value);const int n=sliderGrid->count()/2;auto *caption=new QLabel(label);caption->setBuddy(w->slider());sliderGrid->addWidget(caption,n/2,(n%2)*2);sliderGrid->addWidget(w,n/2,(n%2)*2+1);return w;};
+    auto slider=[&](const QString &label,const QString &name,double value,Stops stops,std::function<QString(double)> format){auto *w=new soundcurrent::ui::DetentSlider(std::move(stops),std::move(format));w->slider()->setMinimumWidth(96);w->setObjectName(name);w->setAccessibleName(label);w->setValue(value);const int n=sliderGrid->count()/2;auto *caption=new QLabel(label);caption->setBuddy(w->slider());sliderGrid->addWidget(caption,n/2,(n%2)*2);sliderGrid->addWidget(w,n/2,(n%2)*2+1);return w;};
     const Stops thirdOctaves={20,25,31.5,40,50,63,80,100,125,160,200,250,315,400,500,630,800,1000,1250,1600,2000,2500,3150,4000,5000,6300,8000,10000,12500,16000,20000};
     Stops lowStops{0,10};lowStops.insert(lowStops.end(),thirdOctaves.begin(),thirdOctaves.end());
     Stops highStops{0};highStops.insert(highStops.end(),thirdOctaves.begin()+std::ptrdiff_t(7),thirdOctaves.end());highStops.push_back(22050);highStops.push_back(24000);

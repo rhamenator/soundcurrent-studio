@@ -1,4 +1,5 @@
 #include "responsive_ui.h"
+#include "label_fit_check.h"
 #include "linux_child_lifetime.h"
 #ifdef Q_OS_WIN
 #ifndef NOMINMAX
@@ -2915,6 +2916,7 @@ public:
         eqLayout->addWidget(curve_);
 
         bandScroll_ = new BandScrollArea;
+        bandScroll_->setProperty("scrollsSideways", true); // many bands may scroll; the label-fit check allows it
         bandScroll_->setLayoutDirection(Qt::LeftToRight);
         bandScroll_->setWidgetResizable(false);
         // The fixed-width band strip scrolls inside this viewport.  Do not let
@@ -6123,6 +6125,14 @@ int main(int argc, char **argv) {
     if (app.arguments().contains("--localization-ui-test")) {
         auto ownedWindow=std::make_unique<MainWindow>(false);
         auto &window=*ownedWindow;
+        // With --check-label-fit, every visible label, button and content-sized drop-down
+        // must show its whole text at a typical window size in this language.
+        if(app.arguments().contains("--check-label-fit")) {
+            const auto problems=soundcurrent::ui::unfittedTextInApplication(&window);
+            for(const auto &problem:problems)qWarning().noquote()<<problem;
+            if(!problems.isEmpty())qFatal("%lld text controls are too narrow for their text",static_cast<long long>(problems.size()));
+            qInfo("Label fit check passed");
+        }
         if(QCoreApplication::instance()->property("soundcurrentInterfaceLanguage").toString()!=localization.loaded())
             qFatal("Audio helper language does not follow the loaded interface catalog");
         for (auto *widget : window.findChildren<QWidget *>())
