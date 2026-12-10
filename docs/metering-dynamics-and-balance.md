@@ -36,7 +36,7 @@ The silent generated-signal test never plays test tones through the speakers.
 
 ## Dynamics and limiting
 
-The former Dynamic Boost parameter retains its stable numeric ID. Its range is
+The compression parameter (the signed Expansion / compression slider) keeps its stable numeric ID. Its range is
 now −100% to +100%, with zero in the middle as the default neutral position.
 Negative values apply downward expansion below the configured threshold;
 positive values retain the existing compression plus makeup behavior. This
@@ -49,7 +49,7 @@ channels after channel/output gains and before the final numerical safety
 clamp. Limiter bypass does not disable that final hard clamp at full scale.
 This limiter has instantaneous peak attenuation and release smoothing; it is
 not a lookahead or oversampled true-peak limiter. New dry profiles default to
-limiter off. Old 16-value enhancement profiles with positive Dynamic Boost
+limiter off. Old 16-value enhancement profiles with positive compression
 migrate to limiter on, preserving their previous protection; old dry profiles
 stay dry. New state appends the limiter flag as parameter 17.
 

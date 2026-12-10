@@ -285,18 +285,6 @@ Do you want to delete it anyway?</source>
       <translation>호박색</translation>
     </message>
     <message>
-      <source>Ambience</source>
-      <translation>앰비언스</translation>
-    </message>
-    <message>
-      <source>Ambience damping</source>
-      <translation>앰비언스 댐핑</translation>
-    </message>
-    <message>
-      <source>Ambience decay</source>
-      <translation>앰비언스 감쇠 시간</translation>
-    </message>
-    <message>
       <source>Amp details</source>
       <translation>앰프 세부 정보</translation>
     </message>
@@ -392,6 +380,10 @@ Do you want to delete it anyway?</source>
       <source>Apply amplifier correction?</source>
       <translation>앰프 보정을 적용할까요?</translation>
       <extracomment>Confirmation title before applying a measured amplifier frequency-response correction. Correction changes EQ, not hardware gain or firmware.</extracomment>
+    </message>
+    <message>
+      <source>Apply changes</source>
+      <translation>변경 사항 적용</translation>
     </message>
     <message>
       <source>Apply only if these conditions match your system.</source>
@@ -559,6 +551,14 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Bass Cut</source>
       <translation>저음 감쇠</translation>
+    </message>
+    <message>
+      <source>Bass enhancement</source>
+      <translation>저음 강화</translation>
+    </message>
+    <message>
+      <source>Bass enhancement adds low-frequency weight; Presence adds upper-frequency detail; Stereo width widens the stereo image; Room reverb adds room reflections; Compression evens out levels and raises quieter passages under a peak ceiling. These can raise the output level.</source>
+      <translation>저음 강화는 저역에 무게감을 더하고, 프레즌스는 고역에 디테일을 더하며, 스테레오 폭은 스테레오 이미지를 넓히고, 룸 리버브는 실내 반사음을 더하며, 컴프레션은 피크 상한 아래에서 레벨을 고르게 하고 작은 부분을 끌어올립니다. 이 효과들은 출력 레벨을 높일 수 있습니다.</translation>
     </message>
     <message>
       <source>Bass frequency</source>
@@ -914,10 +914,6 @@ Do you want to delete it anyway?</source>
       <translation>명료도</translation>
     </message>
     <message>
-      <source>Clarity frequency</source>
-      <translation>명료도 주파수</translation>
-    </message>
-    <message>
       <source>Classical</source>
       <translation>클래식</translation>
     </message>
@@ -954,6 +950,26 @@ Do you want to delete it anyway?</source>
       <source>Combined speaker/amplifier/microphone/room response; not an isolated equipment measurement. %1 / %2</source>
       <translation>스피커/앰프/마이크/방의 종합 응답이며, 개별 장비를 따로 측정한 결과가 아닙니다. %1 / %2</translation>
       <extracomment>New authored measurement condition note. %1 and %2 preserve input/output device captions. Does not claim independent speaker or microphone calibration.</extracomment>
+    </message>
+    <message>
+      <source>Compression</source>
+      <translation>컴프레션</translation>
+    </message>
+    <message>
+      <source>Compressor attack</source>
+      <translation>컴프레서 어택</translation>
+    </message>
+    <message>
+      <source>Compressor ratio</source>
+      <translation>컴프레서 비율</translation>
+    </message>
+    <message>
+      <source>Compressor release</source>
+      <translation>컴프레서 릴리스</translation>
+    </message>
+    <message>
+      <source>Compressor threshold</source>
+      <translation>컴프레서 임계값</translation>
     </message>
     <message>
       <source>Conditions</source>
@@ -1333,34 +1349,6 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Dusk</source>
       <translation>황혼</translation>
-    </message>
-    <message>
-      <source>Dynamic Boost</source>
-      <translation>다이내믹 부스트</translation>
-    </message>
-    <message>
-      <source>Dynamics attack</source>
-      <translation>다이내믹스 어택</translation>
-    </message>
-    <message>
-      <source>Dynamics ceiling</source>
-      <translation>다이내믹스 상한 레벨</translation>
-    </message>
-    <message>
-      <source>Dynamics makeup</source>
-      <translation>다이내믹스 메이크업 게인</translation>
-    </message>
-    <message>
-      <source>Dynamics ratio</source>
-      <translation>다이내믹스 압축 비율</translation>
-    </message>
-    <message>
-      <source>Dynamics release</source>
-      <translation>다이내믹스 릴리스</translation>
-    </message>
-    <message>
-      <source>Dynamics threshold</source>
-      <translation>다이내믹스 임계값</translation>
     </message>
     <message>
       <source>Echo and space</source>
@@ -1821,6 +1809,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>History length</source>
       <translation>기록 길이</translation>
+    </message>
+    <message>
+      <source>How many decibels the graph shows below its top. Raise it to see the noise floor. Ctrl+wheel on the graph changes it too.</source>
+      <translation>그래프가 상단 아래로 몇 데시벨을 표시할지 정합니다. 노이즈 플로어를 보려면 값을 높이세요. 그래프에서 Ctrl+휠로도 바꿀 수 있습니다.</translation>
     </message>
     <message>
       <source>I understand that unknown room, microphone, clothing and placement effects remain in this estimate.</source>
@@ -2324,6 +2316,10 @@ Do you want to delete it anyway?</source>
       <source>Low-shelf filter</source>
       <translation>로우 셸프 필터</translation>
       <extracomment>Shelving EQ: raise/lower the low-frequency region. Do not translate as low-pass; it is not a cutoff filter.</extracomment>
+    </message>
+    <message>
+      <source>Makeup gain</source>
+      <translation>메이크업 게인</translation>
     </message>
     <message>
       <source>Manage profiles</source>
@@ -2909,6 +2905,10 @@ Do you want to delete it anyway?</source>
       <translation>클리핑 전 피크: %1; 클리핑된 샘플 수: %2; 잘못된 샘플 수: %3</translation>
     </message>
     <message>
+      <source>Peak ceiling</source>
+      <translation>피크 상한</translation>
+    </message>
+    <message>
       <source>Peak hold</source>
       <translation>피크 홀드</translation>
     </message>
@@ -3028,6 +3028,14 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Post gain value in decibels</source>
       <translation>포스트 게인 값 (데시벨)</translation>
+    </message>
+    <message>
+      <source>Presence</source>
+      <translation>프레즌스</translation>
+    </message>
+    <message>
+      <source>Presence frequency</source>
+      <translation>프레즌스 주파수</translation>
     </message>
     <message>
       <source>Preset name:</source>
@@ -3458,6 +3466,10 @@ Do you want to delete it anyway?</source>
       <translation>이퀄라이저 또는 VB-CABLE 설정을 사용하기 전에 Windows를 다시 시작하세요. 오디오 드라이버 변경에는 시스템 다시 시작이 필요합니다.</translation>
     </message>
     <message>
+      <source>Restart now in the selected language and formats. Audio pauses briefly while the app restarts.</source>
+      <translation>선택한 언어와 형식으로 지금 다시 시작합니다. 앱이 다시 시작되는 동안 오디오가 잠시 끊깁니다.</translation>
+    </message>
+    <message>
       <source>Restore Defaults</source>
       <translation>기본값 복원</translation>
     </message>
@@ -3476,6 +3488,14 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Reverb</source>
       <translation>리버브</translation>
+    </message>
+    <message>
+      <source>Reverb damping</source>
+      <translation>리버브 댐핑</translation>
+    </message>
+    <message>
+      <source>Reverb decay</source>
+      <translation>리버브 감쇠 시간</translation>
     </message>
     <message>
       <source>Reverb settings are outside the supported range</source>
@@ -3513,6 +3533,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Rock</source>
       <translation>록</translation>
+    </message>
+    <message>
+      <source>Room reverb</source>
+      <translation>룸 리버브</translation>
     </message>
     <message>
       <source>Rose</source>
@@ -3761,9 +3785,17 @@ Do you want to delete it anyway?</source>
       <extracomment>Whole file-list column visibility action. Show a filesystem size/type/modification-date column; not audio waveform size, effect type, or a date filter. Preserve full sentence grammar rather than joining Show to a noun.</extracomment>
     </message>
     <message>
+      <source>Show earlier commands</source>
+      <translation>이전 명령 표시</translation>
+    </message>
+    <message>
       <source>Show hidden files</source>
       <translation>숨김 파일 표시(H)</translation>
       <extracomment>Qt fallback file chooser caption. Navigation refers to folders/files, never audio playback or signal routing. User filenames and paths must remain unchanged.</extracomment>
+    </message>
+    <message>
+      <source>Show more commands</source>
+      <translation>명령 더 보기</translation>
     </message>
     <message>
       <source>Show now playing</source>
@@ -4016,6 +4048,10 @@ Do you want to delete it anyway?</source>
       <translation>스테레오</translation>
     </message>
     <message>
+      <source>Stereo width</source>
+      <translation>스테레오 폭</translation>
+    </message>
+    <message>
       <source>Stone</source>
       <translation>돌</translation>
     </message>
@@ -4084,10 +4120,6 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Suggested changes to the playback EQ</source>
       <translation>재생 EQ의 권장 변경</translation>
-    </message>
-    <message>
-      <source>Surround Sound</source>
-      <translation>서라운드 사운드</translation>
     </message>
     <message>
       <source>Surround speaker</source>

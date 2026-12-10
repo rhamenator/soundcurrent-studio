@@ -285,18 +285,6 @@ Haluatko silti poistaa sen?</translation>
       <translation>Meripihka</translation>
     </message>
     <message>
-      <source>Ambience</source>
-      <translation>Tilavaikutelma</translation>
-    </message>
-    <message>
-      <source>Ambience damping</source>
-      <translation>Tilavaikutelman vaimennus</translation>
-    </message>
-    <message>
-      <source>Ambience decay</source>
-      <translation>Tilavaikutelman vaimenemisaika</translation>
-    </message>
-    <message>
       <source>Amp details</source>
       <translation>Vahvistimen tiedot</translation>
     </message>
@@ -392,6 +380,10 @@ Haluatko silti poistaa sen?</translation>
       <source>Apply amplifier correction?</source>
       <translation>Otetaanko vahvistimen korjaus käyttöön?</translation>
       <extracomment>Confirmation title before applying a measured amplifier frequency-response correction. Correction changes EQ, not hardware gain or firmware.</extracomment>
+    </message>
+    <message>
+      <source>Apply changes</source>
+      <translation>Ota muutokset käyttöön</translation>
     </message>
     <message>
       <source>Apply only if these conditions match your system.</source>
@@ -559,6 +551,14 @@ Haluatko silti poistaa sen?</translation>
     <message>
       <source>Bass Cut</source>
       <translation>Bassovaimennus</translation>
+    </message>
+    <message>
+      <source>Bass enhancement</source>
+      <translation>Bassonvahvistus</translation>
+    </message>
+    <message>
+      <source>Bass enhancement adds low-frequency weight; Presence adds upper-frequency detail; Stereo width widens the stereo image; Room reverb adds room reflections; Compression evens out levels and raises quieter passages under a peak ceiling. These can raise the output level.</source>
+      <translation>Bassonvahvistus lisää painoa matalille taajuuksille; läsnäolo lisää yksityiskohtia korkeille taajuuksille; stereoleveys laajentaa stereokuvaa; huonekaiku lisää huoneen heijastuksia; kompressio tasoittaa tasoja ja nostaa hiljaisempia jaksoja huippukaton alla. Ne voivat nostaa lähtötasoa.</translation>
     </message>
     <message>
       <source>Bass frequency</source>
@@ -914,10 +914,6 @@ Haluatko silti poistaa sen?</translation>
       <translation>Selkeys</translation>
     </message>
     <message>
-      <source>Clarity frequency</source>
-      <translation>Selkeyden taajuus</translation>
-    </message>
-    <message>
       <source>Classical</source>
       <translation>Klassinen</translation>
     </message>
@@ -954,6 +950,26 @@ Haluatko silti poistaa sen?</translation>
       <source>Combined speaker/amplifier/microphone/room response; not an isolated equipment measurement. %1 / %2</source>
       <translation>Kaiuttimien/vahvistimen/mikrofonin/huoneen yhteisvaste; ei yksittäisen laitteen erillinen mittaus. %1 / %2</translation>
       <extracomment>New authored measurement condition note. %1 and %2 preserve input/output device captions. Does not claim independent speaker or microphone calibration.</extracomment>
+    </message>
+    <message>
+      <source>Compression</source>
+      <translation>Kompressio</translation>
+    </message>
+    <message>
+      <source>Compressor attack</source>
+      <translation>Kompressorin attack</translation>
+    </message>
+    <message>
+      <source>Compressor ratio</source>
+      <translation>Kompressorin suhde</translation>
+    </message>
+    <message>
+      <source>Compressor release</source>
+      <translation>Kompressorin release</translation>
+    </message>
+    <message>
+      <source>Compressor threshold</source>
+      <translation>Kompressorin kynnys</translation>
     </message>
     <message>
       <source>Conditions</source>
@@ -1333,34 +1349,6 @@ Haluatko silti poistaa sen?</translation>
     <message>
       <source>Dusk</source>
       <translation>Hämärä</translation>
-    </message>
-    <message>
-      <source>Dynamic Boost</source>
-      <translation>Dynaaminen vahvistus</translation>
-    </message>
-    <message>
-      <source>Dynamics attack</source>
-      <translation>Dynamiikan reagointiaika</translation>
-    </message>
-    <message>
-      <source>Dynamics ceiling</source>
-      <translation>Dynamiikan huipputason yläraja</translation>
-    </message>
-    <message>
-      <source>Dynamics makeup</source>
-      <translation>Dynamiikan kompensointivahvistus</translation>
-    </message>
-    <message>
-      <source>Dynamics ratio</source>
-      <translation>Dynamiikan kompressiosuhde</translation>
-    </message>
-    <message>
-      <source>Dynamics release</source>
-      <translation>Dynamiikan palautumisaika</translation>
-    </message>
-    <message>
-      <source>Dynamics threshold</source>
-      <translation>Dynamiikan kynnys</translation>
     </message>
     <message>
       <source>Echo and space</source>
@@ -1821,6 +1809,10 @@ Haluatko silti poistaa sen?</translation>
     <message>
       <source>History length</source>
       <translation>Historian pituus</translation>
+    </message>
+    <message>
+      <source>How many decibels the graph shows below its top. Raise it to see the noise floor. Ctrl+wheel on the graph changes it too.</source>
+      <translation>Kuinka monta desibeliä kaavio näyttää yläreunansa alapuolella. Kasvata arvoa nähdäksesi kohinatason. Myös Ctrl+hiiren rulla kaavion päällä muuttaa sitä.</translation>
     </message>
     <message>
       <source>I understand that unknown room, microphone, clothing and placement effects remain in this estimate.</source>
@@ -2324,6 +2316,10 @@ Haluatko silti poistaa sen?</translation>
       <source>Low-shelf filter</source>
       <translation>Matalien taajuuksien hyllysuodatin</translation>
       <extracomment>Shelving EQ: raise/lower the low-frequency region. Do not translate as low-pass; it is not a cutoff filter.</extracomment>
+    </message>
+    <message>
+      <source>Makeup gain</source>
+      <translation>Korjausvahvistus</translation>
     </message>
     <message>
       <source>Manage profiles</source>
@@ -2909,6 +2905,10 @@ Haluatko silti poistaa sen?</translation>
       <translation>Huippu ennen leikkautumista: %1; leikkautuneet näytteet: %2; virheelliset näytteet: %3</translation>
     </message>
     <message>
+      <source>Peak ceiling</source>
+      <translation>Huippukatto</translation>
+    </message>
+    <message>
       <source>Peak hold</source>
       <translation>Huipun pito</translation>
     </message>
@@ -3028,6 +3028,14 @@ Haluatko silti poistaa sen?</translation>
     <message>
       <source>Post gain value in decibels</source>
       <translation>Jälkivahvistus desibeleinä</translation>
+    </message>
+    <message>
+      <source>Presence</source>
+      <translation>Läsnäolo</translation>
+    </message>
+    <message>
+      <source>Presence frequency</source>
+      <translation>Läsnäolotaajuus</translation>
     </message>
     <message>
       <source>Preset name:</source>
@@ -3458,6 +3466,10 @@ Haluatko silti poistaa sen?</translation>
       <translation>Käynnistä Windows uudelleen ennen taajuuskorjaimen tai VB-CABLE-asetusten käyttöä. Ääniajurien muutokset edellyttävät järjestelmän uudelleenkäynnistystä.</translation>
     </message>
     <message>
+      <source>Restart now in the selected language and formats. Audio pauses briefly while the app restarts.</source>
+      <translation>Käynnistä nyt uudelleen valitulla kielellä ja valituilla muodoilla. Ääni katkeaa hetkeksi sovelluksen uudelleenkäynnistyksen ajaksi.</translation>
+    </message>
+    <message>
       <source>Restore Defaults</source>
       <translation>Palauta oletukset</translation>
     </message>
@@ -3476,6 +3488,14 @@ Haluatko silti poistaa sen?</translation>
     <message>
       <source>Reverb</source>
       <translation>Kaikunta</translation>
+    </message>
+    <message>
+      <source>Reverb damping</source>
+      <translation>Kaiun vaimennus</translation>
+    </message>
+    <message>
+      <source>Reverb decay</source>
+      <translation>Kaiun häipymisaika</translation>
     </message>
     <message>
       <source>Reverb settings are outside the supported range</source>
@@ -3513,6 +3533,10 @@ Haluatko silti poistaa sen?</translation>
     <message>
       <source>Rock</source>
       <translation>Rock</translation>
+    </message>
+    <message>
+      <source>Room reverb</source>
+      <translation>Huonekaiku</translation>
     </message>
     <message>
       <source>Rose</source>
@@ -3761,9 +3785,17 @@ Haluatko silti poistaa sen?</translation>
       <extracomment>Whole file-list column visibility action. Show a filesystem size/type/modification-date column; not audio waveform size, effect type, or a date filter. Preserve full sentence grammar rather than joining Show to a noun.</extracomment>
     </message>
     <message>
+      <source>Show earlier commands</source>
+      <translation>Näytä edelliset komennot</translation>
+    </message>
+    <message>
       <source>Show hidden files</source>
       <translation>Näytä piilotiedostot</translation>
       <extracomment>Qt fallback file chooser caption. Navigation refers to folders/files, never audio playback or signal routing. User filenames and paths must remain unchanged.</extracomment>
+    </message>
+    <message>
+      <source>Show more commands</source>
+      <translation>Näytä lisää komentoja</translation>
     </message>
     <message>
       <source>Show now playing</source>
@@ -4016,6 +4048,10 @@ Haluatko silti poistaa sen?</translation>
       <translation>Stereo</translation>
     </message>
     <message>
+      <source>Stereo width</source>
+      <translation>Stereoleveys</translation>
+    </message>
+    <message>
       <source>Stone</source>
       <translation>Kivi</translation>
     </message>
@@ -4084,10 +4120,6 @@ Haluatko silti poistaa sen?</translation>
     <message>
       <source>Suggested changes to the playback EQ</source>
       <translation>Ehdotetut muutokset toiston taajuuskorjaukseen</translation>
-    </message>
-    <message>
-      <source>Surround Sound</source>
-      <translation>Surround-ääni</translation>
     </message>
     <message>
       <source>Surround speaker</source>

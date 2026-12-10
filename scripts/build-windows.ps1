@@ -139,6 +139,8 @@ try {
     $dsp.Refresh()
     if ($null -eq $dsp.ExitCode -or $dsp.ExitCode -ne 0) { throw "DSP test failed: $($dsp.ExitCode)" }
     $env:QT_QPA_PLATFORM = 'offscreen'
+    # Offscreen tests measure text with the system fonts people see, not Qt's empty fallback.
+    $env:QT_QPA_FONTDIR = Join-Path $env:WINDIR 'Fonts'
     $env:QT_FORCE_STDERR_LOGGING = '1' # Capture Qt test failures from GUI-linked processes.
     foreach ($testName in @('soundcurrent-microphone-access-test','soundcurrent-responsive-ui-test','soundcurrent-windows-microphone-privacy-test','soundcurrent-equipment-test', 'soundcurrent-processing-guard-test', 'soundcurrent-enhancement-test', 'soundcurrent-update-test','soundcurrent-analysis-test','soundcurrent-spin-test','soundcurrent-localization-test','soundcurrent-startup-test','soundcurrent-readable-peak-test','soundcurrent-spatial-monitoring-test')) {
         # Text shaping needs system fonts. Qt's Windows offscreen plugin
@@ -225,6 +227,7 @@ try {
     & python scripts/localization.py --check
     if ($LASTEXITCODE -ne 0) { throw 'Translation catalog audit failed' }
     Remove-Item Env:\QT_QPA_PLATFORM
+    Remove-Item Env:\QT_QPA_FONTDIR -ErrorAction SilentlyContinue
     if ($null -eq $ui.ExitCode -or $ui.ExitCode -ne 0) { throw "Shared UI test failed: $($ui.ExitCode)" }
     Remove-Item "$stage\soundcurrent-dsp-test.exe"
     # Generate an exact payload deletion manifest, retaining unknown user files.

@@ -285,18 +285,6 @@ Do you want to delete it anyway?</source>
       <translation>एम्बर</translation>
     </message>
     <message>
-      <source>Ambience</source>
-      <translation>ऐम्बियंस</translation>
-    </message>
-    <message>
-      <source>Ambience damping</source>
-      <translation>ऐम्बियंस डैम्पिंग</translation>
-    </message>
-    <message>
-      <source>Ambience decay</source>
-      <translation>ऐम्बियंस क्षय समय</translation>
-    </message>
-    <message>
       <source>Amp details</source>
       <translation>ऐम्प का विवरण</translation>
     </message>
@@ -392,6 +380,10 @@ Do you want to delete it anyway?</source>
       <source>Apply amplifier correction?</source>
       <translation>एम्प्लीफायर का सुधार लागू करें?</translation>
       <extracomment>Confirmation title before applying a measured amplifier frequency-response correction. Correction changes EQ, not hardware gain or firmware.</extracomment>
+    </message>
+    <message>
+      <source>Apply changes</source>
+      <translation>बदलाव लागू करें</translation>
     </message>
     <message>
       <source>Apply only if these conditions match your system.</source>
@@ -559,6 +551,14 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Bass Cut</source>
       <translation>बास कट</translation>
+    </message>
+    <message>
+      <source>Bass enhancement</source>
+      <translation>बास संवर्धन</translation>
+    </message>
+    <message>
+      <source>Bass enhancement adds low-frequency weight; Presence adds upper-frequency detail; Stereo width widens the stereo image; Room reverb adds room reflections; Compression evens out levels and raises quieter passages under a peak ceiling. These can raise the output level.</source>
+      <translation>बास संवर्धन निम्न आवृत्तियों में भार जोड़ता है; प्रेज़ेंस उच्च आवृत्तियों में बारीकी जोड़ता है; स्टीरियो चौड़ाई स्टीरियो छवि को चौड़ा करती है; कमरे की रिवर्ब कमरे के परावर्तन जोड़ती है; कंप्रेशन स्तरों को समतल करता है और शांत हिस्सों को पीक सीमा के नीचे ऊपर उठाता है। ये आउटपुट स्तर बढ़ा सकते हैं।</translation>
     </message>
     <message>
       <source>Bass frequency</source>
@@ -914,10 +914,6 @@ Do you want to delete it anyway?</source>
       <translation>स्पष्टता</translation>
     </message>
     <message>
-      <source>Clarity frequency</source>
-      <translation>स्पष्टता की आवृत्ति</translation>
-    </message>
-    <message>
       <source>Classical</source>
       <translation>शास्त्रीय संगीत</translation>
     </message>
@@ -954,6 +950,26 @@ Do you want to delete it anyway?</source>
       <source>Combined speaker/amplifier/microphone/room response; not an isolated equipment measurement. %1 / %2</source>
       <translation>स्पीकर/एम्प्लीफायर/माइक्रोफ़ोन/कमरे की संयुक्त प्रतिक्रिया; यह किसी एक उपकरण का अलग मापन नहीं है। %1 / %2</translation>
       <extracomment>New authored measurement condition note. %1 and %2 preserve input/output device captions. Does not claim independent speaker or microphone calibration.</extracomment>
+    </message>
+    <message>
+      <source>Compression</source>
+      <translation>कंप्रेशन</translation>
+    </message>
+    <message>
+      <source>Compressor attack</source>
+      <translation>कंप्रेसर अटैक</translation>
+    </message>
+    <message>
+      <source>Compressor ratio</source>
+      <translation>कंप्रेसर अनुपात</translation>
+    </message>
+    <message>
+      <source>Compressor release</source>
+      <translation>कंप्रेसर रिलीज़</translation>
+    </message>
+    <message>
+      <source>Compressor threshold</source>
+      <translation>कंप्रेसर थ्रेशोल्ड</translation>
     </message>
     <message>
       <source>Conditions</source>
@@ -1333,34 +1349,6 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Dusk</source>
       <translation>सांझ</translation>
-    </message>
-    <message>
-      <source>Dynamic Boost</source>
-      <translation>डायनैमिक बूस्ट</translation>
-    </message>
-    <message>
-      <source>Dynamics attack</source>
-      <translation>डायनैमिक्स अटैक</translation>
-    </message>
-    <message>
-      <source>Dynamics ceiling</source>
-      <translation>डायनैमिक्स अधिकतम स्तर</translation>
-    </message>
-    <message>
-      <source>Dynamics makeup</source>
-      <translation>डायनैमिक्स मेकअप गेन</translation>
-    </message>
-    <message>
-      <source>Dynamics ratio</source>
-      <translation>डायनैमिक्स अनुपात</translation>
-    </message>
-    <message>
-      <source>Dynamics release</source>
-      <translation>डायनैमिक्स रिलीज़</translation>
-    </message>
-    <message>
-      <source>Dynamics threshold</source>
-      <translation>डायनैमिक्स थ्रेशोल्ड</translation>
     </message>
     <message>
       <source>Echo and space</source>
@@ -1821,6 +1809,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>History length</source>
       <translation>इतिहास अवधि</translation>
+    </message>
+    <message>
+      <source>How many decibels the graph shows below its top. Raise it to see the noise floor. Ctrl+wheel on the graph changes it too.</source>
+      <translation>ग्राफ़ अपने ऊपरी किनारे से नीचे कितने डेसिबल दिखाता है। नॉइज़ फ़्लोर देखने के लिए इसे बढ़ाएँ। ग्राफ़ पर Ctrl+माउस व्हील भी इसे बदलता है।</translation>
     </message>
     <message>
       <source>I understand that unknown room, microphone, clothing and placement effects remain in this estimate.</source>
@@ -2324,6 +2316,10 @@ Do you want to delete it anyway?</source>
       <source>Low-shelf filter</source>
       <translation>लो-शेल्फ फ़िल्टर</translation>
       <extracomment>Shelving EQ: raise/lower the low-frequency region. Do not translate as low-pass; it is not a cutoff filter.</extracomment>
+    </message>
+    <message>
+      <source>Makeup gain</source>
+      <translation>मेकअप गेन</translation>
     </message>
     <message>
       <source>Manage profiles</source>
@@ -2909,6 +2905,10 @@ Do you want to delete it anyway?</source>
       <translation>क्लिपिंग से पहले शिखर: %1; क्लिप किए गए सैंपल: %2; अमान्य सैंपल: %3</translation>
     </message>
     <message>
+      <source>Peak ceiling</source>
+      <translation>पीक सीमा</translation>
+    </message>
+    <message>
       <source>Peak hold</source>
       <translation>पीक होल्ड</translation>
     </message>
@@ -3028,6 +3028,14 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Post gain value in decibels</source>
       <translation>डेसीबल में पोस्ट गेन का मान</translation>
+    </message>
+    <message>
+      <source>Presence</source>
+      <translation>प्रेज़ेंस</translation>
+    </message>
+    <message>
+      <source>Presence frequency</source>
+      <translation>प्रेज़ेंस आवृत्ति</translation>
     </message>
     <message>
       <source>Preset name:</source>
@@ -3458,6 +3466,10 @@ Do you want to delete it anyway?</source>
       <translation>इक्वलाइज़र या VB-CABLE सेटिंग का उपयोग करने से पहले Windows पुनः प्रारंभ करें। ऑडियो ड्राइवर में बदलाव के लिए सिस्टम पुनः प्रारंभ करना आवश्यक है।</translation>
     </message>
     <message>
+      <source>Restart now in the selected language and formats. Audio pauses briefly while the app restarts.</source>
+      <translation>चुनी गई भाषा और प्रारूपों के साथ अभी पुनः आरंभ करें। ऐप के पुनः आरंभ होने के दौरान ऑडियो थोड़ी देर के लिए रुकता है।</translation>
+    </message>
+    <message>
       <source>Restore Defaults</source>
       <translation>डिफ़ॉल्ट बहाल करें</translation>
     </message>
@@ -3476,6 +3488,14 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Reverb</source>
       <translation>रीवर्ब</translation>
+    </message>
+    <message>
+      <source>Reverb damping</source>
+      <translation>रिवर्ब डैम्पिंग</translation>
+    </message>
+    <message>
+      <source>Reverb decay</source>
+      <translation>रिवर्ब क्षय</translation>
     </message>
     <message>
       <source>Reverb settings are outside the supported range</source>
@@ -3513,6 +3533,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Rock</source>
       <translation>रॉक</translation>
+    </message>
+    <message>
+      <source>Room reverb</source>
+      <translation>कमरे की रिवर्ब</translation>
     </message>
     <message>
       <source>Rose</source>
@@ -3761,9 +3785,17 @@ Do you want to delete it anyway?</source>
       <extracomment>Whole file-list column visibility action. Show a filesystem size/type/modification-date column; not audio waveform size, effect type, or a date filter. Preserve full sentence grammar rather than joining Show to a noun.</extracomment>
     </message>
     <message>
+      <source>Show earlier commands</source>
+      <translation>पिछले कमांड दिखाएँ</translation>
+    </message>
+    <message>
       <source>Show hidden files</source>
       <translation>छिपी हुई फ़ाइलें दिखाएँ</translation>
       <extracomment>Qt fallback file chooser caption. Navigation refers to folders/files, never audio playback or signal routing. User filenames and paths must remain unchanged.</extracomment>
+    </message>
+    <message>
+      <source>Show more commands</source>
+      <translation>और कमांड दिखाएँ</translation>
     </message>
     <message>
       <source>Show now playing</source>
@@ -4016,6 +4048,10 @@ Do you want to delete it anyway?</source>
       <translation>स्टीरियो</translation>
     </message>
     <message>
+      <source>Stereo width</source>
+      <translation>स्टीरियो चौड़ाई</translation>
+    </message>
+    <message>
       <source>Stone</source>
       <translation>पत्थर</translation>
     </message>
@@ -4084,10 +4120,6 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Suggested changes to the playback EQ</source>
       <translation>प्लेबैक EQ के लिए सुझाए गए बदलाव</translation>
-    </message>
-    <message>
-      <source>Surround Sound</source>
-      <translation>सराउंड साउंड</translation>
     </message>
     <message>
       <source>Surround speaker</source>

@@ -1,20 +1,20 @@
 # Listening enhancements
 
-Effect names such as Clarity, Ambience, Surround Sound, Dynamic Boost and Bass Boost are common across audio enhancers. SoundCurrent implements its own algorithms, without claiming an identical sound or copying any third-party DSP.
+The controls use standard audio-engineering terms: bass enhancement, presence, stereo width, room reverb and compression. SoundCurrent implements its own algorithms, without claiming an identical sound to any other product or copying any third-party DSP.
 
 | Control | SoundCurrent behavior |
 |---|---|
-| Clarity | High-frequency detail, up to approximately +6 dB |
-| Bass Boost | Low-frequency weight, up to approximately +9 dB |
-| Ambience | Damped room reflections from four independent feedback delays per side |
-| Surround Sound | Mid/side stereo widening, preserving mono sum; no discrete surround upmix |
-| Dynamic Boost | Stereo-linked compression plus makeup gain and an instantaneous peak ceiling |
+| Bass enhancement | Low-frequency weight, up to approximately +9 dB |
+| Presence | Upper-frequency detail, up to approximately +6 dB |
+| Stereo width | Mid/side stereo widening, preserving mono sum; no discrete surround upmix |
+| Room reverb | Damped room reflections from four independent feedback delays per side |
+| Compression | Stereo-linked compression plus makeup gain and an instantaneous peak ceiling |
 
 Amounts start at zero, which is exact bypass. Amount changes ramp over 20 ms to soften transitions. No lookahead latency is added. This is a listening enhancer, not a transparent mastering limiter or a recovery of lost source information.
 
-EQ exposes amount sliders on the Equalizer page, with reset, lock, grouped Undo, persistence and saved listening presets. Built-in listening presets reset enhancements to zero; saved custom presets include their effect amounts. Older saved presets remain dry.
+EQ exposes amount sliders on its Enhancements tab, with reset, lock, grouped Undo, persistence and saved listening presets. Built-in listening presets reset enhancements to zero; saved custom presets include their effect amounts. Older saved presets remain dry.
 
-Studio exposes these effects on the Studio page. **Show advanced controls** expands clarity/bass corner frequencies, ambience decay/damping, maximum width, dynamics threshold/ratio/attack/release/makeup/ceiling. These settings participate in Studio Undo, save/open, state validation and offline rendering. Dry resets enhancements along with the existing delay/reverb effects. Older schema-1 Studio files without the optional `enhancements` array open dry.
+Studio exposes these effects on the Studio page. **Show advanced controls** expands presence/bass corner frequencies, reverb decay/damping, maximum width, compressor threshold/ratio/attack/release, makeup gain and peak ceiling. These settings participate in Studio Undo, save/open, state validation and offline rendering. Dry resets enhancements along with the existing delay/reverb effects. Older schema-1 Studio files without the optional `enhancements` array open dry.
 
 Enhancements process front L/R (the first two routed channels), or mono. Studio's other channels retain their per-channel EQ, gain, mute/solo, routing, delay and reverb; LFE is not bass-boosted or stereo-widened by this front-pair stage. They apply to speaker playback, not microphone correction or calibration tone generation.
 

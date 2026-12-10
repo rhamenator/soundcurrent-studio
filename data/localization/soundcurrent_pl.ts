@@ -285,18 +285,6 @@ Czy na pewno chcesz go usunąć?</translation>
       <translation>Bursztynowy</translation>
     </message>
     <message>
-      <source>Ambience</source>
-      <translation>Przestrzeń</translation>
-    </message>
-    <message>
-      <source>Ambience damping</source>
-      <translation>Tłumienie przestrzeni</translation>
-    </message>
-    <message>
-      <source>Ambience decay</source>
-      <translation>Czas zanikania przestrzeni</translation>
-    </message>
-    <message>
       <source>Amp details</source>
       <translation>Szczegóły wzmacniacza</translation>
     </message>
@@ -392,6 +380,10 @@ Czy na pewno chcesz go usunąć?</translation>
       <source>Apply amplifier correction?</source>
       <translation>Zastosować korekcję wzmacniacza?</translation>
       <extracomment>Confirmation title before applying a measured amplifier frequency-response correction. Correction changes EQ, not hardware gain or firmware.</extracomment>
+    </message>
+    <message>
+      <source>Apply changes</source>
+      <translation>Zastosuj zmiany</translation>
     </message>
     <message>
       <source>Apply only if these conditions match your system.</source>
@@ -559,6 +551,14 @@ Czy na pewno chcesz go usunąć?</translation>
     <message>
       <source>Bass Cut</source>
       <translation>Tłumienie basu</translation>
+    </message>
+    <message>
+      <source>Bass enhancement</source>
+      <translation>Wzmocnienie basu</translation>
+    </message>
+    <message>
+      <source>Bass enhancement adds low-frequency weight; Presence adds upper-frequency detail; Stereo width widens the stereo image; Room reverb adds room reflections; Compression evens out levels and raises quieter passages under a peak ceiling. These can raise the output level.</source>
+      <translation>Wzmocnienie basu dodaje wagi niskim częstotliwościom; prezencja dodaje szczegółów wysokim częstotliwościom; szerokość stereo poszerza obraz stereo; pogłos pomieszczenia dodaje odbicia od ścian; kompresja wyrównuje poziomy i podnosi cichsze fragmenty poniżej pułapu szczytowego. Mogą one podnieść poziom wyjściowy.</translation>
     </message>
     <message>
       <source>Bass frequency</source>
@@ -914,10 +914,6 @@ Czy na pewno chcesz go usunąć?</translation>
       <translation>Klarowność</translation>
     </message>
     <message>
-      <source>Clarity frequency</source>
-      <translation>Częstotliwość klarowności</translation>
-    </message>
-    <message>
       <source>Classical</source>
       <translation>Klasyczna</translation>
     </message>
@@ -954,6 +950,26 @@ Czy na pewno chcesz go usunąć?</translation>
       <source>Combined speaker/amplifier/microphone/room response; not an isolated equipment measurement. %1 / %2</source>
       <translation>Łączna charakterystyka głośników/wzmacniacza/mikrofonu/pomieszczenia; nie jest to oddzielny pomiar urządzenia. %1 / %2</translation>
       <extracomment>New authored measurement condition note. %1 and %2 preserve input/output device captions. Does not claim independent speaker or microphone calibration.</extracomment>
+    </message>
+    <message>
+      <source>Compression</source>
+      <translation>Kompresja</translation>
+    </message>
+    <message>
+      <source>Compressor attack</source>
+      <translation>Atak kompresora</translation>
+    </message>
+    <message>
+      <source>Compressor ratio</source>
+      <translation>Współczynnik kompresora</translation>
+    </message>
+    <message>
+      <source>Compressor release</source>
+      <translation>Zwolnienie kompresora</translation>
+    </message>
+    <message>
+      <source>Compressor threshold</source>
+      <translation>Próg kompresora</translation>
     </message>
     <message>
       <source>Conditions</source>
@@ -1333,34 +1349,6 @@ Czy na pewno chcesz go usunąć?</translation>
     <message>
       <source>Dusk</source>
       <translation>Zmierzch</translation>
-    </message>
-    <message>
-      <source>Dynamic Boost</source>
-      <translation>Wzmocnienie dynamiczne</translation>
-    </message>
-    <message>
-      <source>Dynamics attack</source>
-      <translation>Czas ataku kompresora</translation>
-    </message>
-    <message>
-      <source>Dynamics ceiling</source>
-      <translation>Limit szczytowy kompresora</translation>
-    </message>
-    <message>
-      <source>Dynamics makeup</source>
-      <translation>Wzmocnienie kompensacyjne kompresora</translation>
-    </message>
-    <message>
-      <source>Dynamics ratio</source>
-      <translation>Stopień kompresji</translation>
-    </message>
-    <message>
-      <source>Dynamics release</source>
-      <translation>Czas powrotu kompresora</translation>
-    </message>
-    <message>
-      <source>Dynamics threshold</source>
-      <translation>Próg kompresora</translation>
     </message>
     <message>
       <source>Echo and space</source>
@@ -1821,6 +1809,10 @@ Czy na pewno chcesz go usunąć?</translation>
     <message>
       <source>History length</source>
       <translation>Długość historii</translation>
+    </message>
+    <message>
+      <source>How many decibels the graph shows below its top. Raise it to see the noise floor. Ctrl+wheel on the graph changes it too.</source>
+      <translation>Ile decybeli wykres pokazuje poniżej swojej górnej krawędzi. Zwiększ wartość, aby zobaczyć poziom szumów. Ctrl+kółko myszy na wykresie również ją zmienia.</translation>
     </message>
     <message>
       <source>I understand that unknown room, microphone, clothing and placement effects remain in this estimate.</source>
@@ -2324,6 +2316,10 @@ Czy na pewno chcesz go usunąć?</translation>
       <source>Low-shelf filter</source>
       <translation>Filtr półkowy niskich częstotliwości</translation>
       <extracomment>Shelving EQ: raise/lower the low-frequency region. Do not translate as low-pass; it is not a cutoff filter.</extracomment>
+    </message>
+    <message>
+      <source>Makeup gain</source>
+      <translation>Wzmocnienie wyrównawcze</translation>
     </message>
     <message>
       <source>Manage profiles</source>
@@ -2909,6 +2905,10 @@ Czy na pewno chcesz go usunąć?</translation>
       <translation>Szczyt przed przesterowaniem: %1; przesterowane próbki: %2; nieprawidłowe próbki: %3</translation>
     </message>
     <message>
+      <source>Peak ceiling</source>
+      <translation>Pułap szczytowy</translation>
+    </message>
+    <message>
       <source>Peak hold</source>
       <translation>Podtrzymanie szczytów</translation>
     </message>
@@ -3028,6 +3028,14 @@ Czy na pewno chcesz go usunąć?</translation>
     <message>
       <source>Post gain value in decibels</source>
       <translation>Wartość wzmocnienia końcowego w decybelach</translation>
+    </message>
+    <message>
+      <source>Presence</source>
+      <translation>Prezencja</translation>
+    </message>
+    <message>
+      <source>Presence frequency</source>
+      <translation>Częstotliwość prezencji</translation>
     </message>
     <message>
       <source>Preset name:</source>
@@ -3458,6 +3466,10 @@ Czy na pewno chcesz go usunąć?</translation>
       <translation>Uruchom ponownie Windows przed użyciem korektora lub ustawień VB-CABLE. Zmiany sterownika audio wymagają ponownego uruchomienia systemu.</translation>
     </message>
     <message>
+      <source>Restart now in the selected language and formats. Audio pauses briefly while the app restarts.</source>
+      <translation>Uruchom ponownie teraz z wybranym językiem i formatami. Podczas ponownego uruchamiania aplikacji dźwięk na chwilę się przerywa.</translation>
+    </message>
+    <message>
       <source>Restore Defaults</source>
       <translation>Przywróć domyślne</translation>
     </message>
@@ -3476,6 +3488,14 @@ Czy na pewno chcesz go usunąć?</translation>
     <message>
       <source>Reverb</source>
       <translation>Pogłos</translation>
+    </message>
+    <message>
+      <source>Reverb damping</source>
+      <translation>Tłumienie pogłosu</translation>
+    </message>
+    <message>
+      <source>Reverb decay</source>
+      <translation>Zanikanie pogłosu</translation>
     </message>
     <message>
       <source>Reverb settings are outside the supported range</source>
@@ -3513,6 +3533,10 @@ Czy na pewno chcesz go usunąć?</translation>
     <message>
       <source>Rock</source>
       <translation>Rock</translation>
+    </message>
+    <message>
+      <source>Room reverb</source>
+      <translation>Pogłos pomieszczenia</translation>
     </message>
     <message>
       <source>Rose</source>
@@ -3761,9 +3785,17 @@ Czy na pewno chcesz go usunąć?</translation>
       <extracomment>Whole file-list column visibility action. Show a filesystem size/type/modification-date column; not audio waveform size, effect type, or a date filter. Preserve full sentence grammar rather than joining Show to a noun.</extracomment>
     </message>
     <message>
+      <source>Show earlier commands</source>
+      <translation>Pokaż wcześniejsze polecenia</translation>
+    </message>
+    <message>
       <source>Show hidden files</source>
       <translation>Pokaż ukryte pliki</translation>
       <extracomment>Qt fallback file chooser caption. Navigation refers to folders/files, never audio playback or signal routing. User filenames and paths must remain unchanged.</extracomment>
+    </message>
+    <message>
+      <source>Show more commands</source>
+      <translation>Pokaż więcej poleceń</translation>
     </message>
     <message>
       <source>Show now playing</source>
@@ -4016,6 +4048,10 @@ Czy na pewno chcesz go usunąć?</translation>
       <translation>Stereo</translation>
     </message>
     <message>
+      <source>Stereo width</source>
+      <translation>Szerokość stereo</translation>
+    </message>
+    <message>
       <source>Stone</source>
       <translation>Kamienny</translation>
     </message>
@@ -4084,10 +4120,6 @@ Czy na pewno chcesz go usunąć?</translation>
     <message>
       <source>Suggested changes to the playback EQ</source>
       <translation>Proponowane zmiany korekcji odtwarzania</translation>
-    </message>
-    <message>
-      <source>Surround Sound</source>
-      <translation>Dźwięk przestrzenny</translation>
     </message>
     <message>
       <source>Surround speaker</source>

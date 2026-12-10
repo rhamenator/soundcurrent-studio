@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.20)
-project(soundcurrent-studio VERSION 1.3.17 LANGUAGES CXX)
+project(soundcurrent-studio VERSION 1.3.18 LANGUAGES CXX)
 
 # Short source commit shown beside the version. Packaging that builds without a
 # Git checkout passes it in the SOUNDCURRENT_COMMIT environment variable.
@@ -352,6 +352,11 @@ if(TARGET soundcurrent-studio)
   foreach(format_locale ar-EG fr-FR hi-IN)
     add_test(NAME localized-number-format-${format_locale} COMMAND soundcurrent-studio --localization-ui-test --language ar)
     set_tests_properties(localized-number-format-${format_locale} PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen;SOUNDCURRENT_TEST_FORMAT_LOCALE=${format_locale}" TIMEOUT 30)
+  endforeach()
+  # Long labels must fit: English, plus French (the longest labels overall) and German (the longest words).
+  foreach(locale en fr de)
+    add_test(NAME label-fit-${locale} COMMAND soundcurrent-studio --localization-ui-test --check-label-fit --language ${locale})
+    set_tests_properties(label-fit-${locale} PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen" TIMEOUT 60)
   endforeach()
   foreach(locale de fr es it pt-PT pt-BR nl pl cs sk uk ru el tr sv da nb fi ro hu nn ar he fa zh-Hans zh-Hant ja ko hi id vi th sw qps-ploc qps-rtl)
     add_test(NAME localized-ui-${locale} COMMAND soundcurrent-studio --localization-ui-test --language ${locale})

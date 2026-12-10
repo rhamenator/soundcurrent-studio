@@ -285,18 +285,6 @@ Do you want to delete it anyway?</translation>
       <translation>Amber</translation>
     </message>
     <message>
-      <source>Ambience</source>
-      <translation>Ambience</translation>
-    </message>
-    <message>
-      <source>Ambience damping</source>
-      <translation>Ambience damping</translation>
-    </message>
-    <message>
-      <source>Ambience decay</source>
-      <translation>Ambience decay</translation>
-    </message>
-    <message>
       <source>Amp details</source>
       <translation>Amp details</translation>
     </message>
@@ -392,6 +380,10 @@ Do you want to delete it anyway?</translation>
       <source>Apply amplifier correction?</source>
       <translation>Apply amplifier correction?</translation>
       <extracomment>Confirmation title before applying a measured amplifier frequency-response correction. Correction changes EQ, not hardware gain or firmware.</extracomment>
+    </message>
+    <message>
+      <source>Apply changes</source>
+      <translation>Apply changes</translation>
     </message>
     <message>
       <source>Apply only if these conditions match your system.</source>
@@ -559,6 +551,14 @@ Do you want to delete it anyway?</translation>
     <message>
       <source>Bass Cut</source>
       <translation>Bass Cut</translation>
+    </message>
+    <message>
+      <source>Bass enhancement</source>
+      <translation>Bass enhancement</translation>
+    </message>
+    <message>
+      <source>Bass enhancement adds low-frequency weight; Presence adds upper-frequency detail; Stereo width widens the stereo image; Room reverb adds room reflections; Compression evens out levels and raises quieter passages under a peak ceiling. These can raise the output level.</source>
+      <translation>Bass enhancement adds low-frequency weight; Presence adds upper-frequency detail; Stereo width widens the stereo image; Room reverb adds room reflections; Compression evens out levels and raises quieter passages under a peak ceiling. These can raise the output level.</translation>
     </message>
     <message>
       <source>Bass frequency</source>
@@ -914,10 +914,6 @@ Do you want to delete it anyway?</translation>
       <translation>Clarity</translation>
     </message>
     <message>
-      <source>Clarity frequency</source>
-      <translation>Clarity frequency</translation>
-    </message>
-    <message>
       <source>Classical</source>
       <translation>Classical</translation>
     </message>
@@ -954,6 +950,26 @@ Do you want to delete it anyway?</translation>
       <source>Combined speaker/amplifier/microphone/room response; not an isolated equipment measurement. %1 / %2</source>
       <translation>Combined speaker/amplifier/microphone/room response; not an isolated equipment measurement. %1 / %2</translation>
       <extracomment>New authored measurement condition note. %1 and %2 preserve input/output device captions. Does not claim independent speaker or microphone calibration.</extracomment>
+    </message>
+    <message>
+      <source>Compression</source>
+      <translation>Compression</translation>
+    </message>
+    <message>
+      <source>Compressor attack</source>
+      <translation>Compressor attack</translation>
+    </message>
+    <message>
+      <source>Compressor ratio</source>
+      <translation>Compressor ratio</translation>
+    </message>
+    <message>
+      <source>Compressor release</source>
+      <translation>Compressor release</translation>
+    </message>
+    <message>
+      <source>Compressor threshold</source>
+      <translation>Compressor threshold</translation>
     </message>
     <message>
       <source>Conditions</source>
@@ -1333,34 +1349,6 @@ Do you want to delete it anyway?</translation>
     <message>
       <source>Dusk</source>
       <translation>Dusk</translation>
-    </message>
-    <message>
-      <source>Dynamic Boost</source>
-      <translation>Dynamic Boost</translation>
-    </message>
-    <message>
-      <source>Dynamics attack</source>
-      <translation>Dynamics attack</translation>
-    </message>
-    <message>
-      <source>Dynamics ceiling</source>
-      <translation>Dynamics ceiling</translation>
-    </message>
-    <message>
-      <source>Dynamics makeup</source>
-      <translation>Dynamics makeup</translation>
-    </message>
-    <message>
-      <source>Dynamics ratio</source>
-      <translation>Dynamics ratio</translation>
-    </message>
-    <message>
-      <source>Dynamics release</source>
-      <translation>Dynamics release</translation>
-    </message>
-    <message>
-      <source>Dynamics threshold</source>
-      <translation>Dynamics threshold</translation>
     </message>
     <message>
       <source>Echo and space</source>
@@ -1821,6 +1809,10 @@ Do you want to delete it anyway?</translation>
     <message>
       <source>History length</source>
       <translation>History length</translation>
+    </message>
+    <message>
+      <source>How many decibels the graph shows below its top. Raise it to see the noise floor. Ctrl+wheel on the graph changes it too.</source>
+      <translation>How many decibels the graph shows below its top. Raise it to see the noise floor. Ctrl+wheel on the graph changes it too.</translation>
     </message>
     <message>
       <source>I understand that unknown room, microphone, clothing and placement effects remain in this estimate.</source>
@@ -2324,6 +2316,10 @@ Do you want to delete it anyway?</translation>
       <source>Low-shelf filter</source>
       <translation>Low-shelf filter</translation>
       <extracomment>Shelving EQ: raise/lower the low-frequency region. Do not translate as low-pass; it is not a cutoff filter.</extracomment>
+    </message>
+    <message>
+      <source>Makeup gain</source>
+      <translation>Makeup gain</translation>
     </message>
     <message>
       <source>Manage profiles</source>
@@ -2909,6 +2905,10 @@ Do you want to delete it anyway?</translation>
       <translation>Peak before clipping: %1; clipped samples: %2; invalid samples: %3</translation>
     </message>
     <message>
+      <source>Peak ceiling</source>
+      <translation>Peak ceiling</translation>
+    </message>
+    <message>
       <source>Peak hold</source>
       <translation>Peak hold</translation>
     </message>
@@ -3028,6 +3028,14 @@ Do you want to delete it anyway?</translation>
     <message>
       <source>Post gain value in decibels</source>
       <translation>Post gain value in decibels</translation>
+    </message>
+    <message>
+      <source>Presence</source>
+      <translation>Presence</translation>
+    </message>
+    <message>
+      <source>Presence frequency</source>
+      <translation>Presence frequency</translation>
     </message>
     <message>
       <source>Preset name:</source>
@@ -3458,6 +3466,10 @@ Do you want to delete it anyway?</translation>
       <translation>Restart Windows before using the equalizer or VB-CABLE settings. Audio driver changes need a system restart.</translation>
     </message>
     <message>
+      <source>Restart now in the selected language and formats. Audio pauses briefly while the app restarts.</source>
+      <translation>Restart now in the selected language and formats. Audio pauses briefly while the app restarts.</translation>
+    </message>
+    <message>
       <source>Restore Defaults</source>
       <translation>Restore Defaults</translation>
     </message>
@@ -3476,6 +3488,14 @@ Do you want to delete it anyway?</translation>
     <message>
       <source>Reverb</source>
       <translation>Reverb</translation>
+    </message>
+    <message>
+      <source>Reverb damping</source>
+      <translation>Reverb damping</translation>
+    </message>
+    <message>
+      <source>Reverb decay</source>
+      <translation>Reverb decay</translation>
     </message>
     <message>
       <source>Reverb settings are outside the supported range</source>
@@ -3513,6 +3533,10 @@ Do you want to delete it anyway?</translation>
     <message>
       <source>Rock</source>
       <translation>Rock</translation>
+    </message>
+    <message>
+      <source>Room reverb</source>
+      <translation>Room reverb</translation>
     </message>
     <message>
       <source>Rose</source>
@@ -3761,9 +3785,17 @@ Do you want to delete it anyway?</translation>
       <extracomment>Whole file-list column visibility action. Show a filesystem size/type/modification-date column; not audio waveform size, effect type, or a date filter. Preserve full sentence grammar rather than joining Show to a noun.</extracomment>
     </message>
     <message>
+      <source>Show earlier commands</source>
+      <translation>Show earlier commands</translation>
+    </message>
+    <message>
       <source>Show hidden files</source>
       <translation>Show hidden files</translation>
       <extracomment>Qt fallback file chooser caption. Navigation refers to folders/files, never audio playback or signal routing. User filenames and paths must remain unchanged.</extracomment>
+    </message>
+    <message>
+      <source>Show more commands</source>
+      <translation>Show more commands</translation>
     </message>
     <message>
       <source>Show now playing</source>
@@ -4016,6 +4048,10 @@ Do you want to delete it anyway?</translation>
       <translation>Stereo</translation>
     </message>
     <message>
+      <source>Stereo width</source>
+      <translation>Stereo width</translation>
+    </message>
+    <message>
       <source>Stone</source>
       <translation>Stone</translation>
     </message>
@@ -4084,10 +4120,6 @@ Do you want to delete it anyway?</translation>
     <message>
       <source>Suggested changes to the playback EQ</source>
       <translation>Suggested changes to the playback EQ</translation>
-    </message>
-    <message>
-      <source>Surround Sound</source>
-      <translation>Surround Sound</translation>
     </message>
     <message>
       <source>Surround speaker</source>

@@ -285,18 +285,6 @@ Vil du slette den likevel?</translation>
       <translation>Rav</translation>
     </message>
     <message>
-      <source>Ambience</source>
-      <translation>Romfølelse</translation>
-    </message>
-    <message>
-      <source>Ambience damping</source>
-      <translation>Demping av romfølelse</translation>
-    </message>
-    <message>
-      <source>Ambience decay</source>
-      <translation>Avklingningstid for romfølelse</translation>
-    </message>
-    <message>
       <source>Amp details</source>
       <translation>Forsterkerdetaljer</translation>
     </message>
@@ -392,6 +380,10 @@ Vil du slette den likevel?</translation>
       <source>Apply amplifier correction?</source>
       <translation>Bruke forsterkerkorreksjon?</translation>
       <extracomment>Confirmation title before applying a measured amplifier frequency-response correction. Correction changes EQ, not hardware gain or firmware.</extracomment>
+    </message>
+    <message>
+      <source>Apply changes</source>
+      <translation>Bruk endringene</translation>
     </message>
     <message>
       <source>Apply only if these conditions match your system.</source>
@@ -559,6 +551,14 @@ Vil du slette den likevel?</translation>
     <message>
       <source>Bass Cut</source>
       <translation>Bassdemping</translation>
+    </message>
+    <message>
+      <source>Bass enhancement</source>
+      <translation>Bassforsterkning</translation>
+    </message>
+    <message>
+      <source>Bass enhancement adds low-frequency weight; Presence adds upper-frequency detail; Stereo width widens the stereo image; Room reverb adds room reflections; Compression evens out levels and raises quieter passages under a peak ceiling. These can raise the output level.</source>
+      <translation>Bassforsterkning gir tyngde i bassen; nærvær gir detaljer i diskanten; stereobredde utvider stereobildet; romklang legger til refleksjoner fra rommet; kompresjon jevner ut nivåer og løfter svakere partier under et topptak. De kan øke utgangsnivået.</translation>
     </message>
     <message>
       <source>Bass frequency</source>
@@ -914,10 +914,6 @@ Vil du slette den likevel?</translation>
       <translation>Klarhet</translation>
     </message>
     <message>
-      <source>Clarity frequency</source>
-      <translation>Klarhetsfrekvens</translation>
-    </message>
-    <message>
       <source>Classical</source>
       <translation>Klassisk</translation>
     </message>
@@ -954,6 +950,26 @@ Vil du slette den likevel?</translation>
       <source>Combined speaker/amplifier/microphone/room response; not an isolated equipment measurement. %1 / %2</source>
       <translation>Samlet respons fra høyttalere/forsterker/mikrofon/rom; ikke en isolert måling av en enhet. %1 / %2</translation>
       <extracomment>New authored measurement condition note. %1 and %2 preserve input/output device captions. Does not claim independent speaker or microphone calibration.</extracomment>
+    </message>
+    <message>
+      <source>Compression</source>
+      <translation>Kompresjon</translation>
+    </message>
+    <message>
+      <source>Compressor attack</source>
+      <translation>Kompressorattack</translation>
+    </message>
+    <message>
+      <source>Compressor ratio</source>
+      <translation>Kompressorratio</translation>
+    </message>
+    <message>
+      <source>Compressor release</source>
+      <translation>Kompressorrelease</translation>
+    </message>
+    <message>
+      <source>Compressor threshold</source>
+      <translation>Kompressorterskel</translation>
     </message>
     <message>
       <source>Conditions</source>
@@ -1333,34 +1349,6 @@ Vil du slette den likevel?</translation>
     <message>
       <source>Dusk</source>
       <translation>Skumring</translation>
-    </message>
-    <message>
-      <source>Dynamic Boost</source>
-      <translation>Dynamisk forsterkning</translation>
-    </message>
-    <message>
-      <source>Dynamics attack</source>
-      <translation>Dynamikkens anslagstid</translation>
-    </message>
-    <message>
-      <source>Dynamics ceiling</source>
-      <translation>Dynamikkens toppnivågrense</translation>
-    </message>
-    <message>
-      <source>Dynamics makeup</source>
-      <translation>Dynamikkens kompensasjonsforsterkning</translation>
-    </message>
-    <message>
-      <source>Dynamics ratio</source>
-      <translation>Dynamikkens kompresjonsforhold</translation>
-    </message>
-    <message>
-      <source>Dynamics release</source>
-      <translation>Dynamikkens utløsingstid</translation>
-    </message>
-    <message>
-      <source>Dynamics threshold</source>
-      <translation>Dynamikkens terskel</translation>
     </message>
     <message>
       <source>Echo and space</source>
@@ -1821,6 +1809,10 @@ Vil du slette den likevel?</translation>
     <message>
       <source>History length</source>
       <translation>Historikklengde</translation>
+    </message>
+    <message>
+      <source>How many decibels the graph shows below its top. Raise it to see the noise floor. Ctrl+wheel on the graph changes it too.</source>
+      <translation>Hvor mange desibel grafen viser under overkanten. Øk verdien for å se støygulvet. Ctrl+musehjul på grafen endrer den også.</translation>
     </message>
     <message>
       <source>I understand that unknown room, microphone, clothing and placement effects remain in this estimate.</source>
@@ -2324,6 +2316,10 @@ Vil du slette den likevel?</translation>
       <source>Low-shelf filter</source>
       <translation>Shelvingfilter for bass</translation>
       <extracomment>Shelving EQ: raise/lower the low-frequency region. Do not translate as low-pass; it is not a cutoff filter.</extracomment>
+    </message>
+    <message>
+      <source>Makeup gain</source>
+      <translation>Makeup-forsterkning</translation>
     </message>
     <message>
       <source>Manage profiles</source>
@@ -2909,6 +2905,10 @@ Vil du slette den likevel?</translation>
       <translation>Topp før klipping: %1; klippede sampler: %2; ugyldige sampler: %3</translation>
     </message>
     <message>
+      <source>Peak ceiling</source>
+      <translation>Topptak</translation>
+    </message>
+    <message>
       <source>Peak hold</source>
       <translation>Hold toppverdi</translation>
     </message>
@@ -3028,6 +3028,14 @@ Vil du slette den likevel?</translation>
     <message>
       <source>Post gain value in decibels</source>
       <translation>Etterforsterkning i desibel</translation>
+    </message>
+    <message>
+      <source>Presence</source>
+      <translation>Nærvær</translation>
+    </message>
+    <message>
+      <source>Presence frequency</source>
+      <translation>Nærværsfrekvens</translation>
     </message>
     <message>
       <source>Preset name:</source>
@@ -3458,6 +3466,10 @@ Vil du slette den likevel?</translation>
       <translation>Start Windows på nytt før du bruker equalizeren eller VB-CABLE-innstillingene. Endringer av lyddrivere krever en systemomstart.</translation>
     </message>
     <message>
+      <source>Restart now in the selected language and formats. Audio pauses briefly while the app restarts.</source>
+      <translation>Start på nytt nå med valgt språk og valgte formater. Lyden stopper kort mens appen starter på nytt.</translation>
+    </message>
+    <message>
       <source>Restore Defaults</source>
       <translation>Gjenopprett standardinnstillinger</translation>
     </message>
@@ -3476,6 +3488,14 @@ Vil du slette den likevel?</translation>
     <message>
       <source>Reverb</source>
       <translation>Romklang</translation>
+    </message>
+    <message>
+      <source>Reverb damping</source>
+      <translation>Romklangdemping</translation>
+    </message>
+    <message>
+      <source>Reverb decay</source>
+      <translation>Etterklangstid</translation>
     </message>
     <message>
       <source>Reverb settings are outside the supported range</source>
@@ -3513,6 +3533,10 @@ Vil du slette den likevel?</translation>
     <message>
       <source>Rock</source>
       <translation>Rock</translation>
+    </message>
+    <message>
+      <source>Room reverb</source>
+      <translation>Romklang</translation>
     </message>
     <message>
       <source>Rose</source>
@@ -3761,9 +3785,17 @@ Vil du slette den likevel?</translation>
       <extracomment>Whole file-list column visibility action. Show a filesystem size/type/modification-date column; not audio waveform size, effect type, or a date filter. Preserve full sentence grammar rather than joining Show to a noun.</extracomment>
     </message>
     <message>
+      <source>Show earlier commands</source>
+      <translation>Vis tidligere kommandoer</translation>
+    </message>
+    <message>
       <source>Show hidden files</source>
       <translation>Vis skjulte filer</translation>
       <extracomment>Qt fallback file chooser caption. Navigation refers to folders/files, never audio playback or signal routing. User filenames and paths must remain unchanged.</extracomment>
+    </message>
+    <message>
+      <source>Show more commands</source>
+      <translation>Vis flere kommandoer</translation>
     </message>
     <message>
       <source>Show now playing</source>
@@ -4016,6 +4048,10 @@ Vil du slette den likevel?</translation>
       <translation>Stereo</translation>
     </message>
     <message>
+      <source>Stereo width</source>
+      <translation>Stereobredde</translation>
+    </message>
+    <message>
       <source>Stone</source>
       <translation>Stein</translation>
     </message>
@@ -4084,10 +4120,6 @@ Vil du slette den likevel?</translation>
     <message>
       <source>Suggested changes to the playback EQ</source>
       <translation>Foreslåtte endringer i avspillings-EQ</translation>
-    </message>
-    <message>
-      <source>Surround Sound</source>
-      <translation>Surroundlyd</translation>
     </message>
     <message>
       <source>Surround speaker</source>

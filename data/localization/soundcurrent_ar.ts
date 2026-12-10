@@ -285,18 +285,6 @@ Do you want to delete it anyway?</source>
       <translation>كهرماني</translation>
     </message>
     <message>
-      <source>Ambience</source>
-      <translation>أجواء المكان</translation>
-    </message>
-    <message>
-      <source>Ambience damping</source>
-      <translation>تخميد أجواء المكان</translation>
-    </message>
-    <message>
-      <source>Ambience decay</source>
-      <translation>زمن اضمحلال أجواء المكان</translation>
-    </message>
-    <message>
       <source>Amp details</source>
       <translation>تفاصيل المضخم</translation>
     </message>
@@ -392,6 +380,10 @@ Do you want to delete it anyway?</source>
       <source>Apply amplifier correction?</source>
       <translation>هل تريد تطبيق تصحيح مضخّم الصوت؟</translation>
       <extracomment>Confirmation title before applying a measured amplifier frequency-response correction. Correction changes EQ, not hardware gain or firmware.</extracomment>
+    </message>
+    <message>
+      <source>Apply changes</source>
+      <translation>تطبيق التغييرات</translation>
     </message>
     <message>
       <source>Apply only if these conditions match your system.</source>
@@ -559,6 +551,14 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Bass Cut</source>
       <translation>خفض الجهير</translation>
+    </message>
+    <message>
+      <source>Bass enhancement</source>
+      <translation>تعزيز الجهير</translation>
+    </message>
+    <message>
+      <source>Bass enhancement adds low-frequency weight; Presence adds upper-frequency detail; Stereo width widens the stereo image; Room reverb adds room reflections; Compression evens out levels and raises quieter passages under a peak ceiling. These can raise the output level.</source>
+      <translation>يضيف تعزيز الجهير ثقلًا للترددات المنخفضة؛ ويضيف الحضور تفاصيل للترددات العالية؛ ويوسّع عرض الستيريو صورة الستيريو؛ ويضيف صدى الغرفة انعكاسات الغرفة؛ ويوازن الضغط المستويات ويرفع المقاطع الأهدأ تحت سقف للذروة. قد ترفع هذه المؤثرات مستوى الإخراج.</translation>
     </message>
     <message>
       <source>Bass frequency</source>
@@ -914,10 +914,6 @@ Do you want to delete it anyway?</source>
       <translation>الوضوح</translation>
     </message>
     <message>
-      <source>Clarity frequency</source>
-      <translation>تردد الوضوح</translation>
-    </message>
-    <message>
       <source>Classical</source>
       <translation>موسيقى كلاسيكية</translation>
     </message>
@@ -954,6 +950,26 @@ Do you want to delete it anyway?</source>
       <source>Combined speaker/amplifier/microphone/room response; not an isolated equipment measurement. %1 / %2</source>
       <translation>استجابة مشتركة للسماعات ومضخم الصوت والميكروفون والغرفة؛ ليست قياسًا منفصلًا لجهاز واحد. %1 / %2</translation>
       <extracomment>New authored measurement condition note. %1 and %2 preserve input/output device captions. Does not claim independent speaker or microphone calibration.</extracomment>
+    </message>
+    <message>
+      <source>Compression</source>
+      <translation>الضغط</translation>
+    </message>
+    <message>
+      <source>Compressor attack</source>
+      <translation>زمن هجوم الضاغط</translation>
+    </message>
+    <message>
+      <source>Compressor ratio</source>
+      <translation>نسبة الضاغط</translation>
+    </message>
+    <message>
+      <source>Compressor release</source>
+      <translation>زمن تحرير الضاغط</translation>
+    </message>
+    <message>
+      <source>Compressor threshold</source>
+      <translation>عتبة الضاغط</translation>
     </message>
     <message>
       <source>Conditions</source>
@@ -1333,34 +1349,6 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Dusk</source>
       <translation>غسق</translation>
-    </message>
-    <message>
-      <source>Dynamic Boost</source>
-      <translation>التعزيز الديناميكي</translation>
-    </message>
-    <message>
-      <source>Dynamics attack</source>
-      <translation>زمن هجوم المعالجة الديناميكية</translation>
-    </message>
-    <message>
-      <source>Dynamics ceiling</source>
-      <translation>سقف مستوى المعالجة الديناميكية</translation>
-    </message>
-    <message>
-      <source>Dynamics makeup</source>
-      <translation>كسب التعويض للمعالجة الديناميكية</translation>
-    </message>
-    <message>
-      <source>Dynamics ratio</source>
-      <translation>نسبة المعالجة الديناميكية</translation>
-    </message>
-    <message>
-      <source>Dynamics release</source>
-      <translation>زمن تحرير المعالجة الديناميكية</translation>
-    </message>
-    <message>
-      <source>Dynamics threshold</source>
-      <translation>عتبة المعالجة الديناميكية</translation>
     </message>
     <message>
       <source>Echo and space</source>
@@ -1821,6 +1809,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>History length</source>
       <translation>مدة السجل</translation>
+    </message>
+    <message>
+      <source>How many decibels the graph shows below its top. Raise it to see the noise floor. Ctrl+wheel on the graph changes it too.</source>
+      <translation>عدد الديسيبلات التي يعرضها الرسم البياني أسفل حده العلوي. ارفعه لرؤية مستوى الضوضاء الأساسي. يغيّره أيضًا Ctrl+عجلة الفأرة على الرسم البياني.</translation>
     </message>
     <message>
       <source>I understand that unknown room, microphone, clothing and placement effects remain in this estimate.</source>
@@ -2324,6 +2316,10 @@ Do you want to delete it anyway?</source>
       <source>Low-shelf filter</source>
       <translation>مرشح رف للترددات المنخفضة</translation>
       <extracomment>Shelving EQ: raise/lower the low-frequency region. Do not translate as low-pass; it is not a cutoff filter.</extracomment>
+    </message>
+    <message>
+      <source>Makeup gain</source>
+      <translation>كسب التعويض</translation>
     </message>
     <message>
       <source>Manage profiles</source>
@@ -2909,6 +2905,10 @@ Do you want to delete it anyway?</source>
       <translation>الذروة قبل القص: %1؛ العينات المقصوصة: %2؛ العينات غير الصالحة: %3</translation>
     </message>
     <message>
+      <source>Peak ceiling</source>
+      <translation>سقف الذروة</translation>
+    </message>
+    <message>
       <source>Peak hold</source>
       <translation>الاحتفاظ بالقمم</translation>
     </message>
@@ -3028,6 +3028,14 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Post gain value in decibels</source>
       <translation>قيمة الكسب اللاحق بالديسيبل</translation>
+    </message>
+    <message>
+      <source>Presence</source>
+      <translation>الحضور</translation>
+    </message>
+    <message>
+      <source>Presence frequency</source>
+      <translation>تردد الحضور</translation>
     </message>
     <message>
       <source>Preset name:</source>
@@ -3458,6 +3466,10 @@ Do you want to delete it anyway?</source>
       <translation>أعد تشغيل Windows قبل استخدام معادل الصوت أو إعدادات VB-CABLE. تتطلب تغييرات برنامج تشغيل الصوت إعادة تشغيل النظام.</translation>
     </message>
     <message>
+      <source>Restart now in the selected language and formats. Audio pauses briefly while the app restarts.</source>
+      <translation>أعد التشغيل الآن باللغة والتنسيقات المحددة. يتوقف الصوت لفترة وجيزة أثناء إعادة تشغيل التطبيق.</translation>
+    </message>
+    <message>
       <source>Restore Defaults</source>
       <translation>استعادة الإعدادات الافتراضية</translation>
     </message>
@@ -3476,6 +3488,14 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Reverb</source>
       <translation>ارتداد صوتي</translation>
+    </message>
+    <message>
+      <source>Reverb damping</source>
+      <translation>تخميد الصدى</translation>
+    </message>
+    <message>
+      <source>Reverb decay</source>
+      <translation>زمن اضمحلال الصدى</translation>
     </message>
     <message>
       <source>Reverb settings are outside the supported range</source>
@@ -3513,6 +3533,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Rock</source>
       <translation>روك</translation>
+    </message>
+    <message>
+      <source>Room reverb</source>
+      <translation>صدى الغرفة</translation>
     </message>
     <message>
       <source>Rose</source>
@@ -3761,9 +3785,17 @@ Do you want to delete it anyway?</source>
       <extracomment>Whole file-list column visibility action. Show a filesystem size/type/modification-date column; not audio waveform size, effect type, or a date filter. Preserve full sentence grammar rather than joining Show to a noun.</extracomment>
     </message>
     <message>
+      <source>Show earlier commands</source>
+      <translation>إظهار الأوامر السابقة</translation>
+    </message>
+    <message>
       <source>Show hidden files</source>
       <translation>أظهر الملفّات المخفيّة</translation>
       <extracomment>Qt fallback file chooser caption. Navigation refers to folders/files, never audio playback or signal routing. User filenames and paths must remain unchanged.</extracomment>
+    </message>
+    <message>
+      <source>Show more commands</source>
+      <translation>إظهار مزيد من الأوامر</translation>
     </message>
     <message>
       <source>Show now playing</source>
@@ -4016,6 +4048,10 @@ Do you want to delete it anyway?</source>
       <translation>مجسم</translation>
     </message>
     <message>
+      <source>Stereo width</source>
+      <translation>عرض الستيريو</translation>
+    </message>
+    <message>
       <source>Stone</source>
       <translation>حجري</translation>
     </message>
@@ -4084,10 +4120,6 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Suggested changes to the playback EQ</source>
       <translation>التغييرات المقترحة لمعادل صوت التشغيل</translation>
-    </message>
-    <message>
-      <source>Surround Sound</source>
-      <translation>صوت محيطي</translation>
     </message>
     <message>
       <source>Surround speaker</source>
