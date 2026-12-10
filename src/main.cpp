@@ -3303,7 +3303,7 @@ public:
                 auto *quit=findChild<QPushButton *>("persistentQuit");
                 const QRect quitRect(quit->mapTo(this,QPoint()),quit->size());
                 const QRect outputRect(outputGain_->mapTo(this,QPoint()),outputGain_->size());
-                if(!quit->isVisible() || !rect().contains(quitRect) || !rect().contains(outputRect))qFatal("Quit/output gain scrolled out of view");
+                if(!quit->isVisible() || !rect().contains(quitRect) || !rect().contains(outputRect)){qWarning()<<"Window"<<rect()<<"requested"<<size<<"page"<<page<<"quit"<<quitRect<<quit->isVisible()<<"output gain"<<outputRect<<"commands"<<findChild<QWidget *>("applicationCommands")->geometry();qFatal("Quit/output gain scrolled out of view");}
                 selfTestQuitVisibility();
                 const auto meterGeometry = overallLevel_->geometry();
                 const auto textGeometry = peakStatus_->geometry();
