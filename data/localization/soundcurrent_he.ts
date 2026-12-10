@@ -4302,8 +4302,8 @@ Do you want to delete it anyway?</source>
       <translation>סמני מעברים</translation>
     </message>
     <message>
-      <source>Translation coverage: %1 of %2 messages. Missing translations use English. Language packs are unverified and await native-speaker review. Use Quit and reopen to apply changes.</source>
-      <translation>כיסוי התרגום: %1 מתוך %2 הודעות. הודעות ללא תרגום משתמשות באנגלית. חבילות השפה לא אומתו וממתינות לבדיקת דוברי שפת אם. יש לבחור יציאה ולפתוח מחדש כדי להחיל שינויים.</translation>
+      <source>Translation coverage: %1 of %2 messages. Missing translations use English. Language packs are unverified and await native-speaker review.</source>
+      <translation>כיסוי התרגום: %1 מתוך %2 הודעות. הודעות ללא תרגום משתמשות באנגלית. חבילות השפה לא אומתו וממתינות לבדיקת דוברי שפת אם.</translation>
     </message>
     <message>
       <source>Treble Detail</source>

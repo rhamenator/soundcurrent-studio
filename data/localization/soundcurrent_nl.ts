@@ -4302,8 +4302,8 @@ Wilt u het toch verwijderen?</translation>
       <translation>Transiëntmarkeringen</translation>
     </message>
     <message>
-      <source>Translation coverage: %1 of %2 messages. Missing translations use English. Language packs are unverified and await native-speaker review. Use Quit and reopen to apply changes.</source>
-      <translation>Vertaaldekking: %1 van %2 berichten. Ontbrekende vertalingen gebruiken Engels. Taalpakketten zijn niet geverifieerd en wachten op beoordeling door moedertaalsprekers. Gebruik Afsluiten en open de app opnieuw om wijzigingen toe te passen.</translation>
+      <source>Translation coverage: %1 of %2 messages. Missing translations use English. Language packs are unverified and await native-speaker review.</source>
+      <translation>Vertaaldekking: %1 van %2 berichten. Ontbrekende vertalingen gebruiken Engels. Taalpakketten zijn niet geverifieerd en wachten op beoordeling door moedertaalsprekers.</translation>
     </message>
     <message>
       <source>Treble Detail</source>

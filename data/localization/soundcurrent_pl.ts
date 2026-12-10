@@ -4302,8 +4302,8 @@ Czy na pewno chcesz go usunąć?</translation>
       <translation>Znaczniki transjentów</translation>
     </message>
     <message>
-      <source>Translation coverage: %1 of %2 messages. Missing translations use English. Language packs are unverified and await native-speaker review. Use Quit and reopen to apply changes.</source>
-      <translation>Kompletność tłumaczenia: %1 z %2 komunikatów. Brakujące tłumaczenia są wyświetlane po angielsku. Pakiety językowe są niezweryfikowane i oczekują na przegląd przez rodzimych użytkowników języka. Wybierz Zakończ i otwórz ponownie, aby zastosować zmiany.</translation>
+      <source>Translation coverage: %1 of %2 messages. Missing translations use English. Language packs are unverified and await native-speaker review.</source>
+      <translation>Kompletność tłumaczenia: %1 z %2 komunikatów. Brakujące tłumaczenia są wyświetlane po angielsku. Pakiety językowe są niezweryfikowane i oczekują na przegląd przez rodzimych użytkowników języka.</translation>
     </message>
     <message>
       <source>Treble Detail</source>

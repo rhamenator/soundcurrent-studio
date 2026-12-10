@@ -4302,8 +4302,8 @@ Do you want to delete it anyway?</source>
       <translation>瞬态标记</translation>
     </message>
     <message>
-      <source>Translation coverage: %1 of %2 messages. Missing translations use English. Language packs are unverified and await native-speaker review. Use Quit and reopen to apply changes.</source>
-      <translation>翻译覆盖率：%1 / %2 条消息。缺少翻译的消息使用英语。语言包未经验证，等待母语使用者审阅。请退出并重新打开以应用更改。</translation>
+      <source>Translation coverage: %1 of %2 messages. Missing translations use English. Language packs are unverified and await native-speaker review.</source>
+      <translation>翻译覆盖率：%1 / %2 条消息。缺少翻译的消息使用英语。语言包未经验证，等待母语使用者审阅。</translation>
     </message>
     <message>
       <source>Treble Detail</source>

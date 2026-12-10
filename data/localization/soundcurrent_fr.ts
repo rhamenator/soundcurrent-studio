@@ -4302,8 +4302,8 @@ Voulez-vous quand même le supprimer ?</translation>
       <translation>Repères de transitoires</translation>
     </message>
     <message>
-      <source>Translation coverage: %1 of %2 messages. Missing translations use English. Language packs are unverified and await native-speaker review. Use Quit and reopen to apply changes.</source>
-      <translation>Couverture de traduction : %1 messages sur %2. Les traductions manquantes utilisent l’anglais. Les traductions ne sont pas vérifiées et nécessitent une révision par des locuteurs natifs. Quittez puis relancez l’application pour appliquer les modifications.</translation>
+      <source>Translation coverage: %1 of %2 messages. Missing translations use English. Language packs are unverified and await native-speaker review.</source>
+      <translation>Couverture de traduction : %1 messages sur %2. Les traductions manquantes utilisent l’anglais. Les traductions ne sont pas vérifiées et nécessitent une révision par des locuteurs natifs.</translation>
     </message>
     <message>
       <source>Treble Detail</source>

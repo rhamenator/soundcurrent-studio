@@ -4302,8 +4302,8 @@ Haluatko silti poistaa sen?</translation>
       <translation>Transienttimerkit</translation>
     </message>
     <message>
-      <source>Translation coverage: %1 of %2 messages. Missing translations use English. Language packs are unverified and await native-speaker review. Use Quit and reopen to apply changes.</source>
-      <translation>Käännöskattavuus: %1/%2 viestiä. Puuttuvat käännökset näytetään englanniksi. Kielipaketit ovat varmentamattomia ja odottavat äidinkielisten puhujien tarkistusta. Ota muutokset käyttöön valitsemalla Lopeta ja avaamalla uudelleen.</translation>
+      <source>Translation coverage: %1 of %2 messages. Missing translations use English. Language packs are unverified and await native-speaker review.</source>
+      <translation>Käännöskattavuus: %1/%2 viestiä. Puuttuvat käännökset näytetään englanniksi. Kielipaketit ovat varmentamattomia ja odottavat äidinkielisten puhujien tarkistusta.</translation>
     </message>
     <message>
       <source>Treble Detail</source>

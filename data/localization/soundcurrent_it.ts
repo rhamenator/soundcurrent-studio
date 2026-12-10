@@ -4302,8 +4302,8 @@ Vuoi eliminarlo comunque?</translation>
       <translation>Marcatori dei transienti</translation>
     </message>
     <message>
-      <source>Translation coverage: %1 of %2 messages. Missing translations use English. Language packs are unverified and await native-speaker review. Use Quit and reopen to apply changes.</source>
-      <translation>Copertura della traduzione: %1 di %2 messaggi. Le traduzioni mancanti usano l’inglese. I pacchetti lingua non sono verificati e attendono la revisione di madrelingua. Usa Esci e riapri l’app per applicare le modifiche.</translation>
+      <source>Translation coverage: %1 of %2 messages. Missing translations use English. Language packs are unverified and await native-speaker review.</source>
+      <translation>Copertura della traduzione: %1 di %2 messaggi. Le traduzioni mancanti usano l’inglese. I pacchetti lingua non sono verificati e attendono la revisione di madrelingua.</translation>
     </message>
     <message>
       <source>Treble Detail</source>

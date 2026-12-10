@@ -2966,9 +2966,9 @@ public:
         countBox_->setAccessibleName(SC_TR("Number of equalizer bands"));
         toolbar->addWidget(countBox_);
         toolbar->addSpacing(14);
-        auto *curveHelp = new QLabel(SC_TR("Drag curve points or tune the selected band below."));
-        curveHelp->setWordWrap(true);
-        toolbar->addWidget(curveHelp, 1);
+        // The drag hint is the graph's tooltip; as a label it squeezed into a tall column in narrow windows.
+        const QString curveHelp = SC_TR("Drag curve points or tune the selected band below.");
+        toolbar->addStretch(1);
         // Band count, hint, headroom and the graph switch share one row to keep the section short.
         headroom_ = new QLabel;
         headroom_->setWordWrap(false);  // one line; the drag hint wraps instead
@@ -3031,6 +3031,8 @@ public:
         toolbar->addWidget(showCurve);
         curve_ = new CurveWidget;
         curve_->setObjectName("responseGraph");
+        curve_->setToolTip(curveHelp);
+        curve_->setAccessibleDescription(curveHelp);
         curve_->setVisible(showCurve->isChecked());
         connect(showCurve, &QCheckBox::toggled, curve_, [this](bool visible) {
             curve_->setVisible(visible);
@@ -3436,7 +3438,17 @@ public:
                 const auto gainGeometry = systemVolume_->slider()->geometry();
                 for (double peak : {0.0, 0.000002, 0.01, 0.5, 0.95, 1.2, 0.0}) {
                     showLevels({}, peak);
-                    QCoreApplication::processEvents();
+                    // Let any layout pass the new text triggers land before comparing (it can come late under load);
+                    // a real reflow still shows as moved geometry once settled.
+                    {   // Timers (peak throttling, deferred fits) can fire late under load: wait until the
+                        // footer geometry holds for three passes, up to half a second.
+                        QElapsedTimer waited;waited.start();QRect m,t,g;int steady=0;
+                        while(steady<3 && waited.elapsed()<500){
+                            QCoreApplication::sendPostedEvents(nullptr,QEvent::LayoutRequest);QCoreApplication::processEvents(QEventLoop::AllEvents,20);
+                            const QRect nm=overallLevel_->geometry(),nt=peakStatus_->geometry(),ng=systemVolume_->slider()->geometry();
+                            steady=(nm==m && nt==t && ng==g)?steady+1:0;m=nm;t=nt;g=ng;
+                        }
+                    }
                     auto normalFont = peakStatus_->font(); normalFont.setBold(false);
                     if (peakStatus_->height() < 2 * QFontMetrics(normalFont).lineSpacing())
                         qFatal("Peak readout reserved height does not fit its font");
@@ -3487,7 +3499,9 @@ public:
         if(sliders_.front()->maximum()!=12*kBandSliderSteps || sliders_.front()->singleStep()!=1)qFatal("Band sliders do not move in 0.1 dB steps");
         if(!bandScale_ || !bandScale_->isVisible() || bandScale_->width()<=0)qFatal("The dB scale beside the band sliders is missing");
         {   // Fitting settles: a second fit changes nothing, and resizing narrow, wide, short or tall does not make the strip creep.
-            const auto settle=[this]{fitBandControls();QCoreApplication::processEvents();fitBandControls();QCoreApplication::processEvents();};
+            // Run pending layout passes and refits until the strip holds its size on two passes (capped):
+            // right after a resize the page's viewport can still report its old height.
+            const auto settle=[this]{QSize last;for(int pass=0;pass<10;++pass){QCoreApplication::sendPostedEvents(nullptr,QEvent::LayoutRequest);QCoreApplication::processEvents();fitBandControls();QCoreApplication::sendPostedEvents(nullptr,QEvent::LayoutRequest);QCoreApplication::processEvents();const QSize now=bandScroll_->widget()->size();if(pass && now==last)break;last=now;}};
             settle();const QSize fitted=bandScroll_->widget()->size();fitBandControls();QCoreApplication::processEvents();
             if(bandScroll_->widget()->size()!=fitted)qFatal("The band strip keeps resizing after it was fitted");
             const QSize was=size();

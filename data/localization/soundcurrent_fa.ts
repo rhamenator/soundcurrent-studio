@@ -4302,8 +4302,8 @@ Do you want to delete it anyway?</source>
       <translation>نشانگرهای گذرا</translation>
     </message>
     <message>
-      <source>Translation coverage: %1 of %2 messages. Missing translations use English. Language packs are unverified and await native-speaker review. Use Quit and reopen to apply changes.</source>
-      <translation>پوشش ترجمه: %1 از %2 پیام. پیام‌های بدون ترجمه به انگلیسی نمایش داده می‌شوند. بسته‌های زبان تأییدنشده هستند و منتظر بازبینی گویشور بومی‌اند. برای اعمال تغییرات از خروج استفاده کنید و برنامه را دوباره باز کنید.</translation>
+      <source>Translation coverage: %1 of %2 messages. Missing translations use English. Language packs are unverified and await native-speaker review.</source>
+      <translation>پوشش ترجمه: %1 از %2 پیام. پیام‌های بدون ترجمه به انگلیسی نمایش داده می‌شوند. بسته‌های زبان تأییدنشده هستند و منتظر بازبینی گویشور بومی‌اند.</translation>
     </message>
     <message>
       <source>Treble Detail</source>

@@ -4302,8 +4302,8 @@ Vil du likevel sletta ho?</translation>
       <translation>Transientmarkørar</translation>
     </message>
     <message>
-      <source>Translation coverage: %1 of %2 messages. Missing translations use English. Language packs are unverified and await native-speaker review. Use Quit and reopen to apply changes.</source>
-      <translation>Omsetjingsdekning: %1 av %2 meldingar. Manglande omsetjingar brukar engelsk. Språkpakkar er ikkje stadfesta og ventar på gjennomgang av morsmålsbrukarar. Bruk Avslutt og opne att for å ta i bruk endringar.</translation>
+      <source>Translation coverage: %1 of %2 messages. Missing translations use English. Language packs are unverified and await native-speaker review.</source>
+      <translation>Omsetjingsdekning: %1 av %2 meldingar. Manglande omsetjingar brukar engelsk. Språkpakkar er ikkje stadfesta og ventar på gjennomgang av morsmålsbrukarar.</translation>
     </message>
     <message>
       <source>Treble Detail</source>

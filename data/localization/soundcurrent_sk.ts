@@ -4302,8 +4302,8 @@ Chcete ho aj tak zmazať?</translation>
       <translation>Značky prechodových javov</translation>
     </message>
     <message>
-      <source>Translation coverage: %1 of %2 messages. Missing translations use English. Language packs are unverified and await native-speaker review. Use Quit and reopen to apply changes.</source>
-      <translation>Pokrytie prekladu: %1 z %2 správ. Chýbajúce preklady používajú angličtinu. Jazykové balíky sú neoverené a čakajú na kontrolu rodeným hovoriacim. Zmeny použijete ukončením a opätovným otvorením aplikácie.</translation>
+      <source>Translation coverage: %1 of %2 messages. Missing translations use English. Language packs are unverified and await native-speaker review.</source>
+      <translation>Pokrytie prekladu: %1 z %2 správ. Chýbajúce preklady používajú angličtinu. Jazykové balíky sú neoverené a čakajú na kontrolu rodeným hovoriacim.</translation>
     </message>
     <message>
       <source>Treble Detail</source>

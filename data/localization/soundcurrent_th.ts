@@ -4302,8 +4302,8 @@ Do you want to delete it anyway?</source>
       <translation>เครื่องหมายเสียงชั่วขณะ</translation>
     </message>
     <message>
-      <source>Translation coverage: %1 of %2 messages. Missing translations use English. Language packs are unverified and await native-speaker review. Use Quit and reopen to apply changes.</source>
-      <translation>ความครอบคลุมการแปล: %1 จาก %2 ข้อความ ข้อความที่ยังไม่แปลใช้ภาษาอังกฤษ ชุดภาษายังไม่ผ่านการยืนยันและรอผู้ใช้ภาษาแม่ตรวจสอบ ใช้ ออกจากแอป แล้วเปิดใหม่เพื่อใช้การเปลี่ยนแปลง</translation>
+      <source>Translation coverage: %1 of %2 messages. Missing translations use English. Language packs are unverified and await native-speaker review.</source>
+      <translation>ความครอบคลุมการแปล: %1 จาก %2 ข้อความ ข้อความที่ยังไม่แปลใช้ภาษาอังกฤษ ชุดภาษายังไม่ผ่านการยืนยันและรอผู้ใช้ภาษาแม่ตรวจสอบ</translation>
     </message>
     <message>
       <source>Treble Detail</source>

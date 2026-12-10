@@ -4302,8 +4302,8 @@ Do you want to delete it anyway?</source>
       <translation>علامات العبور</translation>
     </message>
     <message>
-      <source>Translation coverage: %1 of %2 messages. Missing translations use English. Language packs are unverified and await native-speaker review. Use Quit and reopen to apply changes.</source>
-      <translation>تغطية الترجمة: %1 من %2 رسالة. تستخدم الترجمات المفقودة الإنجليزية. حزم اللغات غير متحقق منها وتنتظر مراجعة متحدثين أصليين. استخدم إنهاء وأعد فتح التطبيق لتطبيق التغييرات.</translation>
+      <source>Translation coverage: %1 of %2 messages. Missing translations use English. Language packs are unverified and await native-speaker review.</source>
+      <translation>تغطية الترجمة: %1 من %2 رسالة. تستخدم الترجمات المفقودة الإنجليزية. حزم اللغات غير متحقق منها وتنتظر مراجعة متحدثين أصليين.</translation>
     </message>
     <message>
       <source>Treble Detail</source>

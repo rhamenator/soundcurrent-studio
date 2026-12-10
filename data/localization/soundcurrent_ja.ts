@@ -4302,8 +4302,8 @@ Do you want to delete it anyway?</source>
       <translation>トランジェントマーカー</translation>
     </message>
     <message>
-      <source>Translation coverage: %1 of %2 messages. Missing translations use English. Language packs are unverified and await native-speaker review. Use Quit and reopen to apply changes.</source>
-      <translation>翻訳カバレッジ: %2 件中 %1 件のメッセージ。未翻訳のメッセージは英語で表示されます。言語パックは未検証で、母語話者によるレビュー待ちです。変更を適用するには「終了」を選択してから開き直してください。</translation>
+      <source>Translation coverage: %1 of %2 messages. Missing translations use English. Language packs are unverified and await native-speaker review.</source>
+      <translation>翻訳カバレッジ: %2 件中 %1 件のメッセージ。未翻訳のメッセージは英語で表示されます。言語パックは未検証で、母語話者によるレビュー待ちです。</translation>
     </message>
     <message>
       <source>Treble Detail</source>

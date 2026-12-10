@@ -4302,8 +4302,8 @@ Do you want to delete it anyway?</source>
       <translation>Позначки перехідних процесів</translation>
     </message>
     <message>
-      <source>Translation coverage: %1 of %2 messages. Missing translations use English. Language packs are unverified and await native-speaker review. Use Quit and reopen to apply changes.</source>
-      <translation>Покриття перекладу: %1 із %2 повідомлень. Відсутні переклади використовують англійську. Мовні пакунки неперевірені й очікують перевірки носієм мови. Завершіть роботу та відкрийте програму знову, щоб застосувати зміни.</translation>
+      <source>Translation coverage: %1 of %2 messages. Missing translations use English. Language packs are unverified and await native-speaker review.</source>
+      <translation>Покриття перекладу: %1 із %2 повідомлень. Відсутні переклади використовують англійську. Мовні пакунки неперевірені й очікують перевірки носієм мови.</translation>
     </message>
     <message>
       <source>Treble Detail</source>

@@ -4302,8 +4302,8 @@ Bạn vẫn muốn xóa không?</translation>
       <translation>Dấu quá độ</translation>
     </message>
     <message>
-      <source>Translation coverage: %1 of %2 messages. Missing translations use English. Language packs are unverified and await native-speaker review. Use Quit and reopen to apply changes.</source>
-      <translation>Mức độ bao phủ bản dịch: %1 trên %2 thông điệp. Các bản dịch còn thiếu dùng tiếng Anh. Gói ngôn ngữ chưa được xác minh và đang chờ người bản ngữ rà soát. Dùng Thoát rồi mở lại để áp dụng thay đổi.</translation>
+      <source>Translation coverage: %1 of %2 messages. Missing translations use English. Language packs are unverified and await native-speaker review.</source>
+      <translation>Mức độ bao phủ bản dịch: %1 trên %2 thông điệp. Các bản dịch còn thiếu dùng tiếng Anh. Gói ngôn ngữ chưa được xác minh và đang chờ người bản ngữ rà soát.</translation>
     </message>
     <message>
       <source>Treble Detail</source>

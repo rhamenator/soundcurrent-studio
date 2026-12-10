@@ -4302,8 +4302,8 @@ Vil du slette den alligevel?</translation>
       <translation>Transientmarkører</translation>
     </message>
     <message>
-      <source>Translation coverage: %1 of %2 messages. Missing translations use English. Language packs are unverified and await native-speaker review. Use Quit and reopen to apply changes.</source>
-      <translation>Oversættelsesdækning: %1 af %2 meddelelser. Manglende oversættelser vises på engelsk. Sprogpakkerne er ubekræftede og afventer gennemgang af modersmålstalere. Brug Afslut, og åbn igen for at anvende ændringer.</translation>
+      <source>Translation coverage: %1 of %2 messages. Missing translations use English. Language packs are unverified and await native-speaker review.</source>
+      <translation>Oversættelsesdækning: %1 af %2 meddelelser. Manglende oversættelser vises på engelsk. Sprogpakkerne er ubekræftede og afventer gennemgang af modersmålstalere.</translation>
     </message>
     <message>
       <source>Treble Detail</source>

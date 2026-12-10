@@ -4302,8 +4302,8 @@ Do you want to delete it anyway?</source>
       <translation>트랜지언트 표시</translation>
     </message>
     <message>
-      <source>Translation coverage: %1 of %2 messages. Missing translations use English. Language packs are unverified and await native-speaker review. Use Quit and reopen to apply changes.</source>
-      <translation>번역 범위: 전체 %2개 메시지 중 %1개. 누락된 번역은 영어로 표시됩니다. 언어 팩은 미검증 상태이며 원어민 검토를 기다리고 있습니다. 변경을 적용하려면 종료한 후 다시 여세요.</translation>
+      <source>Translation coverage: %1 of %2 messages. Missing translations use English. Language packs are unverified and await native-speaker review.</source>
+      <translation>번역 범위: 전체 %2개 메시지 중 %1개. 누락된 번역은 영어로 표시됩니다. 언어 팩은 미검증 상태이며 원어민 검토를 기다리고 있습니다.</translation>
     </message>
     <message>
       <source>Treble Detail</source>

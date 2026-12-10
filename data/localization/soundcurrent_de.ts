@@ -4302,8 +4302,8 @@ Möchten Sie die Datei trotzdem löschen?</translation>
       <translation>Transientenmarkierungen</translation>
     </message>
     <message>
-      <source>Translation coverage: %1 of %2 messages. Missing translations use English. Language packs are unverified and await native-speaker review. Use Quit and reopen to apply changes.</source>
-      <translation>Übersetzungsumfang: %1 von %2 Meldungen. Fehlende Übersetzungen verwenden Englisch. Sprachpakete sind ungeprüft und benötigen eine Prüfung durch Muttersprachler. Zum Anwenden der Änderungen die App beenden und erneut öffnen.</translation>
+      <source>Translation coverage: %1 of %2 messages. Missing translations use English. Language packs are unverified and await native-speaker review.</source>
+      <translation>Übersetzungsumfang: %1 von %2 Meldungen. Fehlende Übersetzungen verwenden Englisch. Sprachpakete sind ungeprüft und benötigen eine Prüfung durch Muttersprachler.</translation>
     </message>
     <message>
       <source>Treble Detail</source>

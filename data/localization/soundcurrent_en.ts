@@ -4302,8 +4302,8 @@ Do you want to delete it anyway?</translation>
       <translation>Transient markers</translation>
     </message>
     <message>
-      <source>Translation coverage: %1 of %2 messages. Missing translations use English. Language packs are unverified and await native-speaker review. Use Quit and reopen to apply changes.</source>
-      <translation>Translation coverage: %1 of %2 messages. Missing translations use English. Language packs are unverified and await native-speaker review. Use Quit and reopen to apply changes.</translation>
+      <source>Translation coverage: %1 of %2 messages. Missing translations use English. Language packs are unverified and await native-speaker review.</source>
+      <translation>Translation coverage: %1 of %2 messages. Missing translations use English. Language packs are unverified and await native-speaker review.</translation>
     </message>
     <message>
       <source>Treble Detail</source>
