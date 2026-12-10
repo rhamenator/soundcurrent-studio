@@ -2338,7 +2338,7 @@ public:
         for(auto *button:{openStudio,saveStudio,openAll,saveAll,saveAllAs,undoAll,redoAll,resetAll})commandFlow->addWidget(button);
         auto *openSettings=new QPushButton(SC_TR("Settings"));openSettings->setObjectName("openApplicationSettings");openSettings->setToolTip(SC_TR("Output, buffering, appearance, language, startup and updates"));connect(openSettings,&QPushButton::clicked,this,[this]{showSettings();});commandRow->addWidget(commands,1);commandRow->addWidget(openSettings);commandRow->addWidget(updateNow);commandRow->addWidget(quit);appActionLayout->addLayout(commandRow);
         auto *processingHeader=new QWidget;processingHeader->setObjectName("processingHeader");auto *processingHeaderLayout=new QHBoxLayout(processingHeader);processingHeaderLayout->setContentsMargins(6,0,6,0);
-        processingHeaderLayout->addWidget(studio_->automaticHeadroomControl());processingHeaderLayout->addWidget(studio_->bypassControl());processingHeaderLayout->addStretch(1);appActionLayout->addWidget(processingHeader);
+        processingHeaderLayout->addWidget(studio_->automaticHeadroomControl());processingHeaderLayout->addWidget(studio_->bypassControl());commandFlow->addWidget(processingHeader); // the processing switches wrap with the commands, saving a header line
         shellLayout->insertWidget(0,appActions);
         connect(openStudio,&QPushButton::clicked,studio_,&soundcurrent::studio::StudioPanel::openProfile);
         connect(saveStudio,&QPushButton::clicked,studio_,&soundcurrent::studio::StudioPanel::saveProfile);
