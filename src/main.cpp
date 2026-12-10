@@ -1834,6 +1834,8 @@ public:
     bool canScrollForward() const { auto *bar = area_->horizontalScrollBar(); return bar->value() < bar->maximum(); }
     void scrollForward() { forward_->click(); }
     void scrollBack() { back_->click(); }
+    QPushButton *firstCommand() const { return buttons_.front(); }
+    QPushButton *lastCommand() const { return buttons_.back(); }
     // Whether `widget` is wholly inside the visible part of the row.
     bool shows(QWidget *widget) const {
         const QRect shown(widget->mapTo(area_->viewport(), QPoint()), widget->size());
@@ -3507,11 +3509,11 @@ public:
             resize(560,480);for(int i=0;i<4;++i){QCoreApplication::sendPostedEvents(nullptr,QEvent::LayoutRequest);QCoreApplication::processEvents();}
             if(strip->canScrollBack())qFatal("Command row did not start at its first command");
             if(strip->canScrollForward()){
-                if(!strip->shows(open))qFatal("First command hidden before scrolling");
+                if(!strip->shows(strip->firstCommand()))qFatal("First command hidden before scrolling");
                 for(int i=0;i<20 && strip->canScrollForward();++i){strip->scrollForward();QCoreApplication::processEvents();}
-                if(!strip->shows(reset))qFatal("The forward arrow did not reach the last command");
+                if(!strip->shows(strip->lastCommand()))qFatal("The forward arrow did not reach the last command");
                 for(int i=0;i<20 && strip->canScrollBack();++i){strip->scrollBack();QCoreApplication::processEvents();}
-                if(!strip->shows(open))qFatal("The back arrow did not return to the first command");
+                if(!strip->shows(strip->firstCommand()))qFatal("The back arrow did not return to the first command");
                 reset->setFocus();QCoreApplication::processEvents();
                 if(!strip->shows(reset))qFatal("Keyboard focus did not bring a hidden command into view");
                 reset->clearFocus();
