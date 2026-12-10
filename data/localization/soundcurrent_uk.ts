@@ -285,18 +285,6 @@ Do you want to delete it anyway?</source>
       <translation>Бурштин</translation>
     </message>
     <message>
-      <source>Ambience</source>
-      <translation>Атмосфера приміщення</translation>
-    </message>
-    <message>
-      <source>Ambience damping</source>
-      <translation>Загасання високих частот відбиттів</translation>
-    </message>
-    <message>
-      <source>Ambience decay</source>
-      <translation>Тривалість відбиттів приміщення</translation>
-    </message>
-    <message>
       <source>Amp details</source>
       <translation>Відомості про підсилювач</translation>
     </message>
@@ -559,6 +547,14 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Bass Cut</source>
       <translation>Послаблення басів</translation>
+    </message>
+    <message>
+      <source>Bass enhancement</source>
+      <translation>Підсилення басів</translation>
+    </message>
+    <message>
+      <source>Bass enhancement adds low-frequency weight; Presence adds upper-frequency detail; Stereo width widens the stereo image; Room reverb adds room reflections; Compression evens out levels and raises quieter passages under a peak ceiling. These can raise the output level.</source>
+      <translation>Підсилення басів додає ваги низьким частотам; присутність додає деталізації високим частотам; ширина стерео розширює стереообраз; реверберація приміщення додає відбиття кімнати; компресія вирівнює рівні й піднімає тихіші фрагменти під піковою стелею. Це може підвищити вихідний рівень.</translation>
     </message>
     <message>
       <source>Bass frequency</source>
@@ -914,10 +910,6 @@ Do you want to delete it anyway?</source>
       <translation>Чіткість</translation>
     </message>
     <message>
-      <source>Clarity frequency</source>
-      <translation>Частота чіткості</translation>
-    </message>
-    <message>
       <source>Classical</source>
       <translation>Класична музика</translation>
     </message>
@@ -954,6 +946,26 @@ Do you want to delete it anyway?</source>
       <source>Combined speaker/amplifier/microphone/room response; not an isolated equipment measurement. %1 / %2</source>
       <translation>Сумарна характеристика динаміків/підсилювача/мікрофона/кімнати; це не окреме вимірювання обладнання. %1 / %2</translation>
       <extracomment>New authored measurement condition note. %1 and %2 preserve input/output device captions. Does not claim independent speaker or microphone calibration.</extracomment>
+    </message>
+    <message>
+      <source>Compression</source>
+      <translation>Компресія</translation>
+    </message>
+    <message>
+      <source>Compressor attack</source>
+      <translation>Атака компресора</translation>
+    </message>
+    <message>
+      <source>Compressor ratio</source>
+      <translation>Коефіцієнт компресора</translation>
+    </message>
+    <message>
+      <source>Compressor release</source>
+      <translation>Відновлення компресора</translation>
+    </message>
+    <message>
+      <source>Compressor threshold</source>
+      <translation>Поріг компресора</translation>
     </message>
     <message>
       <source>Conditions</source>
@@ -1333,34 +1345,6 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Dusk</source>
       <translation>Сутінки</translation>
-    </message>
-    <message>
-      <source>Dynamic Boost</source>
-      <translation>Динамічне підсилення</translation>
-    </message>
-    <message>
-      <source>Dynamics attack</source>
-      <translation>Час атаки компресора</translation>
-    </message>
-    <message>
-      <source>Dynamics ceiling</source>
-      <translation>Граничний рівень піків компресора</translation>
-    </message>
-    <message>
-      <source>Dynamics makeup</source>
-      <translation>Компенсаційне підсилення компресора</translation>
-    </message>
-    <message>
-      <source>Dynamics ratio</source>
-      <translation>Коефіцієнт компресії</translation>
-    </message>
-    <message>
-      <source>Dynamics release</source>
-      <translation>Час відновлення компресора</translation>
-    </message>
-    <message>
-      <source>Dynamics threshold</source>
-      <translation>Поріг компресора</translation>
     </message>
     <message>
       <source>Echo and space</source>
@@ -1821,6 +1805,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>History length</source>
       <translation>Тривалість історії</translation>
+    </message>
+    <message>
+      <source>How many decibels the graph shows below its top. Raise it to see the noise floor. Ctrl+wheel on the graph changes it too.</source>
+      <translation>Скільки децибел графік показує нижче свого верхнього краю. Збільште значення, щоб побачити рівень шуму. Ctrl+коліщатко миші на графіку теж змінює його.</translation>
     </message>
     <message>
       <source>I understand that unknown room, microphone, clothing and placement effects remain in this estimate.</source>
@@ -2324,6 +2312,10 @@ Do you want to delete it anyway?</source>
       <source>Low-shelf filter</source>
       <translation>Низькочастотний поличковий фільтр</translation>
       <extracomment>Shelving EQ: raise/lower the low-frequency region. Do not translate as low-pass; it is not a cutoff filter.</extracomment>
+    </message>
+    <message>
+      <source>Makeup gain</source>
+      <translation>Компенсувальне підсилення</translation>
     </message>
     <message>
       <source>Manage profiles</source>
@@ -2909,6 +2901,10 @@ Do you want to delete it anyway?</source>
       <translation>Пік до кліпінгу: %1; обрізані відліки: %2; неприпустимі відліки: %3</translation>
     </message>
     <message>
+      <source>Peak ceiling</source>
+      <translation>Пікова стеля</translation>
+    </message>
+    <message>
       <source>Peak hold</source>
       <translation>Утримання піків</translation>
     </message>
@@ -3028,6 +3024,14 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Post gain value in decibels</source>
       <translation>Значення вихідного підсилення в децибелах</translation>
+    </message>
+    <message>
+      <source>Presence</source>
+      <translation>Присутність</translation>
+    </message>
+    <message>
+      <source>Presence frequency</source>
+      <translation>Частота присутності</translation>
     </message>
     <message>
       <source>Preset name:</source>
@@ -3478,6 +3482,14 @@ Do you want to delete it anyway?</source>
       <translation>Реверберація</translation>
     </message>
     <message>
+      <source>Reverb damping</source>
+      <translation>Демпфування реверберації</translation>
+    </message>
+    <message>
+      <source>Reverb decay</source>
+      <translation>Згасання реверберації</translation>
+    </message>
+    <message>
       <source>Reverb settings are outside the supported range</source>
       <translation>Налаштування реверберації виходять за підтримуваний діапазон</translation>
     </message>
@@ -3513,6 +3525,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Rock</source>
       <translation>Рок</translation>
+    </message>
+    <message>
+      <source>Room reverb</source>
+      <translation>Реверберація приміщення</translation>
     </message>
     <message>
       <source>Rose</source>
@@ -4016,6 +4032,10 @@ Do you want to delete it anyway?</source>
       <translation>Стерео</translation>
     </message>
     <message>
+      <source>Stereo width</source>
+      <translation>Ширина стерео</translation>
+    </message>
+    <message>
       <source>Stone</source>
       <translation>Камінь</translation>
     </message>
@@ -4084,10 +4104,6 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Suggested changes to the playback EQ</source>
       <translation>Запропоновані зміни EQ для відтворення</translation>
-    </message>
-    <message>
-      <source>Surround Sound</source>
-      <translation>Об’ємний звук</translation>
     </message>
     <message>
       <source>Surround speaker</source>

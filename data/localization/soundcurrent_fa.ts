@@ -285,18 +285,6 @@ Do you want to delete it anyway?</source>
       <translation>کهربایی</translation>
     </message>
     <message>
-      <source>Ambience</source>
-      <translation>فضای آکوستیکی</translation>
-    </message>
-    <message>
-      <source>Ambience damping</source>
-      <translation>میرایی فضای آکوستیکی</translation>
-    </message>
-    <message>
-      <source>Ambience decay</source>
-      <translation>زمان فروکش فضای آکوستیکی</translation>
-    </message>
-    <message>
       <source>Amp details</source>
       <translation>جزئیات تقویت‌کننده</translation>
     </message>
@@ -559,6 +547,14 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Bass Cut</source>
       <translation>کاهش باس</translation>
+    </message>
+    <message>
+      <source>Bass enhancement</source>
+      <translation>تقویت بم</translation>
+    </message>
+    <message>
+      <source>Bass enhancement adds low-frequency weight; Presence adds upper-frequency detail; Stereo width widens the stereo image; Room reverb adds room reflections; Compression evens out levels and raises quieter passages under a peak ceiling. These can raise the output level.</source>
+      <translation>تقویت بم به فرکانس‌های پایین وزن می‌دهد؛ حضور به فرکانس‌های بالا جزئیات می‌افزاید؛ پهنای استریو تصویر استریو را گسترده‌تر می‌کند؛ پژواک اتاق بازتاب‌های اتاق را می‌افزاید؛ فشرده‌سازی سطوح را هموار می‌کند و بخش‌های آرام‌تر را زیر یک سقف اوج بالا می‌برد. این‌ها می‌توانند سطح خروجی را بالا ببرند.</translation>
     </message>
     <message>
       <source>Bass frequency</source>
@@ -914,10 +910,6 @@ Do you want to delete it anyway?</source>
       <translation>وضوح</translation>
     </message>
     <message>
-      <source>Clarity frequency</source>
-      <translation>فرکانس وضوح</translation>
-    </message>
-    <message>
       <source>Classical</source>
       <translation>موسیقی کلاسیک</translation>
     </message>
@@ -954,6 +946,26 @@ Do you want to delete it anyway?</source>
       <source>Combined speaker/amplifier/microphone/room response; not an isolated equipment measurement. %1 / %2</source>
       <translation>پاسخ ترکیبی بلندگو/تقویت‌کننده/میکروفون/اتاق؛ اندازه‌گیری جداگانهٔ یک دستگاه نیست. %1 / %2</translation>
       <extracomment>New authored measurement condition note. %1 and %2 preserve input/output device captions. Does not claim independent speaker or microphone calibration.</extracomment>
+    </message>
+    <message>
+      <source>Compression</source>
+      <translation>فشرده‌سازی</translation>
+    </message>
+    <message>
+      <source>Compressor attack</source>
+      <translation>زمان حمله فشرده‌ساز</translation>
+    </message>
+    <message>
+      <source>Compressor ratio</source>
+      <translation>نسبت فشرده‌ساز</translation>
+    </message>
+    <message>
+      <source>Compressor release</source>
+      <translation>زمان رهاسازی فشرده‌ساز</translation>
+    </message>
+    <message>
+      <source>Compressor threshold</source>
+      <translation>آستانه فشرده‌ساز</translation>
     </message>
     <message>
       <source>Conditions</source>
@@ -1333,34 +1345,6 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Dusk</source>
       <translation>شامگاه</translation>
-    </message>
-    <message>
-      <source>Dynamic Boost</source>
-      <translation>تقویت پویا</translation>
-    </message>
-    <message>
-      <source>Dynamics attack</source>
-      <translation>زمان حمله پردازش دینامیک</translation>
-    </message>
-    <message>
-      <source>Dynamics ceiling</source>
-      <translation>سقف پردازش دینامیک</translation>
-    </message>
-    <message>
-      <source>Dynamics makeup</source>
-      <translation>بهره جبرانی پردازش دینامیک</translation>
-    </message>
-    <message>
-      <source>Dynamics ratio</source>
-      <translation>نسبت پردازش دینامیک</translation>
-    </message>
-    <message>
-      <source>Dynamics release</source>
-      <translation>زمان رهاسازی پردازش دینامیک</translation>
-    </message>
-    <message>
-      <source>Dynamics threshold</source>
-      <translation>آستانه پردازش دینامیک</translation>
     </message>
     <message>
       <source>Echo and space</source>
@@ -1821,6 +1805,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>History length</source>
       <translation>مدت تاریخچه</translation>
+    </message>
+    <message>
+      <source>How many decibels the graph shows below its top. Raise it to see the noise floor. Ctrl+wheel on the graph changes it too.</source>
+      <translation>نمودار چند دسی‌بل زیر لبه بالایی خود نشان می‌دهد. برای دیدن کف نویز آن را افزایش دهید. Ctrl+چرخ ماوس روی نمودار نیز آن را تغییر می‌دهد.</translation>
     </message>
     <message>
       <source>I understand that unknown room, microphone, clothing and placement effects remain in this estimate.</source>
@@ -2324,6 +2312,10 @@ Do you want to delete it anyway?</source>
       <source>Low-shelf filter</source>
       <translation>فیلتر شلف فرکانس‌های پایین</translation>
       <extracomment>Shelving EQ: raise/lower the low-frequency region. Do not translate as low-pass; it is not a cutoff filter.</extracomment>
+    </message>
+    <message>
+      <source>Makeup gain</source>
+      <translation>بهره جبرانی</translation>
     </message>
     <message>
       <source>Manage profiles</source>
@@ -2909,6 +2901,10 @@ Do you want to delete it anyway?</source>
       <translation>قله پیش از کلیپینگ: %1؛ نمونه‌های کلیپ‌شده: %2؛ نمونه‌های نامعتبر: %3</translation>
     </message>
     <message>
+      <source>Peak ceiling</source>
+      <translation>سقف اوج</translation>
+    </message>
+    <message>
       <source>Peak hold</source>
       <translation>نگه‌داشتن قله</translation>
     </message>
@@ -3028,6 +3024,14 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Post gain value in decibels</source>
       <translation>مقدار بهره پس از پردازش بر حسب دسی‌بل</translation>
+    </message>
+    <message>
+      <source>Presence</source>
+      <translation>حضور</translation>
+    </message>
+    <message>
+      <source>Presence frequency</source>
+      <translation>فرکانس حضور</translation>
     </message>
     <message>
       <source>Preset name:</source>
@@ -3478,6 +3482,14 @@ Do you want to delete it anyway?</source>
       <translation>ریورب</translation>
     </message>
     <message>
+      <source>Reverb damping</source>
+      <translation>میرایی پژواک</translation>
+    </message>
+    <message>
+      <source>Reverb decay</source>
+      <translation>زمان محوشدن پژواک</translation>
+    </message>
+    <message>
       <source>Reverb settings are outside the supported range</source>
       <translation>تنظیمات طنین خارج از محدودهٔ پشتیبانی‌شده است</translation>
     </message>
@@ -3513,6 +3525,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Rock</source>
       <translation>راک</translation>
+    </message>
+    <message>
+      <source>Room reverb</source>
+      <translation>پژواک اتاق</translation>
     </message>
     <message>
       <source>Rose</source>
@@ -4016,6 +4032,10 @@ Do you want to delete it anyway?</source>
       <translation>استریو</translation>
     </message>
     <message>
+      <source>Stereo width</source>
+      <translation>پهنای استریو</translation>
+    </message>
+    <message>
       <source>Stone</source>
       <translation>سنگی</translation>
     </message>
@@ -4084,10 +4104,6 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Suggested changes to the playback EQ</source>
       <translation>تغییرات پیشنهادی اکولایزر پخش</translation>
-    </message>
-    <message>
-      <source>Surround Sound</source>
-      <translation>صدای فراگیر</translation>
     </message>
     <message>
       <source>Surround speaker</source>

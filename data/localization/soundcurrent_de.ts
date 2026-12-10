@@ -285,18 +285,6 @@ Möchten Sie die Datei trotzdem löschen?</translation>
       <translation>Bernstein</translation>
     </message>
     <message>
-      <source>Ambience</source>
-      <translation>Raumklang</translation>
-    </message>
-    <message>
-      <source>Ambience damping</source>
-      <translation>Raumklangdämpfung</translation>
-    </message>
-    <message>
-      <source>Ambience decay</source>
-      <translation>Raumklangabklingzeit</translation>
-    </message>
-    <message>
       <source>Amp details</source>
       <translation>Verstärkerdetails</translation>
     </message>
@@ -559,6 +547,14 @@ Möchten Sie die Datei trotzdem löschen?</translation>
     <message>
       <source>Bass Cut</source>
       <translation>Bassabsenkung</translation>
+    </message>
+    <message>
+      <source>Bass enhancement</source>
+      <translation>Bassverstärkung</translation>
+    </message>
+    <message>
+      <source>Bass enhancement adds low-frequency weight; Presence adds upper-frequency detail; Stereo width widens the stereo image; Room reverb adds room reflections; Compression evens out levels and raises quieter passages under a peak ceiling. These can raise the output level.</source>
+      <translation>Bassverstärkung gibt den tiefen Frequenzen mehr Gewicht; Präsenz fügt Detail in den oberen Frequenzen hinzu; Stereobreite verbreitert das Stereobild; Raumhall fügt Raumreflexionen hinzu; Kompression gleicht Pegel aus und hebt leisere Passagen unter einer Spitzenobergrenze an. Diese Effekte können den Ausgangspegel erhöhen.</translation>
     </message>
     <message>
       <source>Bass frequency</source>
@@ -914,10 +910,6 @@ Möchten Sie die Datei trotzdem löschen?</translation>
       <translation>Klarheit</translation>
     </message>
     <message>
-      <source>Clarity frequency</source>
-      <translation>Frequenz der Klarheitsanhebung</translation>
-    </message>
-    <message>
       <source>Classical</source>
       <translation>Klassik</translation>
     </message>
@@ -954,6 +946,26 @@ Möchten Sie die Datei trotzdem löschen?</translation>
       <source>Combined speaker/amplifier/microphone/room response; not an isolated equipment measurement. %1 / %2</source>
       <translation>Gemeinsamer Frequenzgang von Lautsprecher/Verstärker/Mikrofon/Raum; keine Einzelmessung eines Geräts. %1 / %2</translation>
       <extracomment>New authored measurement condition note. %1 and %2 preserve input/output device captions. Does not claim independent speaker or microphone calibration.</extracomment>
+    </message>
+    <message>
+      <source>Compression</source>
+      <translation>Kompression</translation>
+    </message>
+    <message>
+      <source>Compressor attack</source>
+      <translation>Kompressor-Attack</translation>
+    </message>
+    <message>
+      <source>Compressor ratio</source>
+      <translation>Kompressor-Ratio</translation>
+    </message>
+    <message>
+      <source>Compressor release</source>
+      <translation>Kompressor-Release</translation>
+    </message>
+    <message>
+      <source>Compressor threshold</source>
+      <translation>Kompressor-Schwelle</translation>
     </message>
     <message>
       <source>Conditions</source>
@@ -1333,34 +1345,6 @@ Möchten Sie die Datei trotzdem löschen?</translation>
     <message>
       <source>Dusk</source>
       <translation>Dämmerung</translation>
-    </message>
-    <message>
-      <source>Dynamic Boost</source>
-      <translation>Dynamische Verstärkung</translation>
-    </message>
-    <message>
-      <source>Dynamics attack</source>
-      <translation>Kompressor-Ansprechzeit</translation>
-    </message>
-    <message>
-      <source>Dynamics ceiling</source>
-      <translation>Kompressor-Pegelobergrenze</translation>
-    </message>
-    <message>
-      <source>Dynamics makeup</source>
-      <translation>Kompressor-Aufholverstärkung</translation>
-    </message>
-    <message>
-      <source>Dynamics ratio</source>
-      <translation>Kompressionsverhältnis</translation>
-    </message>
-    <message>
-      <source>Dynamics release</source>
-      <translation>Kompressor-Releasezeit</translation>
-    </message>
-    <message>
-      <source>Dynamics threshold</source>
-      <translation>Kompressor-Schwellenwert</translation>
     </message>
     <message>
       <source>Echo and space</source>
@@ -1821,6 +1805,10 @@ Möchten Sie die Datei trotzdem löschen?</translation>
     <message>
       <source>History length</source>
       <translation>Verlaufslänge</translation>
+    </message>
+    <message>
+      <source>How many decibels the graph shows below its top. Raise it to see the noise floor. Ctrl+wheel on the graph changes it too.</source>
+      <translation>Wie viele Dezibel das Diagramm unterhalb seiner Oberkante zeigt. Erhöhen Sie den Wert, um das Grundrauschen zu sehen. Strg+Mausrad auf dem Diagramm ändert ihn ebenfalls.</translation>
     </message>
     <message>
       <source>I understand that unknown room, microphone, clothing and placement effects remain in this estimate.</source>
@@ -2324,6 +2312,10 @@ Möchten Sie die Datei trotzdem löschen?</translation>
       <source>Low-shelf filter</source>
       <translation>Low-Shelf-Filter</translation>
       <extracomment>Shelving EQ: raise/lower the low-frequency region. Do not translate as low-pass; it is not a cutoff filter.</extracomment>
+    </message>
+    <message>
+      <source>Makeup gain</source>
+      <translation>Aufholverstärkung</translation>
     </message>
     <message>
       <source>Manage profiles</source>
@@ -2909,6 +2901,10 @@ Möchten Sie die Datei trotzdem löschen?</translation>
       <translation>Spitzenpegel vor dem Clipping: %1; geclippte Samples: %2; ungültige Samples: %3</translation>
     </message>
     <message>
+      <source>Peak ceiling</source>
+      <translation>Spitzenobergrenze</translation>
+    </message>
+    <message>
       <source>Peak hold</source>
       <translation>Spitzenwert halten</translation>
     </message>
@@ -3028,6 +3024,14 @@ Möchten Sie die Datei trotzdem löschen?</translation>
     <message>
       <source>Post gain value in decibels</source>
       <translation>Wert der Ausgangsverstärkung in Dezibel</translation>
+    </message>
+    <message>
+      <source>Presence</source>
+      <translation>Präsenz</translation>
+    </message>
+    <message>
+      <source>Presence frequency</source>
+      <translation>Präsenzfrequenz</translation>
     </message>
     <message>
       <source>Preset name:</source>
@@ -3478,6 +3482,14 @@ Möchten Sie die Datei trotzdem löschen?</translation>
       <translation>Hall</translation>
     </message>
     <message>
+      <source>Reverb damping</source>
+      <translation>Halldämpfung</translation>
+    </message>
+    <message>
+      <source>Reverb decay</source>
+      <translation>Hallabklingzeit</translation>
+    </message>
+    <message>
       <source>Reverb settings are outside the supported range</source>
       <translation>Die Halleinstellungen liegen außerhalb des unterstützten Bereichs</translation>
     </message>
@@ -3513,6 +3525,10 @@ Möchten Sie die Datei trotzdem löschen?</translation>
     <message>
       <source>Rock</source>
       <translation>Rock</translation>
+    </message>
+    <message>
+      <source>Room reverb</source>
+      <translation>Raumhall</translation>
     </message>
     <message>
       <source>Rose</source>
@@ -4016,6 +4032,10 @@ Möchten Sie die Datei trotzdem löschen?</translation>
       <translation>Stereo</translation>
     </message>
     <message>
+      <source>Stereo width</source>
+      <translation>Stereobreite</translation>
+    </message>
+    <message>
       <source>Stone</source>
       <translation>Stein</translation>
     </message>
@@ -4084,10 +4104,6 @@ Möchten Sie die Datei trotzdem löschen?</translation>
     <message>
       <source>Suggested changes to the playback EQ</source>
       <translation>Vorgeschlagene Änderungen am Wiedergabe-EQ</translation>
-    </message>
-    <message>
-      <source>Surround Sound</source>
-      <translation>Surroundklang</translation>
     </message>
     <message>
       <source>Surround speaker</source>

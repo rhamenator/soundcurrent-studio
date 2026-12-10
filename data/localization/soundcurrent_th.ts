@@ -285,18 +285,6 @@ Do you want to delete it anyway?</source>
       <translation>อำพัน</translation>
     </message>
     <message>
-      <source>Ambience</source>
-      <translation>บรรยากาศเสียง</translation>
-    </message>
-    <message>
-      <source>Ambience damping</source>
-      <translation>การลดทอนบรรยากาศเสียง</translation>
-    </message>
-    <message>
-      <source>Ambience decay</source>
-      <translation>เวลาสลายของบรรยากาศเสียง</translation>
-    </message>
-    <message>
       <source>Amp details</source>
       <translation>รายละเอียดแอมป์</translation>
     </message>
@@ -559,6 +547,14 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Bass Cut</source>
       <translation>ลดเสียงเบส</translation>
+    </message>
+    <message>
+      <source>Bass enhancement</source>
+      <translation>การเสริมเสียงเบส</translation>
+    </message>
+    <message>
+      <source>Bass enhancement adds low-frequency weight; Presence adds upper-frequency detail; Stereo width widens the stereo image; Room reverb adds room reflections; Compression evens out levels and raises quieter passages under a peak ceiling. These can raise the output level.</source>
+      <translation>การเสริมเสียงเบสเพิ่มน้ำหนักให้ความถี่ต่ำ เพรเซนซ์เพิ่มรายละเอียดให้ความถี่สูง ความกว้างสเตอริโอขยายภาพเสียงสเตอริโอ เสียงก้องห้องเพิ่มการสะท้อนของห้อง การบีบอัดปรับระดับให้สม่ำเสมอและยกช่วงที่เบากว่าขึ้นภายใต้เพดานพีค สิ่งเหล่านี้อาจเพิ่มระดับเอาต์พุต</translation>
     </message>
     <message>
       <source>Bass frequency</source>
@@ -914,10 +910,6 @@ Do you want to delete it anyway?</source>
       <translation>ความชัด</translation>
     </message>
     <message>
-      <source>Clarity frequency</source>
-      <translation>ความถี่สำหรับความชัด</translation>
-    </message>
-    <message>
       <source>Classical</source>
       <translation>คลาสสิก</translation>
     </message>
@@ -954,6 +946,26 @@ Do you want to delete it anyway?</source>
       <source>Combined speaker/amplifier/microphone/room response; not an isolated equipment measurement. %1 / %2</source>
       <translation>การตอบสนองรวมของลำโพง/เครื่องขยายเสียง/ไมโครโฟน/ห้อง ไม่ใช่การวัดอุปกรณ์ชิ้นเดียวแยกต่างหาก %1 / %2</translation>
       <extracomment>New authored measurement condition note. %1 and %2 preserve input/output device captions. Does not claim independent speaker or microphone calibration.</extracomment>
+    </message>
+    <message>
+      <source>Compression</source>
+      <translation>การบีบอัด</translation>
+    </message>
+    <message>
+      <source>Compressor attack</source>
+      <translation>เวลาเริ่มทำงานของคอมเพรสเซอร์</translation>
+    </message>
+    <message>
+      <source>Compressor ratio</source>
+      <translation>อัตราส่วนคอมเพรสเซอร์</translation>
+    </message>
+    <message>
+      <source>Compressor release</source>
+      <translation>เวลาปล่อยของคอมเพรสเซอร์</translation>
+    </message>
+    <message>
+      <source>Compressor threshold</source>
+      <translation>ระดับเริ่มทำงานของคอมเพรสเซอร์</translation>
     </message>
     <message>
       <source>Conditions</source>
@@ -1333,34 +1345,6 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Dusk</source>
       <translation>สนธยา</translation>
-    </message>
-    <message>
-      <source>Dynamic Boost</source>
-      <translation>เพิ่มความดังแบบไดนามิก</translation>
-    </message>
-    <message>
-      <source>Dynamics attack</source>
-      <translation>เวลาเริ่มบีบอัด</translation>
-    </message>
-    <message>
-      <source>Dynamics ceiling</source>
-      <translation>เพดานระดับเสียงไดนามิก</translation>
-    </message>
-    <message>
-      <source>Dynamics makeup</source>
-      <translation>เกนชดเชยหลังบีบอัด</translation>
-    </message>
-    <message>
-      <source>Dynamics ratio</source>
-      <translation>อัตราส่วนการบีบอัด</translation>
-    </message>
-    <message>
-      <source>Dynamics release</source>
-      <translation>เวลาคลายการบีบอัด</translation>
-    </message>
-    <message>
-      <source>Dynamics threshold</source>
-      <translation>ระดับเริ่มบีบอัด</translation>
     </message>
     <message>
       <source>Echo and space</source>
@@ -1821,6 +1805,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>History length</source>
       <translation>ระยะเวลาประวัติ</translation>
+    </message>
+    <message>
+      <source>How many decibels the graph shows below its top. Raise it to see the noise floor. Ctrl+wheel on the graph changes it too.</source>
+      <translation>จำนวนเดซิเบลที่กราฟแสดงใต้ขอบบน เพิ่มค่านี้เพื่อดูระดับสัญญาณรบกวนพื้นฐาน กด Ctrl+หมุนล้อเมาส์บนกราฟก็เปลี่ยนค่านี้ได้เช่นกัน</translation>
     </message>
     <message>
       <source>I understand that unknown room, microphone, clothing and placement effects remain in this estimate.</source>
@@ -2324,6 +2312,10 @@ Do you want to delete it anyway?</source>
       <source>Low-shelf filter</source>
       <translation>ตัวกรองเชลฟ์ความถี่ต่ำ</translation>
       <extracomment>Shelving EQ: raise/lower the low-frequency region. Do not translate as low-pass; it is not a cutoff filter.</extracomment>
+    </message>
+    <message>
+      <source>Makeup gain</source>
+      <translation>เกนชดเชย</translation>
     </message>
     <message>
       <source>Manage profiles</source>
@@ -2909,6 +2901,10 @@ Do you want to delete it anyway?</source>
       <translation>ค่าสูงสุดก่อนคลิป: %1; จำนวนตัวอย่างที่ถูกคลิป: %2; จำนวนตัวอย่างที่ไม่ถูกต้อง: %3</translation>
     </message>
     <message>
+      <source>Peak ceiling</source>
+      <translation>เพดานพีค</translation>
+    </message>
+    <message>
       <source>Peak hold</source>
       <translation>ค้างค่าสูงสุด</translation>
     </message>
@@ -3028,6 +3024,14 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Post gain value in decibels</source>
       <translation>ค่าเกนหลัง EQ เป็นเดซิเบล</translation>
+    </message>
+    <message>
+      <source>Presence</source>
+      <translation>เพรเซนซ์</translation>
+    </message>
+    <message>
+      <source>Presence frequency</source>
+      <translation>ความถี่เพรเซนซ์</translation>
     </message>
     <message>
       <source>Preset name:</source>
@@ -3478,6 +3482,14 @@ Do you want to delete it anyway?</source>
       <translation>รีเวิร์บ</translation>
     </message>
     <message>
+      <source>Reverb damping</source>
+      <translation>การหน่วงเสียงก้อง</translation>
+    </message>
+    <message>
+      <source>Reverb decay</source>
+      <translation>เวลาจางหายของเสียงก้อง</translation>
+    </message>
+    <message>
       <source>Reverb settings are outside the supported range</source>
       <translation>การตั้งค่ารีเวิร์บอยู่นอกช่วงที่รองรับ</translation>
     </message>
@@ -3513,6 +3525,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Rock</source>
       <translation>ร็อก</translation>
+    </message>
+    <message>
+      <source>Room reverb</source>
+      <translation>เสียงก้องห้อง</translation>
     </message>
     <message>
       <source>Rose</source>
@@ -4016,6 +4032,10 @@ Do you want to delete it anyway?</source>
       <translation>สเตอริโอ</translation>
     </message>
     <message>
+      <source>Stereo width</source>
+      <translation>ความกว้างสเตอริโอ</translation>
+    </message>
+    <message>
       <source>Stone</source>
       <translation>หิน</translation>
     </message>
@@ -4084,10 +4104,6 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Suggested changes to the playback EQ</source>
       <translation>การเปลี่ยน EQ สำหรับเล่นเสียงที่แนะนำ</translation>
-    </message>
-    <message>
-      <source>Surround Sound</source>
-      <translation>เสียงเซอร์ราวด์</translation>
     </message>
     <message>
       <source>Surround speaker</source>

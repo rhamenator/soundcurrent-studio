@@ -285,18 +285,6 @@ Apakah Anda tetap ingin menghapusnya?</translation>
       <translation>Amber</translation>
     </message>
     <message>
-      <source>Ambience</source>
-      <translation>Ambiens</translation>
-    </message>
-    <message>
-      <source>Ambience damping</source>
-      <translation>Redaman ambiens</translation>
-    </message>
-    <message>
-      <source>Ambience decay</source>
-      <translation>Waktu peluruhan ambiens</translation>
-    </message>
-    <message>
       <source>Amp details</source>
       <translation>Detail amplifier</translation>
     </message>
@@ -559,6 +547,14 @@ Apakah Anda tetap ingin menghapusnya?</translation>
     <message>
       <source>Bass Cut</source>
       <translation>Pengurangan bas</translation>
+    </message>
+    <message>
+      <source>Bass enhancement</source>
+      <translation>Penguatan bas</translation>
+    </message>
+    <message>
+      <source>Bass enhancement adds low-frequency weight; Presence adds upper-frequency detail; Stereo width widens the stereo image; Room reverb adds room reflections; Compression evens out levels and raises quieter passages under a peak ceiling. These can raise the output level.</source>
+      <translation>Penguatan bas menambah bobot pada frekuensi rendah; presence menambah detail pada frekuensi tinggi; lebar stereo memperlebar citra stereo; gema ruangan menambah pantulan ruangan; kompresi meratakan level dan menaikkan bagian yang lebih pelan di bawah batas puncak. Efek ini dapat menaikkan level keluaran.</translation>
     </message>
     <message>
       <source>Bass frequency</source>
@@ -914,10 +910,6 @@ Apakah Anda tetap ingin menghapusnya?</translation>
       <translation>Kejernihan</translation>
     </message>
     <message>
-      <source>Clarity frequency</source>
-      <translation>Frekuensi kejernihan</translation>
-    </message>
-    <message>
       <source>Classical</source>
       <translation>Klasik</translation>
     </message>
@@ -954,6 +946,26 @@ Apakah Anda tetap ingin menghapusnya?</translation>
       <source>Combined speaker/amplifier/microphone/room response; not an isolated equipment measurement. %1 / %2</source>
       <translation>Respons gabungan speaker/penguat/mikrofon/ruangan; bukan pengukuran terpisah satu perangkat. %1 / %2</translation>
       <extracomment>New authored measurement condition note. %1 and %2 preserve input/output device captions. Does not claim independent speaker or microphone calibration.</extracomment>
+    </message>
+    <message>
+      <source>Compression</source>
+      <translation>Kompresi</translation>
+    </message>
+    <message>
+      <source>Compressor attack</source>
+      <translation>Attack kompresor</translation>
+    </message>
+    <message>
+      <source>Compressor ratio</source>
+      <translation>Rasio kompresor</translation>
+    </message>
+    <message>
+      <source>Compressor release</source>
+      <translation>Release kompresor</translation>
+    </message>
+    <message>
+      <source>Compressor threshold</source>
+      <translation>Ambang kompresor</translation>
     </message>
     <message>
       <source>Conditions</source>
@@ -1333,34 +1345,6 @@ Apakah Anda tetap ingin menghapusnya?</translation>
     <message>
       <source>Dusk</source>
       <translation>Senja</translation>
-    </message>
-    <message>
-      <source>Dynamic Boost</source>
-      <translation>Penguatan Dinamis</translation>
-    </message>
-    <message>
-      <source>Dynamics attack</source>
-      <translation>Attack dinamika</translation>
-    </message>
-    <message>
-      <source>Dynamics ceiling</source>
-      <translation>Batas puncak dinamika</translation>
-    </message>
-    <message>
-      <source>Dynamics makeup</source>
-      <translation>Gain makeup dinamika</translation>
-    </message>
-    <message>
-      <source>Dynamics ratio</source>
-      <translation>Rasio dinamika</translation>
-    </message>
-    <message>
-      <source>Dynamics release</source>
-      <translation>Release dinamika</translation>
-    </message>
-    <message>
-      <source>Dynamics threshold</source>
-      <translation>Ambang dinamika</translation>
     </message>
     <message>
       <source>Echo and space</source>
@@ -1821,6 +1805,10 @@ Apakah Anda tetap ingin menghapusnya?</translation>
     <message>
       <source>History length</source>
       <translation>Panjang riwayat</translation>
+    </message>
+    <message>
+      <source>How many decibels the graph shows below its top. Raise it to see the noise floor. Ctrl+wheel on the graph changes it too.</source>
+      <translation>Berapa desibel yang ditampilkan grafik di bawah tepi atasnya. Naikkan untuk melihat lantai derau. Ctrl+roda tetikus pada grafik juga mengubahnya.</translation>
     </message>
     <message>
       <source>I understand that unknown room, microphone, clothing and placement effects remain in this estimate.</source>
@@ -2324,6 +2312,10 @@ Apakah Anda tetap ingin menghapusnya?</translation>
       <source>Low-shelf filter</source>
       <translation>Filter shelving frekuensi rendah</translation>
       <extracomment>Shelving EQ: raise/lower the low-frequency region. Do not translate as low-pass; it is not a cutoff filter.</extracomment>
+    </message>
+    <message>
+      <source>Makeup gain</source>
+      <translation>Penguatan kompensasi</translation>
     </message>
     <message>
       <source>Manage profiles</source>
@@ -2909,6 +2901,10 @@ Apakah Anda tetap ingin menghapusnya?</translation>
       <translation>Puncak sebelum clipping: %1; sampel terpotong: %2; sampel tidak valid: %3</translation>
     </message>
     <message>
+      <source>Peak ceiling</source>
+      <translation>Batas puncak</translation>
+    </message>
+    <message>
       <source>Peak hold</source>
       <translation>Tahan puncak</translation>
     </message>
@@ -3028,6 +3024,14 @@ Apakah Anda tetap ingin menghapusnya?</translation>
     <message>
       <source>Post gain value in decibels</source>
       <translation>Nilai gain pasca-EQ dalam desibel</translation>
+    </message>
+    <message>
+      <source>Presence</source>
+      <translation>Presence</translation>
+    </message>
+    <message>
+      <source>Presence frequency</source>
+      <translation>Frekuensi presence</translation>
     </message>
     <message>
       <source>Preset name:</source>
@@ -3478,6 +3482,14 @@ Apakah Anda tetap ingin menghapusnya?</translation>
       <translation>Reverb</translation>
     </message>
     <message>
+      <source>Reverb damping</source>
+      <translation>Redaman gema</translation>
+    </message>
+    <message>
+      <source>Reverb decay</source>
+      <translation>Peluruhan gema</translation>
+    </message>
+    <message>
       <source>Reverb settings are outside the supported range</source>
       <translation>Pengaturan reverb berada di luar rentang yang didukung</translation>
     </message>
@@ -3513,6 +3525,10 @@ Apakah Anda tetap ingin menghapusnya?</translation>
     <message>
       <source>Rock</source>
       <translation>Rock</translation>
+    </message>
+    <message>
+      <source>Room reverb</source>
+      <translation>Gema ruangan</translation>
     </message>
     <message>
       <source>Rose</source>
@@ -4016,6 +4032,10 @@ Apakah Anda tetap ingin menghapusnya?</translation>
       <translation>Stereo</translation>
     </message>
     <message>
+      <source>Stereo width</source>
+      <translation>Lebar stereo</translation>
+    </message>
+    <message>
       <source>Stone</source>
       <translation>Batu</translation>
     </message>
@@ -4084,10 +4104,6 @@ Apakah Anda tetap ingin menghapusnya?</translation>
     <message>
       <source>Suggested changes to the playback EQ</source>
       <translation>Perubahan EQ pemutaran yang disarankan</translation>
-    </message>
-    <message>
-      <source>Surround Sound</source>
-      <translation>Suara Surround</translation>
     </message>
     <message>
       <source>Surround speaker</source>

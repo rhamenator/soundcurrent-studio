@@ -327,7 +327,7 @@ This work is not yet published in the linked GitHub release.
 
 ## Listening enhancements
 
-Clarity, Ambience, stereo Surround Sound, Dynamic Boost and Bass Boost are now available. EQ provides simple amount sliders; Studio also provides advanced parameters alongside its multichannel effects. See [Listening enhancements](docs/listening-enhancements.md) for controls, signal order and limits.
+Bass enhancement, Presence, Stereo width, Room reverb and Compression are available. EQ provides simple amount sliders on its Enhancements tab; Studio also provides advanced parameters alongside its multichannel effects. See [Listening enhancements](docs/listening-enhancements.md) for controls, signal order and limits.
 
 ## Updates and equipment filters
 

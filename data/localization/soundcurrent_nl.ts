@@ -285,18 +285,6 @@ Wilt u het toch verwijderen?</translation>
       <translation>Amber</translation>
     </message>
     <message>
-      <source>Ambience</source>
-      <translation>Ambiance</translation>
-    </message>
-    <message>
-      <source>Ambience damping</source>
-      <translation>Demping van ambiance</translation>
-    </message>
-    <message>
-      <source>Ambience decay</source>
-      <translation>Uitklinktijd van ambiance</translation>
-    </message>
-    <message>
       <source>Amp details</source>
       <translation>Versterkerdetails</translation>
     </message>
@@ -559,6 +547,14 @@ Wilt u het toch verwijderen?</translation>
     <message>
       <source>Bass Cut</source>
       <translation>Basvermindering</translation>
+    </message>
+    <message>
+      <source>Bass enhancement</source>
+      <translation>Basversterking</translation>
+    </message>
+    <message>
+      <source>Bass enhancement adds low-frequency weight; Presence adds upper-frequency detail; Stereo width widens the stereo image; Room reverb adds room reflections; Compression evens out levels and raises quieter passages under a peak ceiling. These can raise the output level.</source>
+      <translation>Basversterking geeft de lage tonen meer gewicht; presence voegt detail toe aan de hoge tonen; stereobreedte verbreedt het stereobeeld; ruimtegalm voegt reflecties van de ruimte toe; compressie vlakt niveaus af en tilt zachtere passages op onder een piekplafond. Deze effecten kunnen het uitgangsniveau verhogen.</translation>
     </message>
     <message>
       <source>Bass frequency</source>
@@ -914,10 +910,6 @@ Wilt u het toch verwijderen?</translation>
       <translation>Helderheid</translation>
     </message>
     <message>
-      <source>Clarity frequency</source>
-      <translation>Frequentie van helderheid</translation>
-    </message>
-    <message>
       <source>Classical</source>
       <translation>Klassiek</translation>
     </message>
@@ -954,6 +946,26 @@ Wilt u het toch verwijderen?</translation>
       <source>Combined speaker/amplifier/microphone/room response; not an isolated equipment measurement. %1 / %2</source>
       <translation>Gecombineerde respons van luidspreker/versterker/microfoon/ruimte; geen afzonderlijke meting van een apparaat. %1 / %2</translation>
       <extracomment>New authored measurement condition note. %1 and %2 preserve input/output device captions. Does not claim independent speaker or microphone calibration.</extracomment>
+    </message>
+    <message>
+      <source>Compression</source>
+      <translation>Compressie</translation>
+    </message>
+    <message>
+      <source>Compressor attack</source>
+      <translation>Compressor-attack</translation>
+    </message>
+    <message>
+      <source>Compressor ratio</source>
+      <translation>Compressor-ratio</translation>
+    </message>
+    <message>
+      <source>Compressor release</source>
+      <translation>Compressor-release</translation>
+    </message>
+    <message>
+      <source>Compressor threshold</source>
+      <translation>Compressordrempel</translation>
     </message>
     <message>
       <source>Conditions</source>
@@ -1333,34 +1345,6 @@ Wilt u het toch verwijderen?</translation>
     <message>
       <source>Dusk</source>
       <translation>Schemer</translation>
-    </message>
-    <message>
-      <source>Dynamic Boost</source>
-      <translation>Dynamische versterking</translation>
-    </message>
-    <message>
-      <source>Dynamics attack</source>
-      <translation>Aanspreektijd van compressor</translation>
-    </message>
-    <message>
-      <source>Dynamics ceiling</source>
-      <translation>Pieklimiet van compressor</translation>
-    </message>
-    <message>
-      <source>Dynamics makeup</source>
-      <translation>Compensatieversterking van compressor</translation>
-    </message>
-    <message>
-      <source>Dynamics ratio</source>
-      <translation>Compressieverhouding</translation>
-    </message>
-    <message>
-      <source>Dynamics release</source>
-      <translation>Hersteltijd van compressor</translation>
-    </message>
-    <message>
-      <source>Dynamics threshold</source>
-      <translation>Compressordrempel</translation>
     </message>
     <message>
       <source>Echo and space</source>
@@ -1821,6 +1805,10 @@ Wilt u het toch verwijderen?</translation>
     <message>
       <source>History length</source>
       <translation>Geschiedenisduur</translation>
+    </message>
+    <message>
+      <source>How many decibels the graph shows below its top. Raise it to see the noise floor. Ctrl+wheel on the graph changes it too.</source>
+      <translation>Hoeveel decibel de grafiek onder de bovenkant toont. Verhoog dit om de ruisvloer te zien. Ctrl+scrollwiel op de grafiek wijzigt het ook.</translation>
     </message>
     <message>
       <source>I understand that unknown room, microphone, clothing and placement effects remain in this estimate.</source>
@@ -2324,6 +2312,10 @@ Wilt u het toch verwijderen?</translation>
       <source>Low-shelf filter</source>
       <translation>Low-shelffilter</translation>
       <extracomment>Shelving EQ: raise/lower the low-frequency region. Do not translate as low-pass; it is not a cutoff filter.</extracomment>
+    </message>
+    <message>
+      <source>Makeup gain</source>
+      <translation>Make-upversterking</translation>
     </message>
     <message>
       <source>Manage profiles</source>
@@ -2909,6 +2901,10 @@ Wilt u het toch verwijderen?</translation>
       <translation>Piek vóór clipping: %1; geclipte samples: %2; ongeldige samples: %3</translation>
     </message>
     <message>
+      <source>Peak ceiling</source>
+      <translation>Piekplafond</translation>
+    </message>
+    <message>
       <source>Peak hold</source>
       <translation>Piek vasthouden</translation>
     </message>
@@ -3028,6 +3024,14 @@ Wilt u het toch verwijderen?</translation>
     <message>
       <source>Post gain value in decibels</source>
       <translation>Eindversterkingswaarde in decibel</translation>
+    </message>
+    <message>
+      <source>Presence</source>
+      <translation>Presence</translation>
+    </message>
+    <message>
+      <source>Presence frequency</source>
+      <translation>Presence-frequentie</translation>
     </message>
     <message>
       <source>Preset name:</source>
@@ -3478,6 +3482,14 @@ Wilt u het toch verwijderen?</translation>
       <translation>Galm</translation>
     </message>
     <message>
+      <source>Reverb damping</source>
+      <translation>Galmdemping</translation>
+    </message>
+    <message>
+      <source>Reverb decay</source>
+      <translation>Galmuitsterftijd</translation>
+    </message>
+    <message>
       <source>Reverb settings are outside the supported range</source>
       <translation>De galminstellingen liggen buiten het ondersteunde bereik</translation>
     </message>
@@ -3513,6 +3525,10 @@ Wilt u het toch verwijderen?</translation>
     <message>
       <source>Rock</source>
       <translation>Rock</translation>
+    </message>
+    <message>
+      <source>Room reverb</source>
+      <translation>Ruimtegalm</translation>
     </message>
     <message>
       <source>Rose</source>
@@ -4016,6 +4032,10 @@ Wilt u het toch verwijderen?</translation>
       <translation>Stereo</translation>
     </message>
     <message>
+      <source>Stereo width</source>
+      <translation>Stereobreedte</translation>
+    </message>
+    <message>
       <source>Stone</source>
       <translation>Steen</translation>
     </message>
@@ -4084,10 +4104,6 @@ Wilt u het toch verwijderen?</translation>
     <message>
       <source>Suggested changes to the playback EQ</source>
       <translation>Voorgestelde wijzigingen aan de weergave-EQ</translation>
-    </message>
-    <message>
-      <source>Surround Sound</source>
-      <translation>Surroundgeluid</translation>
     </message>
     <message>
       <source>Surround speaker</source>

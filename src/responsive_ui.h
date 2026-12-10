@@ -7,6 +7,8 @@
 #include <QDialogButtonBox>
 #include <QFileDialog>
 #include <QFormLayout>
+#include <QLayout>
+#include <QStyle>
 #include <QMessageBox>
 #include <QScreen>
 #include <QScrollArea>
@@ -79,4 +81,32 @@ public:
  }
 };
 inline void installResponsiveDialogs(){static auto *filter=new ResponsiveDialogs(qApp);static bool installed=false;if(!installed){qApp->installEventFilter(filter);installed=true;}}
+// Lays its items out left to right (right to left in RTL languages) and wraps
+// onto further lines only when the width runs out, like words in a paragraph.
+class FlowLayout final : public QLayout {
+ QList<QLayoutItem *> items_;int hSpace_,vSpace_;
+ int arrange(const QRect &area,bool apply)const{
+  const auto m=contentsMargins();const QRect r=area.adjusted(m.left(),m.top(),-m.right(),-m.bottom());
+  const bool rtl=parentWidget() && parentWidget()->layoutDirection()==Qt::RightToLeft;
+  int x=r.x(),y=r.y(),line=0;
+  for(auto *item:items_){if(item->isEmpty())continue;const QSize size=item->sizeHint();
+   if(x>r.x() && x+size.width()>r.right()+1){x=r.x();y+=line+vSpace_;line=0;}
+   if(apply){QRect g(QPoint(x,y),size);if(rtl)g.moveLeft(r.x()+r.right()-g.right());item->setGeometry(g);}
+   x+=size.width()+hSpace_;line=std::max(line,size.height());}
+  return y+line-area.y()+m.bottom();
+ }
+public:
+ explicit FlowLayout(QWidget *parent=nullptr,int hSpace=12,int vSpace=4):QLayout(parent),hSpace_(hSpace),vSpace_(vSpace){setContentsMargins(0,0,0,0);}
+ ~FlowLayout() override{while(auto *item=takeAt(0))delete item;}
+ void addItem(QLayoutItem *item) override{items_.append(item);}
+ int count()const override{return int(items_.size());}
+ QLayoutItem *itemAt(int i)const override{return i>=0&&i<items_.size()?items_[i]:nullptr;}
+ QLayoutItem *takeAt(int i) override{return i>=0&&i<items_.size()?items_.takeAt(i):nullptr;}
+ Qt::Orientations expandingDirections()const override{return {};}
+ bool hasHeightForWidth()const override{return true;}
+ int heightForWidth(int width)const override{return arrange(QRect(0,0,width,0),false);}
+ void setGeometry(const QRect &rect) override{QLayout::setGeometry(rect);arrange(rect,true);}
+ QSize sizeHint()const override{return minimumSize();}
+ QSize minimumSize()const override{QSize size;for(auto *item:items_)size=size.expandedTo(item->minimumSize());const auto m=contentsMargins();return size+QSize(m.left()+m.right(),m.top()+m.bottom());}
+};
 }

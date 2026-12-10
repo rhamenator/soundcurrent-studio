@@ -1,3 +1,4 @@
+#include "detent_slider.h"
 #include "microphone_access.h"
 // SPDX-License-Identifier: GPL-3.0-only
 #include "analysis_panel.h"
@@ -185,7 +186,7 @@ int main(int argc,char **argv){soundcurrent::microphone::permit(true);QApplicati
   for(int i=0;i<25;++i){events(45);narrow.pushPcm(tone(93.75));}check(!narrow.microphoneProfile(),"single tone fabricated a broadband microphone profile");narrow.hide();}
  QSettings().remove("analysis");
  Panel panel;panel.resize(800,600);int activity=0;bool active=false;panel.onActivity=[&](const QString &,bool on){++activity;active=on;};bool connected=true;panel.microphoneSources=[&connected] {return connected?QVector<QPair<QString,QString>>{{"reference","Reference mic"},{"target","Target mic"}}:QVector<QPair<QString,QString>>{};};
- const auto inactive=panel.engine().fftCalls;panel.pushPcm(signal);check(panel.engine().fftCalls==inactive && !active,"hidden canvas analyzed audio");panel.show();events();check(active,"visible canvas not activated");panel.setView(View::Spectrum);panel.pushPcm(signal);check(panel.engine().fftCalls>inactive,"visible spectrum did not analyze");
+ const auto inactive=panel.engine().fftCalls;panel.pushPcm(signal);check(panel.engine().fftCalls==inactive && !active,"hidden canvas analyzed audio");panel.show();events();check(active,"visible canvas not activated");panel.setView(View::Spectrum);panel.pushPcm(signal);eventsUntil([&]{return panel.engine().fftCalls>inactive;},2000);check(panel.engine().fftCalls>inactive,"visible spectrum did not analyze");
  panel.setView(View::Waterfall);panel.resize(1100,850);events();panel.grab();
  const auto largeRaster=panel.historyPixelSize();check(largeRaster.height()>256 && largeRaster.width()>600,"spectrogram remains a fixed low-resolution bitmap");
  check(largeRaster.width()<=2048 && largeRaster.height()<=2048,"spectrogram history allocation exceeds its bound");
@@ -216,10 +217,10 @@ int main(int argc,char **argv){soundcurrent::microphone::permit(true);QApplicati
      panel.applySettings(before);
  }
 // Settings live on the tab and apply as they change; invalid combinations are reported and keep the running analysis.
- {auto *low=panel.findChild<QDoubleSpinBox *>("analysisLow");auto *high=panel.findChild<QDoubleSpinBox *>("analysisHigh");auto *feedback=panel.findChild<QLabel *>("analysisFeedback");check(low && high && feedback,"settings controls missing");
+ {auto *low=panel.findChild<soundcurrent::ui::DetentSlider *>("analysisLow");auto *high=panel.findChild<soundcurrent::ui::DetentSlider *>("analysisHigh");auto *feedback=panel.findChild<QLabel *>("analysisFeedback");check(low && high && feedback,"settings controls missing");
   panel.toggleSettings();check(panel.settingsVisible(),"settings panel did not open");
-  const auto old=panel.engine().settings.json();low->setValue(10000);high->setValue(1000);eventsUntil([&]{return !feedback->text().isEmpty();},5000);check(panel.engine().settings.json()==old && !feedback->text().isEmpty(),"invalid settings changed analyzer or failed silently");
-  low->setValue(100);high->setValue(16000);eventsUntil([&]{return panel.engine().settings.low==100 && panel.engine().settings.high==16000 && feedback->text().isEmpty();},5000);check(panel.engine().settings.low==100 && panel.engine().settings.high==16000 && feedback->text().isEmpty(),"settings did not apply live");
+  const auto old=panel.engine().settings.json();low->choose(10000);high->choose(1000);eventsUntil([&]{return !feedback->text().isEmpty();},5000);check(panel.engine().settings.json()==old && !feedback->text().isEmpty(),"invalid settings changed analyzer or failed silently");
+  low->choose(100);high->choose(16000);eventsUntil([&]{return panel.engine().settings.low==100 && panel.engine().settings.high==16000 && feedback->text().isEmpty();},5000);check(panel.engine().settings.low==100 && panel.engine().settings.high==16000 && feedback->text().isEmpty(),"settings did not apply live");
   auto *scale=panel.findChild<QComboBox *>("analysisScale");scale->setCurrentIndex(2);eventsUntil([&]{return panel.engine().settings.scale==2;},5000);check(panel.engine().settings.scale==2,"quick control did not apply live");
   {auto *quickInstrument=panel.findChild<QComboBox *>("analysisInstrumentQuick");check(quickInstrument,"quick instrument control missing");panel.setView(View::Tuner);events(100);check(!quickInstrument->isHidden(),"quick instrument hidden in the Tuner view");quickInstrument->setCurrentIndex(2);eventsUntil([&]{return panel.engine().settings.instrument==2;},5000);check(panel.engine().settings.instrument==2,"quick instrument did not apply live");
   {auto *nowPlayingCheck=panel.findChild<QCheckBox *>("analysisShowNowPlaying");auto *nowPlayingLabel=panel.findChild<QLabel *>("analysisNowPlaying");check(nowPlayingCheck && nowPlayingLabel,"now playing controls missing");
@@ -240,7 +241,11 @@ int main(int argc,char **argv){soundcurrent::microphone::permit(true);QApplicati
     QMouseEvent release(QEvent::MouseButtonRelease,moved,target->mapToGlobal(moved),Qt::LeftButton,Qt::NoButton,Qt::NoModifier);QApplication::sendEvent(target,&release);
     check(panel.engine().settings.low>zoomed.low,"dragging left did not pan toward higher frequencies");
     QMouseEvent twice(QEvent::MouseButtonDblClick,where,target->mapToGlobal(where),Qt::LeftButton,Qt::LeftButton,Qt::NoModifier);QApplication::sendEvent(target,&twice);
-    check(panel.engine().settings.low==20 && panel.engine().settings.high==20000,"double click did not reset the zoom");}}
+    check(panel.engine().settings.low==20 && panel.engine().settings.high==20000,"double click did not reset the zoom");
+    // Ctrl+wheel zooms the level axis (the dB range) and leaves the frequency range alone.
+    {const auto before=panel.engine().settings;QWheelEvent level(where,target->mapToGlobal(where),QPoint(),QPoint(0,120),Qt::NoButton,Qt::ControlModifier,Qt::NoScrollPhase,false);QApplication::sendEvent(target,&level);
+     eventsUntil([&]{return panel.engine().settings.sensitivity!=before.sensitivity;},2000);
+     check(panel.engine().settings.sensitivity==std::clamp(before.sensitivity-6,24.,180.) && panel.engine().settings.low==before.low && panel.engine().settings.high==before.high,"Ctrl+wheel did not zoom the level axis");}}}
   {auto fast=panel.engine().settings;fast.view=0;fast.history=5;fast.speed=4;fast.scale=1;fast.low=20;fast.high=20000;check(panel.applySettings(fast),"fast history settings rejected");panel.setView(View::Waterfall);
    for(int n=0;n<70;++n){panel.pushPcm(signal);events(45);}
    auto *target=panel.findChild<QWidget *>("analysisCanvas");auto *freeze=panel.findChild<QCheckBox *>("analysisFreeze");
@@ -260,7 +265,7 @@ int main(int argc,char **argv){soundcurrent::microphone::permit(true);QApplicati
    panel.setView(View::Spectrum);}
   {QTemporaryDir shots;const auto image=shots.filePath("display.png");check(panel.saveImage(image) && QImage(image).width()>10,"display image was not saved");}
   panel.toggleSettings();check(!panel.settingsVisible(),"settings panel did not close");}
- {QTabWidget tabs;auto *scope=new Panel;tabs.addTab(new QWidget,"Other");tabs.addTab(scope,"Analysis");tabs.resize(800,600);tabs.show();events();scope->pushPcm(signal);check(scope->engine().fftCalls==0,"unselected tab ran FFT");tabs.setCurrentIndex(1);events();scope->pushPcm(signal);check(scope->engine().fftCalls>0,"selected tab did not run FFT");const auto calls=scope->engine().fftCalls;tabs.setCurrentIndex(0);events(50);scope->pushPcm(signal);check(scope->engine().fftCalls==calls,"tab switch did not deactivate FFT");}
+ {QTabWidget tabs;auto *scope=new Panel;tabs.addTab(new QWidget,"Other");tabs.addTab(scope,"Analysis");tabs.resize(800,600);tabs.show();events();scope->pushPcm(signal);check(scope->engine().fftCalls==0,"unselected tab ran FFT");tabs.setCurrentIndex(1);events();scope->pushPcm(signal);eventsUntil([&]{return scope->engine().fftCalls>0;},2000);check(scope->engine().fftCalls>0,"selected tab did not run FFT");const auto calls=scope->engine().fftCalls;tabs.setCurrentIndex(0);events(50);scope->pushPcm(signal);check(scope->engine().fftCalls==calls,"tab switch did not deactivate FFT");}
  panel.hide();
  QSettings().setValue("updates/reminders",false);QSettings().setValue("updates/lastCheck",QDateTime::currentDateTimeUtc());
  soundcurrent::UpdatePanel updates("soundcurrent-eq","EQ","1.2.1",true);int requests=0;bool available=false;updates.onAvailabilityChanged=[&](bool on){available=on;};updates.requestSender=[&](const QNetworkRequest &request){check(request.attribute(QNetworkRequest::Http2AllowedAttribute).isValid() && !request.attribute(QNetworkRequest::Http2AllowedAttribute).toBool(),"update check must explicitly disable HTTP/2");++requests;return new Reply(request,"[{\"tag_name\":\"v1.2.2\",\"html_url\":\"https://github.com/rhamenator/soundcurrent-eq/releases/tag/v1.2.2\"}]",&updates);};

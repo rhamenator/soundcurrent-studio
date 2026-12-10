@@ -285,18 +285,6 @@ Do you want to delete it anyway?</source>
       <translation>ענבר</translation>
     </message>
     <message>
-      <source>Ambience</source>
-      <translation>אווירה אקוסטית</translation>
-    </message>
-    <message>
-      <source>Ambience damping</source>
-      <translation>ריסון האווירה האקוסטית</translation>
-    </message>
-    <message>
-      <source>Ambience decay</source>
-      <translation>זמן דעיכת האווירה האקוסטית</translation>
-    </message>
-    <message>
       <source>Amp details</source>
       <translation>פרטי המגבר</translation>
     </message>
@@ -559,6 +547,14 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Bass Cut</source>
       <translation>הפחתת בס</translation>
+    </message>
+    <message>
+      <source>Bass enhancement</source>
+      <translation>הגברת בס</translation>
+    </message>
+    <message>
+      <source>Bass enhancement adds low-frequency weight; Presence adds upper-frequency detail; Stereo width widens the stereo image; Room reverb adds room reflections; Compression evens out levels and raises quieter passages under a peak ceiling. These can raise the output level.</source>
+      <translation>הגברת בס מוסיפה משקל לתדרים הנמוכים; נוכחות מוסיפה פירוט לתדרים הגבוהים; רוחב סטריאו מרחיב את התמונה הסטריאופונית; הדהוד חדר מוסיף החזרים מהחדר; דחיסה מאזנת את הרמות ומגבירה קטעים שקטים יותר מתחת לתקרת שיא. הם עלולים להעלות את רמת הפלט.</translation>
     </message>
     <message>
       <source>Bass frequency</source>
@@ -914,10 +910,6 @@ Do you want to delete it anyway?</source>
       <translation>בהירות</translation>
     </message>
     <message>
-      <source>Clarity frequency</source>
-      <translation>תדר הבהירות</translation>
-    </message>
-    <message>
       <source>Classical</source>
       <translation>מוזיקה קלאסית</translation>
     </message>
@@ -954,6 +946,26 @@ Do you want to delete it anyway?</source>
       <source>Combined speaker/amplifier/microphone/room response; not an isolated equipment measurement. %1 / %2</source>
       <translation>תגובה משולבת של הרמקולים/המגבר/המיקרופון/החדר; זו אינה מדידה נפרדת של ציוד יחיד. %1 / %2</translation>
       <extracomment>New authored measurement condition note. %1 and %2 preserve input/output device captions. Does not claim independent speaker or microphone calibration.</extracomment>
+    </message>
+    <message>
+      <source>Compression</source>
+      <translation>דחיסה</translation>
+    </message>
+    <message>
+      <source>Compressor attack</source>
+      <translation>זמן התקפה של המדחס</translation>
+    </message>
+    <message>
+      <source>Compressor ratio</source>
+      <translation>יחס המדחס</translation>
+    </message>
+    <message>
+      <source>Compressor release</source>
+      <translation>זמן שחרור של המדחס</translation>
+    </message>
+    <message>
+      <source>Compressor threshold</source>
+      <translation>סף המדחס</translation>
     </message>
     <message>
       <source>Conditions</source>
@@ -1333,34 +1345,6 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Dusk</source>
       <translation>דמדומים</translation>
-    </message>
-    <message>
-      <source>Dynamic Boost</source>
-      <translation>הגברה דינמית</translation>
-    </message>
-    <message>
-      <source>Dynamics attack</source>
-      <translation>זמן התקיפה של עיבוד הדינמיקה</translation>
-    </message>
-    <message>
-      <source>Dynamics ceiling</source>
-      <translation>תקרת עיבוד הדינמיקה</translation>
-    </message>
-    <message>
-      <source>Dynamics makeup</source>
-      <translation>הגבר הפיצוי של עיבוד הדינמיקה</translation>
-    </message>
-    <message>
-      <source>Dynamics ratio</source>
-      <translation>יחס עיבוד הדינמיקה</translation>
-    </message>
-    <message>
-      <source>Dynamics release</source>
-      <translation>זמן השחרור של עיבוד הדינמיקה</translation>
-    </message>
-    <message>
-      <source>Dynamics threshold</source>
-      <translation>סף עיבוד הדינמיקה</translation>
     </message>
     <message>
       <source>Echo and space</source>
@@ -1821,6 +1805,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>History length</source>
       <translation>משך היסטוריה</translation>
+    </message>
+    <message>
+      <source>How many decibels the graph shows below its top. Raise it to see the noise floor. Ctrl+wheel on the graph changes it too.</source>
+      <translation>כמה דציבלים הגרף מציג מתחת לקצה העליון שלו. הגדילו את הערך כדי לראות את רצפת הרעש. גם Ctrl+גלגלת העכבר על הגרף משנה אותו.</translation>
     </message>
     <message>
       <source>I understand that unknown room, microphone, clothing and placement effects remain in this estimate.</source>
@@ -2324,6 +2312,10 @@ Do you want to delete it anyway?</source>
       <source>Low-shelf filter</source>
       <translation>מסנן מדף לתדרים נמוכים</translation>
       <extracomment>Shelving EQ: raise/lower the low-frequency region. Do not translate as low-pass; it is not a cutoff filter.</extracomment>
+    </message>
+    <message>
+      <source>Makeup gain</source>
+      <translation>הגבר פיצוי</translation>
     </message>
     <message>
       <source>Manage profiles</source>
@@ -2909,6 +2901,10 @@ Do you want to delete it anyway?</source>
       <translation>שיא לפני קיטום: %1; דגימות קטומות: %2; דגימות לא תקינות: %3</translation>
     </message>
     <message>
+      <source>Peak ceiling</source>
+      <translation>תקרת שיא</translation>
+    </message>
+    <message>
       <source>Peak hold</source>
       <translation>החזקת שיאים</translation>
     </message>
@@ -3028,6 +3024,14 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Post gain value in decibels</source>
       <translation>ערך ההגבר לאחר העיבוד בדציבלים</translation>
+    </message>
+    <message>
+      <source>Presence</source>
+      <translation>נוכחות</translation>
+    </message>
+    <message>
+      <source>Presence frequency</source>
+      <translation>תדר נוכחות</translation>
     </message>
     <message>
       <source>Preset name:</source>
@@ -3478,6 +3482,14 @@ Do you want to delete it anyway?</source>
       <translation>הדהוד</translation>
     </message>
     <message>
+      <source>Reverb damping</source>
+      <translation>ריסון הדהוד</translation>
+    </message>
+    <message>
+      <source>Reverb decay</source>
+      <translation>דעיכת הדהוד</translation>
+    </message>
+    <message>
       <source>Reverb settings are outside the supported range</source>
       <translation>הגדרות ההדהוד מחוץ לטווח הנתמך</translation>
     </message>
@@ -3513,6 +3525,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Rock</source>
       <translation>רוק</translation>
+    </message>
+    <message>
+      <source>Room reverb</source>
+      <translation>הדהוד חדר</translation>
     </message>
     <message>
       <source>Rose</source>
@@ -4016,6 +4032,10 @@ Do you want to delete it anyway?</source>
       <translation>סטריאו</translation>
     </message>
     <message>
+      <source>Stereo width</source>
+      <translation>רוחב סטריאו</translation>
+    </message>
+    <message>
       <source>Stone</source>
       <translation>אבן</translation>
     </message>
@@ -4084,10 +4104,6 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Suggested changes to the playback EQ</source>
       <translation>שינויים מוצעים באקולייזר ההשמעה</translation>
-    </message>
-    <message>
-      <source>Surround Sound</source>
-      <translation>צליל היקפי</translation>
     </message>
     <message>
       <source>Surround speaker</source>

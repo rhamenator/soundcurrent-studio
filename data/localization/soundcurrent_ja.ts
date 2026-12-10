@@ -285,18 +285,6 @@ Do you want to delete it anyway?</source>
       <translation>アンバー</translation>
     </message>
     <message>
-      <source>Ambience</source>
-      <translation>アンビエンス</translation>
-    </message>
-    <message>
-      <source>Ambience damping</source>
-      <translation>アンビエンスのダンピング</translation>
-    </message>
-    <message>
-      <source>Ambience decay</source>
-      <translation>アンビエンスの減衰時間</translation>
-    </message>
-    <message>
       <source>Amp details</source>
       <translation>アンプの詳細</translation>
     </message>
@@ -559,6 +547,14 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Bass Cut</source>
       <translation>低音カット</translation>
+    </message>
+    <message>
+      <source>Bass enhancement</source>
+      <translation>低音強調</translation>
+    </message>
+    <message>
+      <source>Bass enhancement adds low-frequency weight; Presence adds upper-frequency detail; Stereo width widens the stereo image; Room reverb adds room reflections; Compression evens out levels and raises quieter passages under a peak ceiling. These can raise the output level.</source>
+      <translation>低音強調は低域に厚みを加え、プレゼンスは高域に明瞭さを加え、ステレオ幅はステレオイメージを広げ、ルームリバーブは部屋の反射音を加え、コンプレッションはピーク上限の範囲で音量差をならして小さな部分を持ち上げます。これらは出力レベルを上げることがあります。</translation>
     </message>
     <message>
       <source>Bass frequency</source>
@@ -914,10 +910,6 @@ Do you want to delete it anyway?</source>
       <translation>明瞭さ</translation>
     </message>
     <message>
-      <source>Clarity frequency</source>
-      <translation>明瞭さの周波数</translation>
-    </message>
-    <message>
       <source>Classical</source>
       <translation>クラシック</translation>
     </message>
@@ -954,6 +946,26 @@ Do you want to delete it anyway?</source>
       <source>Combined speaker/amplifier/microphone/room response; not an isolated equipment measurement. %1 / %2</source>
       <translation>スピーカー／アンプ／マイク／部屋の総合応答。個別機器の独立した測定ではありません。%1 / %2</translation>
       <extracomment>New authored measurement condition note. %1 and %2 preserve input/output device captions. Does not claim independent speaker or microphone calibration.</extracomment>
+    </message>
+    <message>
+      <source>Compression</source>
+      <translation>コンプレッション</translation>
+    </message>
+    <message>
+      <source>Compressor attack</source>
+      <translation>コンプレッサーのアタック</translation>
+    </message>
+    <message>
+      <source>Compressor ratio</source>
+      <translation>コンプレッサーのレシオ</translation>
+    </message>
+    <message>
+      <source>Compressor release</source>
+      <translation>コンプレッサーのリリース</translation>
+    </message>
+    <message>
+      <source>Compressor threshold</source>
+      <translation>コンプレッサーのしきい値</translation>
     </message>
     <message>
       <source>Conditions</source>
@@ -1333,34 +1345,6 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Dusk</source>
       <translation>ダスク</translation>
-    </message>
-    <message>
-      <source>Dynamic Boost</source>
-      <translation>ダイナミックブースト</translation>
-    </message>
-    <message>
-      <source>Dynamics attack</source>
-      <translation>ダイナミクスのアタック</translation>
-    </message>
-    <message>
-      <source>Dynamics ceiling</source>
-      <translation>ダイナミクスの上限レベル</translation>
-    </message>
-    <message>
-      <source>Dynamics makeup</source>
-      <translation>ダイナミクスのメイクアップゲイン</translation>
-    </message>
-    <message>
-      <source>Dynamics ratio</source>
-      <translation>ダイナミクスのレシオ</translation>
-    </message>
-    <message>
-      <source>Dynamics release</source>
-      <translation>ダイナミクスのリリース</translation>
-    </message>
-    <message>
-      <source>Dynamics threshold</source>
-      <translation>ダイナミクスのスレッショルド</translation>
     </message>
     <message>
       <source>Echo and space</source>
@@ -1821,6 +1805,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>History length</source>
       <translation>履歴の長さ</translation>
+    </message>
+    <message>
+      <source>How many decibels the graph shows below its top. Raise it to see the noise floor. Ctrl+wheel on the graph changes it too.</source>
+      <translation>グラフの上端から下に何デシベル表示するかです。ノイズフロアを見るには値を上げます。グラフ上で Ctrl+ホイールを操作しても変更できます。</translation>
     </message>
     <message>
       <source>I understand that unknown room, microphone, clothing and placement effects remain in this estimate.</source>
@@ -2324,6 +2312,10 @@ Do you want to delete it anyway?</source>
       <source>Low-shelf filter</source>
       <translation>ローシェルフフィルター</translation>
       <extracomment>Shelving EQ: raise/lower the low-frequency region. Do not translate as low-pass; it is not a cutoff filter.</extracomment>
+    </message>
+    <message>
+      <source>Makeup gain</source>
+      <translation>メイクアップゲイン</translation>
     </message>
     <message>
       <source>Manage profiles</source>
@@ -2909,6 +2901,10 @@ Do you want to delete it anyway?</source>
       <translation>クリッピング前のピーク: %1、クリップしたサンプル数: %2、無効なサンプル数: %3</translation>
     </message>
     <message>
+      <source>Peak ceiling</source>
+      <translation>ピーク上限</translation>
+    </message>
+    <message>
       <source>Peak hold</source>
       <translation>ピークホールド</translation>
     </message>
@@ -3028,6 +3024,14 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Post gain value in decibels</source>
       <translation>ポストゲイン値（デシベル）</translation>
+    </message>
+    <message>
+      <source>Presence</source>
+      <translation>プレゼンス</translation>
+    </message>
+    <message>
+      <source>Presence frequency</source>
+      <translation>プレゼンス周波数</translation>
     </message>
     <message>
       <source>Preset name:</source>
@@ -3478,6 +3482,14 @@ Do you want to delete it anyway?</source>
       <translation>リバーブ</translation>
     </message>
     <message>
+      <source>Reverb damping</source>
+      <translation>リバーブのダンピング</translation>
+    </message>
+    <message>
+      <source>Reverb decay</source>
+      <translation>リバーブの減衰時間</translation>
+    </message>
+    <message>
       <source>Reverb settings are outside the supported range</source>
       <translation>リバーブ設定が対応範囲外です</translation>
     </message>
@@ -3513,6 +3525,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Rock</source>
       <translation>ロック</translation>
+    </message>
+    <message>
+      <source>Room reverb</source>
+      <translation>ルームリバーブ</translation>
     </message>
     <message>
       <source>Rose</source>
@@ -4016,6 +4032,10 @@ Do you want to delete it anyway?</source>
       <translation>ステレオ</translation>
     </message>
     <message>
+      <source>Stereo width</source>
+      <translation>ステレオ幅</translation>
+    </message>
+    <message>
       <source>Stone</source>
       <translation>ストーン</translation>
     </message>
@@ -4084,10 +4104,6 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Suggested changes to the playback EQ</source>
       <translation>再生 EQ への推奨変更</translation>
-    </message>
-    <message>
-      <source>Surround Sound</source>
-      <translation>サラウンドサウンド</translation>
     </message>
     <message>
       <source>Surround speaker</source>

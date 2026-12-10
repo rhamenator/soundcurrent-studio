@@ -285,18 +285,6 @@ Mindenképp törölni szeretné?</translation>
       <translation>Borostyán</translation>
     </message>
     <message>
-      <source>Ambience</source>
-      <translation>Térérzet</translation>
-    </message>
-    <message>
-      <source>Ambience damping</source>
-      <translation>Térérzet csillapítása</translation>
-    </message>
-    <message>
-      <source>Ambience decay</source>
-      <translation>Térérzet lecsengési ideje</translation>
-    </message>
-    <message>
       <source>Amp details</source>
       <translation>Erősítő részletei</translation>
     </message>
@@ -559,6 +547,14 @@ Mindenképp törölni szeretné?</translation>
     <message>
       <source>Bass Cut</source>
       <translation>Basszuscsökkentés</translation>
+    </message>
+    <message>
+      <source>Bass enhancement</source>
+      <translation>Basszuskiemelés</translation>
+    </message>
+    <message>
+      <source>Bass enhancement adds low-frequency weight; Presence adds upper-frequency detail; Stereo width widens the stereo image; Room reverb adds room reflections; Compression evens out levels and raises quieter passages under a peak ceiling. These can raise the output level.</source>
+      <translation>A basszuskiemelés súlyt ad a mély frekvenciáknak; a jelenlét részletességet ad a magas frekvenciáknak; a sztereószélesség kiszélesíti a sztereóképet; a teremzengés helyiségreflexiókat ad hozzá; a kompresszió kiegyenlíti a szinteket, és csúcsplafon alatt megemeli a halkabb részeket. Ezek növelhetik a kimeneti szintet.</translation>
     </message>
     <message>
       <source>Bass frequency</source>
@@ -914,10 +910,6 @@ Mindenképp törölni szeretné?</translation>
       <translation>Tisztaság</translation>
     </message>
     <message>
-      <source>Clarity frequency</source>
-      <translation>Tisztaság frekvenciája</translation>
-    </message>
-    <message>
       <source>Classical</source>
       <translation>Klasszikus</translation>
     </message>
@@ -954,6 +946,26 @@ Mindenképp törölni szeretné?</translation>
       <source>Combined speaker/amplifier/microphone/room response; not an isolated equipment measurement. %1 / %2</source>
       <translation>A hangszórók/erősítő/mikrofon/szoba együttes frekvenciamenete; nem egyetlen eszköz külön mérése. %1 / %2</translation>
       <extracomment>New authored measurement condition note. %1 and %2 preserve input/output device captions. Does not claim independent speaker or microphone calibration.</extracomment>
+    </message>
+    <message>
+      <source>Compression</source>
+      <translation>Kompresszió</translation>
+    </message>
+    <message>
+      <source>Compressor attack</source>
+      <translation>Kompresszor felfutása</translation>
+    </message>
+    <message>
+      <source>Compressor ratio</source>
+      <translation>Kompresszor aránya</translation>
+    </message>
+    <message>
+      <source>Compressor release</source>
+      <translation>Kompresszor lecsengése</translation>
+    </message>
+    <message>
+      <source>Compressor threshold</source>
+      <translation>Kompresszor küszöbe</translation>
     </message>
     <message>
       <source>Conditions</source>
@@ -1333,34 +1345,6 @@ Mindenképp törölni szeretné?</translation>
     <message>
       <source>Dusk</source>
       <translation>Alkonyat</translation>
-    </message>
-    <message>
-      <source>Dynamic Boost</source>
-      <translation>Dinamikus erősítés</translation>
-    </message>
-    <message>
-      <source>Dynamics attack</source>
-      <translation>Dinamika felfutási ideje</translation>
-    </message>
-    <message>
-      <source>Dynamics ceiling</source>
-      <translation>Dinamika csúcsszinthatára</translation>
-    </message>
-    <message>
-      <source>Dynamics makeup</source>
-      <translation>Dinamika kompenzációs erősítése</translation>
-    </message>
-    <message>
-      <source>Dynamics ratio</source>
-      <translation>Dinamika kompressziós aránya</translation>
-    </message>
-    <message>
-      <source>Dynamics release</source>
-      <translation>Dinamika elengedési ideje</translation>
-    </message>
-    <message>
-      <source>Dynamics threshold</source>
-      <translation>Dinamika küszöbe</translation>
     </message>
     <message>
       <source>Echo and space</source>
@@ -1821,6 +1805,10 @@ Mindenképp törölni szeretné?</translation>
     <message>
       <source>History length</source>
       <translation>Előzmények időtartama</translation>
+    </message>
+    <message>
+      <source>How many decibels the graph shows below its top. Raise it to see the noise floor. Ctrl+wheel on the graph changes it too.</source>
+      <translation>Hány decibelt mutat a grafikon a felső széle alatt. Növelje, hogy lássa a zajszintet. A grafikon fölött a Ctrl+görgő is módosítja.</translation>
     </message>
     <message>
       <source>I understand that unknown room, microphone, clothing and placement effects remain in this estimate.</source>
@@ -2324,6 +2312,10 @@ Mindenképp törölni szeretné?</translation>
       <source>Low-shelf filter</source>
       <translation>Mély polcszűrő</translation>
       <extracomment>Shelving EQ: raise/lower the low-frequency region. Do not translate as low-pass; it is not a cutoff filter.</extracomment>
+    </message>
+    <message>
+      <source>Makeup gain</source>
+      <translation>Kiegyenlítő erősítés</translation>
     </message>
     <message>
       <source>Manage profiles</source>
@@ -2909,6 +2901,10 @@ Mindenképp törölni szeretné?</translation>
       <translation>Csúcs a levágás előtt: %1; levágott minták: %2; érvénytelen minták: %3</translation>
     </message>
     <message>
+      <source>Peak ceiling</source>
+      <translation>Csúcsplafon</translation>
+    </message>
+    <message>
       <source>Peak hold</source>
       <translation>Csúcsérték tartása</translation>
     </message>
@@ -3028,6 +3024,14 @@ Mindenképp törölni szeretné?</translation>
     <message>
       <source>Post gain value in decibels</source>
       <translation>Utóerősítés értéke decibelben</translation>
+    </message>
+    <message>
+      <source>Presence</source>
+      <translation>Jelenlét</translation>
+    </message>
+    <message>
+      <source>Presence frequency</source>
+      <translation>Jelenléti frekvencia</translation>
     </message>
     <message>
       <source>Preset name:</source>
@@ -3478,6 +3482,14 @@ Mindenképp törölni szeretné?</translation>
       <translation>Zengetés</translation>
     </message>
     <message>
+      <source>Reverb damping</source>
+      <translation>Zengéscsillapítás</translation>
+    </message>
+    <message>
+      <source>Reverb decay</source>
+      <translation>Zengés lecsengése</translation>
+    </message>
+    <message>
       <source>Reverb settings are outside the supported range</source>
       <translation>A zengetési beállítások kívül esnek a támogatott tartományon</translation>
     </message>
@@ -3513,6 +3525,10 @@ Mindenképp törölni szeretné?</translation>
     <message>
       <source>Rock</source>
       <translation>Rock</translation>
+    </message>
+    <message>
+      <source>Room reverb</source>
+      <translation>Teremzengés</translation>
     </message>
     <message>
       <source>Rose</source>
@@ -4016,6 +4032,10 @@ Mindenképp törölni szeretné?</translation>
       <translation>Sztereó</translation>
     </message>
     <message>
+      <source>Stereo width</source>
+      <translation>Sztereószélesség</translation>
+    </message>
+    <message>
       <source>Stone</source>
       <translation>Kő</translation>
     </message>
@@ -4084,10 +4104,6 @@ Mindenképp törölni szeretné?</translation>
     <message>
       <source>Suggested changes to the playback EQ</source>
       <translation>Javasolt módosítások a lejátszási EQ-hoz</translation>
-    </message>
-    <message>
-      <source>Surround Sound</source>
-      <translation>Surround hang</translation>
     </message>
     <message>
       <source>Surround speaker</source>

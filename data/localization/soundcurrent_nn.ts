@@ -285,18 +285,6 @@ Vil du likevel sletta ho?</translation>
       <translation>Rav</translation>
     </message>
     <message>
-      <source>Ambience</source>
-      <translation>Romkjensle</translation>
-    </message>
-    <message>
-      <source>Ambience damping</source>
-      <translation>Demping av romkjensle</translation>
-    </message>
-    <message>
-      <source>Ambience decay</source>
-      <translation>Avklingingstid for romkjensle</translation>
-    </message>
-    <message>
       <source>Amp details</source>
       <translation>Forsterkardetaljar</translation>
     </message>
@@ -559,6 +547,14 @@ Vil du likevel sletta ho?</translation>
     <message>
       <source>Bass Cut</source>
       <translation>Bassdemping</translation>
+    </message>
+    <message>
+      <source>Bass enhancement</source>
+      <translation>Bassforsterking</translation>
+    </message>
+    <message>
+      <source>Bass enhancement adds low-frequency weight; Presence adds upper-frequency detail; Stereo width widens the stereo image; Room reverb adds room reflections; Compression evens out levels and raises quieter passages under a peak ceiling. These can raise the output level.</source>
+      <translation>Bassforsterking gir tyngd i bassen; nærvær gir detaljar i diskanten; stereobreidd utvidar stereobiletet; romklang legg til refleksjonar frå rommet; kompresjon jamnar ut nivå og løftar svakare parti under eit topptak. Dei kan auke utgangsnivået.</translation>
     </message>
     <message>
       <source>Bass frequency</source>
@@ -914,10 +910,6 @@ Vil du likevel sletta ho?</translation>
       <translation>Klårleik</translation>
     </message>
     <message>
-      <source>Clarity frequency</source>
-      <translation>Klårleiksfrekvens</translation>
-    </message>
-    <message>
       <source>Classical</source>
       <translation>Klassisk</translation>
     </message>
@@ -954,6 +946,26 @@ Vil du likevel sletta ho?</translation>
       <source>Combined speaker/amplifier/microphone/room response; not an isolated equipment measurement. %1 / %2</source>
       <translation>Samla respons frå høgtalarar/forsterkar/mikrofon/rom; ikkje ei isolert måling av ei eining. %1 / %2</translation>
       <extracomment>New authored measurement condition note. %1 and %2 preserve input/output device captions. Does not claim independent speaker or microphone calibration.</extracomment>
+    </message>
+    <message>
+      <source>Compression</source>
+      <translation>Kompresjon</translation>
+    </message>
+    <message>
+      <source>Compressor attack</source>
+      <translation>Kompressorattack</translation>
+    </message>
+    <message>
+      <source>Compressor ratio</source>
+      <translation>Kompressorratio</translation>
+    </message>
+    <message>
+      <source>Compressor release</source>
+      <translation>Kompressorrelease</translation>
+    </message>
+    <message>
+      <source>Compressor threshold</source>
+      <translation>Kompressorterskel</translation>
     </message>
     <message>
       <source>Conditions</source>
@@ -1333,34 +1345,6 @@ Vil du likevel sletta ho?</translation>
     <message>
       <source>Dusk</source>
       <translation>Skumring</translation>
-    </message>
-    <message>
-      <source>Dynamic Boost</source>
-      <translation>Dynamisk forsterking</translation>
-    </message>
-    <message>
-      <source>Dynamics attack</source>
-      <translation>Anslagstid for dynamikk</translation>
-    </message>
-    <message>
-      <source>Dynamics ceiling</source>
-      <translation>Toppnivågrense for dynamikk</translation>
-    </message>
-    <message>
-      <source>Dynamics makeup</source>
-      <translation>Kompensasjonsforsterking for dynamikk</translation>
-    </message>
-    <message>
-      <source>Dynamics ratio</source>
-      <translation>Kompresjonsforhold for dynamikk</translation>
-    </message>
-    <message>
-      <source>Dynamics release</source>
-      <translation>Utløysingstid for dynamikk</translation>
-    </message>
-    <message>
-      <source>Dynamics threshold</source>
-      <translation>Terskel for dynamikk</translation>
     </message>
     <message>
       <source>Echo and space</source>
@@ -1821,6 +1805,10 @@ Vil du likevel sletta ho?</translation>
     <message>
       <source>History length</source>
       <translation>Historikklengd</translation>
+    </message>
+    <message>
+      <source>How many decibels the graph shows below its top. Raise it to see the noise floor. Ctrl+wheel on the graph changes it too.</source>
+      <translation>Kor mange desibel grafen viser under overkanten. Auk verdien for å sjå støygolvet. Ctrl+musehjul på grafen endrar han òg.</translation>
     </message>
     <message>
       <source>I understand that unknown room, microphone, clothing and placement effects remain in this estimate.</source>
@@ -2324,6 +2312,10 @@ Vil du likevel sletta ho?</translation>
       <source>Low-shelf filter</source>
       <translation>Shelvingfilter for bass</translation>
       <extracomment>Shelving EQ: raise/lower the low-frequency region. Do not translate as low-pass; it is not a cutoff filter.</extracomment>
+    </message>
+    <message>
+      <source>Makeup gain</source>
+      <translation>Makeup-forsterking</translation>
     </message>
     <message>
       <source>Manage profiles</source>
@@ -2909,6 +2901,10 @@ Vil du likevel sletta ho?</translation>
       <translation>Topp før klipping: %1; klipte samplar: %2; ugyldige samplar: %3</translation>
     </message>
     <message>
+      <source>Peak ceiling</source>
+      <translation>Topptak</translation>
+    </message>
+    <message>
       <source>Peak hold</source>
       <translation>Hald toppverdi</translation>
     </message>
@@ -3028,6 +3024,14 @@ Vil du likevel sletta ho?</translation>
     <message>
       <source>Post gain value in decibels</source>
       <translation>Etterforsterking i desibel</translation>
+    </message>
+    <message>
+      <source>Presence</source>
+      <translation>Nærvær</translation>
+    </message>
+    <message>
+      <source>Presence frequency</source>
+      <translation>Nærværsfrekvens</translation>
     </message>
     <message>
       <source>Preset name:</source>
@@ -3478,6 +3482,14 @@ Vil du likevel sletta ho?</translation>
       <translation>Romklang</translation>
     </message>
     <message>
+      <source>Reverb damping</source>
+      <translation>Romklangdemping</translation>
+    </message>
+    <message>
+      <source>Reverb decay</source>
+      <translation>Etterklangstid</translation>
+    </message>
+    <message>
       <source>Reverb settings are outside the supported range</source>
       <translation>Romklanginnstillingane er utanfor det støtta området</translation>
     </message>
@@ -3513,6 +3525,10 @@ Vil du likevel sletta ho?</translation>
     <message>
       <source>Rock</source>
       <translation>Rock</translation>
+    </message>
+    <message>
+      <source>Room reverb</source>
+      <translation>Romklang</translation>
     </message>
     <message>
       <source>Rose</source>
@@ -4016,6 +4032,10 @@ Vil du likevel sletta ho?</translation>
       <translation>Stereo</translation>
     </message>
     <message>
+      <source>Stereo width</source>
+      <translation>Stereobreidd</translation>
+    </message>
+    <message>
       <source>Stone</source>
       <translation>Stein</translation>
     </message>
@@ -4084,10 +4104,6 @@ Vil du likevel sletta ho?</translation>
     <message>
       <source>Suggested changes to the playback EQ</source>
       <translation>Føreslåtte endringar i avspelings-EQ</translation>
-    </message>
-    <message>
-      <source>Surround Sound</source>
-      <translation>Surroundlyd</translation>
     </message>
     <message>
       <source>Surround speaker</source>

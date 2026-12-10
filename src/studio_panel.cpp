@@ -738,7 +738,7 @@ void StudioPanel::selfTest() {
     monitorDialog_->hide();
     count_->setValue(2);effectPreset(6);if(!session_.engine.delay.enabled||!session_.engine.reverb.enabled)qFatal("Studio effect preset failed");
     const auto beforeEnhancement=session_.engine.enhancements;
-    auto *bass=enhancements_->findChildren<QSlider *>().at(4);bass->setValue(50);
+    auto *bass=enhancements_->findChild<QSlider *>(QString("enhancementAmount%1").arg(BassBoost));bass->setValue(50);
     if(session_.engine.enhancements.values[BassBoost]!=.5)qFatal("Studio enhancement control failed");
     undo();if(!(session_.engine.enhancements==beforeEnhancement))qFatal("Studio enhancement undo failed");
     auto *threshold=enhancements_->findChildren<QDoubleSpinBox *>().at(5);threshold->setValue(-30);

@@ -285,18 +285,6 @@ Do you want to delete it anyway?</source>
       <translation>Κεχριμπάρι</translation>
     </message>
     <message>
-      <source>Ambience</source>
-      <translation>Αίσθηση χώρου</translation>
-    </message>
-    <message>
-      <source>Ambience damping</source>
-      <translation>Απόσβεση υψηλών συχνοτήτων ανακλάσεων</translation>
-    </message>
-    <message>
-      <source>Ambience decay</source>
-      <translation>Διάρκεια ανακλάσεων χώρου</translation>
-    </message>
-    <message>
       <source>Amp details</source>
       <translation>Λεπτομέρειες ενισχυτή</translation>
     </message>
@@ -559,6 +547,14 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Bass Cut</source>
       <translation>Μείωση μπάσων</translation>
+    </message>
+    <message>
+      <source>Bass enhancement</source>
+      <translation>Ενίσχυση μπάσων</translation>
+    </message>
+    <message>
+      <source>Bass enhancement adds low-frequency weight; Presence adds upper-frequency detail; Stereo width widens the stereo image; Room reverb adds room reflections; Compression evens out levels and raises quieter passages under a peak ceiling. These can raise the output level.</source>
+      <translation>Η ενίσχυση μπάσων προσθέτει βάρος στις χαμηλές συχνότητες· η παρουσία προσθέτει λεπτομέρεια στις υψηλές συχνότητες· το στερεοφωνικό εύρος διευρύνει τη στερεοφωνική εικόνα· η αντήχηση χώρου προσθέτει ανακλάσεις του χώρου· η συμπίεση εξισορροπεί τις στάθμες και ανεβάζει τα πιο ήσυχα σημεία κάτω από ένα ανώτατο όριο κορυφής. Μπορούν να αυξήσουν τη στάθμη εξόδου.</translation>
     </message>
     <message>
       <source>Bass frequency</source>
@@ -914,10 +910,6 @@ Do you want to delete it anyway?</source>
       <translation>Καθαρότητα</translation>
     </message>
     <message>
-      <source>Clarity frequency</source>
-      <translation>Συχνότητα καθαρότητας</translation>
-    </message>
-    <message>
       <source>Classical</source>
       <translation>Κλασική μουσική</translation>
     </message>
@@ -954,6 +946,26 @@ Do you want to delete it anyway?</source>
       <source>Combined speaker/amplifier/microphone/room response; not an isolated equipment measurement. %1 / %2</source>
       <translation>Συνδυασμένη απόκριση ηχείων/ενισχυτή/μικροφώνου/χώρου· δεν είναι μεμονωμένη μέτρηση εξοπλισμού. %1 / %2</translation>
       <extracomment>New authored measurement condition note. %1 and %2 preserve input/output device captions. Does not claim independent speaker or microphone calibration.</extracomment>
+    </message>
+    <message>
+      <source>Compression</source>
+      <translation>Συμπίεση</translation>
+    </message>
+    <message>
+      <source>Compressor attack</source>
+      <translation>Χρόνος επίθεσης συμπιεστή</translation>
+    </message>
+    <message>
+      <source>Compressor ratio</source>
+      <translation>Λόγος συμπιεστή</translation>
+    </message>
+    <message>
+      <source>Compressor release</source>
+      <translation>Χρόνος αποδέσμευσης συμπιεστή</translation>
+    </message>
+    <message>
+      <source>Compressor threshold</source>
+      <translation>Κατώφλι συμπιεστή</translation>
     </message>
     <message>
       <source>Conditions</source>
@@ -1333,34 +1345,6 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Dusk</source>
       <translation>Σούρουπο</translation>
-    </message>
-    <message>
-      <source>Dynamic Boost</source>
-      <translation>Δυναμική ενίσχυση</translation>
-    </message>
-    <message>
-      <source>Dynamics attack</source>
-      <translation>Χρόνος έναρξης συμπιεστή</translation>
-    </message>
-    <message>
-      <source>Dynamics ceiling</source>
-      <translation>Όριο κορυφών συμπιεστή</translation>
-    </message>
-    <message>
-      <source>Dynamics makeup</source>
-      <translation>Ενίσχυση αντιστάθμισης συμπιεστή</translation>
-    </message>
-    <message>
-      <source>Dynamics ratio</source>
-      <translation>Λόγος συμπίεσης</translation>
-    </message>
-    <message>
-      <source>Dynamics release</source>
-      <translation>Χρόνος αποδέσμευσης συμπιεστή</translation>
-    </message>
-    <message>
-      <source>Dynamics threshold</source>
-      <translation>Κατώφλι συμπιεστή</translation>
     </message>
     <message>
       <source>Echo and space</source>
@@ -1821,6 +1805,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>History length</source>
       <translation>Διάρκεια ιστορικού</translation>
+    </message>
+    <message>
+      <source>How many decibels the graph shows below its top. Raise it to see the noise floor. Ctrl+wheel on the graph changes it too.</source>
+      <translation>Πόσα ντεσιμπέλ δείχνει το γράφημα κάτω από το πάνω άκρο του. Αυξήστε την τιμή για να δείτε το επίπεδο θορύβου. Το Ctrl+ροδέλα στο γράφημα την αλλάζει επίσης.</translation>
     </message>
     <message>
       <source>I understand that unknown room, microphone, clothing and placement effects remain in this estimate.</source>
@@ -2324,6 +2312,10 @@ Do you want to delete it anyway?</source>
       <source>Low-shelf filter</source>
       <translation>Φίλτρο shelving χαμηλών συχνοτήτων</translation>
       <extracomment>Shelving EQ: raise/lower the low-frequency region. Do not translate as low-pass; it is not a cutoff filter.</extracomment>
+    </message>
+    <message>
+      <source>Makeup gain</source>
+      <translation>Αντισταθμιστική ενίσχυση</translation>
     </message>
     <message>
       <source>Manage profiles</source>
@@ -2909,6 +2901,10 @@ Do you want to delete it anyway?</source>
       <translation>Κορυφή πριν τον ψαλιδισμό: %1· ψαλιδισμένα δείγματα: %2· μη έγκυρα δείγματα: %3</translation>
     </message>
     <message>
+      <source>Peak ceiling</source>
+      <translation>Ανώτατο όριο κορυφής</translation>
+    </message>
+    <message>
       <source>Peak hold</source>
       <translation>Διατήρηση κορυφών</translation>
     </message>
@@ -3028,6 +3024,14 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Post gain value in decibels</source>
       <translation>Τιμή τελικής ενίσχυσης σε ντεσιμπέλ</translation>
+    </message>
+    <message>
+      <source>Presence</source>
+      <translation>Παρουσία</translation>
+    </message>
+    <message>
+      <source>Presence frequency</source>
+      <translation>Συχνότητα παρουσίας</translation>
     </message>
     <message>
       <source>Preset name:</source>
@@ -3478,6 +3482,14 @@ Do you want to delete it anyway?</source>
       <translation>Αντήχηση</translation>
     </message>
     <message>
+      <source>Reverb damping</source>
+      <translation>Απόσβεση αντήχησης</translation>
+    </message>
+    <message>
+      <source>Reverb decay</source>
+      <translation>Διάρκεια αντήχησης</translation>
+    </message>
+    <message>
       <source>Reverb settings are outside the supported range</source>
       <translation>Οι ρυθμίσεις αντήχησης είναι εκτός του υποστηριζόμενου εύρους</translation>
     </message>
@@ -3513,6 +3525,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Rock</source>
       <translation>Ροκ</translation>
+    </message>
+    <message>
+      <source>Room reverb</source>
+      <translation>Αντήχηση χώρου</translation>
     </message>
     <message>
       <source>Rose</source>
@@ -4016,6 +4032,10 @@ Do you want to delete it anyway?</source>
       <translation>Στερεοφωνικό</translation>
     </message>
     <message>
+      <source>Stereo width</source>
+      <translation>Στερεοφωνικό εύρος</translation>
+    </message>
+    <message>
       <source>Stone</source>
       <translation>Πέτρα</translation>
     </message>
@@ -4084,10 +4104,6 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Suggested changes to the playback EQ</source>
       <translation>Προτεινόμενες αλλαγές στο EQ αναπαραγωγής</translation>
-    </message>
-    <message>
-      <source>Surround Sound</source>
-      <translation>Περιβάλλων ήχος</translation>
     </message>
     <message>
       <source>Surround speaker</source>

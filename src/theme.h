@@ -543,7 +543,7 @@ public:
         QLabel#value { color: @valueText; font-weight: 700; }
         QLabel#status { color: @valueText; }
         QLabel#peakStatus { color: @muted; }
-        QLabel#peakStatus[tone="ok"] { color: @ok; }
+        QLabel#peakStatus[tone="ok"] { color: @valueText; }
         QLabel#peakStatus[tone="warning"] { color: @warning; }
         QLabel#peakStatus[tone="danger"] { color: @danger; font-weight: 700; }
         QPushButton, QComboBox { background: @control; border: 1px solid @controlBorder;
