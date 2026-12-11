@@ -1946,10 +1946,6 @@ Do you want to delete it anyway?</translation>
       <translation>Install or update the shared SoundCurrent Audio driver</translation>
     </message>
     <message>
-      <source>Install the Windows audio route using Audio driver setup, then reopen the app.</source>
-      <translation>Install the Windows audio route using Audio driver setup, then reopen the app.</translation>
-    </message>
-    <message>
       <source>Install update</source>
       <translation>Install update</translation>
     </message>
@@ -2630,6 +2626,10 @@ Do you want to delete it anyway?</translation>
       <translation>No active application audio streams.</translation>
     </message>
     <message>
+      <source>No audio route found</source>
+      <translation>No audio route found</translation>
+    </message>
+    <message>
       <source>No imported equipment correction selected.</source>
       <translation>No imported equipment correction selected.</translation>
     </message>
@@ -2890,10 +2890,6 @@ Do you want to delete it anyway?</translation>
       <source>Paste</source>
       <translation>Paste</translation>
       <extracomment>Qt text-editing context-menu action; operates on text selection and clipboard, not files or audio processing.</extracomment>
-    </message>
-    <message>
-      <source>Pause processing and open audio setup. The app stays open and reports the result. Restart Windows after installing the driver.</source>
-      <translation>Pause processing and open audio setup. The app stays open and reports the result. Restart Windows after installing the driver.</translation>
     </message>
     <message>
       <source>Peak</source>
@@ -3919,6 +3915,10 @@ Do you want to delete it anyway?</translation>
     <message>
       <source>SoundCurrent complete setup (*.scall)</source>
       <translation>SoundCurrent complete setup (*.scall)</translation>
+    </message>
+    <message>
+      <source>SoundCurrent needs a third-party virtual-audio driver to route your playback, and it does not install one. Install a driver from the website of its maker, then restart Windows.</source>
+      <translation>SoundCurrent needs a third-party virtual-audio driver to route your playback, and it does not install one. Install a driver from the website of its maker, then restart Windows.</translation>
     </message>
     <message>
       <source>SoundCurrent sweep or tone measurement; relative to median; microphone EQ bypassed. Playback EQ may be included.</source>

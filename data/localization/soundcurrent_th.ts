@@ -1946,10 +1946,6 @@ Do you want to delete it anyway?</source>
       <translation>ติดตั้งหรืออัปเดตไดรเวอร์ SoundCurrent Audio ที่ใช้ร่วมกัน</translation>
     </message>
     <message>
-      <source>Install the Windows audio route using Audio driver setup, then reopen the app.</source>
-      <translation>ติดตั้งเส้นทางเสียง Windows ผ่านการตั้งค่าไดรเวอร์เสียง แล้วเปิดแอปใหม่</translation>
-    </message>
-    <message>
       <source>Install update</source>
       <translation>ติดตั้งการอัปเดต</translation>
     </message>
@@ -2630,6 +2626,10 @@ Do you want to delete it anyway?</source>
       <translation>ไม่มีสตรีมเสียงของแอปพลิเคชันที่ทำงานอยู่</translation>
     </message>
     <message>
+      <source>No audio route found</source>
+      <translation>ไม่พบเส้นทางเสียง</translation>
+    </message>
+    <message>
       <source>No imported equipment correction selected.</source>
       <translation>ไม่ได้เลือกการชดเชยอุปกรณ์ที่นำเข้า</translation>
     </message>
@@ -2890,10 +2890,6 @@ Do you want to delete it anyway?</source>
       <source>Paste</source>
       <translation>วาง</translation>
       <extracomment>Qt text-editing context-menu action; operates on text selection and clipboard, not files or audio processing.</extracomment>
-    </message>
-    <message>
-      <source>Pause processing and open audio setup. The app stays open and reports the result. Restart Windows after installing the driver.</source>
-      <translation>หยุดการประมวลผลชั่วคราวและเปิดการตั้งค่าเสียง แอปยังเปิดอยู่และรายงานผล เริ่ม Windows ใหม่หลังติดตั้งไดรเวอร์</translation>
     </message>
     <message>
       <source>Peak</source>
@@ -3919,6 +3915,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>SoundCurrent complete setup (*.scall)</source>
       <translation>การตั้งค่า SoundCurrent ฉบับสมบูรณ์ (*.scall)</translation>
+    </message>
+    <message>
+      <source>SoundCurrent needs a third-party virtual-audio driver to route your playback, and it does not install one. Install a driver from the website of its maker, then restart Windows.</source>
+      <translation>SoundCurrent ต้องใช้ไดรเวอร์เสียงเสมือนจากบุคคลที่สามเพื่อกำหนดเส้นทางการเล่นเสียงของคุณ และจะไม่ติดตั้งไดรเวอร์ให้เอง โปรดติดตั้งไดรเวอร์จากเว็บไซต์ของผู้ผลิต แล้วรีสตาร์ท Windows</translation>
     </message>
     <message>
       <source>SoundCurrent sweep or tone measurement; relative to median; microphone EQ bypassed. Playback EQ may be included.</source>

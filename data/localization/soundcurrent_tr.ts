@@ -1946,10 +1946,6 @@ Yine de silmek istiyor musunuz?</translation>
       <translation>Paylaşılan SoundCurrent Audio sürücüsünü yükle veya güncelle</translation>
     </message>
     <message>
-      <source>Install the Windows audio route using Audio driver setup, then reopen the app.</source>
-      <translation>Ses sürücüsü kurulumu üzerinden Windows ses yolunu yükleyin, ardından uygulamayı yeniden açın.</translation>
-    </message>
-    <message>
       <source>Install update</source>
       <translation>Güncellemeyi yükle</translation>
     </message>
@@ -2630,6 +2626,10 @@ Yine de silmek istiyor musunuz?</translation>
       <translation>Etkin uygulama ses akışı yok.</translation>
     </message>
     <message>
+      <source>No audio route found</source>
+      <translation>Ses yolu bulunamadı</translation>
+    </message>
+    <message>
       <source>No imported equipment correction selected.</source>
       <translation>Aktarılan ekipman düzeltmesi seçili değil.</translation>
     </message>
@@ -2890,10 +2890,6 @@ Yine de silmek istiyor musunuz?</translation>
       <source>Paste</source>
       <translation>Yapıştır</translation>
       <extracomment>Qt text-editing context-menu action; operates on text selection and clipboard, not files or audio processing.</extracomment>
-    </message>
-    <message>
-      <source>Pause processing and open audio setup. The app stays open and reports the result. Restart Windows after installing the driver.</source>
-      <translation>İşlemeyi duraklatıp ses kurulumunu açın. Uygulama açık kalır ve sonucu bildirir. Sürücüyü yükledikten sonra Windows'u yeniden başlatın.</translation>
     </message>
     <message>
       <source>Peak</source>
@@ -3919,6 +3915,10 @@ Yine de silmek istiyor musunuz?</translation>
     <message>
       <source>SoundCurrent complete setup (*.scall)</source>
       <translation>Tam SoundCurrent kurulumu (*.scall)</translation>
+    </message>
+    <message>
+      <source>SoundCurrent needs a third-party virtual-audio driver to route your playback, and it does not install one. Install a driver from the website of its maker, then restart Windows.</source>
+      <translation>SoundCurrent, oynatmanızı yönlendirmek için üçüncü taraf bir sanal ses sürücüsüne ihtiyaç duyar ve herhangi birini yüklemez. Üreticisinin kendi sitesinden bir sürücü yükleyin, ardından Windows'u yeniden başlatın.</translation>
     </message>
     <message>
       <source>SoundCurrent sweep or tone measurement; relative to median; microphone EQ bypassed. Playback EQ may be included.</source>

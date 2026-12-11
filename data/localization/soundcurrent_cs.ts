@@ -1946,10 +1946,6 @@ Přesto chcete soubor smazat?</translation>
       <translation>Nainstalovat nebo aktualizovat sdílený ovladač SoundCurrent Audio</translation>
     </message>
     <message>
-      <source>Install the Windows audio route using Audio driver setup, then reopen the app.</source>
-      <translation>Nainstalujte zvukovou cestu Windows pomocí nastavení zvukového ovladače a poté aplikaci znovu otevřete.</translation>
-    </message>
-    <message>
       <source>Install update</source>
       <translation>Nainstalovat aktualizaci</translation>
     </message>
@@ -2630,6 +2626,10 @@ Přesto chcete soubor smazat?</translation>
       <translation>Žádné aktivní zvukové proudy aplikací.</translation>
     </message>
     <message>
+      <source>No audio route found</source>
+      <translation>Nebyla nalezena žádná zvuková cesta</translation>
+    </message>
+    <message>
       <source>No imported equipment correction selected.</source>
       <translation>Není vybrána žádná importovaná korekce zařízení.</translation>
     </message>
@@ -2890,10 +2890,6 @@ Přesto chcete soubor smazat?</translation>
       <source>Paste</source>
       <translation>Vložit</translation>
       <extracomment>Qt text-editing context-menu action; operates on text selection and clipboard, not files or audio processing.</extracomment>
-    </message>
-    <message>
-      <source>Pause processing and open audio setup. The app stays open and reports the result. Restart Windows after installing the driver.</source>
-      <translation>Pozastavit zpracování a otevřít nastavení zvuku. Aplikace zůstane otevřená a oznámí výsledek. Po instalaci ovladače restartujte Windows.</translation>
     </message>
     <message>
       <source>Peak</source>
@@ -3919,6 +3915,10 @@ Přesto chcete soubor smazat?</translation>
     <message>
       <source>SoundCurrent complete setup (*.scall)</source>
       <translation>Úplná konfigurace SoundCurrent (*.scall)</translation>
+    </message>
+    <message>
+      <source>SoundCurrent needs a third-party virtual-audio driver to route your playback, and it does not install one. Install a driver from the website of its maker, then restart Windows.</source>
+      <translation>SoundCurrent potřebuje k přesměrování přehrávání virtuální zvukový ovladač třetí strany a žádný neinstaluje. Nainstalujte ovladač z webu jeho výrobce a poté restartujte Windows.</translation>
     </message>
     <message>
       <source>SoundCurrent sweep or tone measurement; relative to median; microphone EQ bypassed. Playback EQ may be included.</source>

@@ -22,10 +22,7 @@ SOURCES = {
     'SCNativeSetupProgress': 'Setting up the shared %1 driver...',
     'SCQuitBeforeUninstall': 'Quit %1 before uninstalling it.',
     'SCQuitBeforeUpdate': 'Quit %1 before updating. Closing the window keeps it running. No uninstall is needed.',
-    'SCCableRouting': 'VB-CABLE routes playback through the app. Choose speakers inside SoundCurrent. VB-CABLE is VB-Audio donationware: https://vb-cable.com — donations are welcome.',
-    'SCCableSharedNotice': 'Quit any running equalizer before driver setup. When removing the last SoundCurrent app, its uninstaller offers VB-CABLE removal. Other software may also need the cable. Extra A/B cables are not bundled.',
-    'SCCableSignedInstaller': 'Setup opens VB-Audio’s signed installer. Click Install Driver, then restart Windows before using the equalizer or VB-CABLE settings.',
-    'SCCableRepair': 'VB-CABLE has a driver record but no usable audio endpoints. Setup offers repair: remove the driver, restart, reinstall, and restart again.',
+    'SCCableRouting': "SoundCurrent needs a third-party virtual-audio driver to route your playback, and it does not install one. Install a driver from the website of its maker, then restart Windows.",
     'SCCablePresent': 'VB-CABLE is already present. It will be reused. SoundCurrent restores your normal output when switched off or when you use %1.',
     'SCQuitAction': 'Quit app',
     'SCNativeRouting': 'SoundCurrent Audio routes playback through the app. Choose your physical speakers or headphones inside the app. Their hardware drivers are preserved.',
@@ -37,7 +34,6 @@ SOURCES = {
     'SCSetupAction': 'Audio driver setup',
     'SCConnectAudio': 'Connect your audio',
     'SCSetupAudio': 'Set up %1 for %2.',
-    'SCInstallCable': 'Install VB-CABLE if missing (administrator approval)',
     'SCInstallNative': 'Install or update the shared SoundCurrent Audio driver',
     'SCRemoveCable': 'Also remove VB-CABLE (uses its official remover; restart needed)',
 }
@@ -120,7 +116,7 @@ def export(destination, product):
             catalog.validate_text(source, translated)
             translations[key] = translated
         variants = {}
-        for route, driver, checkbox in [('cable', 'VB-CABLE', 'SCInstallCable'),
+        for route, driver, checkbox in [('cable', 'VB-CABLE', None),
                                          ('native', 'SoundCurrent Audio', 'SCInstallNative')]:
             captions = {'SCWelcome': format_value(translations['SCWelcomeInstall'], product) + '\r\n\r\n' + translations['SCWelcomeQuit'],
                         'SCSetupFailedAppInstalled': format_values(translations['SCSetupFailedAppInstalled'], (driver, product, 'Audio driver setup')),
@@ -129,9 +125,10 @@ def export(destination, product):
                         'SCQuitBeforeUninstall': format_value(translations['SCQuitBeforeUninstall'], product),
                         'SCConnectAudio': translations['SCConnectAudio'],
                         'SCSetupAudio': format_names(translations['SCSetupAudio'], driver, product),
-                        'SCInstallDriver': translations[checkbox],
-                        'SCDriverCheckFailed': format_value(translations['SCDriverCheckFailed'], translations['SCSetupAction'])}
+                        }
             if route == 'native':
+                captions['SCInstallDriver'] = translations[checkbox]
+                captions['SCDriverCheckFailed'] = format_value(translations['SCDriverCheckFailed'], translations['SCSetupAction'])
                 captions['SCNativeRemovalFailed'] = translations['SCNativeRemovalFailed']
                 captions['SCNativeSetupProgress'] = format_value(translations['SCNativeSetupProgress'], driver)
                 captions['SCNativeRouting'] = translations['SCNativeRouting']
@@ -143,9 +140,6 @@ def export(destination, product):
                 captions['SCCableRemovalFailed'] = translations['SCCableRemovalFailed']
                 captions['SCCableSetupProgress'] = format_value(translations['SCCableSetupProgress'], driver)
                 captions['SCCableRouting'] = translations['SCCableRouting']
-                captions['SCCableSharedNotice'] = translations['SCCableSharedNotice']
-                captions['SCCableSignedInstaller'] = translations['SCCableSignedInstaller']
-                captions['SCCableRepair'] = translations['SCCableRepair']
                 captions['SCCablePresent'] = format_value(translations['SCCablePresent'], translations['SCQuitAction'])
                 captions['SCCableRestart'] = translations['SCCableRestart']
             shortcuts = {key: translations[key] for key in ('SCShortcutUninstall', 'SCShortcutSetup', 'SCShortcutCableSettings')}

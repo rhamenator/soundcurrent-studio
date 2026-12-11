@@ -29,7 +29,6 @@ Unicode true
 !endif
 
 Var DriverCheck
-Var DriverChoice
 Var InstallDriver
 Var StageRoot
 Var MoveFailed
@@ -65,14 +64,9 @@ LangString SCCableRemovalFailed ${LANG_ENGLISH} "VB-CABLE removal did not finish
 LangString SCSetupFailedAppInstalled ${LANG_ENGLISH} "VB-CABLE setup did not finish. SoundCurrent Studio itself is installed. Use Audio driver setup in the Start menu to retry; see setup details for the reason."
 LangString SCWelcome ${LANG_ENGLISH} "Install or update SoundCurrent Studio. You do not need to uninstall an older version. Your settings, presets and equipment profiles will be kept.$\r$\n$\r$\nSave your work and quit the running app before continuing. Closing its window keeps it running in the background."
 LangString SCConnectAudio ${LANG_ENGLISH} "Connect your audio"
-LangString SCCableRouting ${LANG_ENGLISH} "VB-CABLE routes playback through the app. Choose speakers inside SoundCurrent. VB-CABLE is VB-Audio donationware: https://vb-cable.com — donations are welcome."
-LangString SCCableSharedNotice ${LANG_ENGLISH} "Quit any running equalizer before driver setup. When removing the last SoundCurrent app, its uninstaller offers VB-CABLE removal. Other software may also need the cable. Extra A/B cables are not bundled."
-LangString SCCableSignedInstaller ${LANG_ENGLISH} "Setup opens VB-Audio’s signed installer. Click Install Driver, then restart Windows before using the equalizer or VB-CABLE settings."
-LangString SCCableRepair ${LANG_ENGLISH} "VB-CABLE has a driver record but no usable audio endpoints. Setup offers repair: remove the driver, restart, reinstall, and restart again."
+LangString SCCableRouting ${LANG_ENGLISH} "SoundCurrent needs a third-party virtual-audio driver to route your playback, and it does not install one. Install a driver from the website of its maker, then restart Windows."
 LangString SCCablePresent ${LANG_ENGLISH} "VB-CABLE is already present. It will be reused. SoundCurrent restores your normal output when switched off or when you use Quit app."
 LangString SCCableRestart ${LANG_ENGLISH} "VB-CABLE setup requires a Windows restart. Restart before using the equalizer or opening VB-CABLE settings."
-LangString SCDriverCheckFailed ${LANG_ENGLISH} "Setup could not check the driver. You can retry with Audio driver setup in the app or Start menu."
-LangString SCInstallDriver ${LANG_ENGLISH} "Install VB-CABLE if missing (administrator approval)"
 LangString SCSetupAudio ${LANG_ENGLISH} "Set up VB-CABLE for SoundCurrent Studio."
 
 Function .onInit
@@ -110,31 +104,20 @@ Function AudioPage
   ${If} $0 == error
     Abort
   ${EndIf}
-  ${NSD_CreateLabel} 0 0 100% 32u "$(SCCableRouting)"
+  ; Setup never installs or repairs a third-party audio driver; this page only explains that.
+  ${NSD_CreateLabel} 0 0 100% 40u "$(SCCableRouting)"
   Pop $0
-  ${NSD_CreateCheckbox} 0 38u 100% 18u "$(SCInstallDriver)"
-  Pop $DriverChoice
   ${If} $DriverCheck == 0
-    ${NSD_Check} $DriverChoice
-    ${NSD_CreateLabel} 0 65u 100% 35u "$(SCCablePresent)"
+    ${NSD_CreateLabel} 0 50u 100% 35u "$(SCCablePresent)"
+    Pop $0
   ${ElseIf} $DriverCheck == 3010
-    ${NSD_CreateLabel} 0 65u 100% 35u "$(SCCableRestart)"
-  ${ElseIf} $DriverCheck == 11
-    ${NSD_Check} $DriverChoice
-    ${NSD_CreateLabel} 0 65u 100% 35u "$(SCCableRepair)"
-  ${ElseIf} $DriverCheck == 10
-    ${NSD_Check} $DriverChoice
-    ${NSD_CreateLabel} 0 65u 100% 35u "$(SCCableSignedInstaller)"
-  ${Else}
-    ${NSD_CreateLabel} 0 65u 100% 35u "$(SCDriverCheckFailed)"
+    ${NSD_CreateLabel} 0 50u 100% 35u "$(SCCableRestart)"
+    Pop $0
   ${EndIf}
-  Pop $0
-  ${NSD_CreateLabel} 0 108u 100% 40u "$(SCCableSharedNotice)"
-  Pop $0
   nsDialogs::Show
 FunctionEnd
 Function AudioPageLeave
-  ${NSD_GetState} $DriverChoice $InstallDriver
+  StrCpy $InstallDriver 0
 FunctionEnd
 
 Section "SoundCurrent Studio" main
@@ -201,7 +184,8 @@ Section "SoundCurrent Studio" main
   CreateDirectory "$SMPROGRAMS\SoundCurrent Studio"
   CreateShortcut "$SMPROGRAMS\SoundCurrent Studio\SoundCurrent Studio.lnk" "$INSTDIR\soundcurrent-studio.exe"
   CreateShortcut "$SMPROGRAMS\SoundCurrent Studio\Uninstall.lnk" "$INSTDIR\uninstall.exe"
-  CreateShortcut "$SMPROGRAMS\SoundCurrent Studio\Audio driver setup.lnk" "$SYSDIR\WindowsPowerShell\v1.0\powershell.exe" '-NoProfile -ExecutionPolicy RemoteSigned -File "$INSTDIR\audio-setup.ps1" -Install' "$INSTDIR\soundcurrent-studio.exe"
+  ; Older setups created an "Audio driver setup" shortcut; setup no longer installs a driver.
+  Delete "$SMPROGRAMS\SoundCurrent Studio\Audio driver setup.lnk"
   CreateShortcut "$SMPROGRAMS\SoundCurrent Studio\VB-CABLE settings.lnk" "$SYSDIR\WindowsPowerShell\v1.0\powershell.exe" '-NoProfile -ExecutionPolicy RemoteSigned -File "$INSTDIR\cable-setup.ps1" -Settings'
   CreateShortcut "$DESKTOP\SoundCurrent Studio.lnk" "$INSTDIR\soundcurrent-studio.exe"
   WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\SoundCurrentStudio" "DisplayName" "SoundCurrent Studio"

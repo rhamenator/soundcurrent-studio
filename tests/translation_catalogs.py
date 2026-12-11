@@ -178,7 +178,8 @@ class CatalogTests(unittest.TestCase):
             self.assertNotIn('SoundCurrent Audio was not installed.', code)
             expected = exporter.format_values(source, (driver, product, 'Audio driver setup'))
             self.assertEqual(re.findall(r'^LangString SCSetupFailedAppInstalled \$\{LANG_ENGLISH\} "([^"]+)"$', code, re.M), [expected])
-            self.assertRegex(code, r'CreateShortcut "[^"]+Audio driver setup\.lnk"')
+            if 'native' in installer.stem: self.assertRegex(code, r'CreateShortcut "[^"]+Audio driver setup\.lnk"')
+            else: self.assertNotRegex(code, r'CreateShortcut "[^"]+Audio driver setup\.lnk"')  # setup never installs a driver
         for row in json.loads((catalog.DATA / 'catalogs.json').read_text(encoding='utf-8')):
             message = catalog.entries(catalog.DATA / ('soundcurrent_' + row['tag'] + '.ts'))[source]
             self.assertTrue(catalog.finished(message), row['tag'])
@@ -332,7 +333,7 @@ class CatalogTests(unittest.TestCase):
 
     def test_cable_routing_notice_and_custom_page_coverage(self):
         root = Path(__file__).resolve().parents[1]
-        source = 'VB-CABLE routes playback through the app. Choose speakers inside SoundCurrent. VB-CABLE is VB-Audio donationware: https://vb-cable.com — donations are welcome.'
+        source = 'SoundCurrent needs a third-party virtual-audio driver to route your playback, and it does not install one. Install a driver from the website of its maker, then restart Windows.'
         spec = importlib.util.spec_from_file_location('audio_page_audit', root / 'scripts/nsis_string_audit.py')
         audit = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(audit)
@@ -346,35 +347,14 @@ class CatalogTests(unittest.TestCase):
             if 'native' in installer.stem:
                 self.assertNotIn('SCCableRouting', code)
             else:
-                self.assertIn('${NSD_CreateLabel} 0 0 100% 32u "$(SCCableRouting)"', code)
+                self.assertIn('${NSD_CreateLabel} 0 0 100% 40u "$(SCCableRouting)"', code)
                 self.assertEqual(re.findall(r'^LangString SCCableRouting \$\{LANG_ENGLISH\} "([^"]+)"$', code, re.M), [source])
         for row in json.loads((catalog.DATA / 'catalogs.json').read_text(encoding='utf-8')):
             message = catalog.entries(catalog.DATA / ('soundcurrent_' + row['tag'] + '.ts'))[source]
             self.assertTrue(catalog.finished(message), row['tag'])
             translated = message.findtext('translation')
             catalog.validate_text(source, translated)
-            for external in ('VB-CABLE', 'SoundCurrent', 'VB-Audio', 'https://vb-cable.com'):
-                with self.assertRaisesRegex(ValueError, 'External installer label changed'):
-                    catalog.validate_text(source, translated.replace(external, 'Other label'))
-
-    def test_shared_cable_notice_keeps_family_and_optional_cables(self):
-        root = Path(__file__).resolve().parents[1]
-        source = 'Quit any running equalizer before driver setup. When removing the last SoundCurrent app, its uninstaller offers VB-CABLE removal. Other software may also need the cable. Extra A/B cables are not bundled.'
-        for installer in sorted((root / 'packaging/windows').glob('*.nsi')):
-            code = installer.read_text(encoding='utf-8')
-            if 'native' in installer.stem:
-                self.assertNotIn('SCCableSharedNotice', code)
-            else:
-                self.assertIn('${NSD_CreateLabel} 0 108u 100% 40u "$(SCCableSharedNotice)"', code)
-                self.assertEqual(re.findall(r'^LangString SCCableSharedNotice \$\{LANG_ENGLISH\} "([^"]+)"$', code, re.M), [source])
-        for row in json.loads((catalog.DATA / 'catalogs.json').read_text(encoding='utf-8')):
-            message = catalog.entries(catalog.DATA / ('soundcurrent_' + row['tag'] + '.ts'))[source]
-            self.assertTrue(catalog.finished(message), row['tag'])
-            translated = message.findtext('translation')
-            catalog.validate_text(source, translated)
-            for external in ('SoundCurrent', 'VB-CABLE', 'A/B'):
-                with self.assertRaisesRegex(ValueError, 'External installer label changed'):
-                    catalog.validate_text(source, translated.replace(external, 'Other label'))
+            self.assertIn('SoundCurrent', translated, row['tag'])
 
     def test_setup_dialog_test_logs_exact_utf8(self):
         root = Path(__file__).resolve().parents[1]
@@ -383,43 +363,6 @@ class CatalogTests(unittest.TestCase):
         self.assertNotIn('qPrintable', code)
         for value in ('action', 'expected', 'text'):
             self.assertIn(value + '.toUtf8().toHex().constData()', code)
-
-    def test_signed_installer_notice_preserves_external_button(self):
-        root = Path(__file__).resolve().parents[1]
-        source = 'Setup opens VB-Audio’s signed installer. Click Install Driver, then restart Windows before using the equalizer or VB-CABLE settings.'
-        for installer in sorted((root / 'packaging/windows').glob('*.nsi')):
-            code = installer.read_text(encoding='utf-8')
-            if 'native' in installer.stem:
-                self.assertNotIn('SCCableSignedInstaller', code)
-            else:
-                self.assertIn('${NSD_CreateLabel} 0 65u 100% 35u "$(SCCableSignedInstaller)"', code)
-                self.assertEqual(re.findall(r'^LangString SCCableSignedInstaller \$\{LANG_ENGLISH\} "([^"]+)"$', code, re.M), [source])
-        for row in json.loads((catalog.DATA / 'catalogs.json').read_text(encoding='utf-8')):
-            message = catalog.entries(catalog.DATA / ('soundcurrent_' + row['tag'] + '.ts'))[source]
-            self.assertTrue(catalog.finished(message), row['tag'])
-            translated = message.findtext('translation')
-            catalog.validate_text(source, translated)
-            for external in ('VB-Audio', 'Install Driver', 'Windows', 'VB-CABLE'):
-                with self.assertRaisesRegex(ValueError, 'External installer label changed'):
-                    catalog.validate_text(source, translated.replace(external, 'Other label'))
-
-    def test_incomplete_driver_notice_keeps_brand_and_route(self):
-        root = Path(__file__).resolve().parents[1]
-        source = 'VB-CABLE has a driver record but no usable audio endpoints. Setup offers repair: remove the driver, restart, reinstall, and restart again.'
-        for installer in sorted((root / 'packaging/windows').glob('*.nsi')):
-            code = installer.read_text(encoding='utf-8')
-            if 'native' in installer.stem:
-                self.assertNotIn('SCCableRepair', code)
-            else:
-                self.assertIn('${NSD_CreateLabel} 0 65u 100% 35u "$(SCCableRepair)"', code)
-                self.assertEqual(re.findall(r'^LangString SCCableRepair \$\{LANG_ENGLISH\} "([^"]+)"$', code, re.M), [source])
-        for row in json.loads((catalog.DATA / 'catalogs.json').read_text(encoding='utf-8')):
-            message = catalog.entries(catalog.DATA / ('soundcurrent_' + row['tag'] + '.ts'))[source]
-            self.assertTrue(catalog.finished(message), row['tag'])
-            translated = message.findtext('translation')
-            catalog.validate_text(source, translated)
-            with self.assertRaisesRegex(ValueError, 'External installer label changed'):
-                catalog.validate_text(source, translated.replace('VB-CABLE', 'Another cable'))
 
     def test_existing_cable_notice_keeps_names_and_quit_placeholder(self):
         root = Path(__file__).resolve().parents[1]
@@ -569,6 +512,9 @@ class CatalogTests(unittest.TestCase):
         source = 'Setup could not check the driver. You can retry with %1 in the app or Start menu.'
         for installer in sorted((root / 'packaging/windows').glob('*.nsi')):
             code = installer.read_text(encoding='utf-8')
+            if 'native' not in installer.stem:
+                self.assertNotIn('SCDriverCheckFailed', code)  # the cable installer never installs a driver
+                continue
             self.assertRegex(code, r'\$\{NSD_CreateLabel\}[^\n]+"\$\(SCDriverCheckFailed\)"')
             self.assertEqual(re.findall(r'^LangString SCDriverCheckFailed \$\{LANG_ENGLISH\} "([^"]+)"$', code, re.M), [source.replace('%1', 'Audio driver setup')])
         for row in json.loads((catalog.DATA / 'catalogs.json').read_text(encoding='utf-8')):
@@ -643,17 +589,20 @@ class CatalogTests(unittest.TestCase):
             for variants in result['languages'].values():
                 self.assertEqual(set(variants), {'cable', 'native'})
                 for routeName, route in variants.items():
-                    self.assertEqual(set(route['captions']), {'SCConnectAudio', 'SCSetupAudio', 'SCInstallDriver', 'SCDriverCheckFailed', 'SCQuitBeforeUpdate', 'SCQuitBeforeUninstall', 'SCSetupRetryProgress', 'SCSetupFailedAppInstalled', 'SCWelcome'} | ({'SCCableRestart', 'SCCablePresent', 'SCCableRepair', 'SCCableSignedInstaller', 'SCCableSharedNotice', 'SCCableRouting', 'SCCableSetupProgress', 'SCCableRemovalFailed'} if routeName == 'cable' else {'SCSharedDriverNotice', 'SCNativeApproval', 'SCNativePresent', 'SCNativeRouting', 'SCNativeSetupProgress', 'SCNativeRemovalFailed', 'SCRemoveCable'}))
+                    self.assertEqual(set(route['captions']), {'SCConnectAudio', 'SCSetupAudio', 'SCQuitBeforeUpdate', 'SCQuitBeforeUninstall', 'SCSetupRetryProgress', 'SCSetupFailedAppInstalled', 'SCWelcome'} | ({'SCCableRestart', 'SCCablePresent', 'SCCableRouting', 'SCCableSetupProgress', 'SCCableRemovalFailed'} if routeName == 'cable' else {'SCInstallDriver', 'SCDriverCheckFailed', 'SCSharedDriverNotice', 'SCNativeApproval', 'SCNativePresent', 'SCNativeRouting', 'SCNativeSetupProgress', 'SCNativeRemovalFailed', 'SCRemoveCable'}))
                     self.assertEqual(set(route['nsisEscaped']), set(route['captions']))
 
     def test_installer_checkbox_catalog_sources_and_names(self):
         root = Path(__file__).resolve().parents[1]
         for installer in sorted((root / 'packaging/windows').glob('*.nsi')):
             native = 'native' in installer.stem
-            source = ('Install or update the shared SoundCurrent Audio driver' if native
-                      else 'Install VB-CABLE if missing (administrator approval)')
-            name = 'SoundCurrent Audio' if native else 'VB-CABLE'
             code = installer.read_text(encoding='utf-8')
+            if not native:
+                self.assertNotIn('SCInstallDriver', code)  # the cable installer has no install checkbox
+                self.assertNotIn('NSD_CreateCheckbox', code)
+                continue
+            source = 'Install or update the shared SoundCurrent Audio driver'
+            name = 'SoundCurrent Audio'
             self.assertRegex(code, r'\$\{NSD_CreateCheckbox\}[^\n]+"\$\(SCInstallDriver\)"')
             self.assertEqual(re.findall(r'^LangString SCInstallDriver \$\{LANG_ENGLISH\} "([^"]+)"$', code, re.M), [source])
             for row in json.loads((catalog.DATA / 'catalogs.json').read_text(encoding='utf-8')):

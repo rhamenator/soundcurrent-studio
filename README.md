@@ -1,4 +1,4 @@
-> **Interim Windows route:** the current Windows release uses VB-CABLE, with an in-app control-panel button and a cable removal option in the last-app uninstaller. Our native driver is preserved for later signing. See [interim setup](docs/windows-cable-interim.md) and [native bookmark](docs/windows-native-driver-bookmark.md).
+> **Windows route:** SoundCurrent needs a third-party virtual-audio driver and does not install one. For people who already use VB-CABLE, the app can open its control panel and the last-app uninstaller offers its removal. Our native driver is preserved for later signing. See [interim setup](docs/windows-cable-interim.md) and [native bookmark](docs/windows-native-driver-bookmark.md).
 
 # SoundCurrent Studio
 
@@ -45,7 +45,7 @@ To uninstall, Quit the app and remove its package with `sudo apt remove soundcur
 - [Windows x64 installer](https://github.com/rhamenator/soundcurrent-studio/releases/download/v1.3.19/SoundCurrent-Studio-1.3.19-windows-x64-setup.exe)
 - [Release notes, checksums and corresponding source](https://github.com/rhamenator/soundcurrent-studio/releases/tag/v1.3.19)
 
-This Windows release uses the signed VB-CABLE route. The SoundCurrent app/installer remain unsigned; Windows security policies may warn or block them. Quit the running app before updating. Our native-driver code remains preserved for later signing.
+This Windows release needs a third-party virtual-audio driver; setup does not install one. The SoundCurrent app/installer remain unsigned; Windows security policies may warn or block them. Quit the running app before updating. Our native-driver code remains preserved for later signing.
 
 ## Manually remove or reinstall VB-CABLE on Windows
 
@@ -177,11 +177,11 @@ PipeWire desktop session. RHEL 9 is not a build target.
 
 Run `SoundCurrent-Studio-<version>-windows-x64-setup.exe`. It installs for the current
 user, bundles Qt and the Microsoft runtime, and adds desktop/Start menu shortcuts.
-The optional standard signed VB-CABLE setup is retained from the EQ installer;
-restart Windows after installing the driver. Multichannel playback requires a
+Setup never installs or repairs an audio driver: install a third-party
+virtual-audio driver from its maker's own site and restart Windows. Multichannel playback requires a
 cable and physical endpoint that expose the needed channels. Simultaneous
 microphone processing uses a separately installed second cable. The app itself
-runs without administrator rights. VB-CABLE retains its vendor's separate terms.
+runs without administrator rights. Virtual-audio drivers have their vendors' separate terms.
 
 Launch with `--preview` for an isolated UI session that starts without changing
 playback or microphone routing. Offline rendering and silent meter tests do not

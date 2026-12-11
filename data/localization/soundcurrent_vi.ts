@@ -1946,10 +1946,6 @@ Bạn vẫn muốn xóa không?</translation>
       <translation>Cài đặt hoặc cập nhật trình điều khiển SoundCurrent Audio dùng chung</translation>
     </message>
     <message>
-      <source>Install the Windows audio route using Audio driver setup, then reopen the app.</source>
-      <translation>Cài đặt tuyến âm thanh Windows bằng chức năng thiết lập trình điều khiển âm thanh, rồi mở lại ứng dụng.</translation>
-    </message>
-    <message>
       <source>Install update</source>
       <translation>Cài đặt bản cập nhật</translation>
     </message>
@@ -2630,6 +2626,10 @@ Bạn vẫn muốn xóa không?</translation>
       <translation>Không có luồng âm thanh ứng dụng đang hoạt động.</translation>
     </message>
     <message>
+      <source>No audio route found</source>
+      <translation>Không tìm thấy tuyến âm thanh</translation>
+    </message>
+    <message>
       <source>No imported equipment correction selected.</source>
       <translation>Chưa chọn hiệu chỉnh thiết bị đã nhập.</translation>
     </message>
@@ -2890,10 +2890,6 @@ Bạn vẫn muốn xóa không?</translation>
       <source>Paste</source>
       <translation>Dán</translation>
       <extracomment>Qt text-editing context-menu action; operates on text selection and clipboard, not files or audio processing.</extracomment>
-    </message>
-    <message>
-      <source>Pause processing and open audio setup. The app stays open and reports the result. Restart Windows after installing the driver.</source>
-      <translation>Tạm dừng xử lý và mở thiết lập âm thanh. Ứng dụng vẫn mở và báo kết quả. Khởi động lại Windows sau khi cài driver.</translation>
     </message>
     <message>
       <source>Peak</source>
@@ -3919,6 +3915,10 @@ Bạn vẫn muốn xóa không?</translation>
     <message>
       <source>SoundCurrent complete setup (*.scall)</source>
       <translation>Thiết lập SoundCurrent hoàn chỉnh (*.scall)</translation>
+    </message>
+    <message>
+      <source>SoundCurrent needs a third-party virtual-audio driver to route your playback, and it does not install one. Install a driver from the website of its maker, then restart Windows.</source>
+      <translation>SoundCurrent cần một trình điều khiển âm thanh ảo của bên thứ ba để định tuyến phát lại và không tự cài đặt trình điều khiển nào. Hãy cài đặt trình điều khiển từ trang web của nhà sản xuất, rồi khởi động lại Windows.</translation>
     </message>
     <message>
       <source>SoundCurrent sweep or tone measurement; relative to median; microphone EQ bypassed. Playback EQ may be included.</source>

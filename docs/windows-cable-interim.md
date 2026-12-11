@@ -1,11 +1,10 @@
 # Interim Windows route: VB-CABLE
 
-The default Windows installer uses VB-Audio's signed primary cable until SoundCurrent driver signing is affordable. Native driver source and its separate installer remain preserved; see [native bookmark](windows-native-driver-bookmark.md).
+SoundCurrent needs a third-party virtual-audio driver and does not install one. This page describes how it works with an existing VB-CABLE until SoundCurrent driver signing is affordable. Native driver source and its separate installer remain preserved; see [native bookmark](windows-native-driver-bookmark.md).
 
 ## User experience
 
-- **Audio driver setup** opens VB-Audio's signed setup if the primary cable is missing. Approve Windows UAC and click Install Driver. Restart Windows before using either equalizer or opening VB-CABLE settings. Setup records a pending restart for both apps and displays an explicit reminder.
-- **Audio driver setup from the app** pauses processing and keeps the window open. Helper failures and restart requirements appear in a dialog; closing the UI is unnecessary.
+- Setup does **not** install or repair a driver, and the app has no driver-install button. Install a virtual-audio driver from its maker's own site and restart Windows. If none is found, the app says so once at start-up.
 - **VB-CABLE settings** opens the official control panel from either application's device settings or its Start menu folder. Adjust internal sample rate and latency there. These settings are shared by every cable client; changes can interrupt playback. The app does not rewrite undocumented driver settings.
 - Choose physical speakers/headphones inside SoundCurrent. Output selection, automatic switching, gain, On/Off, crash recovery, and app exclusion use the existing WASAPI implementation.
 - Simultaneous speaker and microphone processing requires a separately installed second cable. A/B and C/D packages are not bundled.

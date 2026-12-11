@@ -1946,10 +1946,6 @@ Do you want to delete it anyway?</source>
       <translation>تثبيت برنامج تشغيل SoundCurrent Audio المشترك أو تحديثه</translation>
     </message>
     <message>
-      <source>Install the Windows audio route using Audio driver setup, then reopen the app.</source>
-      <translation>ثبّت مسار الصوت في Windows باستخدام إعداد برنامج تشغيل الصوت، ثم أعد فتح التطبيق.</translation>
-    </message>
-    <message>
       <source>Install update</source>
       <translation>تثبيت التحديث</translation>
     </message>
@@ -2630,6 +2626,10 @@ Do you want to delete it anyway?</source>
       <translation>لا توجد تدفقات صوتية نشطة للتطبيقات.</translation>
     </message>
     <message>
+      <source>No audio route found</source>
+      <translation>لم يتم العثور على مسار صوتي</translation>
+    </message>
+    <message>
       <source>No imported equipment correction selected.</source>
       <translation>لم يتم تحديد تصحيح مستورد للمعدات.</translation>
     </message>
@@ -2890,10 +2890,6 @@ Do you want to delete it anyway?</source>
       <source>Paste</source>
       <translation>لصق</translation>
       <extracomment>Qt text-editing context-menu action; operates on text selection and clipboard, not files or audio processing.</extracomment>
-    </message>
-    <message>
-      <source>Pause processing and open audio setup. The app stays open and reports the result. Restart Windows after installing the driver.</source>
-      <translation>إيقاف المعالجة مؤقتًا وفتح إعداد الصوت. يبقى التطبيق مفتوحًا ويعرض النتيجة. أعد تشغيل Windows بعد تثبيت برنامج التشغيل.</translation>
     </message>
     <message>
       <source>Peak</source>
@@ -3919,6 +3915,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>SoundCurrent complete setup (*.scall)</source>
       <translation>إعداد SoundCurrent الكامل (*.scall)</translation>
+    </message>
+    <message>
+      <source>SoundCurrent needs a third-party virtual-audio driver to route your playback, and it does not install one. Install a driver from the website of its maker, then restart Windows.</source>
+      <translation>يحتاج SoundCurrent إلى برنامج تشغيل صوت افتراضي من جهة خارجية لتوجيه التشغيل، ولا يقوم بتثبيت أي برنامج منها. ثبّت برنامج تشغيل من موقع الشركة المصنّعة له، ثم أعد تشغيل Windows.</translation>
     </message>
     <message>
       <source>SoundCurrent sweep or tone measurement; relative to median; microphone EQ bypassed. Playback EQ may be included.</source>

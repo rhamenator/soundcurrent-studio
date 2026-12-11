@@ -1946,10 +1946,6 @@ Möchten Sie die Datei trotzdem löschen?</translation>
       <translation>Den gemeinsam genutzten SoundCurrent Audio-Treiber installieren oder aktualisieren</translation>
     </message>
     <message>
-      <source>Install the Windows audio route using Audio driver setup, then reopen the app.</source>
-      <translation>Installieren Sie den Windows-Audioweg über „Audiotreiber einrichten“ und öffnen Sie die App erneut.</translation>
-    </message>
-    <message>
       <source>Install update</source>
       <translation>Update installieren</translation>
     </message>
@@ -2630,6 +2626,10 @@ Möchten Sie die Datei trotzdem löschen?</translation>
       <translation>Keine aktiven Anwendungs-Audiostreams.</translation>
     </message>
     <message>
+      <source>No audio route found</source>
+      <translation>Keine Audioroute gefunden</translation>
+    </message>
+    <message>
       <source>No imported equipment correction selected.</source>
       <translation>Keine importierte Gerätekorrektur ausgewählt.</translation>
     </message>
@@ -2890,10 +2890,6 @@ Möchten Sie die Datei trotzdem löschen?</translation>
       <source>Paste</source>
       <translation>Einfügen</translation>
       <extracomment>Qt text-editing context-menu action; operates on text selection and clipboard, not files or audio processing.</extracomment>
-    </message>
-    <message>
-      <source>Pause processing and open audio setup. The app stays open and reports the result. Restart Windows after installing the driver.</source>
-      <translation>Hält die Verarbeitung an und öffnet die Audioeinrichtung. Die App bleibt geöffnet und meldet das Ergebnis. Starten Sie Windows nach der Treiberinstallation neu.</translation>
     </message>
     <message>
       <source>Peak</source>
@@ -3919,6 +3915,10 @@ Möchten Sie die Datei trotzdem löschen?</translation>
     <message>
       <source>SoundCurrent complete setup (*.scall)</source>
       <translation>Vollständige SoundCurrent-Konfiguration (*.scall)</translation>
+    </message>
+    <message>
+      <source>SoundCurrent needs a third-party virtual-audio driver to route your playback, and it does not install one. Install a driver from the website of its maker, then restart Windows.</source>
+      <translation>SoundCurrent benötigt einen virtuellen Audiotreiber eines Drittanbieters, um Ihre Wiedergabe umzuleiten, und installiert keinen. Installieren Sie einen Treiber von der Website des Herstellers und starten Sie Windows anschließend neu.</translation>
     </message>
     <message>
       <source>SoundCurrent sweep or tone measurement; relative to median; microphone EQ bypassed. Playback EQ may be included.</source>

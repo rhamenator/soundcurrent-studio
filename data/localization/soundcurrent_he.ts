@@ -1946,10 +1946,6 @@ Do you want to delete it anyway?</source>
       <translation>התקנה או עדכון של מנהל ההתקן המשותף SoundCurrent Audio</translation>
     </message>
     <message>
-      <source>Install the Windows audio route using Audio driver setup, then reopen the app.</source>
-      <translation>יש להתקין את נתיב השמע של Windows באמצעות הגדרת מנהל התקן השמע, ולאחר מכן לפתוח את היישום מחדש.</translation>
-    </message>
-    <message>
       <source>Install update</source>
       <translation>התקן עדכון</translation>
     </message>
@@ -2630,6 +2626,10 @@ Do you want to delete it anyway?</source>
       <translation>אין זרמי שמע פעילים של יישומים.</translation>
     </message>
     <message>
+      <source>No audio route found</source>
+      <translation>לא נמצא נתיב שמע</translation>
+    </message>
+    <message>
       <source>No imported equipment correction selected.</source>
       <translation>לא נבחר תיקון ציוד מיובא.</translation>
     </message>
@@ -2890,10 +2890,6 @@ Do you want to delete it anyway?</source>
       <source>Paste</source>
       <translation>הדבקה</translation>
       <extracomment>Qt text-editing context-menu action; operates on text selection and clipboard, not files or audio processing.</extracomment>
-    </message>
-    <message>
-      <source>Pause processing and open audio setup. The app stays open and reports the result. Restart Windows after installing the driver.</source>
-      <translation>השהיית העיבוד ופתיחת הגדרת השמע. האפליקציה נשארת פתוחה ומדווחת על התוצאה. יש להפעיל מחדש את Windows לאחר התקנת מנהל ההתקן.</translation>
     </message>
     <message>
       <source>Peak</source>
@@ -3919,6 +3915,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>SoundCurrent complete setup (*.scall)</source>
       <translation>הגדרת SoundCurrent מלאה (*.scall)</translation>
+    </message>
+    <message>
+      <source>SoundCurrent needs a third-party virtual-audio driver to route your playback, and it does not install one. Install a driver from the website of its maker, then restart Windows.</source>
+      <translation>SoundCurrent זקוק לדרייבר שמע וירטואלי של צד שלישי כדי לנתב את ההשמעה, והוא אינו מתקין אחד כזה. התקינו דרייבר מאתר היצרן שלו ולאחר מכן הפעילו מחדש את Windows.</translation>
     </message>
     <message>
       <source>SoundCurrent sweep or tone measurement; relative to median; microphone EQ bypassed. Playback EQ may be included.</source>

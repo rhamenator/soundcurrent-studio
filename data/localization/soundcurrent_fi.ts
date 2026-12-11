@@ -1946,10 +1946,6 @@ Haluatko silti poistaa sen?</translation>
       <translation>Asenna tai päivitä jaettu SoundCurrent Audio -ajuri</translation>
     </message>
     <message>
-      <source>Install the Windows audio route using Audio driver setup, then reopen the app.</source>
-      <translation>Asenna Windowsin äänireitti ääniohjaimen asennustoiminnolla ja avaa sitten sovellus uudelleen.</translation>
-    </message>
-    <message>
       <source>Install update</source>
       <translation>Asenna päivitys</translation>
     </message>
@@ -2630,6 +2626,10 @@ Haluatko silti poistaa sen?</translation>
       <translation>Ei aktiivisia sovellusten äänivirtoja.</translation>
     </message>
     <message>
+      <source>No audio route found</source>
+      <translation>Äänireittiä ei löytynyt</translation>
+    </message>
+    <message>
       <source>No imported equipment correction selected.</source>
       <translation>Tuotua laitekorjausta ei ole valittu.</translation>
     </message>
@@ -2890,10 +2890,6 @@ Haluatko silti poistaa sen?</translation>
       <source>Paste</source>
       <translation>Liitä</translation>
       <extracomment>Qt text-editing context-menu action; operates on text selection and clipboard, not files or audio processing.</extracomment>
-    </message>
-    <message>
-      <source>Pause processing and open audio setup. The app stays open and reports the result. Restart Windows after installing the driver.</source>
-      <translation>Keskeytä käsittely ja avaa ääniasetusten määritys. Sovellus pysyy auki ja näyttää tuloksen. Käynnistä Windows uudelleen ajurin asentamisen jälkeen.</translation>
     </message>
     <message>
       <source>Peak</source>
@@ -3919,6 +3915,10 @@ Haluatko silti poistaa sen?</translation>
     <message>
       <source>SoundCurrent complete setup (*.scall)</source>
       <translation>Täydellinen SoundCurrent-kokoonpano (*.scall)</translation>
+    </message>
+    <message>
+      <source>SoundCurrent needs a third-party virtual-audio driver to route your playback, and it does not install one. Install a driver from the website of its maker, then restart Windows.</source>
+      <translation>SoundCurrent tarvitsee kolmannen osapuolen virtuaalisen äänilaiteohjaimen toiston ohjaamiseen, eikä se asenna sellaista. Asenna ohjain valmistajan omalta sivustolta ja käynnistä sitten Windows uudelleen.</translation>
     </message>
     <message>
       <source>SoundCurrent sweep or tone measurement; relative to median; microphone EQ bypassed. Playback EQ may be included.</source>
