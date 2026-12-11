@@ -64,7 +64,7 @@ LangString SCCableRemovalFailed ${LANG_ENGLISH} "VB-CABLE removal did not finish
 LangString SCSetupFailedAppInstalled ${LANG_ENGLISH} "VB-CABLE setup did not finish. SoundCurrent Studio itself is installed. Use Audio driver setup in the Start menu to retry; see setup details for the reason."
 LangString SCWelcome ${LANG_ENGLISH} "Install or update SoundCurrent Studio. You do not need to uninstall an older version. Your settings, presets and equipment profiles will be kept.$\r$\n$\r$\nSave your work and quit the running app before continuing. Closing its window keeps it running in the background."
 LangString SCConnectAudio ${LANG_ENGLISH} "Connect your audio"
-LangString SCCableRouting ${LANG_ENGLISH} "SoundCurrent needs a third-party virtual-audio driver to route your playback, and it does not install one. Install a driver from the website of its maker, then restart Windows."
+LangString SCCableRouting ${LANG_ENGLISH} "SoundCurrent needs a virtual audio endpoint to route your playback, and it does not install one. Install a virtual-audio driver from the website of its maker, then restart Windows."
 LangString SCCablePresent ${LANG_ENGLISH} "VB-CABLE is already present. It will be reused. SoundCurrent restores your normal output when switched off or when you use Quit app."
 LangString SCCableRestart ${LANG_ENGLISH} "VB-CABLE setup requires a Windows restart. Restart before using the equalizer or opening VB-CABLE settings."
 LangString SCSetupAudio ${LANG_ENGLISH} "Set up VB-CABLE for SoundCurrent Studio."

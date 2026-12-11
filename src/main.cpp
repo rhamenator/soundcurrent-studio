@@ -4985,12 +4985,12 @@ private:
     void noteNoAudioRoute() {
         if (noAudioRouteShown_) return;
         noAudioRouteShown_ = true;
-        if (status_) status_->setText(SC_TR("SoundCurrent needs a third-party virtual-audio driver to route your playback, and it does not install one. Install a driver from the website of its maker, then restart Windows."));
+        if (status_) status_->setText(SC_TR("SoundCurrent needs a virtual audio endpoint to route your playback, and it does not install one. Install a virtual-audio driver from the website of its maker, then restart Windows."));
         for (const auto &arg : QCoreApplication::arguments())
             if (arg == "--ui-self-test" || arg == "--localization-ui-test" || arg == "--preview" || arg == "--background" || arg.startsWith("--windows-")) return;
         QTimer::singleShot(0, this, [this] {
             QMessageBox::information(activeSetupParent(), SC_TR("No audio route found"),
-                SC_TR("SoundCurrent needs a third-party virtual-audio driver to route your playback, and it does not install one. Install a driver from the website of its maker, then restart Windows."));
+                SC_TR("SoundCurrent needs a virtual audio endpoint to route your playback, and it does not install one. Install a virtual-audio driver from the website of its maker, then restart Windows."));
         });
     }
     bool noAudioRouteShown_ = false;

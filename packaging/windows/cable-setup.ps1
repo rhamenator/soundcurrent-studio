@@ -88,7 +88,7 @@ try {
     if (@($Check,$Install,$Remove,$Settings,$ConfigureVolume).Where({$_}).Count -ne 1) { throw (Get-SCSetupText 'Choose one audio setup action.' -Language $Language -Application ('soundcurrent-' + $App)) }
     # SoundCurrent never installs or repairs a third-party audio driver. An existing, working cable can still be configured.
     if ($Install -and !((Present) -and (Ready))) {
-        Notice (Get-SCSetupText 'SoundCurrent needs a third-party virtual-audio driver to route your playback, and it does not install one. Install a driver from the website of its maker, then restart Windows.' -Language $Language -Application ('soundcurrent-' + $App)) | Out-Host
+        Notice (Get-SCSetupText 'SoundCurrent needs a virtual audio endpoint to route your playback, and it does not install one. Install a virtual-audio driver from the website of its maker, then restart Windows.' -Language $Language -Application ('soundcurrent-' + $App)) | Out-Host
         exit 40
     }
     if ($ConfigureVolume) {

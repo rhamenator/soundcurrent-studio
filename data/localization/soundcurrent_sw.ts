@@ -3917,8 +3917,8 @@ Unataka kuifuta hata hivyo?</translation>
       <translation>Usanidi kamili wa SoundCurrent (*.scall)</translation>
     </message>
     <message>
-      <source>SoundCurrent needs a third-party virtual-audio driver to route your playback, and it does not install one. Install a driver from the website of its maker, then restart Windows.</source>
-      <translation>SoundCurrent inahitaji kiendeshi cha sauti pepe cha mtu wa tatu ili kuelekeza uchezaji wako, na haisakinishi kiendeshi chochote. Sakinisha kiendeshi kutoka tovuti ya mtengenezaji wake, kisha anzisha upya Windows.</translation>
+      <source>SoundCurrent needs a virtual audio endpoint to route your playback, and it does not install one. Install a virtual-audio driver from the website of its maker, then restart Windows.</source>
+      <translation>SoundCurrent inahitaji sehemu ya mwisho ya sauti pepe ili kuelekeza uchezaji wako, na haisakinishi. Sakinisha kiendeshi cha sauti pepe kutoka tovuti ya mtengenezaji wake, kisha anzisha upya Windows.</translation>
     </message>
     <message>
       <source>SoundCurrent sweep or tone measurement; relative to median; microphone EQ bypassed. Playback EQ may be included.</source>

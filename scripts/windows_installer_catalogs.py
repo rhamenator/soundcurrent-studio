@@ -22,7 +22,7 @@ SOURCES = {
     'SCNativeSetupProgress': 'Setting up the shared %1 driver...',
     'SCQuitBeforeUninstall': 'Quit %1 before uninstalling it.',
     'SCQuitBeforeUpdate': 'Quit %1 before updating. Closing the window keeps it running. No uninstall is needed.',
-    'SCCableRouting': "SoundCurrent needs a third-party virtual-audio driver to route your playback, and it does not install one. Install a driver from the website of its maker, then restart Windows.",
+    'SCCableRouting': "SoundCurrent needs a virtual audio endpoint to route your playback, and it does not install one. Install a virtual-audio driver from the website of its maker, then restart Windows.",
     'SCCablePresent': 'VB-CABLE is already present. It will be reused. SoundCurrent restores your normal output when switched off or when you use %1.',
     'SCQuitAction': 'Quit app',
     'SCNativeRouting': 'SoundCurrent Audio routes playback through the app. Choose your physical speakers or headphones inside the app. Their hardware drivers are preserved.',

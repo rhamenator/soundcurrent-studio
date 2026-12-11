@@ -3917,8 +3917,8 @@ Möchten Sie die Datei trotzdem löschen?</translation>
       <translation>Vollständige SoundCurrent-Konfiguration (*.scall)</translation>
     </message>
     <message>
-      <source>SoundCurrent needs a third-party virtual-audio driver to route your playback, and it does not install one. Install a driver from the website of its maker, then restart Windows.</source>
-      <translation>SoundCurrent benötigt einen virtuellen Audiotreiber eines Drittanbieters, um Ihre Wiedergabe umzuleiten, und installiert keinen. Installieren Sie einen Treiber von der Website des Herstellers und starten Sie Windows anschließend neu.</translation>
+      <source>SoundCurrent needs a virtual audio endpoint to route your playback, and it does not install one. Install a virtual-audio driver from the website of its maker, then restart Windows.</source>
+      <translation>SoundCurrent benötigt einen virtuellen Audio-Endpunkt, um Ihre Wiedergabe umzuleiten, und installiert keinen. Installieren Sie einen virtuellen Audiotreiber von der Website des Herstellers und starten Sie Windows anschließend neu.</translation>
     </message>
     <message>
       <source>SoundCurrent sweep or tone measurement; relative to median; microphone EQ bypassed. Playback EQ may be included.</source>

@@ -3917,8 +3917,8 @@ Bạn vẫn muốn xóa không?</translation>
       <translation>Thiết lập SoundCurrent hoàn chỉnh (*.scall)</translation>
     </message>
     <message>
-      <source>SoundCurrent needs a third-party virtual-audio driver to route your playback, and it does not install one. Install a driver from the website of its maker, then restart Windows.</source>
-      <translation>SoundCurrent cần một trình điều khiển âm thanh ảo của bên thứ ba để định tuyến phát lại và không tự cài đặt trình điều khiển nào. Hãy cài đặt trình điều khiển từ trang web của nhà sản xuất, rồi khởi động lại Windows.</translation>
+      <source>SoundCurrent needs a virtual audio endpoint to route your playback, and it does not install one. Install a virtual-audio driver from the website of its maker, then restart Windows.</source>
+      <translation>SoundCurrent cần một điểm cuối âm thanh ảo để định tuyến phát lại và không tự cài đặt nó. Hãy cài đặt trình điều khiển âm thanh ảo từ trang web của nhà sản xuất, rồi khởi động lại Windows.</translation>
     </message>
     <message>
       <source>SoundCurrent sweep or tone measurement; relative to median; microphone EQ bypassed. Playback EQ may be included.</source>

@@ -3917,8 +3917,8 @@ Přesto chcete soubor smazat?</translation>
       <translation>Úplná konfigurace SoundCurrent (*.scall)</translation>
     </message>
     <message>
-      <source>SoundCurrent needs a third-party virtual-audio driver to route your playback, and it does not install one. Install a driver from the website of its maker, then restart Windows.</source>
-      <translation>SoundCurrent potřebuje k přesměrování přehrávání virtuální zvukový ovladač třetí strany a žádný neinstaluje. Nainstalujte ovladač z webu jeho výrobce a poté restartujte Windows.</translation>
+      <source>SoundCurrent needs a virtual audio endpoint to route your playback, and it does not install one. Install a virtual-audio driver from the website of its maker, then restart Windows.</source>
+      <translation>SoundCurrent potřebuje k přesměrování přehrávání virtuální zvukový koncový bod a žádný neinstaluje. Nainstalujte virtuální zvukový ovladač z webu jeho výrobce a poté restartujte Windows.</translation>
     </message>
     <message>
       <source>SoundCurrent sweep or tone measurement; relative to median; microphone EQ bypassed. Playback EQ may be included.</source>

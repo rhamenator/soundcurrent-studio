@@ -3917,8 +3917,8 @@ Do you want to delete it anyway?</source>
       <translation>전체 SoundCurrent 설정 (*.scall)</translation>
     </message>
     <message>
-      <source>SoundCurrent needs a third-party virtual-audio driver to route your playback, and it does not install one. Install a driver from the website of its maker, then restart Windows.</source>
-      <translation>SoundCurrent는 재생을 라우팅하려면 타사 가상 오디오 드라이버가 필요하며, 드라이버를 직접 설치하지 않습니다. 제조사 공식 사이트에서 드라이버를 설치한 다음 Windows를 다시 시작하세요.</translation>
+      <source>SoundCurrent needs a virtual audio endpoint to route your playback, and it does not install one. Install a virtual-audio driver from the website of its maker, then restart Windows.</source>
+      <translation>SoundCurrent는 재생을 라우팅하려면 가상 오디오 엔드포인트가 필요하며, 이를 직접 설치하지 않습니다. 제조사 웹사이트에서 가상 오디오 드라이버를 설치한 다음 Windows를 다시 시작하세요.</translation>
     </message>
     <message>
       <source>SoundCurrent sweep or tone measurement; relative to median; microphone EQ bypassed. Playback EQ may be included.</source>

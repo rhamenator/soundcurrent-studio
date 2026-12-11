@@ -3917,8 +3917,8 @@ Do you want to delete it anyway?</source>
       <translation>پیکربندی کامل SoundCurrent (*.scall)</translation>
     </message>
     <message>
-      <source>SoundCurrent needs a third-party virtual-audio driver to route your playback, and it does not install one. Install a driver from the website of its maker, then restart Windows.</source>
-      <translation>SoundCurrent برای هدایت پخش صدا به یک درایور صوتی مجازی از شخص ثالث نیاز دارد و خودش هیچ درایوری نصب نمی‌کند. درایوری را از وب‌سایت سازنده‌اش نصب کنید و سپس Windows را دوباره راه‌اندازی کنید.</translation>
+      <source>SoundCurrent needs a virtual audio endpoint to route your playback, and it does not install one. Install a virtual-audio driver from the website of its maker, then restart Windows.</source>
+      <translation>SoundCurrent برای هدایت پخش صدا به یک نقطه پایانی صوتی مجازی نیاز دارد و خودش چیزی نصب نمی‌کند. یک درایور صوتی مجازی را از وب‌سایت سازنده‌اش نصب کنید و سپس Windows را دوباره راه‌اندازی کنید.</translation>
     </message>
     <message>
       <source>SoundCurrent sweep or tone measurement; relative to median; microphone EQ bypassed. Playback EQ may be included.</source>

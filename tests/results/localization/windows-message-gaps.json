@@ -4,7 +4,7 @@
     {
       "file": "src/windows_platform.inc",
       "line": 24,
-      "source": "SoundCurrent needs a third-party virtual-audio driver to route your playback, and it does not install one. Install a driver from the website of its maker, then restart Windows.",
+      "source": "SoundCurrent needs a virtual audio endpoint to route your playback, and it does not install one. Install a virtual-audio driver from the website of its maker, then restart Windows.",
       "inCatalog": false,
       "translatedAtCall": false
     },

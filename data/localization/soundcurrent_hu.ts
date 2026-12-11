@@ -3917,8 +3917,8 @@ Mindenképp törölni szeretné?</translation>
       <translation>Teljes SoundCurrent-beállítás (*.scall)</translation>
     </message>
     <message>
-      <source>SoundCurrent needs a third-party virtual-audio driver to route your playback, and it does not install one. Install a driver from the website of its maker, then restart Windows.</source>
-      <translation>A SoundCurrentnek harmadik féltől származó virtuális hangeszközillesztőre van szüksége a lejátszás átirányításához, és nem telepít ilyet. Telepítsen egy illesztőprogramot a gyártó saját webhelyéről, majd indítsa újra a Windowst.</translation>
+      <source>SoundCurrent needs a virtual audio endpoint to route your playback, and it does not install one. Install a virtual-audio driver from the website of its maker, then restart Windows.</source>
+      <translation>A SoundCurrentnek virtuális hangvégpontra van szüksége a lejátszás átirányításához, és nem telepít ilyet. Telepítsen virtuális hangillesztőprogramot a gyártó webhelyéről, majd indítsa újra a Windowst.</translation>
     </message>
     <message>
       <source>SoundCurrent sweep or tone measurement; relative to median; microphone EQ bypassed. Playback EQ may be included.</source>

@@ -3917,8 +3917,8 @@ Do you want to delete it anyway?</source>
       <translation>Πλήρης ρύθμιση SoundCurrent (*.scall)</translation>
     </message>
     <message>
-      <source>SoundCurrent needs a third-party virtual-audio driver to route your playback, and it does not install one. Install a driver from the website of its maker, then restart Windows.</source>
-      <translation>Το SoundCurrent χρειάζεται έναν εικονικό οδηγό ήχου τρίτου κατασκευαστή για να δρομολογεί την αναπαραγωγή σας και δεν εγκαθιστά κανέναν. Εγκαταστήστε έναν οδηγό από τον ιστότοπο του κατασκευαστή του και επανεκκινήστε τα Windows.</translation>
+      <source>SoundCurrent needs a virtual audio endpoint to route your playback, and it does not install one. Install a virtual-audio driver from the website of its maker, then restart Windows.</source>
+      <translation>Το SoundCurrent χρειάζεται ένα εικονικό τελικό σημείο ήχου για να δρομολογεί την αναπαραγωγή σας και δεν εγκαθιστά κανένα. Εγκαταστήστε έναν εικονικό οδηγό ήχου από τον ιστότοπο του κατασκευαστή του και επανεκκινήστε τα Windows.</translation>
     </message>
     <message>
       <source>SoundCurrent sweep or tone measurement; relative to median; microphone EQ bypassed. Playback EQ may be included.</source>

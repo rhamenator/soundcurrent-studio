@@ -3917,8 +3917,8 @@ Haluatko silti poistaa sen?</translation>
       <translation>Täydellinen SoundCurrent-kokoonpano (*.scall)</translation>
     </message>
     <message>
-      <source>SoundCurrent needs a third-party virtual-audio driver to route your playback, and it does not install one. Install a driver from the website of its maker, then restart Windows.</source>
-      <translation>SoundCurrent tarvitsee kolmannen osapuolen virtuaalisen äänilaiteohjaimen toiston ohjaamiseen, eikä se asenna sellaista. Asenna ohjain valmistajan omalta sivustolta ja käynnistä sitten Windows uudelleen.</translation>
+      <source>SoundCurrent needs a virtual audio endpoint to route your playback, and it does not install one. Install a virtual-audio driver from the website of its maker, then restart Windows.</source>
+      <translation>SoundCurrent tarvitsee virtuaalisen äänipäätepisteen toiston ohjaamiseen, eikä se asenna sellaista. Asenna virtuaalinen äänilaiteohjain valmistajan verkkosivustolta ja käynnistä sitten Windows uudelleen.</translation>
     </message>
     <message>
       <source>SoundCurrent sweep or tone measurement; relative to median; microphone EQ bypassed. Playback EQ may be included.</source>

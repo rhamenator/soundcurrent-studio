@@ -3917,8 +3917,8 @@ Voulez-vous quand même le supprimer ?</translation>
       <translation>Configuration complète SoundCurrent (*.scall)</translation>
     </message>
     <message>
-      <source>SoundCurrent needs a third-party virtual-audio driver to route your playback, and it does not install one. Install a driver from the website of its maker, then restart Windows.</source>
-      <translation>SoundCurrent a besoin d’un pilote audio virtuel tiers pour acheminer votre lecture et n’en installe aucun. Installez un pilote depuis le site de son éditeur, puis redémarrez Windows.</translation>
+      <source>SoundCurrent needs a virtual audio endpoint to route your playback, and it does not install one. Install a virtual-audio driver from the website of its maker, then restart Windows.</source>
+      <translation>SoundCurrent a besoin d’un point de terminaison audio virtuel pour acheminer votre lecture et n’en installe aucun. Installez un pilote audio virtuel depuis le site de son éditeur, puis redémarrez Windows.</translation>
     </message>
     <message>
       <source>SoundCurrent sweep or tone measurement; relative to median; microphone EQ bypassed. Playback EQ may be included.</source>

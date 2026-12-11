@@ -284,7 +284,7 @@
     "Voice",
     "Show quiet notes",
     "No audio route found",
-    "SoundCurrent needs a third-party virtual-audio driver to route your playback, and it does not install one. Install a driver from the website of its maker, then restart Windows."
+    "SoundCurrent needs a virtual audio endpoint to route your playback, and it does not install one. Install a virtual-audio driver from the website of its maker, then restart Windows."
   ],
   "languages": {
     "de": [
@@ -573,7 +573,7 @@
       "Stimme",
       "Leise Töne anzeigen",
       "Keine Audioroute gefunden",
-      "SoundCurrent benötigt einen virtuellen Audiotreiber eines Drittanbieters, um Ihre Wiedergabe umzuleiten, und installiert keinen. Installieren Sie einen Treiber von der Website des Herstellers und starten Sie Windows anschließend neu."
+      "SoundCurrent benötigt einen virtuellen Audio-Endpunkt, um Ihre Wiedergabe umzuleiten, und installiert keinen. Installieren Sie einen virtuellen Audiotreiber von der Website des Herstellers und starten Sie Windows anschließend neu."
     ],
     "fr": [
       "Français",
@@ -861,7 +861,7 @@
       "Voix",
       "Afficher les notes faibles",
       "Aucune route audio trouvée",
-      "SoundCurrent a besoin d’un pilote audio virtuel tiers pour acheminer votre lecture et n’en installe aucun. Installez un pilote depuis le site de son éditeur, puis redémarrez Windows."
+      "SoundCurrent a besoin d’un point de terminaison audio virtuel pour acheminer votre lecture et n’en installe aucun. Installez un pilote audio virtuel depuis le site de son éditeur, puis redémarrez Windows."
     ],
     "es": [
       "Español",
@@ -1149,7 +1149,7 @@
       "Voz",
       "Mostrar notas suaves",
       "No se encontró ninguna ruta de audio",
-      "SoundCurrent necesita un controlador de audio virtual de terceros para dirigir su reproducción y no instala ninguno. Instale un controlador desde el sitio de su fabricante y reinicie Windows."
+      "SoundCurrent necesita un punto de conexión de audio virtual para dirigir su reproducción y no instala ninguno. Instale un controlador de audio virtual desde el sitio web de su fabricante y reinicie Windows."
     ],
     "it": [
       "Italiano",
@@ -1437,7 +1437,7 @@
       "Voce",
       "Mostra le note deboli",
       "Nessun percorso audio trovato",
-      "SoundCurrent richiede un driver audio virtuale di terze parti per instradare la riproduzione e non ne installa alcuno. Installa un driver dal sito del suo produttore, quindi riavvia Windows."
+      "SoundCurrent richiede un endpoint audio virtuale per instradare la riproduzione e non ne installa alcuno. Installa un driver audio virtuale dal sito web del suo produttore, quindi riavvia Windows."
     ],
     "pt-PT": [
       "Português (Portugal)",
@@ -1725,7 +1725,7 @@
       "Voz",
       "Mostrar notas baixas",
       "Nenhuma rota de áudio encontrada",
-      "O SoundCurrent precisa de um controlador de áudio virtual de terceiros para encaminhar a sua reprodução e não instala nenhum. Instale um controlador a partir do site do respetivo fabricante e reinicie o Windows."
+      "O SoundCurrent precisa de um ponto final de áudio virtual para encaminhar a sua reprodução e não instala nenhum. Instale um controlador de áudio virtual a partir do site do respetivo fabricante e reinicie o Windows."
     ],
     "pt-BR": [
       "Português (Brasil)",
@@ -2013,7 +2013,7 @@
       "Voz",
       "Mostrar notas fracas",
       "Nenhuma rota de áudio encontrada",
-      "O SoundCurrent precisa de um driver de áudio virtual de terceiros para encaminhar a sua reprodução e não instala nenhum. Instale um driver pelo site do fabricante e reinicie o Windows."
+      "O SoundCurrent precisa de um endpoint de áudio virtual para encaminhar a sua reprodução e não instala nenhum. Instale um driver de áudio virtual pelo site do fabricante e reinicie o Windows."
     ],
     "nl": [
       "Nederlands",
@@ -2301,7 +2301,7 @@
       "Stem",
       "Zachte noten tonen",
       "Geen audioroute gevonden",
-      "SoundCurrent heeft een virtuele audiodriver van een derde partij nodig om uw weergave om te leiden en installeert er zelf geen. Installeer een driver van de website van de maker en start Windows daarna opnieuw op."
+      "SoundCurrent heeft een virtueel audio-eindpunt nodig om uw weergave om te leiden en installeert er zelf geen. Installeer een virtuele audiodriver van de website van de maker en start Windows daarna opnieuw op."
     ],
     "pl": [
       "Polski",
@@ -2589,7 +2589,7 @@
       "Głos",
       "Pokaż ciche nuty",
       "Nie znaleziono trasy audio",
-      "SoundCurrent potrzebuje wirtualnego sterownika audio innej firmy do kierowania odtwarzania i żadnego nie instaluje. Zainstaluj sterownik ze strony jego producenta, a następnie uruchom ponownie system Windows."
+      "SoundCurrent potrzebuje wirtualnego punktu końcowego audio do kierowania odtwarzania i żadnego nie instaluje. Zainstaluj wirtualny sterownik audio ze strony jego producenta, a następnie uruchom ponownie system Windows."
     ],
     "cs": [
       "Čeština",
@@ -2877,7 +2877,7 @@
       "Hlas",
       "Zobrazit tiché tóny",
       "Nebyla nalezena žádná zvuková cesta",
-      "SoundCurrent potřebuje k přesměrování přehrávání virtuální zvukový ovladač třetí strany a žádný neinstaluje. Nainstalujte ovladač z webu jeho výrobce a poté restartujte Windows."
+      "SoundCurrent potřebuje k přesměrování přehrávání virtuální zvukový koncový bod a žádný neinstaluje. Nainstalujte virtuální zvukový ovladač z webu jeho výrobce a poté restartujte Windows."
     ],
     "sk": [
       "Slovenčina",
@@ -3165,7 +3165,7 @@
       "Hlas",
       "Zobraziť tiché tóny",
       "Nenašla sa žiadna zvuková cesta",
-      "SoundCurrent potrebuje na presmerovanie prehrávania virtuálny zvukový ovládač tretej strany a žiadny neinštaluje. Nainštalujte ovládač z webu jeho výrobcu a potom reštartujte Windows."
+      "SoundCurrent potrebuje na presmerovanie prehrávania virtuálny zvukový koncový bod a žiadny neinštaluje. Nainštalujte virtuálny zvukový ovládač z webu jeho výrobcu a potom reštartujte Windows."
     ],
     "uk": [
       "Українська",
@@ -3453,7 +3453,7 @@
       "Голос",
       "Показувати тихі ноти",
       "Аудіомаршрут не знайдено",
-      "SoundCurrent потрібен віртуальний аудіодрайвер стороннього розробника для перенаправлення відтворення, і він його не встановлює. Установіть драйвер із сайту його виробника, а потім перезавантажте Windows."
+      "SoundCurrent потрібна віртуальна аудіоточка для перенаправлення відтворення, і він її не встановлює. Установіть віртуальний аудіодрайвер із сайту його виробника, а потім перезавантажте Windows."
     ],
     "ru": [
       "Русский",
@@ -3741,7 +3741,7 @@
       "Голос",
       "Показывать тихие ноты",
       "Аудиомаршрут не найден",
-      "Для перенаправления воспроизведения SoundCurrent нужен виртуальный аудиодрайвер стороннего разработчика, и он его не устанавливает. Установите драйвер с сайта его производителя, затем перезагрузите Windows."
+      "Для перенаправления воспроизведения SoundCurrent нужна виртуальная аудиоточка, и он её не устанавливает. Установите виртуальный аудиодрайвер с сайта его производителя, затем перезагрузите Windows."
     ],
     "el": [
       "Ελληνικά",
@@ -4029,7 +4029,7 @@
       "Φωνή",
       "Εμφάνιση σιγανών νότων",
       "Δεν βρέθηκε διαδρομή ήχου",
-      "Το SoundCurrent χρειάζεται έναν εικονικό οδηγό ήχου τρίτου κατασκευαστή για να δρομολογεί την αναπαραγωγή σας και δεν εγκαθιστά κανέναν. Εγκαταστήστε έναν οδηγό από τον ιστότοπο του κατασκευαστή του και επανεκκινήστε τα Windows."
+      "Το SoundCurrent χρειάζεται ένα εικονικό τελικό σημείο ήχου για να δρομολογεί την αναπαραγωγή σας και δεν εγκαθιστά κανένα. Εγκαταστήστε έναν εικονικό οδηγό ήχου από τον ιστότοπο του κατασκευαστή του και επανεκκινήστε τα Windows."
     ],
     "tr": [
       "Türkçe",
@@ -4317,7 +4317,7 @@
       "Ses",
       "Sessiz notaları göster",
       "Ses yolu bulunamadı",
-      "SoundCurrent, oynatmanızı yönlendirmek için üçüncü taraf bir sanal ses sürücüsüne ihtiyaç duyar ve herhangi birini yüklemez. Üreticisinin kendi sitesinden bir sürücü yükleyin, ardından Windows'u yeniden başlatın."
+      "SoundCurrent, oynatmanızı yönlendirmek için sanal bir ses uç noktasına ihtiyaç duyar ve herhangi birini yüklemez. Üreticisinin web sitesinden sanal bir ses sürücüsü yükleyin, ardından Windows’u yeniden başlatın."
     ],
     "sv": [
       "Svenska",
@@ -4605,7 +4605,7 @@
       "Röst",
       "Visa svaga toner",
       "Ingen ljudrutt hittades",
-      "SoundCurrent behöver en virtuell ljuddrivrutin från tredje part för att styra din uppspelning och installerar ingen själv. Installera en drivrutin från tillverkarens egen webbplats och starta sedan om Windows."
+      "SoundCurrent behöver en virtuell ljudslutpunkt för att styra din uppspelning och installerar ingen själv. Installera en virtuell ljuddrivrutin från tillverkarens webbplats och starta sedan om Windows."
     ],
     "da": [
       "Dansk",
@@ -4893,7 +4893,7 @@
       "Stemme",
       "Vis svage toner",
       "Ingen lydrute fundet",
-      "SoundCurrent har brug for en virtuel lyddriver fra tredjepart for at dirigere din afspilning og installerer ikke selv nogen. Installér en driver fra producentens eget websted, og genstart derefter Windows."
+      "SoundCurrent har brug for et virtuelt lydendepunkt for at dirigere din afspilning og installerer ikke selv noget. Installér en virtuel lyddriver fra producentens websted, og genstart derefter Windows."
     ],
     "nb": [
       "Norsk bokmål",
@@ -5181,7 +5181,7 @@
       "Stemme",
       "Vis svake toner",
       "Ingen lydrute funnet",
-      "SoundCurrent trenger en virtuell lyddriver fra tredjepart for å styre avspillingen din, og installerer ingen selv. Installer en driver fra produsentens eget nettsted, og start deretter Windows på nytt."
+      "SoundCurrent trenger et virtuelt lydendepunkt for å styre avspillingen din, og installerer ikke selv noe. Installer en virtuell lyddriver fra produsentens nettsted, og start deretter Windows på nytt."
     ],
     "fi": [
       "Suomi",
@@ -5469,7 +5469,7 @@
       "Ääni",
       "Näytä hiljaiset sävelet",
       "Äänireittiä ei löytynyt",
-      "SoundCurrent tarvitsee kolmannen osapuolen virtuaalisen äänilaiteohjaimen toiston ohjaamiseen, eikä se asenna sellaista. Asenna ohjain valmistajan omalta sivustolta ja käynnistä sitten Windows uudelleen."
+      "SoundCurrent tarvitsee virtuaalisen äänipäätepisteen toiston ohjaamiseen, eikä se asenna sellaista. Asenna virtuaalinen äänilaiteohjain valmistajan verkkosivustolta ja käynnistä sitten Windows uudelleen."
     ],
     "ro": [
       "Română",
@@ -5757,7 +5757,7 @@
       "Voce",
       "Afișează notele slabe",
       "Nu s-a găsit nicio rută audio",
-      "SoundCurrent are nevoie de un driver audio virtual de la o terță parte pentru a direcționa redarea și nu instalează niciunul. Instalați un driver de pe site-ul producătorului său, apoi reporniți Windows."
+      "SoundCurrent are nevoie de un punct final audio virtual pentru a direcționa redarea și nu instalează niciunul. Instalați un driver audio virtual de pe site-ul producătorului său, apoi reporniți Windows."
     ],
     "hu": [
       "Magyar",
@@ -6045,7 +6045,7 @@
       "Hang",
       "Halk hangok megjelenítése",
       "Nem található hangútvonal",
-      "A SoundCurrentnek harmadik féltől származó virtuális hangeszközillesztőre van szüksége a lejátszás átirányításához, és nem telepít ilyet. Telepítsen egy illesztőprogramot a gyártó saját webhelyéről, majd indítsa újra a Windowst."
+      "A SoundCurrentnek virtuális hangvégpontra van szüksége a lejátszás átirányításához, és nem telepít ilyet. Telepítsen virtuális hangillesztőprogramot a gyártó webhelyéről, majd indítsa újra a Windowst."
     ],
     "ar": [
       "العربية",
@@ -6333,7 +6333,7 @@
       "صوت",
       "إظهار النغمات الهادئة",
       "لم يتم العثور على مسار صوتي",
-      "يحتاج SoundCurrent إلى برنامج تشغيل صوت افتراضي من جهة خارجية لتوجيه التشغيل، ولا يقوم بتثبيت أي برنامج منها. ثبّت برنامج تشغيل من موقع الشركة المصنّعة له، ثم أعد تشغيل Windows."
+      "يحتاج SoundCurrent إلى نقطة نهاية صوتية افتراضية لتوجيه التشغيل، ولا يقوم بتثبيت أي منها. ثبّت برنامج تشغيل صوت افتراضي من موقع الشركة المصنّعة له، ثم أعد تشغيل Windows."
     ],
     "he": [
       "עברית",
@@ -6621,7 +6621,7 @@
       "קול",
       "הצג תווים שקטים",
       "לא נמצא נתיב שמע",
-      "SoundCurrent זקוק לדרייבר שמע וירטואלי של צד שלישי כדי לנתב את ההשמעה, והוא אינו מתקין אחד כזה. התקינו דרייבר מאתר היצרן שלו ולאחר מכן הפעילו מחדש את Windows."
+      "SoundCurrent זקוק לנקודת קצה שמע וירטואלית כדי לנתב את ההשמעה, והוא אינו מתקין כזו. התקינו דרייבר שמע וירטואלי מאתר היצרן שלו ולאחר מכן הפעילו מחדש את Windows."
     ],
     "fa": [
       "فارسی",
@@ -6909,7 +6909,7 @@
       "صدا",
       "نمایش نت‌های ضعیف",
       "مسیر صوتی پیدا نشد",
-      "SoundCurrent برای هدایت پخش صدا به یک درایور صوتی مجازی از شخص ثالث نیاز دارد و خودش هیچ درایوری نصب نمی‌کند. درایوری را از وب‌سایت سازنده‌اش نصب کنید و سپس Windows را دوباره راه‌اندازی کنید."
+      "SoundCurrent برای هدایت پخش صدا به یک نقطه پایانی صوتی مجازی نیاز دارد و خودش چیزی نصب نمی‌کند. یک درایور صوتی مجازی را از وب‌سایت سازنده‌اش نصب کنید و سپس Windows را دوباره راه‌اندازی کنید."
     ],
     "zh-Hans": [
       "简体中文",
@@ -7197,7 +7197,7 @@
       "人声",
       "显示较弱的音符",
       "未找到音频路由",
-      "SoundCurrent 需要第三方虚拟音频驱动程序来路由播放，且自身不会安装。请从其制造商的官方网站安装驱动程序，然后重启 Windows。"
+      "SoundCurrent 需要一个虚拟音频端点来路由播放，且自身不会安装。请从其制造商的网站安装虚拟音频驱动程序，然后重启 Windows。"
     ],
     "zh-Hant": [
       "繁體中文",
@@ -7485,7 +7485,7 @@
       "人聲",
       "顯示較弱的音符",
       "找不到音訊路由",
-      "SoundCurrent 需要第三方虛擬音訊驅動程式來路由播放，且本身不會安裝。請從其製造商的官方網站安裝驅動程式，然後重新啟動 Windows。"
+      "SoundCurrent 需要一個虛擬音訊端點來路由播放，且本身不會安裝。請從其製造商的網站安裝虛擬音訊驅動程式，然後重新啟動 Windows。"
     ],
     "ja": [
       "日本語",
@@ -7773,7 +7773,7 @@
       "ボーカル",
       "小さい音も表示",
       "オーディオルートが見つかりません",
-      "SoundCurrent は再生を中継するためにサードパーティ製の仮想オーディオドライバーを必要とし、ドライバーのインストールは行いません。ドライバーの提供元の公式サイトからインストールし、Windows を再起動してください。"
+      "SoundCurrent は再生を中継するために仮想オーディオエンドポイントを必要とし、インストールは行いません。提供元のウェブサイトから仮想オーディオドライバーをインストールし、Windows を再起動してください。"
     ],
     "ko": [
       "한국어",
@@ -8061,7 +8061,7 @@
       "보컬",
       "작은 음 표시",
       "오디오 경로를 찾을 수 없음",
-      "SoundCurrent는 재생을 라우팅하려면 타사 가상 오디오 드라이버가 필요하며, 드라이버를 직접 설치하지 않습니다. 제조사 공식 사이트에서 드라이버를 설치한 다음 Windows를 다시 시작하세요."
+      "SoundCurrent는 재생을 라우팅하려면 가상 오디오 엔드포인트가 필요하며, 이를 직접 설치하지 않습니다. 제조사 웹사이트에서 가상 오디오 드라이버를 설치한 다음 Windows를 다시 시작하세요."
     ],
     "hi": [
       "हिन्दी",
@@ -8349,7 +8349,7 @@
       "आवाज़",
       "धीमे स्वर दिखाएँ",
       "कोई ऑडियो मार्ग नहीं मिला",
-      "SoundCurrent को आपके प्लेबैक को रूट करने के लिए किसी तीसरे पक्ष के वर्चुअल ऑडियो ड्राइवर की आवश्यकता होती है, और यह कोई ड्राइवर इंस्टॉल नहीं करता। निर्माता की अपनी साइट से ड्राइवर इंस्टॉल करें, फिर Windows को पुनः प्रारंभ करें।"
+      "SoundCurrent को आपके प्लेबैक को रूट करने के लिए एक वर्चुअल ऑडियो एंडपॉइंट की आवश्यकता होती है, और यह उसे इंस्टॉल नहीं करता। निर्माता की वेबसाइट से वर्चुअल ऑडियो ड्राइवर इंस्टॉल करें, फिर Windows को पुनः प्रारंभ करें।"
     ],
     "id": [
       "Bahasa Indonesia",
@@ -8637,7 +8637,7 @@
       "Suara",
       "Tampilkan nada pelan",
       "Rute audio tidak ditemukan",
-      "SoundCurrent memerlukan driver audio virtual pihak ketiga untuk mengarahkan pemutaran Anda dan tidak memasangnya sendiri. Pasang driver dari situs resmi pembuatnya, lalu mulai ulang Windows."
+      "SoundCurrent memerlukan titik akhir audio virtual untuk mengarahkan pemutaran Anda dan tidak memasangnya sendiri. Pasang driver audio virtual dari situs web pembuatnya, lalu mulai ulang Windows."
     ],
     "vi": [
       "Tiếng Việt",
@@ -8925,7 +8925,7 @@
       "Giọng hát",
       "Hiển thị nốt nhỏ",
       "Không tìm thấy tuyến âm thanh",
-      "SoundCurrent cần một trình điều khiển âm thanh ảo của bên thứ ba để định tuyến phát lại và không tự cài đặt trình điều khiển nào. Hãy cài đặt trình điều khiển từ trang web của nhà sản xuất, rồi khởi động lại Windows."
+      "SoundCurrent cần một điểm cuối âm thanh ảo để định tuyến phát lại và không tự cài đặt nó. Hãy cài đặt trình điều khiển âm thanh ảo từ trang web của nhà sản xuất, rồi khởi động lại Windows."
     ],
     "th": [
       "ไทย",
@@ -9213,7 +9213,7 @@
       "เสียงร้อง",
       "แสดงโน้ตเบา",
       "ไม่พบเส้นทางเสียง",
-      "SoundCurrent ต้องใช้ไดรเวอร์เสียงเสมือนจากบุคคลที่สามเพื่อกำหนดเส้นทางการเล่นเสียงของคุณ และจะไม่ติดตั้งไดรเวอร์ให้เอง โปรดติดตั้งไดรเวอร์จากเว็บไซต์ของผู้ผลิต แล้วรีสตาร์ท Windows"
+      "SoundCurrent ต้องใช้เอนด์พอยต์เสียงเสมือนเพื่อกำหนดเส้นทางการเล่นเสียงของคุณ และจะไม่ติดตั้งให้เอง โปรดติดตั้งไดรเวอร์เสียงเสมือนจากเว็บไซต์ของผู้ผลิต แล้วรีสตาร์ท Windows"
     ],
     "sw": [
       "Kiswahili",
@@ -9501,7 +9501,7 @@
       "Sauti",
       "Onyesha noti hafifu",
       "Njia ya sauti haijapatikana",
-      "SoundCurrent inahitaji kiendeshi cha sauti pepe cha mtu wa tatu ili kuelekeza uchezaji wako, na haisakinishi kiendeshi chochote. Sakinisha kiendeshi kutoka tovuti ya mtengenezaji wake, kisha anzisha upya Windows."
+      "SoundCurrent inahitaji sehemu ya mwisho ya sauti pepe ili kuelekeza uchezaji wako, na haisakinishi. Sakinisha kiendeshi cha sauti pepe kutoka tovuti ya mtengenezaji wake, kisha anzisha upya Windows."
     ],
     "nn": [
       "Norsk nynorsk",
@@ -9789,7 +9789,7 @@
       "Stemme",
       "Vis svake tonar",
       "Ingen lydrute funnen",
-      "SoundCurrent treng ein virtuell lyddrivar frå tredjepart for å styre avspelinga di, og installerer ingen sjølv. Installer ein drivar frå nettstaden til produsenten, og start deretter Windows på nytt."
+      "SoundCurrent treng eit virtuelt lydendepunkt for å styre avspelinga di, og installerer ikkje sjølv noko. Installer ein virtuell lyddrivar frå nettstaden til produsenten, og start deretter Windows på nytt."
     ]
   },
   "requiredCompleteLocales": [
