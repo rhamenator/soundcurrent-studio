@@ -4977,7 +4977,7 @@ private:
         loopbackCombo_->setCurrentIndex(index);
         if (loopbackRow_) loopbackRow_->setVisible(loopbackCombo_->count() > 0);
         updateSetupButtons();
-        if (builtIn.isEmpty() && candidates.isEmpty()) noteNoAudioRoute();
+        if (builtIn.isEmpty() && candidates.empty()) noteNoAudioRoute();
     }
     // No virtual-audio endpoint at all: say so plainly, once per run. Test runs and the hidden
     // login start (--background) never open a dialog, and the status line is set only this once so
