@@ -194,14 +194,14 @@ try {
     }
     Remove-Item "$stage\soundcurrent-equipment-ui-test.exe"
     # Exercise only inert setup fixtures: no driver installation or endpoint changes.
-    $setupScript = Join-Path $stage 'audio-setup.ps1'
-    $setupBackup = Join-Path $stage 'audio-setup.saved.ps1'
+    $setupScript = Join-Path $stage 'cable-setup.ps1'
+    $setupBackup = Join-Path $stage 'cable-setup.saved.ps1'
     $hadSetupScript = Test-Path $setupScript
     if ($hadSetupScript) { Move-Item $setupScript $setupBackup }
     try {
         foreach ($locale in @('fr','de','es')) {
             $expected = if ($locale -eq 'fr') { 'introuvable' } elseif ($locale -eq 'de') { 'fehlt' } else { 'encuentra' }
-            $setup = Start-Process "$stage\soundcurrent-studio.exe" -ArgumentList @('--windows-audio-setup-test','install',$expected,'--language',$locale) -PassThru -NoNewWindow
+            $setup = Start-Process "$stage\soundcurrent-studio.exe" -ArgumentList @('--windows-audio-setup-test','settings',$expected,'--language',$locale) -PassThru -NoNewWindow
             $null = $setup.Handle
             if (!$setup.WaitForExit(45000)) { Stop-Process -Id $setup.Id -Force; throw "Missing setup test timed out: $locale" }
             $setup.Refresh()
@@ -210,7 +210,7 @@ try {
         'Write-Output "Fixture technical diagnostic"; exit 3010' | Set-Content -Encoding ascii $setupScript
         foreach ($locale in @('fr','de','es')) {
             $expected = if ($locale -eq 'fr') { 'Redémarrez' } elseif ($locale -eq 'de') { 'Starten' } else { 'Reinicie' }
-            $setup = Start-Process "$stage\soundcurrent-studio.exe" -ArgumentList @('--windows-audio-setup-test','install',$expected,'--language',$locale) -PassThru -NoNewWindow
+            $setup = Start-Process "$stage\soundcurrent-studio.exe" -ArgumentList @('--windows-audio-setup-test','settings',$expected,'--language',$locale) -PassThru -NoNewWindow
             $null = $setup.Handle
             if (!$setup.WaitForExit(45000)) { Stop-Process -Id $setup.Id -Force; throw "Restart setup test timed out: $locale" }
             $setup.Refresh()
