@@ -2456,7 +2456,6 @@ public:
         auto *monitorChannels=new QPushButton(SC_TR("Channel meters"));
         monitorChannels->setObjectName("showChannelMeters");
         monitorChannels->setEnabled(studio_->monitoringAvailable());
-        outputRow->addWidget(monitorChannels);
         connect(monitorChannels,&QPushButton::clicked,studio_,[this]{studio_->showMonitoring();});
         playbackLayout->addWidget(outputRow);
         // Gain and balance share a row when there is room; the responsive row stacks them when there is not.
@@ -2510,6 +2509,10 @@ public:
         gainBalanceRow->addWidget(gainControls,1);
         gainBalanceRow->addWidget(balanceControls_,1);
         playbackLayout->addWidget(gainBalanceRow);
+        // The meters button follows the gain row so that volume and gain stay at the top of the
+        // scrolling footer; when a small window or tall text makes the footer scroll, the rarely used
+        // button is what moves out of view.
+        playbackLayout->addWidget(monitorChannels);
         auto *meterRow = new QHBoxLayout;
         meterRow->addWidget(new QLabel(SC_TR("Overall output")));
         overallLevel_ = new OverallLevelMeter;
@@ -3917,7 +3920,8 @@ private:
             const int hint=layout->totalHeightForWidth(footer->viewport()->width());
             const int needed=std::max({1,hint,body->minimumSizeHint().height(),body->sizeHint().height()});
             const int header=appActionLayout_&&appActionLayout_->parentWidget()?appActionLayout_->parentWidget()->sizeHint().height():0;
-            const int room=std::max(100,height()-header-150);
+            const int page=tabs_?tabs_->minimumSizeHint().height():150;
+            const int room=std::max(100,height()-header-page);
             footer->setFixedHeight(std::min({std::max(100,area.height()/2),needed+4,room}));
         }
         if (!area.contains(frameGeometry())) {
