@@ -2456,7 +2456,6 @@ public:
         auto *monitorChannels=new QPushButton(SC_TR("Channel meters"));
         monitorChannels->setObjectName("showChannelMeters");
         monitorChannels->setEnabled(studio_->monitoringAvailable());
-        outputRow->addWidget(monitorChannels);
         connect(monitorChannels,&QPushButton::clicked,studio_,[this]{studio_->showMonitoring();});
         playbackLayout->addWidget(outputRow);
         // Gain and balance share a row when there is room; the responsive row stacks them when there is not.
@@ -2510,6 +2509,10 @@ public:
         gainBalanceRow->addWidget(gainControls,1);
         gainBalanceRow->addWidget(balanceControls_,1);
         playbackLayout->addWidget(gainBalanceRow);
+        // The meters button follows the gain row so that volume and gain stay at the top of the
+        // scrolling footer; when a small window or tall text makes the footer scroll, the rarely used
+        // button is what moves out of view.
+        playbackLayout->addWidget(monitorChannels);
         auto *meterRow = new QHBoxLayout;
         meterRow->addWidget(new QLabel(SC_TR("Overall output")));
         overallLevel_ = new OverallLevelMeter;
@@ -3902,18 +3905,25 @@ private:
         auto *display = screen() ? screen() : QGuiApplication::primaryScreen();
         if (!display) return;
         const auto area = display->availableGeometry().adjusted(12, 12, -12, -12);
-        if(auto *footer=findChild<QScrollArea*>("persistentPlaybackScroll")){
-            auto *body=footer->widget();auto *layout=body->layout();layout->activate();
-            const int hint=layout->totalHeightForWidth(footer->viewport()->width());
-            const int needed=std::max({1,hint,body->minimumSizeHint().height(),body->sizeHint().height()});
-            footer->setFixedHeight(std::min(std::max(100,area.height()/2),needed+4));
-        }
         if (!area.isValid()) return;
         const auto frame = frameGeometry().size() - geometry().size();
         const auto clientWidth = std::max(1, area.width() - std::max(0, frame.width()));
         const auto clientHeight = std::max(1, area.height() - std::max(0, frame.height()));
         setMinimumSize(std::min(480, clientWidth), std::min(320, clientHeight));
         resize(std::min(width(), clientWidth), std::min(height(), clientHeight));
+        // The footer takes its full content height, but never more than half the display or the
+        // room left once the command strip and a usable page area are reserved. In a small window
+        // (tall translated text, 640x480) it then scrolls inside itself instead of running off the
+        // bottom of the window.
+        if(auto *footer=findChild<QScrollArea*>("persistentPlaybackScroll")){
+            auto *body=footer->widget();auto *layout=body->layout();layout->activate();
+            const int hint=layout->totalHeightForWidth(footer->viewport()->width());
+            const int needed=std::max({1,hint,body->minimumSizeHint().height(),body->sizeHint().height()});
+            const int header=appActionLayout_&&appActionLayout_->parentWidget()?appActionLayout_->parentWidget()->sizeHint().height():0;
+            const int page=tabs_?tabs_->minimumSizeHint().height():150;
+            const int room=std::max(100,height()-header-page);
+            footer->setFixedHeight(std::min({std::max(100,area.height()/2),needed+4,room}));
+        }
         if (!area.contains(frameGeometry())) {
             const auto maxX = std::max(area.left(), area.right() - frameGeometry().width() + 1);
             const auto maxY = std::max(area.top(), area.bottom() - frameGeometry().height() + 1);
