@@ -124,7 +124,7 @@ def export(destination, product):
                         'SCQuitBeforeUpdate': format_value(translations['SCQuitBeforeUpdate'], product),
                         'SCQuitBeforeUninstall': format_value(translations['SCQuitBeforeUninstall'], product),
                         'SCConnectAudio': translations['SCConnectAudio'],
-                        'SCSetupAudio': format_names(translations['SCSetupAudio'], driver, product),
+                        'SCSetupAudio': product if route == 'cable' else format_names(translations['SCSetupAudio'], driver, product),
                         }
             if route == 'native':
                 captions['SCInstallDriver'] = translations[checkbox]

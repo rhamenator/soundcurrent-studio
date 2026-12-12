@@ -623,7 +623,8 @@ class CatalogTests(unittest.TestCase):
             code = installer.read_text(encoding='utf-8')
             self.assertIn('MUI_HEADER_TEXT "$(SCConnectAudio)" "$(SCSetupAudio)"', code)
             values = re.findall(r'^LangString SCSetupAudio \$\{LANG_ENGLISH\} "([^"]+)"$', code, re.M)
-            self.assertEqual(values, [template.replace('%1', driver).replace('%2', product)])
+            # The cable installer never names a driver: its subtitle is just the product.
+            self.assertEqual(values, [product if 'native' not in installer.stem else template.replace('%1', driver).replace('%2', product)])
             for row in json.loads((catalog.DATA / 'catalogs.json').read_text(encoding='utf-8')):
                 message = catalog.entries(catalog.DATA / ('soundcurrent_' + row['tag'] + '.ts'))[template]
                 self.assertTrue(catalog.finished(message), row['tag'])
