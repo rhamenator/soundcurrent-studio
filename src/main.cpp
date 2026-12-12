@@ -2558,7 +2558,9 @@ public:
         refreshRow->addStretch();
         outputLayout->addLayout(refreshRow);
         status_ = new QLabel(SC_TR("Equalizer is off. Your audio uses its normal output."));
+#ifdef Q_OS_WIN
         if (noAudioRouteShown_) noteNoAudioRoute();  // the constructor found no route before this label existed
+#endif
         status_->setWordWrap(true);
         status_->setObjectName("status");
         status_->setSizePolicy(QSizePolicy::Ignored, QSizePolicy::Preferred);
