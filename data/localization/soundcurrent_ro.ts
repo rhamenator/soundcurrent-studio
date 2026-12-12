@@ -1946,10 +1946,6 @@ Doriți să îl ștergeți totuși?</translation>
       <translation>Instalați sau actualizați driverul partajat SoundCurrent Audio</translation>
     </message>
     <message>
-      <source>Install the Windows audio route using Audio driver setup, then reopen the app.</source>
-      <translation>Instalează ruta audio Windows prin configurarea driverului audio, apoi redeschide aplicația.</translation>
-    </message>
-    <message>
       <source>Install update</source>
       <translation>Instalează actualizarea</translation>
     </message>
@@ -2630,6 +2626,10 @@ Doriți să îl ștergeți totuși?</translation>
       <translation>Nu există fluxuri audio active ale aplicațiilor.</translation>
     </message>
     <message>
+      <source>No audio route found</source>
+      <translation>Nu s-a găsit nicio rută audio</translation>
+    </message>
+    <message>
       <source>No imported equipment correction selected.</source>
       <translation>Nu este selectată nicio corecție de echipament importată.</translation>
     </message>
@@ -2890,10 +2890,6 @@ Doriți să îl ștergeți totuși?</translation>
       <source>Paste</source>
       <translation>Lipește</translation>
       <extracomment>Qt text-editing context-menu action; operates on text selection and clipboard, not files or audio processing.</extracomment>
-    </message>
-    <message>
-      <source>Pause processing and open audio setup. The app stays open and reports the result. Restart Windows after installing the driver.</source>
-      <translation>Suspendați procesarea și deschideți configurarea audio. Aplicația rămâne deschisă și raportează rezultatul. Reporniți Windows după instalarea driverului.</translation>
     </message>
     <message>
       <source>Peak</source>
@@ -3919,6 +3915,10 @@ Doriți să îl ștergeți totuși?</translation>
     <message>
       <source>SoundCurrent complete setup (*.scall)</source>
       <translation>Configurație completă SoundCurrent (*.scall)</translation>
+    </message>
+    <message>
+      <source>SoundCurrent needs a virtual audio endpoint to route your playback, and it does not install one. Install a virtual-audio driver from the website of its maker, then restart Windows.</source>
+      <translation>SoundCurrent are nevoie de un punct final audio virtual pentru a direcționa redarea și nu instalează niciunul. Instalați un driver audio virtual de pe site-ul producătorului său, apoi reporniți Windows.</translation>
     </message>
     <message>
       <source>SoundCurrent sweep or tone measurement; relative to median; microphone EQ bypassed. Playback EQ may be included.</source>

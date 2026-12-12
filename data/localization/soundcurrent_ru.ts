@@ -1946,10 +1946,6 @@ Do you want to delete it anyway?</source>
       <translation>Установить или обновить общий драйвер SoundCurrent Audio</translation>
     </message>
     <message>
-      <source>Install the Windows audio route using Audio driver setup, then reopen the app.</source>
-      <translation>Установите аудиомаршрут Windows через настройку аудиодрайвера, затем снова откройте приложение.</translation>
-    </message>
-    <message>
       <source>Install update</source>
       <translation>Установить обновление</translation>
     </message>
@@ -2630,6 +2626,10 @@ Do you want to delete it anyway?</source>
       <translation>Нет активных аудиопотоков приложений.</translation>
     </message>
     <message>
+      <source>No audio route found</source>
+      <translation>Аудиомаршрут не найден</translation>
+    </message>
+    <message>
       <source>No imported equipment correction selected.</source>
       <translation>Импортированная коррекция оборудования не выбрана.</translation>
     </message>
@@ -2890,10 +2890,6 @@ Do you want to delete it anyway?</source>
       <source>Paste</source>
       <translation>Вставить</translation>
       <extracomment>Qt text-editing context-menu action; operates on text selection and clipboard, not files or audio processing.</extracomment>
-    </message>
-    <message>
-      <source>Pause processing and open audio setup. The app stays open and reports the result. Restart Windows after installing the driver.</source>
-      <translation>Приостановить обработку и открыть настройки аудио. Приложение остаётся открытым и сообщает результат. Перезапустите Windows после установки драйвера.</translation>
     </message>
     <message>
       <source>Peak</source>
@@ -3919,6 +3915,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>SoundCurrent complete setup (*.scall)</source>
       <translation>Полная конфигурация SoundCurrent (*.scall)</translation>
+    </message>
+    <message>
+      <source>SoundCurrent needs a virtual audio endpoint to route your playback, and it does not install one. Install a virtual-audio driver from the website of its maker, then restart Windows.</source>
+      <translation>Для перенаправления воспроизведения SoundCurrent нужна виртуальная аудиоточка, и он её не устанавливает. Установите виртуальный аудиодрайвер с сайта его производителя, затем перезагрузите Windows.</translation>
     </message>
     <message>
       <source>SoundCurrent sweep or tone measurement; relative to median; microphone EQ bypassed. Playback EQ may be included.</source>

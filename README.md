@@ -1,4 +1,4 @@
-> **Interim Windows route:** the current Windows release uses VB-CABLE, with an in-app control-panel button and a cable removal option in the last-app uninstaller. Our native driver is preserved for later signing. See [interim setup](docs/windows-cable-interim.md) and [native bookmark](docs/windows-native-driver-bookmark.md).
+> **Windows route:** SoundCurrent needs a third-party virtual-audio driver and does not install one. For people who already use VB-CABLE, the app can open its control panel and the last-app uninstaller offers its removal. Our native driver is preserved for later signing. See [interim setup](docs/windows-cable-interim.md) and [native bookmark](docs/windows-native-driver-bookmark.md).
 
 # SoundCurrent Studio
 
@@ -19,7 +19,7 @@ See [release qualification and remaining gaps](docs/release-readiness.md).
 
 ## Easy Linux installer
 
-[Download the Linux installer](https://github.com/rhamenator/soundcurrent-studio/releases/download/v1.3.19/SoundCurrent-Studio-Linux-Installer.run). Save it, then run:
+[Download the Linux installer](https://github.com/rhamenator/soundcurrent-studio/releases/download/v1.3.20/SoundCurrent-Studio-Linux-Installer.run). Save it, then run:
 
 ```bash
 bash ~/Downloads/SoundCurrent-Studio-Linux-Installer.run
@@ -27,7 +27,7 @@ bash ~/Downloads/SoundCurrent-Studio-Linux-Installer.run
 
 It identifies your distribution, verifies the selected package against a pinned SHA-256, and installs or updates through APT or DNF with administrator approval. Presets and profiles are retained; an application-menu icon is included. Use Quit before updating. GTK/KDE confirmation dialogs are used when Zenity or KDialog is available.
 
-The installer installs Studio 1.3.19, including the current profile library and editor. It supports Debian/Ubuntu derivatives with compatible Qt 6.4+ and glibc, Fedora 44+, and RHEL 10-compatible systems including Rocky/AlmaLinux 10. Dependency availability still depends on enabled distribution repositories. Unsupported distributions or architectures are reported; Arch and openSUSE packages are not provided yet. Use `--dry-run` to see its selection, or `--download-only` to save a verified package.
+The installer installs Studio 1.3.20, including the current profile library and editor. It supports Debian/Ubuntu derivatives with compatible Qt 6.4+ and glibc, Fedora 44+, and RHEL 10-compatible systems including Rocky/AlmaLinux 10. Dependency availability still depends on enabled distribution repositories. Unsupported distributions or architectures are reported; Arch and openSUSE packages are not provided yet. Use `--dry-run` to see its selection, or `--download-only` to save a verified package.
 
 
 For an offline installation, download the matching DEB or RPM from the same release and run:
@@ -40,12 +40,12 @@ The local package must match the same pinned SHA-256 as the online package. Depe
 
 To uninstall, Quit the app and remove its package with `sudo apt remove soundcurrent-studio` or `sudo dnf remove soundcurrent-studio`. Your personal presets and profiles are retained for reinstallation.
 
-## Download for Windows — 1.3.19
+## Download for Windows — 1.3.20
 
-- [Windows x64 installer](https://github.com/rhamenator/soundcurrent-studio/releases/download/v1.3.19/SoundCurrent-Studio-1.3.19-windows-x64-setup.exe)
-- [Release notes, checksums and corresponding source](https://github.com/rhamenator/soundcurrent-studio/releases/tag/v1.3.19)
+- [Windows x64 installer](https://github.com/rhamenator/soundcurrent-studio/releases/download/v1.3.20/SoundCurrent-Studio-1.3.20-windows-x64-setup.exe)
+- [Release notes, checksums and corresponding source](https://github.com/rhamenator/soundcurrent-studio/releases/tag/v1.3.20)
 
-This Windows release uses the signed VB-CABLE route. The SoundCurrent app/installer remain unsigned; Windows security policies may warn or block them. Quit the running app before updating. Our native-driver code remains preserved for later signing.
+This Windows release needs a third-party virtual-audio driver; setup does not install one. The SoundCurrent app/installer remain unsigned; Windows security policies may warn or block them. Quit the running app before updating. Our native-driver code remains preserved for later signing.
 
 ## Manually remove or reinstall VB-CABLE on Windows
 
@@ -177,11 +177,11 @@ PipeWire desktop session. RHEL 9 is not a build target.
 
 Run `SoundCurrent-Studio-<version>-windows-x64-setup.exe`. It installs for the current
 user, bundles Qt and the Microsoft runtime, and adds desktop/Start menu shortcuts.
-The optional standard signed VB-CABLE setup is retained from the EQ installer;
-restart Windows after installing the driver. Multichannel playback requires a
+Setup never installs or repairs an audio driver: install a third-party
+virtual-audio driver from its maker's own site and restart Windows. Multichannel playback requires a
 cable and physical endpoint that expose the needed channels. Simultaneous
 microphone processing uses a separately installed second cable. The app itself
-runs without administrator rights. VB-CABLE retains its vendor's separate terms.
+runs without administrator rights. Virtual-audio drivers have their vendors' separate terms.
 
 Launch with `--preview` for an isolated UI session that starts without changing
 playback or microphone routing. Offline rendering and silent meter tests do not

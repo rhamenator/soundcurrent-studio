@@ -39,7 +39,7 @@ try {
   Set-ItemProperty -LiteralPath $key -Name InstalledDuringBoot -Value $stamp
   $shell="$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe"
   RunCode $shell ('-NoProfile -File "'+$stage+'\audio-setup.ps1" -Check') 3010
-  foreach($action in @('install','settings')) {
+  foreach($action in @('settings')) {
    RunCode "$stage\$repo.exe" "--windows-audio-setup-test $action Restart"
   }
   if(Get-Process VBCABLE_ControlPanel -ErrorAction SilentlyContinue){throw 'Pending reboot opened the vendor control panel'}
@@ -47,11 +47,10 @@ try {
   Set-ItemProperty -LiteralPath $key -Name InstalledDuringBoot -Value 'previous-boot-fixture'
   RunCode $shell ('-NoProfile -File "'+$stage+'\audio-setup.ps1" -Check') 0
   if((Get-ItemProperty -LiteralPath $key -Name InstalledDuringBoot -ErrorAction SilentlyContinue).InstalledDuringBoot){throw 'Stale reboot marker not cleared'}
-  RunCode "$stage\$repo.exe" '--windows-audio-setup-test install "already installed"'
   [IO.File]::WriteAllText("$stage\VBCABLE_Driver_Pack45.zip",'corrupt package fixture')
   RunCode "$stage\$repo.exe" '--windows-audio-setup-test settings "checksum mismatch"'
-  Rename-Item "$stage\audio-setup.ps1" 'temporarily-missing-setup.ps1'
-  RunCode "$stage\$repo.exe" '--windows-audio-setup-test install "setup is missing"'
+  Rename-Item "$stage\cable-setup.ps1" 'temporarily-missing-setup.ps1'
+  RunCode "$stage\$repo.exe" '--windows-audio-setup-test settings "setup is missing"'
   # Real process enumeration must name only the running equalizer.
   $fixture=Join-Path $work 'soundcurrent-eq.exe'
   Copy-Item "$env:SystemRoot\System32\cmd.exe" $fixture -Force

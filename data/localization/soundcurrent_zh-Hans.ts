@@ -1946,10 +1946,6 @@ Do you want to delete it anyway?</source>
       <translation>安装或更新共享的 SoundCurrent Audio 驱动程序</translation>
     </message>
     <message>
-      <source>Install the Windows audio route using Audio driver setup, then reopen the app.</source>
-      <translation>请通过音频驱动设置安装 Windows 音频路径，然后重新打开应用。</translation>
-    </message>
-    <message>
       <source>Install update</source>
       <translation>安装更新</translation>
     </message>
@@ -2630,6 +2626,10 @@ Do you want to delete it anyway?</source>
       <translation>没有活动的应用音频流。</translation>
     </message>
     <message>
+      <source>No audio route found</source>
+      <translation>未找到音频路由</translation>
+    </message>
+    <message>
       <source>No imported equipment correction selected.</source>
       <translation>未选择导入的设备校正。</translation>
     </message>
@@ -2890,10 +2890,6 @@ Do you want to delete it anyway?</source>
       <source>Paste</source>
       <translation>粘贴</translation>
       <extracomment>Qt text-editing context-menu action; operates on text selection and clipboard, not files or audio processing.</extracomment>
-    </message>
-    <message>
-      <source>Pause processing and open audio setup. The app stays open and reports the result. Restart Windows after installing the driver.</source>
-      <translation>暂停处理并打开音频设置。应用保持打开并报告结果。安装驱动后请重启 Windows。</translation>
     </message>
     <message>
       <source>Peak</source>
@@ -3919,6 +3915,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>SoundCurrent complete setup (*.scall)</source>
       <translation>完整 SoundCurrent 设置 (*.scall)</translation>
+    </message>
+    <message>
+      <source>SoundCurrent needs a virtual audio endpoint to route your playback, and it does not install one. Install a virtual-audio driver from the website of its maker, then restart Windows.</source>
+      <translation>SoundCurrent 需要一个虚拟音频端点来路由播放，且自身不会安装。请从其制造商的网站安装虚拟音频驱动程序，然后重启 Windows。</translation>
     </message>
     <message>
       <source>SoundCurrent sweep or tone measurement; relative to median; microphone EQ bypassed. Playback EQ may be included.</source>

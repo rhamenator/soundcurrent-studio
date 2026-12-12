@@ -6,7 +6,8 @@ if (app.arguments().contains("--windows-audio-setup-test")) {
     window.show();
     const auto action = app.arguments()[2];
     const auto expected = app.arguments()[3];
-    auto *button = window.findChild<QPushButton *>(action == "install" ? "audioDriverSetup" : "cableSettings");
+    // The app has no driver-install button any more; only the cable settings button exists.
+    auto *button = window.findChild<QPushButton *>("cableSettings");
     if (!button || !button->isEnabled()) return 3;
     QTimer watch;
     watch.setInterval(50);

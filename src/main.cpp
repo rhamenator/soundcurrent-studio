@@ -2558,31 +2558,29 @@ public:
         refreshRow->addStretch();
         outputLayout->addLayout(refreshRow);
         status_ = new QLabel(SC_TR("Equalizer is off. Your audio uses its normal output."));
+#ifdef Q_OS_WIN
+        if (noAudioRouteShown_) noteNoAudioRoute();  // the constructor found no route before this label existed
+#endif
         status_->setWordWrap(true);
         status_->setObjectName("status");
         status_->setSizePolicy(QSizePolicy::Ignored, QSizePolicy::Preferred);
         statusRow->insertWidget(0, status_, 1);
 #ifdef Q_OS_WIN
-        auto *driverSetup = new QPushButton(SC_TR("Audio driver setup"));
-        driverSetup->setObjectName("audioDriverSetup");
-        deviceLayout->addWidget(driverSetup);
         auto *cableSettings = new QPushButton(SC_TR("VB-CABLE settings"));
         cableSettings->setObjectName("cableSettings");
         cableSettings->setAccessibleName(SC_TR("Open VB-CABLE control panel"));
         cableSettings->setToolTip(SC_TR("Open VB-Audio's control panel for cable latency and internal sample rate. Changing these while audio is running can interrupt playback."));
         deviceLayout->addWidget(cableSettings);
-        driverSetup_ = driverSetup;
         cableSettings_ = cableSettings;
         updateSetupButtons();
-        driverSetup->setToolTip(SC_TR("Pause processing and open audio setup. The app stays open and reports the result. Restart Windows after installing the driver."));
         auto *audioSetup = new QProcess(this);
         audioSetup->setProcessChannelMode(QProcess::MergedChannels);
         auto output = std::make_shared<QByteArray>();
         auto action = std::make_shared<bool>(false);
-        auto finish = [this, driverSetup, cableSettings, output](const QString &message, bool error) {
+        auto finish = [this, cableSettings, output](const QString &message, bool error) {
             centralWidget()->setEnabled(true);
             if (trayToggle_) trayToggle_->setEnabled(true);
-            driverSetup->setEnabled(true); cableSettings->setEnabled(true);
+            cableSettings->setEnabled(true);
             if (message.isEmpty()) return;
             status_->setText(message);
             if (error) QMessageBox::warning(activeSetupParent(), SC_TR("Audio setup could not finish"), message);
@@ -2609,7 +2607,7 @@ public:
             } else if (*action && !message.isEmpty()) finish(message, false);
             else finish({}, false);
         });
-        auto launch = [this, audioSetup, output, action, finish, driverSetup, cableSettings](bool install) {
+        auto launch = [this, audioSetup, output, action, finish, cableSettings](bool install) {
             if (audioSetup->state() != QProcess::NotRunning) return;
             const auto script = QDir(QCoreApplication::applicationDirPath()).filePath(install ? "audio-setup.ps1" : "cable-setup.ps1");
             if (!QFileInfo::exists(script)) { finish(SC_TR("Audio setup is missing. Repair or reinstall SoundCurrent."), true); return; }
@@ -2623,14 +2621,13 @@ public:
             output->clear(); *action = install;
             centralWidget()->setEnabled(false);
             if (trayToggle_) trayToggle_->setEnabled(false);
-            driverSetup->setEnabled(false); cableSettings->setEnabled(false);
+            cableSettings->setEnabled(false);
             audioSetup->setProgram("powershell.exe");
             audioSetup->setArguments(soundcurrent::i18n::audioSetupArguments(script, install,
                 QCoreApplication::applicationPid(), QCoreApplication::instance()->property("soundcurrentInterfaceLanguage").toString()));
             audioSetup->start();
         };
-        connect(driverSetup, &QPushButton::clicked, this, [launch] { launch(true); });
-        connect(cableSettings, &QPushButton::clicked, this, [launch] { launch(false); });
+        connect(cableSettings, &QPushButton::clicked, this, [launch] { launch(false); }); // settings only: the app never installs a driver
 #endif
         auto *speakerBox = new QGroupBox(SC_TR("Speaker/amplifier model correction"));
         auto *speakerLayout = new QVBoxLayout(speakerBox);
@@ -4983,17 +4980,32 @@ private:
         loopbackCombo_->setCurrentIndex(index);
         if (loopbackRow_) loopbackRow_->setVisible(loopbackCombo_->count() > 0);
         updateSetupButtons();
+        if (builtIn.isEmpty() && candidates.empty()) noteNoAudioRoute();
     }
-    // Driver setup only when its installer is shipped and VB-CABLE does not
-    // already provide a route; VB-CABLE settings only when VB-CABLE exists.
+    // No virtual-audio endpoint at all: say so plainly, once per run. Test runs and the hidden
+    // login start (--background) never open a dialog, and the status line is set only this once so
+    // the periodic device refresh cannot overwrite other messages.
+    void noteNoAudioRoute() {
+        // The status line is set as soon as the label exists, separately from the one-time dialog.
+        if (!noAudioRouteStatus_ && status_) { status_->setText(SC_TR("SoundCurrent needs a virtual audio endpoint to route your playback, and it does not install one. Install a virtual-audio driver from the website of its maker, then restart Windows."));noAudioRouteStatus_ = true; }
+        if (noAudioRouteShown_) return;
+        noAudioRouteShown_ = true;
+        for (const auto &arg : QCoreApplication::arguments())
+            if (arg == "--ui-self-test" || arg == "--localization-ui-test" || arg == "--preview" || arg == "--background" || arg.startsWith("--windows-")) return;
+        QTimer::singleShot(0, this, [this] {
+            QMessageBox::information(activeSetupParent(), SC_TR("No audio route found"),
+                SC_TR("SoundCurrent needs a virtual audio endpoint to route your playback, and it does not install one. Install a virtual-audio driver from the website of its maker, then restart Windows."));
+        });
+    }
+    bool noAudioRouteShown_ = false;
+    bool noAudioRouteStatus_ = false;
+    // VB-CABLE settings only when VB-CABLE exists. The app never installs a driver.
     void updateSetupButtons() {
         const QDir folder(QCoreApplication::applicationDirPath());
         const bool cable = vbCableInstalled();
-        if (driverSetup_) driverSetup_->setVisible(!cable && QFileInfo::exists(folder.filePath("audio-setup.ps1")));
         if (cableSettings_) cableSettings_->setVisible(cable && QFileInfo::exists(folder.filePath("cable-setup.ps1")));
     }
     soundcurrent::ui::ResponsiveRow *loopbackRow_ = nullptr;
-    QPushButton *driverSetup_ = nullptr;
     QPushButton *cableSettings_ = nullptr;
     // Switch the playback source live. Processing stops first so Windows'
     // default output returns to the real speakers before the device lists

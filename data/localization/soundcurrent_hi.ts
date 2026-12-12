@@ -1946,10 +1946,6 @@ Do you want to delete it anyway?</source>
       <translation>साझा SoundCurrent Audio ड्राइवर इंस्टॉल या अपडेट करें</translation>
     </message>
     <message>
-      <source>Install the Windows audio route using Audio driver setup, then reopen the app.</source>
-      <translation>ऑडियो ड्राइवर सेटअप से Windows ऑडियो रूट इंस्टॉल करें, फिर ऐप दोबारा खोलें।</translation>
-    </message>
-    <message>
       <source>Install update</source>
       <translation>अपडेट इंस्टॉल करें</translation>
     </message>
@@ -2630,6 +2626,10 @@ Do you want to delete it anyway?</source>
       <translation>कोई सक्रिय ऐप्लिकेशन ऑडियो स्ट्रीम नहीं है।</translation>
     </message>
     <message>
+      <source>No audio route found</source>
+      <translation>कोई ऑडियो मार्ग नहीं मिला</translation>
+    </message>
+    <message>
       <source>No imported equipment correction selected.</source>
       <translation>कोई आयात किया गया उपकरण सुधार चयनित नहीं है।</translation>
     </message>
@@ -2890,10 +2890,6 @@ Do you want to delete it anyway?</source>
       <source>Paste</source>
       <translation>चिपकाएँ</translation>
       <extracomment>Qt text-editing context-menu action; operates on text selection and clipboard, not files or audio processing.</extracomment>
-    </message>
-    <message>
-      <source>Pause processing and open audio setup. The app stays open and reports the result. Restart Windows after installing the driver.</source>
-      <translation>प्रोसेसिंग रोककर ऑडियो सेटअप खोलें। ऐप खुला रहता है और परिणाम दिखाता है। ड्राइवर इंस्टॉल करने के बाद Windows पुनः प्रारंभ करें।</translation>
     </message>
     <message>
       <source>Peak</source>
@@ -3919,6 +3915,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>SoundCurrent complete setup (*.scall)</source>
       <translation>पूर्ण SoundCurrent सेटअप (*.scall)</translation>
+    </message>
+    <message>
+      <source>SoundCurrent needs a virtual audio endpoint to route your playback, and it does not install one. Install a virtual-audio driver from the website of its maker, then restart Windows.</source>
+      <translation>SoundCurrent को आपके प्लेबैक को रूट करने के लिए एक वर्चुअल ऑडियो एंडपॉइंट की आवश्यकता होती है, और यह उसे इंस्टॉल नहीं करता। निर्माता की वेबसाइट से वर्चुअल ऑडियो ड्राइवर इंस्टॉल करें, फिर Windows को पुनः प्रारंभ करें।</translation>
     </message>
     <message>
       <source>SoundCurrent sweep or tone measurement; relative to median; microphone EQ bypassed. Playback EQ may be included.</source>

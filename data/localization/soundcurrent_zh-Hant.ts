@@ -1946,10 +1946,6 @@ Do you want to delete it anyway?</source>
       <translation>安裝或更新共用的 SoundCurrent Audio 驅動程式</translation>
     </message>
     <message>
-      <source>Install the Windows audio route using Audio driver setup, then reopen the app.</source>
-      <translation>請透過音訊驅動程式設定安裝 Windows 音訊路徑，然後重新開啟應用程式。</translation>
-    </message>
-    <message>
       <source>Install update</source>
       <translation>安裝更新</translation>
     </message>
@@ -2630,6 +2626,10 @@ Do you want to delete it anyway?</source>
       <translation>沒有使用中的應用程式音訊串流。</translation>
     </message>
     <message>
+      <source>No audio route found</source>
+      <translation>找不到音訊路由</translation>
+    </message>
+    <message>
       <source>No imported equipment correction selected.</source>
       <translation>未選擇匯入的設備校正。</translation>
     </message>
@@ -2890,10 +2890,6 @@ Do you want to delete it anyway?</source>
       <source>Paste</source>
       <translation>貼上</translation>
       <extracomment>Qt text-editing context-menu action; operates on text selection and clipboard, not files or audio processing.</extracomment>
-    </message>
-    <message>
-      <source>Pause processing and open audio setup. The app stays open and reports the result. Restart Windows after installing the driver.</source>
-      <translation>暫停處理並開啟音訊設定。應用程式保持開啟並回報結果。安裝驅動程式後請重新啟動 Windows。</translation>
     </message>
     <message>
       <source>Peak</source>
@@ -3919,6 +3915,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>SoundCurrent complete setup (*.scall)</source>
       <translation>完整 SoundCurrent 設定 (*.scall)</translation>
+    </message>
+    <message>
+      <source>SoundCurrent needs a virtual audio endpoint to route your playback, and it does not install one. Install a virtual-audio driver from the website of its maker, then restart Windows.</source>
+      <translation>SoundCurrent 需要一個虛擬音訊端點來路由播放，且本身不會安裝。請從其製造商的網站安裝虛擬音訊驅動程式，然後重新啟動 Windows。</translation>
     </message>
     <message>
       <source>SoundCurrent sweep or tone measurement; relative to median; microphone EQ bypassed. Playback EQ may be included.</source>

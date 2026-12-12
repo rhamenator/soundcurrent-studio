@@ -1946,10 +1946,6 @@ Vil du likevel sletta ho?</translation>
       <translation>Installer eller oppdater den delte SoundCurrent Audio-drivaren</translation>
     </message>
     <message>
-      <source>Install the Windows audio route using Audio driver setup, then reopen the app.</source>
-      <translation>Installer Windows-lydruta via oppsettet av lyddrivaren, og opne deretter appen på nytt.</translation>
-    </message>
-    <message>
       <source>Install update</source>
       <translation>Installer oppdatering</translation>
     </message>
@@ -2630,6 +2626,10 @@ Vil du likevel sletta ho?</translation>
       <translation>Ingen aktive lydstraumar frå program.</translation>
     </message>
     <message>
+      <source>No audio route found</source>
+      <translation>Ingen lydrute funnen</translation>
+    </message>
+    <message>
       <source>No imported equipment correction selected.</source>
       <translation>Ingen importert utstyrskorreksjon er vald.</translation>
     </message>
@@ -2890,10 +2890,6 @@ Vil du likevel sletta ho?</translation>
       <source>Paste</source>
       <translation>Lim inn</translation>
       <extracomment>Qt text-editing context-menu action; operates on text selection and clipboard, not files or audio processing.</extracomment>
-    </message>
-    <message>
-      <source>Pause processing and open audio setup. The app stays open and reports the result. Restart Windows after installing the driver.</source>
-      <translation>Set handsaminga på pause og opne lydoppsettet. Appen held seg open og viser resultatet. Start Windows på nytt etter at drivaren er installert.</translation>
     </message>
     <message>
       <source>Peak</source>
@@ -3919,6 +3915,10 @@ Vil du likevel sletta ho?</translation>
     <message>
       <source>SoundCurrent complete setup (*.scall)</source>
       <translation>Fullstendig SoundCurrent-oppsett (*.scall)</translation>
+    </message>
+    <message>
+      <source>SoundCurrent needs a virtual audio endpoint to route your playback, and it does not install one. Install a virtual-audio driver from the website of its maker, then restart Windows.</source>
+      <translation>SoundCurrent treng eit virtuelt lydendepunkt for å styre avspelinga di, og installerer ikkje sjølv noko. Installer ein virtuell lyddrivar frå nettstaden til produsenten, og start deretter Windows på nytt.</translation>
     </message>
     <message>
       <source>SoundCurrent sweep or tone measurement; relative to median; microphone EQ bypassed. Playback EQ may be included.</source>

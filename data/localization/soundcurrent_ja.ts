@@ -1946,10 +1946,6 @@ Do you want to delete it anyway?</source>
       <translation>共有の SoundCurrent Audio ドライバーをインストールまたは更新</translation>
     </message>
     <message>
-      <source>Install the Windows audio route using Audio driver setup, then reopen the app.</source>
-      <translation>オーディオドライバーのセットアップから Windows の音声経路をインストールし、アプリを開き直してください。</translation>
-    </message>
-    <message>
       <source>Install update</source>
       <translation>更新をインストール</translation>
     </message>
@@ -2630,6 +2626,10 @@ Do you want to delete it anyway?</source>
       <translation>アクティブなアプリケーション音声ストリームはありません。</translation>
     </message>
     <message>
+      <source>No audio route found</source>
+      <translation>オーディオルートが見つかりません</translation>
+    </message>
+    <message>
       <source>No imported equipment correction selected.</source>
       <translation>インポートした機器補正が選択されていません。</translation>
     </message>
@@ -2890,10 +2890,6 @@ Do you want to delete it anyway?</source>
       <source>Paste</source>
       <translation>貼り付け</translation>
       <extracomment>Qt text-editing context-menu action; operates on text selection and clipboard, not files or audio processing.</extracomment>
-    </message>
-    <message>
-      <source>Pause processing and open audio setup. The app stays open and reports the result. Restart Windows after installing the driver.</source>
-      <translation>処理を一時停止してオーディオ設定を開きます。アプリは開いたまま、結果を表示します。ドライバーをインストールした後は Windows を再起動してください。</translation>
     </message>
     <message>
       <source>Peak</source>
@@ -3919,6 +3915,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>SoundCurrent complete setup (*.scall)</source>
       <translation>SoundCurrent 完全設定 (*.scall)</translation>
+    </message>
+    <message>
+      <source>SoundCurrent needs a virtual audio endpoint to route your playback, and it does not install one. Install a virtual-audio driver from the website of its maker, then restart Windows.</source>
+      <translation>SoundCurrent は再生を中継するために仮想オーディオエンドポイントを必要とし、インストールは行いません。提供元のウェブサイトから仮想オーディオドライバーをインストールし、Windows を再起動してください。</translation>
     </message>
     <message>
       <source>SoundCurrent sweep or tone measurement; relative to median; microphone EQ bypassed. Playback EQ may be included.</source>

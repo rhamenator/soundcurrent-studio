@@ -90,7 +90,8 @@ class Activation(unittest.TestCase):
                 instruction='  Delete "$SMPROGRAMS\\'+PRODUCT+'\\'+installer.nsis_escape(name)+'.lnk"'
                 self.assertEqual(text.count(instruction),2,name)
             self.assertNotIn('Delete "$SMPROGRAMS\\'+PRODUCT+'\\*',text)
-            for key in ('SCShortcutUninstall','SCShortcutSetup'):
+            # The cable installer no longer creates an audio-driver setup shortcut; only the native one does.
+            for key in ('SCShortcutUninstall',)+(('SCShortcutSetup',) if route=='native' else ()):
                 self.assertIn('CreateShortcut "$SMPROGRAMS\\'+PRODUCT+'\\$('+key+').lnk"',text)
             if route=='cable': self.assertIn('CreateShortcut "$SMPROGRAMS\\'+PRODUCT+'\\$(SCShortcutCableSettings).lnk"',text)
             self.assertIn('CreateShortcut "$DESKTOP\\'+PRODUCT+'.lnk"',text)
