@@ -117,12 +117,13 @@ try {
   Assert ($helper.Contains('soundcurrent-cable-setup-guard') -and !$helper.Contains('soundcurrent-driver-manager')) 'This lifecycle test requires the cable variant'
   Assert ((Get-ItemPropertyValue $preferenceKey InstallerLocale) -ceq $expected.tag) 'Installer catalog tag was not persisted'
   Assert ((Get-ItemPropertyValue $preferenceKey InstallerLanguage) -eq [string]$expected.id) 'Numeric installer language was not persisted'
-  $current=@($expected.captions.PSObject.Properties | ForEach-Object {$_.Value})
+  # Setup no longer creates the driver-setup shortcut (it only cleans an old one up), so it is owned but never current.
+  $current=@($expected.captions.PSObject.Properties | Where-Object {$_.Name -ne 'SCShortcutSetup'} | ForEach-Object {$_.Value})
   foreach($caption in $owned){
    $link=Join-Path $shortcutFolder ($caption+'.lnk')
    Assert ((Test-Path -LiteralPath $link) -eq ($current -contains $caption)) 'Missing current or stale localized shortcut'
   }
-  foreach($action in @('SCShortcutSetup','SCShortcutCableSettings')){
+  foreach($action in @('SCShortcutCableSettings')){
    $link=Read-ShortcutData (Join-Path $shortcutFolder ($expected.captions.$action+'.lnk'))
    Assert ($link.TargetPath.EndsWith('\WindowsPowerShell\v1.0\powershell.exe',[StringComparison]::OrdinalIgnoreCase)) 'Helper shortcut target mismatch'
    Assert ($link.Arguments.Contains('-Language "'+$expected.tag+'"')) 'Helper shortcut locale argument mismatch'
