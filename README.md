@@ -1,3 +1,6 @@
+> [!WARNING]
+> **Windows users — do not install VB-CABLE:** On Windows 11, installing VB-CABLE has caused severe system freezes that left the OS unrepairable and required a full Windows reinstall. Do not install VB-CABLE to use SoundCurrent on Windows; use an alternative virtual audio endpoint until the signed native SoundCurrent driver is released.
+
 > **Windows route:** SoundCurrent needs a third-party virtual-audio driver and does not install one. For people who already use VB-CABLE, the app can open its control panel and the last-app uninstaller offers its removal. Our native driver is preserved for later signing. See [interim setup](docs/windows-cable-interim.md) and [native bookmark](docs/windows-native-driver-bookmark.md).
 
 # SoundCurrent Studio
@@ -47,25 +50,16 @@ To uninstall, Quit the app and remove its package with `sudo apt remove soundcur
 
 This Windows release needs a third-party virtual-audio driver; setup does not install one. The SoundCurrent app/installer remain unsigned; Windows security policies may warn or block them. Quit the running app before updating. Our native-driver code remains preserved for later signing.
 
-## Manually remove or reinstall VB-CABLE on Windows
+## Manually remove VB-CABLE on Windows
 
-If setup says the cable is installed but Windows has no usable cable devices, or the automatic install/uninstall fails:
+> [!WARNING]
+> Do **not** install or reinstall VB-CABLE for SoundCurrent on Windows. It has caused unrepairable Windows 11 system freezes requiring an OS reinstall.
 
-1. Use **Quit** to exit the running SoundCurrent app. Close other audio apps using the cable. In Windows Sound settings, select your physical speakers/headphones so ordinary audio can work while the cable is removed.
-2. Download the standard **VB-CABLE Driver Pack** from [VB-Audio's official download page](https://vb-audio.com/Cable/) and **extract all files** to a folder. On Windows x64, right-click `VBCABLE_Setup_x64.exe` and choose **Run as administrator**; approve the Windows prompt. Run it from the extracted folder, not inside the ZIP.
-3. Click **Remove Driver** if offered. **Restart Windows after removal.** This removes the shared standard cable for other apps too; it does not uninstall SoundCurrent. For removal only, stop here.
-4. To reinstall, run the same extracted setup as administrator again and click **Install Driver**. **Restart Windows again after installation.**
-5. Open Windows Sound settings → **More sound settings**, or run `mmsys.cpl`. Check **CABLE Input** on the **Playback** tab and **CABLE Output** on the **Recording** tab. Right-click the lists to show disabled devices, and enable the cable endpoints if needed. CABLE Input receives playback; CABLE Output provides its recording stream.
-6. Open one SoundCurrent app, select your physical speaker/headphone device in its output selector, and enable processing. The app manages its cable route; do not leave a silent cable as your only output when the app is off.
+If you previously installed VB-CABLE and want to remove it cleanly:
 
-If the devices are still missing after both restarts, save the vendor setup error and contact [VB-Audio support](https://vb-audio.com/Cable/) rather than repeatedly reinstalling SoundCurrent. The standard cable and optional A/B cables are separate installations. Avoid manually deleting driver files or unrelated audio devices.
-
-
-SoundCurrent Studio is a public, GPL-3.0-only C++ desktop audio processor
-and a reusable audio library for a future DAW. It starts from
-[SoundCurrent EQ](https://github.com/rhamenator/soundcurrent-eq), preserving its
-source history, GPL-3.0-only license and third-party notices.
-
+1. Use **Quit** to exit the running SoundCurrent app and close other audio apps using the cable. In Windows Sound settings, select your physical speakers/headphones so ordinary audio keeps working.
+2. If you already have the extracted VB-CABLE setup folder, right-click `VBCABLE_Setup_x64.exe` and choose **Run as administrator**, then click **Remove Driver**.
+3. **Restart Windows after removal.** This removes the shared cable for other apps too; it does not uninstall SoundCurrent.
 ## Studio features
 
 - **1–256 logical channels:** independent channel EQ, trim, mute, solo and names.
