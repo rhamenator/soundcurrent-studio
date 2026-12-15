@@ -147,6 +147,7 @@ namespace {
 constexpr auto kSink = "soundcurrent_studio";
 constexpr auto kOutput = "soundcurrent_studio_output";
 constexpr auto kMicSource = "soundcurrent_studio_mic";
+constexpr auto kPinnedOutputKey = "pinnedOutput";
 constexpr auto kMicInput = "soundcurrent_studio_mic_input";
 constexpr int kMinBands = 5;
 constexpr int kDefaultBands = 15;
@@ -5142,7 +5143,9 @@ private:
 #endif
         try {
             const auto latest = devices();
-            const auto selectedName = outputCombo_->currentData().toString();
+            // The saved pin is the source of truth, so a pinned device that is
+            // unplugged and returns, or a restart, selects it again.
+            const auto selectedName = QSettings().value(kPinnedOutputKey).toString();
             QList<Device> added;
             for (const auto &device : latest) if (!knownNames_.contains(device.name)) added.append(device);
             const bool initial = knownNames_.isEmpty();
@@ -5295,6 +5298,7 @@ private:
     }
 
     void outputChanged() {
+        QSettings().setValue(kPinnedOutputKey, outputCombo_->currentData().toString());
         if (!power_->isChecked()) return;
         const auto desired = selectedDevice();
         if (desired.name.isEmpty() || desired.name == audio_.target()) return;
