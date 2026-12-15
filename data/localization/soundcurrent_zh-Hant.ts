@@ -277,6 +277,10 @@ Do you want to delete it anyway?</source>
       <translation>所有子類型</translation>
     </message>
     <message>
+      <source>Allow a real output as the playback source</source>
+      <translation>允許將實體輸出用作播放來源</translation>
+    </message>
+    <message>
       <source>Also remove VB-CABLE (uses its official remover; restart needed)</source>
       <translation>一併移除 VB-CABLE（使用其官方移除工具；需要重新啟動）</translation>
     </message>
@@ -1295,6 +1299,11 @@ Do you want to delete it anyway?</source>
       <source>Display sensitivity</source>
       <translation>顯示靈敏度</translation>
       <extracomment>Displayed dynamic range in dB. Does not change hardware microphone gain.</extracomment>
+    </message>
+    <message>
+      <source>Donate</source>
+      <translation>贊助</translation>
+      <extracomment>Button that opens a web page to give money to support development of this program.</extracomment>
     </message>
     <message>
       <source>Double-click an empty spot on the graph to add a band there.</source>
@@ -4518,6 +4527,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Use the selected profile for this equipment.</source>
       <translation>為此設備使用選取的設定檔。</translation>
+    </message>
+    <message>
+      <source>Use without a virtual audio driver: choose a spare output with nothing connected, set to 48 kHz. Anything plugged into it also plays the unprocessed sound.</source>
+      <translation>不需虛擬音訊驅動程式即可使用：選擇一個未連接任何裝置且設定為 48 kHz 的閒置輸出。插入該輸出的任何裝置也會播放未經處理的聲音。</translation>
     </message>
     <message>
       <source>User imported relative frequency response; specify microphone orientation / serial, or speaker measurement conditions before use.</source>

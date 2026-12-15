@@ -277,6 +277,10 @@ Doriți să îl ștergeți totuși?</translation>
       <translation>Toate subtipurile</translation>
     </message>
     <message>
+      <source>Allow a real output as the playback source</source>
+      <translation>Permite o ieșire reală ca sursă de redare</translation>
+    </message>
+    <message>
       <source>Also remove VB-CABLE (uses its official remover; restart needed)</source>
       <translation>Elimină și VB-CABLE (folosește programul oficial de eliminare; este necesară repornirea)</translation>
     </message>
@@ -1295,6 +1299,11 @@ Doriți să îl ștergeți totuși?</translation>
       <source>Display sensitivity</source>
       <translation>Sensibilitatea afișării</translation>
       <extracomment>Displayed dynamic range in dB. Does not change hardware microphone gain.</extracomment>
+    </message>
+    <message>
+      <source>Donate</source>
+      <translation>Donează</translation>
+      <extracomment>Button that opens a web page to give money to support development of this program.</extracomment>
     </message>
     <message>
       <source>Double-click an empty spot on the graph to add a band there.</source>
@@ -4518,6 +4527,10 @@ Doriți să îl ștergeți totuși?</translation>
     <message>
       <source>Use the selected profile for this equipment.</source>
       <translation>Folosește profilul selectat pentru acest echipament.</translation>
+    </message>
+    <message>
+      <source>Use without a virtual audio driver: choose a spare output with nothing connected, set to 48 kHz. Anything plugged into it also plays the unprocessed sound.</source>
+      <translation>Utilizare fără un driver audio virtual: alegeți o ieșire liberă, fără nimic conectat, setată la 48 kHz. Orice dispozitiv conectat la ea va reda și sunetul neprocesat.</translation>
     </message>
     <message>
       <source>User imported relative frequency response; specify microphone orientation / serial, or speaker measurement conditions before use.</source>

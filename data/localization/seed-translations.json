@@ -284,7 +284,10 @@
     "Voice",
     "Show quiet notes",
     "No audio route found",
-    "SoundCurrent needs a virtual audio endpoint to route your playback, and it does not install one. Install a virtual-audio driver from the website of its maker, then restart Windows."
+    "SoundCurrent needs a virtual audio endpoint to route your playback, and it does not install one. Install a virtual-audio driver from the website of its maker, then restart Windows.",
+    "Donate",
+    "Allow a real output as the playback source",
+    "Use without a virtual audio driver: choose a spare output with nothing connected, set to 48 kHz. Anything plugged into it also plays the unprocessed sound."
   ],
   "languages": {
     "de": [
@@ -573,7 +576,10 @@
       "Stimme",
       "Leise Töne anzeigen",
       "Keine Audioroute gefunden",
-      "SoundCurrent benötigt einen virtuellen Audio-Endpunkt, um Ihre Wiedergabe umzuleiten, und installiert keinen. Installieren Sie einen virtuellen Audiotreiber von der Website des Herstellers und starten Sie Windows anschließend neu."
+      "SoundCurrent benötigt einen virtuellen Audio-Endpunkt, um Ihre Wiedergabe umzuleiten, und installiert keinen. Installieren Sie einen virtuellen Audiotreiber von der Website des Herstellers und starten Sie Windows anschließend neu.",
+      "Spenden",
+      "Echten Ausgang als Wiedergabequelle zulassen",
+      "Nutzung ohne virtuellen Audiotreiber: Wählen Sie einen freien Ausgang ohne angeschlossenes Gerät, eingestellt auf 48 kHz. Alles, was daran angeschlossen wird, gibt auch den unbearbeiteten Ton wieder."
     ],
     "fr": [
       "Français",
@@ -861,7 +867,10 @@
       "Voix",
       "Afficher les notes faibles",
       "Aucune route audio trouvée",
-      "SoundCurrent a besoin d’un point de terminaison audio virtuel pour acheminer votre lecture et n’en installe aucun. Installez un pilote audio virtuel depuis le site de son éditeur, puis redémarrez Windows."
+      "SoundCurrent a besoin d’un point de terminaison audio virtuel pour acheminer votre lecture et n’en installe aucun. Installez un pilote audio virtuel depuis le site de son éditeur, puis redémarrez Windows.",
+      "Faire un don",
+      "Autoriser une sortie réelle comme source de lecture",
+      "Utilisation sans pilote audio virtuel : choisissez une sortie libre sans rien de branché, réglée sur 48 kHz. Tout appareil qui y est branché reproduit aussi le son non traité."
     ],
     "es": [
       "Español",
@@ -1149,7 +1158,10 @@
       "Voz",
       "Mostrar notas suaves",
       "No se encontró ninguna ruta de audio",
-      "SoundCurrent necesita un punto de conexión de audio virtual para dirigir su reproducción y no instala ninguno. Instale un controlador de audio virtual desde el sitio web de su fabricante y reinicie Windows."
+      "SoundCurrent necesita un punto de conexión de audio virtual para dirigir su reproducción y no instala ninguno. Instale un controlador de audio virtual desde el sitio web de su fabricante y reinicie Windows.",
+      "Donar",
+      "Permitir una salida real como fuente de reproducción",
+      "Uso sin controlador de audio virtual: elija una salida libre sin nada conectado, configurada a 48 kHz. Todo lo que se conecte a ella reproducirá también el sonido sin procesar."
     ],
     "it": [
       "Italiano",
@@ -1437,7 +1449,10 @@
       "Voce",
       "Mostra le note deboli",
       "Nessun percorso audio trovato",
-      "SoundCurrent richiede un endpoint audio virtuale per instradare la riproduzione e non ne installa alcuno. Installa un driver audio virtuale dal sito web del suo produttore, quindi riavvia Windows."
+      "SoundCurrent richiede un endpoint audio virtuale per instradare la riproduzione e non ne installa alcuno. Installa un driver audio virtuale dal sito web del suo produttore, quindi riavvia Windows.",
+      "Fai una donazione",
+      "Consenti un’uscita reale come sorgente di riproduzione",
+      "Uso senza driver audio virtuale: scegli un’uscita libera senza nulla collegato, impostata a 48 kHz. Qualsiasi dispositivo collegato riprodurrà anche l’audio non elaborato."
     ],
     "pt-PT": [
       "Português (Portugal)",
@@ -1725,7 +1740,10 @@
       "Voz",
       "Mostrar notas baixas",
       "Nenhuma rota de áudio encontrada",
-      "O SoundCurrent precisa de um ponto final de áudio virtual para encaminhar a sua reprodução e não instala nenhum. Instale um controlador de áudio virtual a partir do site do respetivo fabricante e reinicie o Windows."
+      "O SoundCurrent precisa de um ponto final de áudio virtual para encaminhar a sua reprodução e não instala nenhum. Instale um controlador de áudio virtual a partir do site do respetivo fabricante e reinicie o Windows.",
+      "Doar",
+      "Permitir uma saída real como fonte de reprodução",
+      "Utilização sem controlador de áudio virtual: escolha uma saída livre sem nada ligado, definida para 48 kHz. Tudo o que for ligado a ela também reproduz o som não processado."
     ],
     "pt-BR": [
       "Português (Brasil)",
@@ -2013,7 +2031,10 @@
       "Voz",
       "Mostrar notas fracas",
       "Nenhuma rota de áudio encontrada",
-      "O SoundCurrent precisa de um endpoint de áudio virtual para encaminhar a sua reprodução e não instala nenhum. Instale um driver de áudio virtual pelo site do fabricante e reinicie o Windows."
+      "O SoundCurrent precisa de um endpoint de áudio virtual para encaminhar a sua reprodução e não instala nenhum. Instale um driver de áudio virtual pelo site do fabricante e reinicie o Windows.",
+      "Doar",
+      "Permitir uma saída real como fonte de reprodução",
+      "Uso sem driver de áudio virtual: escolha uma saída livre sem nada conectado, configurada em 48 kHz. Tudo o que for conectado a ela também reproduz o som não processado."
     ],
     "nl": [
       "Nederlands",
@@ -2301,7 +2322,10 @@
       "Stem",
       "Zachte noten tonen",
       "Geen audioroute gevonden",
-      "SoundCurrent heeft een virtueel audio-eindpunt nodig om uw weergave om te leiden en installeert er zelf geen. Installeer een virtuele audiodriver van de website van de maker en start Windows daarna opnieuw op."
+      "SoundCurrent heeft een virtueel audio-eindpunt nodig om uw weergave om te leiden en installeert er zelf geen. Installeer een virtuele audiodriver van de website van de maker en start Windows daarna opnieuw op.",
+      "Doneren",
+      "Een echte uitgang als afspeelbron toestaan",
+      "Gebruik zonder virtueel audiostuurprogramma: kies een vrije uitgang waarop niets is aangesloten, ingesteld op 48 kHz. Alles wat erop wordt aangesloten, speelt ook het onbewerkte geluid af."
     ],
     "pl": [
       "Polski",
@@ -2589,7 +2613,10 @@
       "Głos",
       "Pokaż ciche nuty",
       "Nie znaleziono trasy audio",
-      "SoundCurrent potrzebuje wirtualnego punktu końcowego audio do kierowania odtwarzania i żadnego nie instaluje. Zainstaluj wirtualny sterownik audio ze strony jego producenta, a następnie uruchom ponownie system Windows."
+      "SoundCurrent potrzebuje wirtualnego punktu końcowego audio do kierowania odtwarzania i żadnego nie instaluje. Zainstaluj wirtualny sterownik audio ze strony jego producenta, a następnie uruchom ponownie system Windows.",
+      "Wesprzyj",
+      "Zezwalaj na rzeczywiste wyjście jako źródło odtwarzania",
+      "Do użycia bez wirtualnego sterownika audio: wybierz wolne wyjście bez podłączonych urządzeń, ustawione na 48 kHz. Wszystko, co zostanie do niego podłączone, będzie też odtwarzać nieprzetworzony dźwięk."
     ],
     "cs": [
       "Čeština",
@@ -2877,7 +2904,10 @@
       "Hlas",
       "Zobrazit tiché tóny",
       "Nebyla nalezena žádná zvuková cesta",
-      "SoundCurrent potřebuje k přesměrování přehrávání virtuální zvukový koncový bod a žádný neinstaluje. Nainstalujte virtuální zvukový ovladač z webu jeho výrobce a poté restartujte Windows."
+      "SoundCurrent potřebuje k přesměrování přehrávání virtuální zvukový koncový bod a žádný neinstaluje. Nainstalujte virtuální zvukový ovladač z webu jeho výrobce a poté restartujte Windows.",
+      "Přispět",
+      "Povolit skutečný výstup jako zdroj přehrávání",
+      "Použití bez virtuálního zvukového ovladače: vyberte volný výstup, ke kterému není nic připojeno, nastavený na 48 kHz. Vše, co k němu připojíte, bude přehrávat i nezpracovaný zvuk."
     ],
     "sk": [
       "Slovenčina",
@@ -3165,7 +3195,10 @@
       "Hlas",
       "Zobraziť tiché tóny",
       "Nenašla sa žiadna zvuková cesta",
-      "SoundCurrent potrebuje na presmerovanie prehrávania virtuálny zvukový koncový bod a žiadny neinštaluje. Nainštalujte virtuálny zvukový ovládač z webu jeho výrobcu a potom reštartujte Windows."
+      "SoundCurrent potrebuje na presmerovanie prehrávania virtuálny zvukový koncový bod a žiadny neinštaluje. Nainštalujte virtuálny zvukový ovládač z webu jeho výrobcu a potom reštartujte Windows.",
+      "Prispieť",
+      "Povoliť skutočný výstup ako zdroj prehrávania",
+      "Použitie bez virtuálneho zvukového ovládača: vyberte voľný výstup, ku ktorému nie je nič pripojené, nastavený na 48 kHz. Všetko, čo k nemu pripojíte, bude prehrávať aj nespracovaný zvuk."
     ],
     "uk": [
       "Українська",
@@ -3453,7 +3486,10 @@
       "Голос",
       "Показувати тихі ноти",
       "Аудіомаршрут не знайдено",
-      "SoundCurrent потрібна віртуальна аудіоточка для перенаправлення відтворення, і він її не встановлює. Установіть віртуальний аудіодрайвер із сайту його виробника, а потім перезавантажте Windows."
+      "SoundCurrent потрібна віртуальна аудіоточка для перенаправлення відтворення, і він її не встановлює. Установіть віртуальний аудіодрайвер із сайту його виробника, а потім перезавантажте Windows.",
+      "Пожертвувати",
+      "Дозволити справжній вихід як джерело відтворення",
+      "Використання без драйвера віртуального аудіо: виберіть вільний вихід, до якого нічого не під’єднано, з частотою 48 кГц. Усе, що під’єднано до нього, також відтворюватиме необроблений звук."
     ],
     "ru": [
       "Русский",
@@ -3741,7 +3777,10 @@
       "Голос",
       "Показывать тихие ноты",
       "Аудиомаршрут не найден",
-      "Для перенаправления воспроизведения SoundCurrent нужна виртуальная аудиоточка, и он её не устанавливает. Установите виртуальный аудиодрайвер с сайта его производителя, затем перезагрузите Windows."
+      "Для перенаправления воспроизведения SoundCurrent нужна виртуальная аудиоточка, и он её не устанавливает. Установите виртуальный аудиодрайвер с сайта его производителя, затем перезагрузите Windows.",
+      "Пожертвовать",
+      "Разрешить реальный выход в качестве источника воспроизведения",
+      "Для работы без драйвера виртуального аудио: выберите свободный выход, к которому ничего не подключено, с частотой 48 кГц. Всё, что подключено к нему, тоже будет воспроизводить необработанный звук."
     ],
     "el": [
       "Ελληνικά",
@@ -4029,7 +4068,10 @@
       "Φωνή",
       "Εμφάνιση σιγανών νότων",
       "Δεν βρέθηκε διαδρομή ήχου",
-      "Το SoundCurrent χρειάζεται ένα εικονικό τελικό σημείο ήχου για να δρομολογεί την αναπαραγωγή σας και δεν εγκαθιστά κανένα. Εγκαταστήστε έναν εικονικό οδηγό ήχου από τον ιστότοπο του κατασκευαστή του και επανεκκινήστε τα Windows."
+      "Το SoundCurrent χρειάζεται ένα εικονικό τελικό σημείο ήχου για να δρομολογεί την αναπαραγωγή σας και δεν εγκαθιστά κανένα. Εγκαταστήστε έναν εικονικό οδηγό ήχου από τον ιστότοπο του κατασκευαστή του και επανεκκινήστε τα Windows.",
+      "Δωρεά",
+      "Να επιτρέπεται πραγματική έξοδος ως πηγή αναπαραγωγής",
+      "Χρήση χωρίς εικονικό πρόγραμμα οδήγησης ήχου: επιλέξτε μια ελεύθερη έξοδο χωρίς τίποτα συνδεδεμένο, ρυθμισμένη στα 48 kHz. Ό,τι συνδεθεί σε αυτήν θα αναπαράγει και τον μη επεξεργασμένο ήχο."
     ],
     "tr": [
       "Türkçe",
@@ -4317,7 +4359,10 @@
       "Ses",
       "Sessiz notaları göster",
       "Ses yolu bulunamadı",
-      "SoundCurrent, oynatmanızı yönlendirmek için sanal bir ses uç noktasına ihtiyaç duyar ve herhangi birini yüklemez. Üreticisinin web sitesinden sanal bir ses sürücüsü yükleyin, ardından Windows’u yeniden başlatın."
+      "SoundCurrent, oynatmanızı yönlendirmek için sanal bir ses uç noktasına ihtiyaç duyar ve herhangi birini yüklemez. Üreticisinin web sitesinden sanal bir ses sürücüsü yükleyin, ardından Windows’u yeniden başlatın.",
+      "Bağış yap",
+      "Oynatma kaynağı olarak gerçek bir çıkışa izin ver",
+      "Sanal ses sürücüsü olmadan kullanım: hiçbir şey bağlı olmayan, 48 kHz olarak ayarlanmış boş bir çıkış seçin. Bu çıkışa takılan her şey işlenmemiş sesi de çalar."
     ],
     "sv": [
       "Svenska",
@@ -4605,7 +4650,10 @@
       "Röst",
       "Visa svaga toner",
       "Ingen ljudrutt hittades",
-      "SoundCurrent behöver en virtuell ljudslutpunkt för att styra din uppspelning och installerar ingen själv. Installera en virtuell ljuddrivrutin från tillverkarens webbplats och starta sedan om Windows."
+      "SoundCurrent behöver en virtuell ljudslutpunkt för att styra din uppspelning och installerar ingen själv. Installera en virtuell ljuddrivrutin från tillverkarens webbplats och starta sedan om Windows.",
+      "Donera",
+      "Tillåt en verklig utgång som uppspelningskälla",
+      "Användning utan virtuell ljuddrivrutin: välj en ledig utgång utan något anslutet, inställd på 48 kHz. Allt som ansluts till den spelar också upp det obearbetade ljudet."
     ],
     "da": [
       "Dansk",
@@ -4893,7 +4941,10 @@
       "Stemme",
       "Vis svage toner",
       "Ingen lydrute fundet",
-      "SoundCurrent har brug for et virtuelt lydendepunkt for at dirigere din afspilning og installerer ikke selv noget. Installér en virtuel lyddriver fra producentens websted, og genstart derefter Windows."
+      "SoundCurrent har brug for et virtuelt lydendepunkt for at dirigere din afspilning og installerer ikke selv noget. Installér en virtuel lyddriver fra producentens websted, og genstart derefter Windows.",
+      "Donér",
+      "Tillad en rigtig udgang som afspilningskilde",
+      "Brug uden en virtuel lyddriver: vælg en ledig udgang uden noget tilsluttet, indstillet til 48 kHz. Alt, der tilsluttes den, afspiller også den ubehandlede lyd."
     ],
     "nb": [
       "Norsk bokmål",
@@ -5181,7 +5232,10 @@
       "Stemme",
       "Vis svake toner",
       "Ingen lydrute funnet",
-      "SoundCurrent trenger et virtuelt lydendepunkt for å styre avspillingen din, og installerer ikke selv noe. Installer en virtuell lyddriver fra produsentens nettsted, og start deretter Windows på nytt."
+      "SoundCurrent trenger et virtuelt lydendepunkt for å styre avspillingen din, og installerer ikke selv noe. Installer en virtuell lyddriver fra produsentens nettsted, og start deretter Windows på nytt.",
+      "Doner",
+      "Tillat en fysisk utgang som avspillingskilde",
+      "Bruk uten en virtuell lyddriver: velg en ledig utgang uten noe tilkoblet, satt til 48 kHz. Alt som kobles til den, spiller også av den ubehandlede lyden."
     ],
     "fi": [
       "Suomi",
@@ -5469,7 +5523,10 @@
       "Ääni",
       "Näytä hiljaiset sävelet",
       "Äänireittiä ei löytynyt",
-      "SoundCurrent tarvitsee virtuaalisen äänipäätepisteen toiston ohjaamiseen, eikä se asenna sellaista. Asenna virtuaalinen äänilaiteohjain valmistajan verkkosivustolta ja käynnistä sitten Windows uudelleen."
+      "SoundCurrent tarvitsee virtuaalisen äänipäätepisteen toiston ohjaamiseen, eikä se asenna sellaista. Asenna virtuaalinen äänilaiteohjain valmistajan verkkosivustolta ja käynnistä sitten Windows uudelleen.",
+      "Lahjoita",
+      "Salli todellinen lähtö toiston lähteeksi",
+      "Käyttö ilman virtuaalista ääniajuria: valitse vapaa lähtö, johon ei ole kytketty mitään ja jonka taajuus on 48 kHz. Kaikki siihen kytketty toistaa myös käsittelemättömän äänen."
     ],
     "ro": [
       "Română",
@@ -5757,7 +5814,10 @@
       "Voce",
       "Afișează notele slabe",
       "Nu s-a găsit nicio rută audio",
-      "SoundCurrent are nevoie de un punct final audio virtual pentru a direcționa redarea și nu instalează niciunul. Instalați un driver audio virtual de pe site-ul producătorului său, apoi reporniți Windows."
+      "SoundCurrent are nevoie de un punct final audio virtual pentru a direcționa redarea și nu instalează niciunul. Instalați un driver audio virtual de pe site-ul producătorului său, apoi reporniți Windows.",
+      "Donează",
+      "Permite o ieșire reală ca sursă de redare",
+      "Utilizare fără un driver audio virtual: alegeți o ieșire liberă, fără nimic conectat, setată la 48 kHz. Orice dispozitiv conectat la ea va reda și sunetul neprocesat."
     ],
     "hu": [
       "Magyar",
@@ -6045,7 +6105,10 @@
       "Hang",
       "Halk hangok megjelenítése",
       "Nem található hangútvonal",
-      "A SoundCurrentnek virtuális hangvégpontra van szüksége a lejátszás átirányításához, és nem telepít ilyet. Telepítsen virtuális hangillesztőprogramot a gyártó webhelyéről, majd indítsa újra a Windowst."
+      "A SoundCurrentnek virtuális hangvégpontra van szüksége a lejátszás átirányításához, és nem telepít ilyet. Telepítsen virtuális hangillesztőprogramot a gyártó webhelyéről, majd indítsa újra a Windowst.",
+      "Adományozás",
+      "Valódi kimenet engedélyezése lejátszási forrásként",
+      "Használat virtuális hangillesztő nélkül: válasszon egy szabad, 48 kHz-re állított kimenetet, amelyhez semmi sincs csatlakoztatva. Minden, amit hozzá csatlakoztat, a feldolgozatlan hangot is lejátssza."
     ],
     "ar": [
       "العربية",
@@ -6333,7 +6396,10 @@
       "صوت",
       "إظهار النغمات الهادئة",
       "لم يتم العثور على مسار صوتي",
-      "يحتاج SoundCurrent إلى نقطة نهاية صوتية افتراضية لتوجيه التشغيل، ولا يقوم بتثبيت أي منها. ثبّت برنامج تشغيل صوت افتراضي من موقع الشركة المصنّعة له، ثم أعد تشغيل Windows."
+      "يحتاج SoundCurrent إلى نقطة نهاية صوتية افتراضية لتوجيه التشغيل، ولا يقوم بتثبيت أي منها. ثبّت برنامج تشغيل صوت افتراضي من موقع الشركة المصنّعة له، ثم أعد تشغيل Windows.",
+      "تبرّع",
+      "السماح بمخرج حقيقي كمصدر للتشغيل",
+      "للاستخدام دون برنامج تشغيل صوت افتراضي: اختر مخرجًا احتياطيًا غير موصول به شيء ومضبوطًا على 48 kHz. أي جهاز يوصل به سيشغّل الصوت غير المعالَج أيضًا."
     ],
     "he": [
       "עברית",
@@ -6621,7 +6687,10 @@
       "קול",
       "הצג תווים שקטים",
       "לא נמצא נתיב שמע",
-      "SoundCurrent זקוק לנקודת קצה שמע וירטואלית כדי לנתב את ההשמעה, והוא אינו מתקין כזו. התקינו דרייבר שמע וירטואלי מאתר היצרן שלו ולאחר מכן הפעילו מחדש את Windows."
+      "SoundCurrent זקוק לנקודת קצה שמע וירטואלית כדי לנתב את ההשמעה, והוא אינו מתקין כזו. התקינו דרייבר שמע וירטואלי מאתר היצרן שלו ולאחר מכן הפעילו מחדש את Windows.",
+      "תרומה",
+      "לאפשר יציאה אמיתית כמקור ההשמעה",
+      "שימוש ללא מנהל התקן שמע וירטואלי: בחרו יציאה פנויה שלא מחובר אליה דבר, המוגדרת ל-48 kHz. כל מה שיחובר אליה ישמיע גם את הצליל הלא מעובד."
     ],
     "fa": [
       "فارسی",
@@ -6909,7 +6978,10 @@
       "صدا",
       "نمایش نت‌های ضعیف",
       "مسیر صوتی پیدا نشد",
-      "SoundCurrent برای هدایت پخش صدا به یک نقطه پایانی صوتی مجازی نیاز دارد و خودش چیزی نصب نمی‌کند. یک درایور صوتی مجازی را از وب‌سایت سازنده‌اش نصب کنید و سپس Windows را دوباره راه‌اندازی کنید."
+      "SoundCurrent برای هدایت پخش صدا به یک نقطه پایانی صوتی مجازی نیاز دارد و خودش چیزی نصب نمی‌کند. یک درایور صوتی مجازی را از وب‌سایت سازنده‌اش نصب کنید و سپس Windows را دوباره راه‌اندازی کنید.",
+      "کمک مالی",
+      "اجازه دادن به خروجی واقعی به‌عنوان منبع پخش",
+      "استفاده بدون درایور صوتی مجازی: یک خروجی آزاد که چیزی به آن وصل نیست و روی 48 kHz تنظیم شده انتخاب کنید. هر چیزی که به آن وصل شود صدای پردازش‌نشده را هم پخش می‌کند."
     ],
     "zh-Hans": [
       "简体中文",
@@ -7197,7 +7269,10 @@
       "人声",
       "显示较弱的音符",
       "未找到音频路由",
-      "SoundCurrent 需要一个虚拟音频端点来路由播放，且自身不会安装。请从其制造商的网站安装虚拟音频驱动程序，然后重启 Windows。"
+      "SoundCurrent 需要一个虚拟音频端点来路由播放，且自身不会安装。请从其制造商的网站安装虚拟音频驱动程序，然后重启 Windows。",
+      "捐赠",
+      "允许将实体输出用作播放源",
+      "无需虚拟音频驱动程序即可使用：选择一个未连接任何设备且设置为 48 kHz 的闲置输出。插入该输出的任何设备也会播放未经处理的声音。"
     ],
     "zh-Hant": [
       "繁體中文",
@@ -7485,7 +7560,10 @@
       "人聲",
       "顯示較弱的音符",
       "找不到音訊路由",
-      "SoundCurrent 需要一個虛擬音訊端點來路由播放，且本身不會安裝。請從其製造商的網站安裝虛擬音訊驅動程式，然後重新啟動 Windows。"
+      "SoundCurrent 需要一個虛擬音訊端點來路由播放，且本身不會安裝。請從其製造商的網站安裝虛擬音訊驅動程式，然後重新啟動 Windows。",
+      "贊助",
+      "允許將實體輸出用作播放來源",
+      "不需虛擬音訊驅動程式即可使用：選擇一個未連接任何裝置且設定為 48 kHz 的閒置輸出。插入該輸出的任何裝置也會播放未經處理的聲音。"
     ],
     "ja": [
       "日本語",
@@ -7773,7 +7851,10 @@
       "ボーカル",
       "小さい音も表示",
       "オーディオルートが見つかりません",
-      "SoundCurrent は再生を中継するために仮想オーディオエンドポイントを必要とし、インストールは行いません。提供元のウェブサイトから仮想オーディオドライバーをインストールし、Windows を再起動してください。"
+      "SoundCurrent は再生を中継するために仮想オーディオエンドポイントを必要とし、インストールは行いません。提供元のウェブサイトから仮想オーディオドライバーをインストールし、Windows を再起動してください。",
+      "寄付する",
+      "実際の出力を再生ソースとして許可する",
+      "仮想オーディオドライバーなしで使う場合：何も接続されておらず、48 kHz に設定された空き出力を選んでください。そこに接続した機器では、未処理の音も再生されます。"
     ],
     "ko": [
       "한국어",
@@ -8061,7 +8142,10 @@
       "보컬",
       "작은 음 표시",
       "오디오 경로를 찾을 수 없음",
-      "SoundCurrent는 재생을 라우팅하려면 가상 오디오 엔드포인트가 필요하며, 이를 직접 설치하지 않습니다. 제조사 웹사이트에서 가상 오디오 드라이버를 설치한 다음 Windows를 다시 시작하세요."
+      "SoundCurrent는 재생을 라우팅하려면 가상 오디오 엔드포인트가 필요하며, 이를 직접 설치하지 않습니다. 제조사 웹사이트에서 가상 오디오 드라이버를 설치한 다음 Windows를 다시 시작하세요.",
+      "후원하기",
+      "실제 출력을 재생 소스로 허용",
+      "가상 오디오 드라이버 없이 사용: 아무것도 연결되지 않고 48 kHz로 설정된 여분의 출력을 선택하세요. 그 출력에 연결한 장치에서는 처리되지 않은 소리도 재생됩니다."
     ],
     "hi": [
       "हिन्दी",
@@ -8349,7 +8433,10 @@
       "आवाज़",
       "धीमे स्वर दिखाएँ",
       "कोई ऑडियो मार्ग नहीं मिला",
-      "SoundCurrent को आपके प्लेबैक को रूट करने के लिए एक वर्चुअल ऑडियो एंडपॉइंट की आवश्यकता होती है, और यह उसे इंस्टॉल नहीं करता। निर्माता की वेबसाइट से वर्चुअल ऑडियो ड्राइवर इंस्टॉल करें, फिर Windows को पुनः प्रारंभ करें।"
+      "SoundCurrent को आपके प्लेबैक को रूट करने के लिए एक वर्चुअल ऑडियो एंडपॉइंट की आवश्यकता होती है, और यह उसे इंस्टॉल नहीं करता। निर्माता की वेबसाइट से वर्चुअल ऑडियो ड्राइवर इंस्टॉल करें, फिर Windows को पुनः प्रारंभ करें।",
+      "दान करें",
+      "असली आउटपुट को प्लेबैक स्रोत के रूप में अनुमति दें",
+      "वर्चुअल ऑडियो ड्राइवर के बिना उपयोग: 48 kHz पर सेट ऐसा खाली आउटपुट चुनें जिससे कुछ भी जुड़ा न हो। उसमें लगाया गया कोई भी उपकरण बिना प्रोसेस की गई ध्वनि भी बजाएगा।"
     ],
     "id": [
       "Bahasa Indonesia",
@@ -8637,7 +8724,10 @@
       "Suara",
       "Tampilkan nada pelan",
       "Rute audio tidak ditemukan",
-      "SoundCurrent memerlukan titik akhir audio virtual untuk mengarahkan pemutaran Anda dan tidak memasangnya sendiri. Pasang driver audio virtual dari situs web pembuatnya, lalu mulai ulang Windows."
+      "SoundCurrent memerlukan titik akhir audio virtual untuk mengarahkan pemutaran Anda dan tidak memasangnya sendiri. Pasang driver audio virtual dari situs web pembuatnya, lalu mulai ulang Windows.",
+      "Donasi",
+      "Izinkan keluaran fisik sebagai sumber pemutaran",
+      "Untuk digunakan tanpa driver audio virtual: pilih keluaran cadangan yang tidak tersambung ke apa pun dan disetel ke 48 kHz. Apa pun yang dicolokkan ke sana juga memutar suara yang belum diproses."
     ],
     "vi": [
       "Tiếng Việt",
@@ -8925,7 +9015,10 @@
       "Giọng hát",
       "Hiển thị nốt nhỏ",
       "Không tìm thấy tuyến âm thanh",
-      "SoundCurrent cần một điểm cuối âm thanh ảo để định tuyến phát lại và không tự cài đặt nó. Hãy cài đặt trình điều khiển âm thanh ảo từ trang web của nhà sản xuất, rồi khởi động lại Windows."
+      "SoundCurrent cần một điểm cuối âm thanh ảo để định tuyến phát lại và không tự cài đặt nó. Hãy cài đặt trình điều khiển âm thanh ảo từ trang web của nhà sản xuất, rồi khởi động lại Windows.",
+      "Quyên góp",
+      "Cho phép dùng ngõ ra thật làm nguồn phát",
+      "Dùng khi không có trình điều khiển âm thanh ảo: chọn một ngõ ra trống, không cắm thiết bị nào, đặt ở 48 kHz. Mọi thiết bị cắm vào đó cũng sẽ phát âm thanh chưa xử lý."
     ],
     "th": [
       "ไทย",
@@ -9213,7 +9306,10 @@
       "เสียงร้อง",
       "แสดงโน้ตเบา",
       "ไม่พบเส้นทางเสียง",
-      "SoundCurrent ต้องใช้เอนด์พอยต์เสียงเสมือนเพื่อกำหนดเส้นทางการเล่นเสียงของคุณ และจะไม่ติดตั้งให้เอง โปรดติดตั้งไดรเวอร์เสียงเสมือนจากเว็บไซต์ของผู้ผลิต แล้วรีสตาร์ท Windows"
+      "SoundCurrent ต้องใช้เอนด์พอยต์เสียงเสมือนเพื่อกำหนดเส้นทางการเล่นเสียงของคุณ และจะไม่ติดตั้งให้เอง โปรดติดตั้งไดรเวอร์เสียงเสมือนจากเว็บไซต์ของผู้ผลิต แล้วรีสตาร์ท Windows",
+      "บริจาค",
+      "อนุญาตให้ใช้เอาต์พุตจริงเป็นแหล่งเล่นเสียง",
+      "สำหรับใช้งานโดยไม่มีไดรเวอร์เสียงเสมือน: เลือกเอาต์พุตว่างที่ไม่มีอะไรเสียบอยู่และตั้งไว้ที่ 48 kHz อุปกรณ์ที่เสียบเข้ากับช่องนั้นจะเล่นเสียงที่ยังไม่ประมวลผลด้วย"
     ],
     "sw": [
       "Kiswahili",
@@ -9501,7 +9597,10 @@
       "Sauti",
       "Onyesha noti hafifu",
       "Njia ya sauti haijapatikana",
-      "SoundCurrent inahitaji sehemu ya mwisho ya sauti pepe ili kuelekeza uchezaji wako, na haisakinishi. Sakinisha kiendeshi cha sauti pepe kutoka tovuti ya mtengenezaji wake, kisha anzisha upya Windows."
+      "SoundCurrent inahitaji sehemu ya mwisho ya sauti pepe ili kuelekeza uchezaji wako, na haisakinishi. Sakinisha kiendeshi cha sauti pepe kutoka tovuti ya mtengenezaji wake, kisha anzisha upya Windows.",
+      "Changia",
+      "Ruhusu pato halisi kuwa chanzo cha uchezaji",
+      "Kwa matumizi bila kiendeshi cha sauti pepe: chagua pato la ziada lisilounganishwa na kitu, lililowekwa kuwa 48 kHz. Chochote kitakachochomekwa hapo pia kitacheza sauti isiyochakatwa."
     ],
     "nn": [
       "Norsk nynorsk",
@@ -9789,7 +9888,10 @@
       "Stemme",
       "Vis svake tonar",
       "Ingen lydrute funnen",
-      "SoundCurrent treng eit virtuelt lydendepunkt for å styre avspelinga di, og installerer ikkje sjølv noko. Installer ein virtuell lyddrivar frå nettstaden til produsenten, og start deretter Windows på nytt."
+      "SoundCurrent treng eit virtuelt lydendepunkt for å styre avspelinga di, og installerer ikkje sjølv noko. Installer ein virtuell lyddrivar frå nettstaden til produsenten, og start deretter Windows på nytt.",
+      "Doner",
+      "Tillat ein fysisk utgang som avspelingskjelde",
+      "Bruk utan ein virtuell lyddrivar: vel ein ledig utgang utan noko tilkopla, sett til 48 kHz. Alt som blir kopla til han, spelar òg av den ubehandla lyden."
     ]
   },
   "requiredCompleteLocales": [

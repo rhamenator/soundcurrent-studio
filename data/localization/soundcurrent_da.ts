@@ -277,6 +277,10 @@ Vil du slette den alligevel?</translation>
       <translation>Alle undertyper</translation>
     </message>
     <message>
+      <source>Allow a real output as the playback source</source>
+      <translation>Tillad en rigtig udgang som afspilningskilde</translation>
+    </message>
+    <message>
       <source>Also remove VB-CABLE (uses its official remover; restart needed)</source>
       <translation>Fjern også VB-CABLE (bruger dens officielle fjernelsesværktøj; genstart kræves)</translation>
     </message>
@@ -1295,6 +1299,11 @@ Vil du slette den alligevel?</translation>
       <source>Display sensitivity</source>
       <translation>Visningsfølsomhed</translation>
       <extracomment>Displayed dynamic range in dB. Does not change hardware microphone gain.</extracomment>
+    </message>
+    <message>
+      <source>Donate</source>
+      <translation>Donér</translation>
+      <extracomment>Button that opens a web page to give money to support development of this program.</extracomment>
     </message>
     <message>
       <source>Double-click an empty spot on the graph to add a band there.</source>
@@ -4518,6 +4527,10 @@ Vil du slette den alligevel?</translation>
     <message>
       <source>Use the selected profile for this equipment.</source>
       <translation>Brug den valgte profil til dette udstyr.</translation>
+    </message>
+    <message>
+      <source>Use without a virtual audio driver: choose a spare output with nothing connected, set to 48 kHz. Anything plugged into it also plays the unprocessed sound.</source>
+      <translation>Brug uden en virtuel lyddriver: vælg en ledig udgang uden noget tilsluttet, indstillet til 48 kHz. Alt, der tilsluttes den, afspiller også den ubehandlede lyd.</translation>
     </message>
     <message>
       <source>User imported relative frequency response; specify microphone orientation / serial, or speaker measurement conditions before use.</source>

@@ -277,6 +277,10 @@ Unataka kuifuta hata hivyo?</translation>
       <translation>Aina ndogo zote</translation>
     </message>
     <message>
+      <source>Allow a real output as the playback source</source>
+      <translation>Ruhusu pato halisi kuwa chanzo cha uchezaji</translation>
+    </message>
+    <message>
       <source>Also remove VB-CABLE (uses its official remover; restart needed)</source>
       <translation>Ondoa pia VB-CABLE (hutumia kiondoa rasmi chake; inahitaji kuwasha upya)</translation>
     </message>
@@ -1295,6 +1299,11 @@ Unataka kuifuta hata hivyo?</translation>
       <source>Display sensitivity</source>
       <translation>Unyeti wa mwonekano</translation>
       <extracomment>Displayed dynamic range in dB. Does not change hardware microphone gain.</extracomment>
+    </message>
+    <message>
+      <source>Donate</source>
+      <translation>Changia</translation>
+      <extracomment>Button that opens a web page to give money to support development of this program.</extracomment>
     </message>
     <message>
       <source>Double-click an empty spot on the graph to add a band there.</source>
@@ -4518,6 +4527,10 @@ Unataka kuifuta hata hivyo?</translation>
     <message>
       <source>Use the selected profile for this equipment.</source>
       <translation>Tumia wasifu uliochaguliwa kwa kifaa hiki.</translation>
+    </message>
+    <message>
+      <source>Use without a virtual audio driver: choose a spare output with nothing connected, set to 48 kHz. Anything plugged into it also plays the unprocessed sound.</source>
+      <translation>Kwa matumizi bila kiendeshi cha sauti pepe: chagua pato la ziada lisilounganishwa na kitu, lililowekwa kuwa 48 kHz. Chochote kitakachochomekwa hapo pia kitacheza sauti isiyochakatwa.</translation>
     </message>
     <message>
       <source>User imported relative frequency response; specify microphone orientation / serial, or speaker measurement conditions before use.</source>

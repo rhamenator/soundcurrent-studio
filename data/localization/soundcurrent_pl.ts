@@ -277,6 +277,10 @@ Czy na pewno chcesz go usunąć?</translation>
       <translation>Wszystkie podtypy</translation>
     </message>
     <message>
+      <source>Allow a real output as the playback source</source>
+      <translation>Zezwalaj na rzeczywiste wyjście jako źródło odtwarzania</translation>
+    </message>
+    <message>
       <source>Also remove VB-CABLE (uses its official remover; restart needed)</source>
       <translation>Usuń także VB-CABLE (używa oficjalnego narzędzia usuwania; wymagane ponowne uruchomienie)</translation>
     </message>
@@ -1295,6 +1299,11 @@ Czy na pewno chcesz go usunąć?</translation>
       <source>Display sensitivity</source>
       <translation>Czułość wyświetlania</translation>
       <extracomment>Displayed dynamic range in dB. Does not change hardware microphone gain.</extracomment>
+    </message>
+    <message>
+      <source>Donate</source>
+      <translation>Wesprzyj</translation>
+      <extracomment>Button that opens a web page to give money to support development of this program.</extracomment>
     </message>
     <message>
       <source>Double-click an empty spot on the graph to add a band there.</source>
@@ -4518,6 +4527,10 @@ Czy na pewno chcesz go usunąć?</translation>
     <message>
       <source>Use the selected profile for this equipment.</source>
       <translation>Użyj wybranego profilu dla tego urządzenia.</translation>
+    </message>
+    <message>
+      <source>Use without a virtual audio driver: choose a spare output with nothing connected, set to 48 kHz. Anything plugged into it also plays the unprocessed sound.</source>
+      <translation>Do użycia bez wirtualnego sterownika audio: wybierz wolne wyjście bez podłączonych urządzeń, ustawione na 48 kHz. Wszystko, co zostanie do niego podłączone, będzie też odtwarzać nieprzetworzony dźwięk.</translation>
     </message>
     <message>
       <source>User imported relative frequency response; specify microphone orientation / serial, or speaker measurement conditions before use.</source>

@@ -277,6 +277,10 @@ Chcete ho aj tak zmazať?</translation>
       <translation>Všetky podtypy</translation>
     </message>
     <message>
+      <source>Allow a real output as the playback source</source>
+      <translation>Povoliť skutočný výstup ako zdroj prehrávania</translation>
+    </message>
+    <message>
       <source>Also remove VB-CABLE (uses its official remover; restart needed)</source>
       <translation>Odstrániť aj VB-CABLE (použije oficiálny odinštalátor; je potrebný reštart)</translation>
     </message>
@@ -1295,6 +1299,11 @@ Chcete ho aj tak zmazať?</translation>
       <source>Display sensitivity</source>
       <translation>Citlivosť zobrazenia</translation>
       <extracomment>Displayed dynamic range in dB. Does not change hardware microphone gain.</extracomment>
+    </message>
+    <message>
+      <source>Donate</source>
+      <translation>Prispieť</translation>
+      <extracomment>Button that opens a web page to give money to support development of this program.</extracomment>
     </message>
     <message>
       <source>Double-click an empty spot on the graph to add a band there.</source>
@@ -4518,6 +4527,10 @@ Chcete ho aj tak zmazať?</translation>
     <message>
       <source>Use the selected profile for this equipment.</source>
       <translation>Použiť vybraný profil pre toto zariadenie.</translation>
+    </message>
+    <message>
+      <source>Use without a virtual audio driver: choose a spare output with nothing connected, set to 48 kHz. Anything plugged into it also plays the unprocessed sound.</source>
+      <translation>Použitie bez virtuálneho zvukového ovládača: vyberte voľný výstup, ku ktorému nie je nič pripojené, nastavený na 48 kHz. Všetko, čo k nemu pripojíte, bude prehrávať aj nespracovaný zvuk.</translation>
     </message>
     <message>
       <source>User imported relative frequency response; specify microphone orientation / serial, or speaker measurement conditions before use.</source>

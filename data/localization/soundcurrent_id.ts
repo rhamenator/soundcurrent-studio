@@ -277,6 +277,10 @@ Apakah Anda tetap ingin menghapusnya?</translation>
       <translation>Semua subjenis</translation>
     </message>
     <message>
+      <source>Allow a real output as the playback source</source>
+      <translation>Izinkan keluaran fisik sebagai sumber pemutaran</translation>
+    </message>
+    <message>
       <source>Also remove VB-CABLE (uses its official remover; restart needed)</source>
       <translation>Hapus juga VB-CABLE (memakai penghapus resminya; perlu mulai ulang)</translation>
     </message>
@@ -1295,6 +1299,11 @@ Apakah Anda tetap ingin menghapusnya?</translation>
       <source>Display sensitivity</source>
       <translation>Sensitivitas tampilan</translation>
       <extracomment>Displayed dynamic range in dB. Does not change hardware microphone gain.</extracomment>
+    </message>
+    <message>
+      <source>Donate</source>
+      <translation>Donasi</translation>
+      <extracomment>Button that opens a web page to give money to support development of this program.</extracomment>
     </message>
     <message>
       <source>Double-click an empty spot on the graph to add a band there.</source>
@@ -4518,6 +4527,10 @@ Apakah Anda tetap ingin menghapusnya?</translation>
     <message>
       <source>Use the selected profile for this equipment.</source>
       <translation>Gunakan profil yang dipilih untuk perangkat ini.</translation>
+    </message>
+    <message>
+      <source>Use without a virtual audio driver: choose a spare output with nothing connected, set to 48 kHz. Anything plugged into it also plays the unprocessed sound.</source>
+      <translation>Untuk digunakan tanpa driver audio virtual: pilih keluaran cadangan yang tidak tersambung ke apa pun dan disetel ke 48 kHz. Apa pun yang dicolokkan ke sana juga memutar suara yang belum diproses.</translation>
     </message>
     <message>
       <source>User imported relative frequency response; specify microphone orientation / serial, or speaker measurement conditions before use.</source>

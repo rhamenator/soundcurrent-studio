@@ -277,6 +277,10 @@ Bạn vẫn muốn xóa không?</translation>
       <translation>Tất cả loại phụ</translation>
     </message>
     <message>
+      <source>Allow a real output as the playback source</source>
+      <translation>Cho phép dùng ngõ ra thật làm nguồn phát</translation>
+    </message>
+    <message>
       <source>Also remove VB-CABLE (uses its official remover; restart needed)</source>
       <translation>Gỡ cả VB-CABLE (dùng trình gỡ chính thức của nó; cần khởi động lại)</translation>
     </message>
@@ -1295,6 +1299,11 @@ Bạn vẫn muốn xóa không?</translation>
       <source>Display sensitivity</source>
       <translation>Độ nhạy hiển thị</translation>
       <extracomment>Displayed dynamic range in dB. Does not change hardware microphone gain.</extracomment>
+    </message>
+    <message>
+      <source>Donate</source>
+      <translation>Quyên góp</translation>
+      <extracomment>Button that opens a web page to give money to support development of this program.</extracomment>
     </message>
     <message>
       <source>Double-click an empty spot on the graph to add a band there.</source>
@@ -4518,6 +4527,10 @@ Bạn vẫn muốn xóa không?</translation>
     <message>
       <source>Use the selected profile for this equipment.</source>
       <translation>Dùng hồ sơ đã chọn cho thiết bị này.</translation>
+    </message>
+    <message>
+      <source>Use without a virtual audio driver: choose a spare output with nothing connected, set to 48 kHz. Anything plugged into it also plays the unprocessed sound.</source>
+      <translation>Dùng khi không có trình điều khiển âm thanh ảo: chọn một ngõ ra trống, không cắm thiết bị nào, đặt ở 48 kHz. Mọi thiết bị cắm vào đó cũng sẽ phát âm thanh chưa xử lý.</translation>
     </message>
     <message>
       <source>User imported relative frequency response; specify microphone orientation / serial, or speaker measurement conditions before use.</source>

@@ -277,6 +277,10 @@ Do you want to delete it anyway?</source>
       <translation>सभी उपप्रकार</translation>
     </message>
     <message>
+      <source>Allow a real output as the playback source</source>
+      <translation>असली आउटपुट को प्लेबैक स्रोत के रूप में अनुमति दें</translation>
+    </message>
+    <message>
       <source>Also remove VB-CABLE (uses its official remover; restart needed)</source>
       <translation>VB-CABLE भी हटाएँ (इसके आधिकारिक रिमूवर का उपयोग करता है; पुनः आरंभ आवश्यक है)</translation>
     </message>
@@ -1295,6 +1299,11 @@ Do you want to delete it anyway?</source>
       <source>Display sensitivity</source>
       <translation>दृश्य संवेदनशीलता</translation>
       <extracomment>Displayed dynamic range in dB. Does not change hardware microphone gain.</extracomment>
+    </message>
+    <message>
+      <source>Donate</source>
+      <translation>दान करें</translation>
+      <extracomment>Button that opens a web page to give money to support development of this program.</extracomment>
     </message>
     <message>
       <source>Double-click an empty spot on the graph to add a band there.</source>
@@ -4518,6 +4527,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Use the selected profile for this equipment.</source>
       <translation>इस उपकरण के लिए चुनी गई प्रोफ़ाइल का उपयोग करें।</translation>
+    </message>
+    <message>
+      <source>Use without a virtual audio driver: choose a spare output with nothing connected, set to 48 kHz. Anything plugged into it also plays the unprocessed sound.</source>
+      <translation>वर्चुअल ऑडियो ड्राइवर के बिना उपयोग: 48 kHz पर सेट ऐसा खाली आउटपुट चुनें जिससे कुछ भी जुड़ा न हो। उसमें लगाया गया कोई भी उपकरण बिना प्रोसेस की गई ध्वनि भी बजाएगा।</translation>
     </message>
     <message>
       <source>User imported relative frequency response; specify microphone orientation / serial, or speaker measurement conditions before use.</source>

@@ -277,6 +277,10 @@ Do you want to delete it anyway?</source>
       <translation>すべてのサブタイプ</translation>
     </message>
     <message>
+      <source>Allow a real output as the playback source</source>
+      <translation>実際の出力を再生ソースとして許可する</translation>
+    </message>
+    <message>
       <source>Also remove VB-CABLE (uses its official remover; restart needed)</source>
       <translation>VB-CABLE も削除する（公式の削除ツールを使用します。再起動が必要です）</translation>
     </message>
@@ -1295,6 +1299,11 @@ Do you want to delete it anyway?</source>
       <source>Display sensitivity</source>
       <translation>表示感度</translation>
       <extracomment>Displayed dynamic range in dB. Does not change hardware microphone gain.</extracomment>
+    </message>
+    <message>
+      <source>Donate</source>
+      <translation>寄付する</translation>
+      <extracomment>Button that opens a web page to give money to support development of this program.</extracomment>
     </message>
     <message>
       <source>Double-click an empty spot on the graph to add a band there.</source>
@@ -4518,6 +4527,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Use the selected profile for this equipment.</source>
       <translation>この機器に選択したプロファイルを使用します。</translation>
+    </message>
+    <message>
+      <source>Use without a virtual audio driver: choose a spare output with nothing connected, set to 48 kHz. Anything plugged into it also plays the unprocessed sound.</source>
+      <translation>仮想オーディオドライバーなしで使う場合：何も接続されておらず、48 kHz に設定された空き出力を選んでください。そこに接続した機器では、未処理の音も再生されます。</translation>
     </message>
     <message>
       <source>User imported relative frequency response; specify microphone orientation / serial, or speaker measurement conditions before use.</source>

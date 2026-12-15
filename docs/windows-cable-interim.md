@@ -23,6 +23,13 @@ driver source and its separate installer remain preserved; see the
   shortcuts that version placed in the application folder and Start menu. The
   driver itself, if installed, is left alone.
 
+## Without any virtual driver
+
+With **Allow a real output as the playback source** turned on, a spare output
+(active in Windows, nothing connected, 48 kHz) can serve as the playback source.
+At least one other output is needed for the processed sound. The source takes
+the previous default output's level in decibels, and returns it on quit.
+
 ## Building
 
 Run `scripts/build-windows.ps1 -QtPrefix C:\Qt\6.12.0\msvc2022_64`. No
