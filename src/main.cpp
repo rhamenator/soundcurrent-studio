@@ -147,6 +147,7 @@ namespace {
 constexpr auto kSink = "soundcurrent_studio";
 constexpr auto kOutput = "soundcurrent_studio_output";
 constexpr auto kMicSource = "soundcurrent_studio_mic";
+constexpr auto kPinnedOutputKey = "pinnedOutput";
 constexpr auto kMicInput = "soundcurrent_studio_mic_input";
 constexpr int kMinBands = 5;
 constexpr int kDefaultBands = 15;
@@ -3124,6 +3125,11 @@ public:
         connect(&calibration_, qOverload<int, QProcess::ExitStatus>(&QProcess::finished), this,
                 [this](int code, QProcess::ExitStatus status) { finishCalibration(code, status); });
         connect(outputCombo_, &QComboBox::currentIndexChanged, this, [this] { outputChanged(); });
+        // Choosing Automatic while a pinned device is unplugged does not change
+        // the index, so clear the pin on any explicit choice.
+        connect(outputCombo_, &QComboBox::activated, this, [this] {
+            QSettings().setValue(kPinnedOutputKey, outputCombo_->currentData().toString());
+        });
         connect(presetCombo_, &QComboBox::currentIndexChanged, this, [this] { presetChanged(); });
         connect(speakerCombo_, &QComboBox::currentIndexChanged, this, [this] {
             const auto savedProfile = speakerCombo_->currentData(Qt::UserRole + 2).toByteArray();
@@ -5142,7 +5148,9 @@ private:
 #endif
         try {
             const auto latest = devices();
-            const auto selectedName = outputCombo_->currentData().toString();
+            // The saved pin is the source of truth, so a pinned device that is
+            // unplugged and returns, or a restart, selects it again.
+            const auto selectedName = QSettings().value(kPinnedOutputKey).toString();
             QList<Device> added;
             for (const auto &device : latest) if (!knownNames_.contains(device.name)) added.append(device);
             const bool initial = knownNames_.isEmpty();
@@ -5295,6 +5303,7 @@ private:
     }
 
     void outputChanged() {
+        QSettings().setValue(kPinnedOutputKey, outputCombo_->currentData().toString());
         if (!power_->isChecked()) return;
         const auto desired = selectedDevice();
         if (desired.name.isEmpty() || desired.name == audio_.target()) return;
