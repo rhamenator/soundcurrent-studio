@@ -23,6 +23,28 @@ driver source and its separate installer remain preserved; see the
   shortcuts that version placed in the application folder and Start menu. The
   driver itself, if installed, is left alone.
 
+## Providing your own endpoint
+
+You are responsible for installing the virtual audio endpoint you use. In passing:
+the audio driver that comes with FxSound works as an endpoint once FxSound is
+installed. This is how it has been used with SoundCurrent so far:
+
+1. Install FxSound and restart Windows.
+2. Start FxSound, select your preferred hardware output in it, then quit the
+   FxSound equalizer from the menu on its tray icon.
+3. In SoundCurrent, choose the FxSound endpoint as the **Playback source**.
+
+FxSound does not need to be running to keep using the same endpoint; that is how
+it is meant to work. To change the hardware output, start FxSound again, select
+the new output, and quit it from its tray menu. FxSound starts with Windows once
+installed, and it has no setting of its own to stop that. If SoundCurrent starts
+with Windows, turn FxSound off in Windows settings (Settings > Apps > Startup)
+so the two do not compete.
+
+This manual step goes away once SoundCurrent has its own signed driver, which can
+do the work automatically; that depends on the project being able to pay for
+driver signing.
+
 ## Without any virtual driver
 
 With **Allow a real output as the playback source** turned on, a spare output

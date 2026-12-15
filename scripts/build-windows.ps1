@@ -2,12 +2,14 @@
 # Windows PowerShell 5.1 misreads this file's UTF-8 text; CI also uses PowerShell 7.
 #Requires -Version 7
 param([Parameter(Mandatory=$true)][string]$QtPrefix,
-      [ValidateSet('Cable','Native')][string]$AudioRoute = 'Cable',
+      [ValidateSet('Standard','Native','Cable')][string]$AudioRoute = 'Standard',
       [string]$SignedDriverPackage,
       [string]$SignedDriverManager,
       [switch]$UnofficialTestMode,
       [string]$Nsis = 'C:\Program Files (x86)\NSIS\makensis.exe')
 $ErrorActionPreference = 'Stop'
+# 'Cable' is the deprecated name of the Standard build. No VB-CABLE is bundled, downloaded or installed.
+if ($AudioRoute -eq 'Cable') { Write-Warning "-AudioRoute Cable is deprecated: building Standard."; $AudioRoute = 'Standard' }
 $ProgressPreference = 'SilentlyContinue'
 $root = Split-Path $PSScriptRoot -Parent
 Push-Location $root
