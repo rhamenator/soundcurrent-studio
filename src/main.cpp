@@ -29,6 +29,7 @@
 #include "update_panel.h"
 #include "undo_redo.h"
 #include "automatic_output.h"
+#include "support_link.h"
 #include "startup_controls.h"
 #include "audio_buffering_panel.h"
 #include "equipment_display_text.h"
@@ -2353,6 +2354,7 @@ public:
             auto *dialogLayout = new QVBoxLayout(settingsDialog_);
             settingsScroll->setObjectName("applicationSettingsScroll");
             dialogLayout->addWidget(settingsScroll, 1);
+            dialogLayout->addWidget(donateButton("settingsDonate"), 0, Qt::AlignHCenter);
             auto *closeSettings = new QPushButton(SC_TR("Close"));
             closeSettings->setObjectName("applicationSettingsClose");
             dialogLayout->addWidget(closeSettings);
@@ -2429,7 +2431,7 @@ public:
         // The commands stay on one line. When a narrow window or a long translation hides some,
         // arrows at either end scroll them back and forth.
         auto *commands=new CommandStrip({openStudio,saveStudio,openAll,saveAll,saveAllAs,undoAll,redoAll,resetAll});commands->setObjectName("applicationCommands");
-        auto *openSettings=new QPushButton(SC_TR("Settings"));openSettings->setObjectName("openApplicationSettings");openSettings->setToolTip(SC_TR("Output, buffering, appearance, language, startup and updates"));connect(openSettings,&QPushButton::clicked,this,[this]{showSettings();});commandRow->addWidget(commands,1);commandRow->addWidget(openSettings);commandRow->addWidget(updateNow);commandRow->addWidget(quit);appActionLayout->addLayout(commandRow);
+        auto *openSettings=new QPushButton(SC_TR("Settings"));openSettings->setObjectName("openApplicationSettings");openSettings->setToolTip(SC_TR("Output, buffering, appearance, language, startup and updates"));connect(openSettings,&QPushButton::clicked,this,[this]{showSettings();});commandRow->addWidget(commands,1);commandRow->addWidget(donateButton("donate"));commandRow->addWidget(openSettings);commandRow->addWidget(updateNow);commandRow->addWidget(quit);appActionLayout->addLayout(commandRow);
         appActionLayout_=appActionLayout;
         auto *processingHeader=new QWidget;processingHeader_=processingHeader;processingHeader->setObjectName("processingHeader");auto *processingHeaderLayout=new QHBoxLayout(processingHeader);processingHeaderLayout->setContentsMargins(6,0,6,0);
         processingHeaderLayout->addWidget(studio_->automaticHeadroomControl());processingHeaderLayout->addWidget(studio_->bypassControl());
@@ -3191,7 +3193,7 @@ public:
         connect(frequencyBox_, &QDoubleSpinBox::valueChanged, this, [this] { detailChanged(); });
         connect(gainBox_, &QDoubleSpinBox::valueChanged, this, [this] { detailChanged(); });
         connect(qBox_, &QDoubleSpinBox::valueChanged, this, [this] { detailChanged(); });
-        curve_->onSelect = [this](int index) { selectBand(index); };
+        curve_->onSelect = [this](int index) { selectBand(index); revealBand(index); };
         curve_->onAdd = [this](double frequency, double gain) { addBand(frequency, gain); };
         curve_->onMove = [this](int index, double frequency, double gain) {
             if (index < 0 || index >= bands_.size()) return;
@@ -3509,6 +3511,10 @@ public:
         if(!bandScroll_->viewport()->rect().intersects(last))qFatal("Band 16 cannot be reached by scrolling");
         if(curve_->geometry()!=curveGeometry || outputGain_->geometry()!=outputGeometry){qWarning()<<"Curve"<<curveGeometry<<curve_->geometry()<<"output gain"<<outputGeometry<<outputGain_->geometry();qFatal("Band-count change moved unrelated controls");}
         bar->setValue(0);countBox_->setValue(31);QCoreApplication::processEvents();fitBandControls();QCoreApplication::processEvents();
+        if(bar->maximum()>0){const int chosen=selected_;const auto shown=[this](int i){const auto *b=frequencyButtons_[i];return bandScroll_->viewport()->rect().contains(QRect(b->mapTo(bandScroll_->viewport(),QPoint()),b->size()));};
+            bar->setValue(0);curve_->onSelect(30);QCoreApplication::processEvents();if(!shown(30))qFatal("Selecting the last band on the graph does not scroll to it");
+            curve_->onSelect(0);QCoreApplication::processEvents();if(!shown(0))qFatal("Selecting the first band on the graph does not scroll to it");
+            selectBand(chosen);bar->setValue(0);QCoreApplication::processEvents();}
         {   int column=kMinBandColumn;auto *row=bandScroll_->widget()->layout();for(int i=0;i<row->count();++i)column=std::max(column,row->itemAt(i)->minimumSize().width()+row->spacing());for(auto *caption:frequencyButtons_)column=std::max(column,caption->fontMetrics().horizontalAdvance(caption->text())+kBandCaptionPadding);
             const int visible=bandScroll_->width()-2*bandScroll_->frameWidth();
             if((visible<31*column)!=(bandScroll_->horizontalScrollBar()->maximum()>0))qFatal("31 bands scroll sideways when they fit, or do not when they do not fit");
@@ -4196,6 +4202,7 @@ private:
             tray_->setToolTip(QStringLiteral("SoundCurrent Studio · ") + (on ? SC_TR("Equalizer on") : SC_TR("Equalizer off")));
         });
         menu->addSeparator();
+        menu->addAction(QStringLiteral("\u2764\uFE0F ") + SC_TR("Donate"), this, [] { openDonationPage(); });
         menu->addAction(SC_TR("Quit SoundCurrent Studio"), qApp, [] { qApp->quit(); });
         tray_->setContextMenu(menu);
         connect(tray_, &QSystemTrayIcon::activated, this, [this](QSystemTrayIcon::ActivationReason reason) {
@@ -4446,6 +4453,28 @@ private:
         curve_->setBands(bands_, selected_);
         curve_->setCorrection(speakerCorrection());
         fitBandControls();
+    }
+
+    // A band picked on the graph may be outside the sideways band strip: bring it to the middle.
+    void revealBand(int index) {
+        if (index < 0 || index >= int(frequencyButtons_.size()) || !bandScroll_->widget()) return;
+        const auto *button = frequencyButtons_[index];
+        const int centre = button->mapTo(bandScroll_->widget(), button->rect().center()).x();
+        auto *bar = bandScroll_->horizontalScrollBar();
+        const int width = bandScroll_->viewport()->width(), half = button->width() / 2;
+        if (centre - half >= bar->value() && centre + half <= bar->value() + width) return;
+        bar->setValue(centre - width / 2);
+    }
+
+    static void openDonationPage() { QDesktopServices::openUrl(QUrl(QString::fromLatin1(kDonationUrl))); }
+    // Borderless; the heart is added here so translators only translate the word.
+    QPushButton *donateButton(const char *name) {
+        auto *button = new QPushButton(QStringLiteral("\u2764\uFE0F ") + SC_TR("Donate"));
+        button->setObjectName(name);
+        button->setProperty("donate", true);
+        button->setAutoDefault(false);
+        connect(button, &QPushButton::clicked, this, [] { openDonationPage(); });
+        return button;
     }
 
     void selectBand(int index) {
@@ -5048,9 +5077,39 @@ private:
     QStringList loopbackSourceIds_;
 #endif
     QComboBox *loopbackCombo_ = nullptr;
+#ifdef Q_OS_WIN
+    // A small local record of what routing saw, written only when it changes. It is for problems
+    // that depend on someone's own devices, such as a newly plugged one not being followed.
+    void logRouting() {
+        try {
+            const auto text = [](const std::wstring &value) { return QString::fromStdWString(value); };
+            QString state = QStringLiteral("on=%1 default=%2 source=%3 target=%4 choice=%5")
+                .arg(power_->isChecked()).arg(text(soundcurrent::windowsDefaultOutputId()), audio_.source(),
+                     audio_.target(), outputCombo_->currentData().toString());
+            for (const auto &d : soundcurrent::windowsAudioEndpoints(false))
+                state += QStringLiteral("\n  %1 [%2] channels=%3 software=%4 managed=%5")
+                    .arg(text(d.name), text(d.id)).arg(d.channels).arg(d.softwareDevice).arg(d.virtualCable || d.soundCurrent);
+            if (state == routingState_) return;
+            routingState_ = state;
+            const QDir folder(QStandardPaths::writableLocation(QStandardPaths::AppLocalDataLocation));
+            if (!folder.mkpath(QStringLiteral("."))) return;
+            const auto path = folder.filePath(QStringLiteral("routing.log"));
+            if (QFileInfo(path).size() > 256 * 1024) {
+                QFile::remove(path + QStringLiteral(".old"));
+                QFile::rename(path, path + QStringLiteral(".old"));
+            }
+            QFile file(path);
+            if (!file.open(QIODevice::Append | QIODevice::Text)) return;
+            file.write((QDateTime::currentDateTime().toString(Qt::ISODateWithMs) + ' ' + state + '\n').toUtf8());
+        } catch (const std::exception &) {}
+    }
+    QString routingState_;
+#endif
+
     void refreshDevices() {
 #ifdef Q_OS_WIN
         try { refreshLoopbackSources(); } catch (const std::exception &) {}
+        logRouting();
 #endif
         try {
             const auto latest = devices();

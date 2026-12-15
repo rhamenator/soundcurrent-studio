@@ -1297,6 +1297,11 @@ Vil du slette den alligevel?</translation>
       <extracomment>Displayed dynamic range in dB. Does not change hardware microphone gain.</extracomment>
     </message>
     <message>
+      <source>Donate</source>
+      <translation>Donér</translation>
+      <extracomment>Button that opens a web page to give money to support development of this program.</extracomment>
+    </message>
+    <message>
       <source>Double-click an empty spot on the graph to add a band there.</source>
       <translation>Dobbeltklik på et tomt sted i grafen for at tilføje et bånd der.</translation>
     </message>

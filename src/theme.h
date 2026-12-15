@@ -568,10 +568,13 @@ public:
                                            selection-background-color: @accentFill; selection-color: @onAccentFill; }
         QHeaderView::section { background: @control; color: @text; border: 1px solid @border; padding: 4px; }
         QSlider::groove:vertical { background: @groove; width: 7px; border-radius: 3px; }
-        QSlider::handle:vertical { background: @handle; height: 16px; margin: 0 -6px; border-radius: 8px; }
+        QSlider::handle:vertical { background: @handle; height: 22px; margin: 0 -4px; border-radius: 7px; }
         QSlider::groove:horizontal { background: @groove; height: 7px; border-radius: 3px; }
-        QSlider::handle:horizontal { background: @handle; width: 16px; margin: -6px 0; border-radius: 8px; }
+        QSlider::handle:horizontal { background: @handle; width: 22px; margin: -4px 0; border-radius: 7px; }
         QSlider::handle:disabled { background: @disabledText; }
+        QPushButton[donate="true"] { background: transparent; border: 1px solid transparent; }
+        QPushButton[donate="true"]:hover { background: @controlHover; }
+        QPushButton[donate="true"]:focus { border-color: @accent; }
         QScrollArea { border: none; }
         QTabWidget::pane { border: none; }
         QTabBar::tab { background: @panel; border: 1px solid @border;

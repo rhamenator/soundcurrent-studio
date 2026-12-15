@@ -7,6 +7,13 @@
 - A driver that is already installed is not changed or removed. To remove it, follow "Manually remove VB-CABLE on Windows" in the README.
 - Versions before 1.3.21 include the VB-CABLE package. Use this version instead.
 
+## Also in this version
+
+- Slider knobs are narrower and longer, so they are no longer cut off at the sides.
+- Choosing a band on the response graph scrolls the band sliders to it.
+- A **Donate** button at the top, at the bottom of Settings and in the tray menu opens the project's one-time support page.
+- Windows: the app keeps a small routing log in `%LOCALAPPDATA%\SoundCurrent\soundcurrent-studio\routing.log` (device names and routing state, never sent anywhere). If a newly plugged USB device is not followed, that file shows what the app saw.
+
 ## Upgrade
 
 On Windows, once this release is signed, **Settings** offers **Install update**. You can also use **Quit**, then install 1.3.21 over the existing application. Settings, setups and custom profiles are retained.
