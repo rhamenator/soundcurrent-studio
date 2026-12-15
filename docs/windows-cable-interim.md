@@ -36,8 +36,10 @@ installed. This is how it has been used with SoundCurrent so far:
 
 FxSound does not need to be running to keep using the same endpoint; that is how
 it is meant to work. To change the hardware output, start FxSound again, select
-the new output, and quit it from its tray menu. If SoundCurrent starts with
-Windows, turn off FxSound's own start with Windows so the two do not compete.
+the new output, and quit it from its tray menu. FxSound starts with Windows once
+installed, and it has no setting of its own to stop that. If SoundCurrent starts
+with Windows, turn FxSound off in Windows settings (Settings > Apps > Startup)
+so the two do not compete.
 
 This manual step goes away once SoundCurrent has its own signed driver, which can
 do the work automatically; that depends on the project being able to pay for
