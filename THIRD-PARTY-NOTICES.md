@@ -38,9 +38,8 @@ https://learn.microsoft.com/en-us/cpp/windows/redistributing-visual-cpp-files
 
 ## VB-CABLE
 
-The optional standard signed VB-CABLE driver retains VB-Audio's separate
-license. See `packaging/windows/VB-CABLE-NOTICE.txt`. Paid second-cable packages
-are not bundled and must be obtained and installed separately by the user.
+VB-CABLE is not distributed with SoundCurrent. It is a separate proprietary
+product of VB-Audio, under that vendor's own license.
 
 ## Expanded equipment profile catalog
 

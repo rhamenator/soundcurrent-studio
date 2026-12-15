@@ -19,7 +19,11 @@ def load(path: pathlib.Path) -> dict:
         raise SystemExit(f"{path}: invalid installer hash")
     if not isinstance(value["commonPayload"], dict) or not value["commonPayload"]:
         raise SystemExit(f"{path}: common payload is empty")
-    if not isinstance(value["routePayload"], dict) or not value["routePayload"]:
+    if not isinstance(value["routePayload"], dict):
+        raise SystemExit(f"{path}: route payload is not an object")
+    # The cable installer ships nothing beyond the common payload; the native one
+    # must carry its driver package.
+    if value["audioRoute"] != "Cable" and not value["routePayload"]:
         raise SystemExit(f"{path}: route payload is empty")
     for name, digest in {**value["commonPayload"], **value["routePayload"]}.items():
         if pathlib.PurePosixPath(name).is_absolute() or ".." in pathlib.PurePosixPath(name).parts:

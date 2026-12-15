@@ -102,10 +102,13 @@ foreach($pack in $catalog.languages.PSObject.Properties){
 }
 $owned=@($owned | Sort-Object -Unique)
 $marker=$null;$shortcutMarker=$null;$steps=@()
+$legacyFiles=@('audio-setup.ps1','cable-setup.ps1','soundcurrent-cable-setup-guard.exe','VBCABLE_Driver_Pack45.zip','VB-CABLE-NOTICE.txt')
 try {
  foreach($expected in $expectations){
   New-ItemProperty $preferenceKey -Name InstallerLanguage -Value ([string]$expected.id) -PropertyType String -Force | Out-Null
   $candidate=if($steps.Count -eq 0 -and $InitialInstallerPath){$InitialInstallerPath}else{$InstallerPath}
+  # Plant an older setup's leftovers; the update below has to remove them.
+  if($steps.Count -eq 1){ foreach($old in $legacyFiles){ 'legacy' | Set-Content (Join-Path $directory $old) } }
   Execute $candidate '/S'
   Assert (Test-Path $uninstallKey) 'Product registration missing after install/update'
   $directory=Split-Path (Get-ItemProperty $uninstallKey).DisplayIcon -Parent
@@ -113,20 +116,16 @@ try {
   Assert (Test-Path $exe) 'Installed executable missing'
   Assert-InstallIntact $directory ('install or update step '+($steps.Count+1)+' ('+$expected.tag+')')
   # Verify cable route before any uninstaller can run. Native ownership release is excluded.
-  $helper=Get-Content -LiteralPath (Join-Path $directory 'audio-setup.ps1') -Raw -Encoding UTF8
-  Assert ($helper.Contains('soundcurrent-cable-setup-guard') -and !$helper.Contains('soundcurrent-driver-manager')) 'This lifecycle test requires the cable variant'
+  Assert (!(Test-Path (Join-Path $directory 'soundcurrent-driver-manager.exe'))) 'This lifecycle test requires the cable variant'
+  # No third-party cable package or helper ships, and an update removes what older setups left.
+  foreach($old in $legacyFiles){ Assert (!(Test-Path (Join-Path $directory $old))) ('Third-party cable file present: '+$old) }
   Assert ((Get-ItemPropertyValue $preferenceKey InstallerLocale) -ceq $expected.tag) 'Installer catalog tag was not persisted'
   Assert ((Get-ItemPropertyValue $preferenceKey InstallerLanguage) -eq [string]$expected.id) 'Numeric installer language was not persisted'
-  # Setup no longer creates the driver-setup shortcut (it only cleans an old one up), so it is owned but never current.
-  $current=@($expected.captions.PSObject.Properties | Where-Object {$_.Name -ne 'SCShortcutSetup'} | ForEach-Object {$_.Value})
+  # Setup creates no audio-setup or cable shortcuts (it only cleans old ones up), so they are owned but never current.
+  $current=@($expected.captions.PSObject.Properties | Where-Object {$_.Name -notin @('SCShortcutSetup','SCShortcutCableSettings')} | ForEach-Object {$_.Value})
   foreach($caption in $owned){
    $link=Join-Path $shortcutFolder ($caption+'.lnk')
    Assert ((Test-Path -LiteralPath $link) -eq ($current -contains $caption)) 'Missing current or stale localized shortcut'
-  }
-  foreach($action in @('SCShortcutCableSettings')){
-   $link=Read-ShortcutData (Join-Path $shortcutFolder ($expected.captions.$action+'.lnk'))
-   Assert ($link.TargetPath.EndsWith('\WindowsPowerShell\v1.0\powershell.exe',[StringComparison]::OrdinalIgnoreCase)) 'Helper shortcut target mismatch'
-   Assert ($link.Arguments.Contains('-Language "'+$expected.tag+'"')) 'Helper shortcut locale argument mismatch'
   }
   if(!$marker){
    New-Item $settings -Force | Out-Null

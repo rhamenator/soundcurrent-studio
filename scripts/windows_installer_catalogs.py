@@ -119,29 +119,24 @@ def export(destination, product):
         for route, driver, checkbox in [('cable', 'VB-CABLE', None),
                                          ('native', 'SoundCurrent Audio', 'SCInstallNative')]:
             captions = {'SCWelcome': format_value(translations['SCWelcomeInstall'], product) + '\r\n\r\n' + translations['SCWelcomeQuit'],
-                        'SCSetupFailedAppInstalled': format_values(translations['SCSetupFailedAppInstalled'], (driver, product, 'Audio driver setup')),
-                        'SCSetupRetryProgress': format_value(translations['SCSetupRetryProgress'], driver),
                         'SCQuitBeforeUpdate': format_value(translations['SCQuitBeforeUpdate'], product),
                         'SCQuitBeforeUninstall': format_value(translations['SCQuitBeforeUninstall'], product),
                         'SCConnectAudio': translations['SCConnectAudio'],
                         'SCSetupAudio': product if route == 'cable' else format_names(translations['SCSetupAudio'], driver, product),
                         }
             if route == 'native':
+                captions['SCSetupFailedAppInstalled'] = format_values(translations['SCSetupFailedAppInstalled'], (driver, product, 'Audio driver setup'))
+                captions['SCSetupRetryProgress'] = format_value(translations['SCSetupRetryProgress'], driver)
                 captions['SCInstallDriver'] = translations[checkbox]
                 captions['SCDriverCheckFailed'] = format_value(translations['SCDriverCheckFailed'], translations['SCSetupAction'])
                 captions['SCNativeRemovalFailed'] = translations['SCNativeRemovalFailed']
                 captions['SCNativeSetupProgress'] = format_value(translations['SCNativeSetupProgress'], driver)
                 captions['SCNativeRouting'] = translations['SCNativeRouting']
                 captions['SCNativePresent'] = translations['SCNativePresent']
-                captions['SCRemoveCable'] = translations['SCRemoveCable']
                 captions['SCNativeApproval'] = translations['SCNativeApproval']
                 captions['SCSharedDriverNotice'] = translations['SCSharedDriverNotice']
             if route == 'cable':
-                captions['SCCableRemovalFailed'] = translations['SCCableRemovalFailed']
-                captions['SCCableSetupProgress'] = format_value(translations['SCCableSetupProgress'], driver)
                 captions['SCCableRouting'] = translations['SCCableRouting']
-                captions['SCCablePresent'] = format_value(translations['SCCablePresent'], translations['SCQuitAction'])
-                captions['SCCableRestart'] = translations['SCCableRestart']
             shortcuts = {key: translations[key] for key in ('SCShortcutUninstall', 'SCShortcutSetup', 'SCShortcutCableSettings')}
             for value in shortcuts.values():
                 validate_shortcut_name(value)
@@ -197,6 +192,7 @@ def activate_languages(text, product, captions, route):
             raise ValueError('Localized shortcut names collide')
         if row['tag'] != 'en':
             localized.update(pack['nsisEscaped'])
+        if row['tag'] != 'en' and route == 'native':
             localized['SCSetupFailedAppInstalled'] = nsis_escape(pack['localizedSetupFailure'])
         for name, value in localized.items():
             lines.append('LangString ' + name + ' ' + str(row['windowsLanguageId']) + ' "' + value + '"')

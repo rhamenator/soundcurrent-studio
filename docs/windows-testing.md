@@ -93,16 +93,9 @@ It backs up the Windows registry settings before the desktop check and
 restores them after successful exit. Use only disposable test settings; on failure it leaves
 the app running so its state can be inspected.
 
-`tests/windows_installer_smoke.ps1 -InstallerPath <setup.exe>` checks the
-interactive installer in a signed-in independent clone. With the default
-`-CableState Present`, it verifies detection and skipping of an existing
-standard cable. After explicitly removing the driver and rebooting that
-clone, use `-CableState Missing` to verify the default offer and opting out.
-It checks visible vendor notices and the retry shortcut. By default, it opts
-out without installing or removing any driver. On the independent clone,
-`-CableState Missing -InstallDriver` exercises the real install step: manually
-approve UAC, click Install Driver, and acknowledge the restart notices. Also
-check cancelling elevation and restarting after a successful install.
+The cable-route installer ships no third-party driver.
+`tests/windows_installer_locale_lifecycle.ps1` checks on an independent clone
+that install and update leave no VB-CABLE package, helper or shortcut behind.
 
 ## Check on real Windows hardware
 
@@ -150,8 +143,7 @@ refusal, unowned-driver uninstall and unchanged physical/third-party audio
 identities. These checks passed on `soundcurrent-win11-dev`. They do not prove
 successful installation or removal of a signed SoundCurrent kernel driver.
 
-The older `windows_installer_smoke.ps1` covers the previously shipped VB-CABLE
-installer. The detailed current evidence and remaining gates are in
+The detailed current evidence and remaining gates are in
 `native/windows/virtual-driver/verification-2026-10-06.json` and
 `IMPLEMENTATION-STATUS.md`.
 

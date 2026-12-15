@@ -51,9 +51,14 @@ class Activation(unittest.TestCase):
             self.assertIn('"InstallerLocale" "$SCLocaleTag"',text)
             self.assertIn('nsDialogs::SetRTL $(^RTL)',text)
             helpers=[line for line in text.splitlines() if '-File "' in line and ('audio-setup.ps1' in line or 'cable-setup.ps1' in line)]
-            self.assertGreaterEqual(len(helpers),4)
+            # The cable installer ships no setup helper at all.
+            if route=='cable': self.assertEqual(helpers,[])
+            else: self.assertGreaterEqual(len(helpers),4)
             for line in helpers: self.assertIn('-Language "$SCLocaleTag"',line)
-            self.assertIn('StrCpy $InstallDriver 0 ; Silent app updates never install/elevate a driver.',text)
+            if route=='native': self.assertIn('StrCpy $InstallDriver 0 ; Silent app updates never install/elevate a driver.',text)
+            else:
+                for bundled in ('CABLE_ZIP','File "/oname=VBCABLE','cable-setup.ps1"\n  File','native-fetch-vbcable','VB-CABLE-NOTICE.txt"\n  File'):
+                    self.assertNotIn(bundled,text)
 
     def test_generated_text_under_cp1252_default(self):
         # Model a Windows default independently of this host's UTF-8 mode.
@@ -84,7 +89,7 @@ class Activation(unittest.TestCase):
             for tag,variants in self.captions['languages'].items():
                 pack=variants[route]
                 names.update(pack['shortcutCaptions'].values())
-                if tag!='en':
+                if tag!='en' and route=='native':
                     self.assertIn(installer.nsis_escape(pack['localizedSetupFailure']),text)
             for name in names:
                 instruction='  Delete "$SMPROGRAMS\\'+PRODUCT+'\\'+installer.nsis_escape(name)+'.lnk"'
@@ -93,7 +98,7 @@ class Activation(unittest.TestCase):
             # The cable installer no longer creates an audio-driver setup shortcut; only the native one does.
             for key in ('SCShortcutUninstall',)+(('SCShortcutSetup',) if route=='native' else ()):
                 self.assertIn('CreateShortcut "$SMPROGRAMS\\'+PRODUCT+'\\$('+key+').lnk"',text)
-            if route=='cable': self.assertIn('CreateShortcut "$SMPROGRAMS\\'+PRODUCT+'\\$(SCShortcutCableSettings).lnk"',text)
+            if route=='cable': self.assertNotIn('CreateShortcut "$SMPROGRAMS\\'+PRODUCT+'\\$(SCShortcutCableSettings).lnk"',text)
             self.assertIn('CreateShortcut "$DESKTOP\\'+PRODUCT+'.lnk"',text)
 
     def test_activation_checkout_line_endings(self):
@@ -119,13 +124,13 @@ class Activation(unittest.TestCase):
         compiler=shutil.which('makensis')
         if not compiler: self.skipTest('NSIS compiler unavailable')
         stage=self.folder/'stage';stage.mkdir(exist_ok=True)
-        names=[STEM+'.exe','setup-localization.ps1','setup-translations.json','soundcurrent-cable-setup-guard.exe','soundcurrent-driver-manager.exe','soundcurrent-route-guardian.exe','Qt6Core.dll','msvcp140.dll','vcruntime140.dll','concrt140.dll','soundcurrentvad.inf','soundcurrentvad.sys','soundcurrentvad.cat','cable.zip']
+        names=[STEM+'.exe','setup-localization.ps1','setup-translations.json','soundcurrent-driver-manager.exe','soundcurrent-route-guardian.exe','Qt6Core.dll','msvcp140.dll','vcruntime140.dll','concrt140.dll','soundcurrentvad.inf','soundcurrentvad.sys','soundcurrentvad.cat']
         for name in names: (stage/name).write_bytes(b'Inert compile fixture, never execute')
         manifest=self.folder/'uninstall.nsh';manifest.write_text('; Inert compile fixture\n',encoding='utf-8')
         for source in sorted((ROOT/'packaging/windows').glob('*.nsi')):
             generated=self.folder/('compiled-'+source.name)
             installer.generate_installer(source,generated,PRODUCT,self.captions,activate=True)
-            defines={'APP_EXE':stage/(STEM+'.exe'),'OUTPUT':self.folder/(source.stem+'.exe'),'SOURCE_ROOT':ROOT,'DLL_DIR':stage,'UNINSTALL_PAYLOAD':manifest,'CABLE_ZIP':stage/'cable.zip','DRIVER_DIR':stage}
+            defines={'APP_EXE':stage/(STEM+'.exe'),'OUTPUT':self.folder/(source.stem+'.exe'),'SOURCE_ROOT':ROOT,'DLL_DIR':stage,'UNINSTALL_PAYLOAD':manifest,'DRIVER_DIR':stage}
             prefix='/' if sys.platform=='win32' else '-'
             args=[compiler,prefix+'INPUTCHARSET','UTF8',prefix+'V2']+[prefix+'D'+key+'='+str(value) for key,value in defines.items()]+[str(generated)]
             result=subprocess.run(args,capture_output=True,text=True)
