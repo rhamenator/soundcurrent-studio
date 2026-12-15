@@ -22,7 +22,7 @@ Unicode true
 !endif
 
 !ifndef APP_VERSION
-  !define APP_VERSION "1.3.21"
+  !define APP_VERSION "1.3.22"
 !endif
 
 Var StageRoot
