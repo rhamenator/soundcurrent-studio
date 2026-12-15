@@ -277,6 +277,10 @@ Přesto chcete soubor smazat?</translation>
       <translation>Všechny podtypy</translation>
     </message>
     <message>
+      <source>Allow a real output as the playback source</source>
+      <translation>Povolit skutečný výstup jako zdroj přehrávání</translation>
+    </message>
+    <message>
       <source>Also remove VB-CABLE (uses its official remover; restart needed)</source>
       <translation>Odebrat také VB-CABLE (použije oficiální odinstalátor; je nutný restart)</translation>
     </message>
@@ -4523,6 +4527,10 @@ Přesto chcete soubor smazat?</translation>
     <message>
       <source>Use the selected profile for this equipment.</source>
       <translation>Použít vybraný profil pro toto zařízení.</translation>
+    </message>
+    <message>
+      <source>Use without a virtual audio driver: choose a spare output with nothing connected, set to 48 kHz. Anything plugged into it also plays the unprocessed sound.</source>
+      <translation>Použití bez virtuálního zvukového ovladače: vyberte volný výstup, ke kterému není nic připojeno, nastavený na 48 kHz. Vše, co k němu připojíte, bude přehrávat i nezpracovaný zvuk.</translation>
     </message>
     <message>
       <source>User imported relative frequency response; specify microphone orientation / serial, or speaker measurement conditions before use.</source>

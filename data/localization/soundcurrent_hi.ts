@@ -277,6 +277,10 @@ Do you want to delete it anyway?</source>
       <translation>सभी उपप्रकार</translation>
     </message>
     <message>
+      <source>Allow a real output as the playback source</source>
+      <translation>असली आउटपुट को प्लेबैक स्रोत के रूप में अनुमति दें</translation>
+    </message>
+    <message>
       <source>Also remove VB-CABLE (uses its official remover; restart needed)</source>
       <translation>VB-CABLE भी हटाएँ (इसके आधिकारिक रिमूवर का उपयोग करता है; पुनः आरंभ आवश्यक है)</translation>
     </message>
@@ -4523,6 +4527,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Use the selected profile for this equipment.</source>
       <translation>इस उपकरण के लिए चुनी गई प्रोफ़ाइल का उपयोग करें।</translation>
+    </message>
+    <message>
+      <source>Use without a virtual audio driver: choose a spare output with nothing connected, set to 48 kHz. Anything plugged into it also plays the unprocessed sound.</source>
+      <translation>वर्चुअल ऑडियो ड्राइवर के बिना उपयोग: 48 kHz पर सेट ऐसा खाली आउटपुट चुनें जिससे कुछ भी जुड़ा न हो। उसमें लगाया गया कोई भी उपकरण बिना प्रोसेस की गई ध्वनि भी बजाएगा।</translation>
     </message>
     <message>
       <source>User imported relative frequency response; specify microphone orientation / serial, or speaker measurement conditions before use.</source>

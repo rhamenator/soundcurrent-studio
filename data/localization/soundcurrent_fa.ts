@@ -277,6 +277,10 @@ Do you want to delete it anyway?</source>
       <translation>همه زیرنوع‌ها</translation>
     </message>
     <message>
+      <source>Allow a real output as the playback source</source>
+      <translation>اجازه دادن به خروجی واقعی به‌عنوان منبع پخش</translation>
+    </message>
+    <message>
       <source>Also remove VB-CABLE (uses its official remover; restart needed)</source>
       <translation>VB-CABLE هم حذف شود (از ابزار رسمی حذف آن استفاده می‌شود؛ راه‌اندازی مجدد لازم است)</translation>
     </message>
@@ -4523,6 +4527,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Use the selected profile for this equipment.</source>
       <translation>از نمایهٔ انتخاب‌شده برای این تجهیزات استفاده کنید.</translation>
+    </message>
+    <message>
+      <source>Use without a virtual audio driver: choose a spare output with nothing connected, set to 48 kHz. Anything plugged into it also plays the unprocessed sound.</source>
+      <translation>استفاده بدون درایور صوتی مجازی: یک خروجی آزاد که چیزی به آن وصل نیست و روی 48 kHz تنظیم شده انتخاب کنید. هر چیزی که به آن وصل شود صدای پردازش‌نشده را هم پخش می‌کند.</translation>
     </message>
     <message>
       <source>User imported relative frequency response; specify microphone orientation / serial, or speaker measurement conditions before use.</source>

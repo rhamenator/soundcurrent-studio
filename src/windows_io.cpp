@@ -8,6 +8,9 @@
 #include <audioclient.h>
 #include <endpointvolume.h>
 #include <mmdeviceapi.h>
+#include <propidl.h>
+#include <propkeydef.h>
+#include <functiondiscoverykeys_devpkey.h>
 #include <wrl/client.h>
 #include <algorithm>
 #include <chrono>
@@ -56,6 +59,33 @@ void copyVolume(const std::wstring &from, const std::wstring &to) {
     checked(b->SetMasterVolumeLevelScalar(level, nullptr), "Set output level");
     checked(b->SetMute(muted, nullptr), "Set output mute");
 }
+// A real output used as the playback source, rather than a virtual audio driver.
+bool physicalEndpoint(const std::wstring &id) {
+    ComPtr<IPropertyStore> properties;
+    if (FAILED(endpoint(id)->OpenPropertyStore(STGM_READ, properties.GetAddressOf()))) return false;
+    PROPVARIANT bus;
+    PropVariantInit(&bus);
+    bool physical = false;
+    if (SUCCEEDED(properties->GetValue(PKEY_Device_EnumeratorName, &bus)) && bus.vt == VT_LPWSTR) {
+        const std::wstring name = bus.pwszVal;
+        physical = name != L"ROOT" && name != L"SWD";
+    }
+    PropVariantClear(&bus);
+    return physical;
+}
+// The same level in decibels, as near as the target's range allows: the same
+// slider percentage can be much louder or quieter on a different device.
+void matchLevel(const std::wstring &from, const std::wstring &to) {
+    auto a = volume(from), b = volume(to);
+    float scalar = 1, level = 0, low = 0, high = 0, step = 0; BOOL muted = FALSE;
+    checked(a->GetMasterVolumeLevelScalar(&scalar), "Read output level");
+    checked(a->GetMasterVolumeLevel(&level), "Read output level");
+    checked(a->GetMute(&muted), "Read output mute");
+    checked(b->GetVolumeRange(&low, &high, &step), "Read output level");
+    if (scalar <= 0) checked(b->SetMasterVolumeLevelScalar(0, nullptr), "Set output level");
+    else checked(b->SetMasterVolumeLevel((std::min)((std::max)(level, low), high), nullptr), "Set output level");
+    checked(b->SetMute(muted, nullptr), "Set output mute");
+}
 // Windows exposes default endpoint reads publicly but still uses this COM ABI
 // for writes. Only SetDefaultEndpoint is called. Failure leaves an actionable
 // error; acquisition rolls back each role already changed. ABI reference:
@@ -94,7 +124,10 @@ WindowsRouteLease::WindowsRouteLease(bool capture, const std::wstring &cableId,
         if (originals_[i] == cable_) originals_[i] = fallback_;
     }
     if (prepareRecovery) prepareRecovery(originals_);
-    if (volume_) copyVolume(fallback_, cable_);
+    if (volume_) {
+        if (!capture_ && physicalEndpoint(cable_)) matchLevel(originals_[1], cable_);
+        else copyVolume(fallback_, cable_);
+    }
     int changed = 0;
     try { for (; changed < 3; ++changed) setDefault(cable_, changed); }
     catch (...) {
@@ -109,7 +142,11 @@ bool windowsRestoreOwnedRoute(bool capture, const std::wstring &owned,
     try {
         Apartment apartment;
         if (copyPlaybackVolume && !capture && windowsDefaultEndpointId(false) == owned)
-            try { copyVolume(owned, fallback); } catch (...) { restored = false; }
+            try {
+                if (!physicalEndpoint(owned)) copyVolume(owned, fallback);
+                else try { matchLevel(owned, originals[1]); }
+                     catch (...) { matchLevel(owned, fallback); }
+            } catch (...) { restored = false; }
         for (int i = 0; i < 3; ++i) {
             try {
                 if (windowsDefaultEndpointId(capture, i) != owned) continue;

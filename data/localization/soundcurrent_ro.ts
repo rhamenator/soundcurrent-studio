@@ -277,6 +277,10 @@ Doriți să îl ștergeți totuși?</translation>
       <translation>Toate subtipurile</translation>
     </message>
     <message>
+      <source>Allow a real output as the playback source</source>
+      <translation>Permite o ieșire reală ca sursă de redare</translation>
+    </message>
+    <message>
       <source>Also remove VB-CABLE (uses its official remover; restart needed)</source>
       <translation>Elimină și VB-CABLE (folosește programul oficial de eliminare; este necesară repornirea)</translation>
     </message>
@@ -4523,6 +4527,10 @@ Doriți să îl ștergeți totuși?</translation>
     <message>
       <source>Use the selected profile for this equipment.</source>
       <translation>Folosește profilul selectat pentru acest echipament.</translation>
+    </message>
+    <message>
+      <source>Use without a virtual audio driver: choose a spare output with nothing connected, set to 48 kHz. Anything plugged into it also plays the unprocessed sound.</source>
+      <translation>Utilizare fără un driver audio virtual: alegeți o ieșire liberă, fără nimic conectat, setată la 48 kHz. Orice dispozitiv conectat la ea va reda și sunetul neprocesat.</translation>
     </message>
     <message>
       <source>User imported relative frequency response; specify microphone orientation / serial, or speaker measurement conditions before use.</source>

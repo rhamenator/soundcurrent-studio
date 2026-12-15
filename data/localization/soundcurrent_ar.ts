@@ -277,6 +277,10 @@ Do you want to delete it anyway?</source>
       <translation>كل الأنواع الفرعية</translation>
     </message>
     <message>
+      <source>Allow a real output as the playback source</source>
+      <translation>السماح بمخرج حقيقي كمصدر للتشغيل</translation>
+    </message>
+    <message>
       <source>Also remove VB-CABLE (uses its official remover; restart needed)</source>
       <translation>إزالة VB-CABLE أيضًا (باستخدام أداة الإزالة الرسمية؛ يلزم إعادة التشغيل)</translation>
     </message>
@@ -4523,6 +4527,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Use the selected profile for this equipment.</source>
       <translation>استخدم ملف التعريف المحدد لهذا الجهاز.</translation>
+    </message>
+    <message>
+      <source>Use without a virtual audio driver: choose a spare output with nothing connected, set to 48 kHz. Anything plugged into it also plays the unprocessed sound.</source>
+      <translation>للاستخدام دون برنامج تشغيل صوت افتراضي: اختر مخرجًا احتياطيًا غير موصول به شيء ومضبوطًا على 48 kHz. أي جهاز يوصل به سيشغّل الصوت غير المعالَج أيضًا.</translation>
     </message>
     <message>
       <source>User imported relative frequency response; specify microphone orientation / serial, or speaker measurement conditions before use.</source>

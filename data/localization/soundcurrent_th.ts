@@ -277,6 +277,10 @@ Do you want to delete it anyway?</source>
       <translation>ทุกประเภทย่อย</translation>
     </message>
     <message>
+      <source>Allow a real output as the playback source</source>
+      <translation>อนุญาตให้ใช้เอาต์พุตจริงเป็นแหล่งเล่นเสียง</translation>
+    </message>
+    <message>
       <source>Also remove VB-CABLE (uses its official remover; restart needed)</source>
       <translation>ลบ VB-CABLE ด้วย (ใช้ตัวถอนการติดตั้งอย่างเป็นทางการ; ต้องรีสตาร์ท)</translation>
     </message>
@@ -4523,6 +4527,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Use the selected profile for this equipment.</source>
       <translation>ใช้โปรไฟล์ที่เลือกกับอุปกรณ์นี้</translation>
+    </message>
+    <message>
+      <source>Use without a virtual audio driver: choose a spare output with nothing connected, set to 48 kHz. Anything plugged into it also plays the unprocessed sound.</source>
+      <translation>สำหรับใช้งานโดยไม่มีไดรเวอร์เสียงเสมือน: เลือกเอาต์พุตว่างที่ไม่มีอะไรเสียบอยู่และตั้งไว้ที่ 48 kHz อุปกรณ์ที่เสียบเข้ากับช่องนั้นจะเล่นเสียงที่ยังไม่ประมวลผลด้วย</translation>
     </message>
     <message>
       <source>User imported relative frequency response; specify microphone orientation / serial, or speaker measurement conditions before use.</source>

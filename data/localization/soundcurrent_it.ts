@@ -277,6 +277,10 @@ Vuoi eliminarlo comunque?</translation>
       <translation>Tutti i sottotipi</translation>
     </message>
     <message>
+      <source>Allow a real output as the playback source</source>
+      <translation>Consenti un’uscita reale come sorgente di riproduzione</translation>
+    </message>
+    <message>
       <source>Also remove VB-CABLE (uses its official remover; restart needed)</source>
       <translation>Rimuovi anche VB-CABLE (usa il suo programma di rimozione ufficiale; è necessario riavviare)</translation>
     </message>
@@ -4523,6 +4527,10 @@ Vuoi eliminarlo comunque?</translation>
     <message>
       <source>Use the selected profile for this equipment.</source>
       <translation>Usa il profilo selezionato per questa apparecchiatura.</translation>
+    </message>
+    <message>
+      <source>Use without a virtual audio driver: choose a spare output with nothing connected, set to 48 kHz. Anything plugged into it also plays the unprocessed sound.</source>
+      <translation>Uso senza driver audio virtuale: scegli un’uscita libera senza nulla collegato, impostata a 48 kHz. Qualsiasi dispositivo collegato riprodurrà anche l’audio non elaborato.</translation>
     </message>
     <message>
       <source>User imported relative frequency response; specify microphone orientation / serial, or speaker measurement conditions before use.</source>

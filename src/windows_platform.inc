@@ -15,19 +15,22 @@ QString soundCurrentOutput() {
 // that the user chose to capture with WASAPI render loopback. Empty means
 // Automatic: SoundCurrent Audio, then VB-CABLE.
 constexpr auto kLoopbackSourceKey = "loopbackSourceId";
+// Opt-in: also offer real outputs, for a spare one with nothing connected.
+constexpr auto kOutputAsSourceKey = "allowOutputAsPlaybackSource";
 // VB-CABLE's primary pair, which Automatic uses when SoundCurrent Audio is absent.
 bool automaticCable(const soundcurrent::AudioEndpoint &d) {
     return QString::fromStdWString(d.name).startsWith("CABLE Input (", Qt::CaseInsensitive);
 }
 std::vector<soundcurrent::AudioEndpoint> loopbackSourceCandidates() {
     auto all = soundcurrent::windowsAudioEndpoints(false);
-    // Only virtual audio drivers: capturing physical speakers would leave the
-    // processed audio nowhere to play. SoundCurrent's own endpoints and the
+    const bool outputs = QSettings().value(kOutputAsSourceKey, false).toBool();
+    // Virtual audio drivers, unless real outputs were allowed: capturing the speakers in use would
+    // leave the processed audio nowhere to play. SoundCurrent's own endpoints and the
     // VB-CABLE that Automatic uses are built-in routes rather than choices;
     // other virtual devices, including further VB-Audio cables, can be chosen.
-    std::erase_if(all, [](const auto &d) {
+    std::erase_if(all, [outputs](const auto &d) {
         return d.soundCurrent || d.soundCurrentMicFeed || d.soundCurrentMicCapture || automaticCable(d) ||
-               !d.softwareDevice || d.channels < 2;
+               (!d.softwareDevice && !outputs) || d.channels < 2;
     });
     return all;
 }

@@ -277,6 +277,10 @@ Mindenképp törölni szeretné?</translation>
       <translation>Minden altípus</translation>
     </message>
     <message>
+      <source>Allow a real output as the playback source</source>
+      <translation>Valódi kimenet engedélyezése lejátszási forrásként</translation>
+    </message>
+    <message>
       <source>Also remove VB-CABLE (uses its official remover; restart needed)</source>
       <translation>A VB-CABLE eltávolítása is (a hivatalos eltávolítót használja; újraindítás szükséges)</translation>
     </message>
@@ -4523,6 +4527,10 @@ A(z) %2 kilép, és megnyílik a telepítő. Telepíti most?</translation>
     <message>
       <source>Use the selected profile for this equipment.</source>
       <translation>A kijelölt profil használata ehhez az eszközhöz.</translation>
+    </message>
+    <message>
+      <source>Use without a virtual audio driver: choose a spare output with nothing connected, set to 48 kHz. Anything plugged into it also plays the unprocessed sound.</source>
+      <translation>Használat virtuális hangillesztő nélkül: válasszon egy szabad, 48 kHz-re állított kimenetet, amelyhez semmi sincs csatlakoztatva. Minden, amit hozzá csatlakoztat, a feldolgozatlan hangot is lejátssza.</translation>
     </message>
     <message>
       <source>User imported relative frequency response; specify microphone orientation / serial, or speaker measurement conditions before use.</source>

@@ -277,6 +277,10 @@ Do you want to delete it anyway?</source>
       <translation>모든 하위 유형</translation>
     </message>
     <message>
+      <source>Allow a real output as the playback source</source>
+      <translation>실제 출력을 재생 소스로 허용</translation>
+    </message>
+    <message>
       <source>Also remove VB-CABLE (uses its official remover; restart needed)</source>
       <translation>VB-CABLE도 제거(공식 제거 도구를 사용합니다. 다시 시작 필요)</translation>
     </message>
@@ -4523,6 +4527,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Use the selected profile for this equipment.</source>
       <translation>이 장비에 선택한 프로필을 사용합니다.</translation>
+    </message>
+    <message>
+      <source>Use without a virtual audio driver: choose a spare output with nothing connected, set to 48 kHz. Anything plugged into it also plays the unprocessed sound.</source>
+      <translation>가상 오디오 드라이버 없이 사용: 아무것도 연결되지 않고 48 kHz로 설정된 여분의 출력을 선택하세요. 그 출력에 연결한 장치에서는 처리되지 않은 소리도 재생됩니다.</translation>
     </message>
     <message>
       <source>User imported relative frequency response; specify microphone orientation / serial, or speaker measurement conditions before use.</source>

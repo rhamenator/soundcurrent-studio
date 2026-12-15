@@ -277,6 +277,10 @@ Do you want to delete it anyway?</source>
       <translation>Όλοι οι υποτύποι</translation>
     </message>
     <message>
+      <source>Allow a real output as the playback source</source>
+      <translation>Να επιτρέπεται πραγματική έξοδος ως πηγή αναπαραγωγής</translation>
+    </message>
+    <message>
       <source>Also remove VB-CABLE (uses its official remover; restart needed)</source>
       <translation>Κατάργηση και του VB-CABLE (χρησιμοποιεί το επίσημο πρόγραμμα κατάργησης· απαιτείται επανεκκίνηση)</translation>
     </message>
@@ -4523,6 +4527,10 @@ Do you want to delete it anyway?</source>
     <message>
       <source>Use the selected profile for this equipment.</source>
       <translation>Χρήση του επιλεγμένου προφίλ για αυτόν τον εξοπλισμό.</translation>
+    </message>
+    <message>
+      <source>Use without a virtual audio driver: choose a spare output with nothing connected, set to 48 kHz. Anything plugged into it also plays the unprocessed sound.</source>
+      <translation>Χρήση χωρίς εικονικό πρόγραμμα οδήγησης ήχου: επιλέξτε μια ελεύθερη έξοδο χωρίς τίποτα συνδεδεμένο, ρυθμισμένη στα 48 kHz. Ό,τι συνδεθεί σε αυτήν θα αναπαράγει και τον μη επεξεργασμένο ήχο.</translation>
     </message>
     <message>
       <source>User imported relative frequency response; specify microphone orientation / serial, or speaker measurement conditions before use.</source>

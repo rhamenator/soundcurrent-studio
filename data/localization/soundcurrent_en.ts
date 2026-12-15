@@ -277,6 +277,10 @@ Do you want to delete it anyway?</translation>
       <translation>All subtypes</translation>
     </message>
     <message>
+      <source>Allow a real output as the playback source</source>
+      <translation>Allow a real output as the playback source</translation>
+    </message>
+    <message>
       <source>Also remove VB-CABLE (uses its official remover; restart needed)</source>
       <translation>Also remove VB-CABLE (uses its official remover; restart needed)</translation>
     </message>
@@ -4523,6 +4527,10 @@ Do you want to delete it anyway?</translation>
     <message>
       <source>Use the selected profile for this equipment.</source>
       <translation>Use the selected profile for this equipment.</translation>
+    </message>
+    <message>
+      <source>Use without a virtual audio driver: choose a spare output with nothing connected, set to 48 kHz. Anything plugged into it also plays the unprocessed sound.</source>
+      <translation>Use without a virtual audio driver: choose a spare output with nothing connected, set to 48 kHz. Anything plugged into it also plays the unprocessed sound.</translation>
     </message>
     <message>
       <source>User imported relative frequency response; specify microphone orientation / serial, or speaker measurement conditions before use.</source>

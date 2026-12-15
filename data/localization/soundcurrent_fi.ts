@@ -277,6 +277,10 @@ Haluatko silti poistaa sen?</translation>
       <translation>Kaikki alatyypit</translation>
     </message>
     <message>
+      <source>Allow a real output as the playback source</source>
+      <translation>Salli todellinen lähtö toiston lähteeksi</translation>
+    </message>
+    <message>
       <source>Also remove VB-CABLE (uses its official remover; restart needed)</source>
       <translation>Poista myös VB-CABLE (käyttää sen virallista poistotyökalua; vaatii uudelleenkäynnistyksen)</translation>
     </message>
@@ -4523,6 +4527,10 @@ Haluatko silti poistaa sen?</translation>
     <message>
       <source>Use the selected profile for this equipment.</source>
       <translation>Käytä valittua profiilia tälle laitteelle.</translation>
+    </message>
+    <message>
+      <source>Use without a virtual audio driver: choose a spare output with nothing connected, set to 48 kHz. Anything plugged into it also plays the unprocessed sound.</source>
+      <translation>Käyttö ilman virtuaalista ääniajuria: valitse vapaa lähtö, johon ei ole kytketty mitään ja jonka taajuus on 48 kHz. Kaikki siihen kytketty toistaa myös käsittelemättömän äänen.</translation>
     </message>
     <message>
       <source>User imported relative frequency response; specify microphone orientation / serial, or speaker measurement conditions before use.</source>
