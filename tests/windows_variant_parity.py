@@ -12,26 +12,26 @@ spec.loader.exec_module(module)
 
 common = {"soundcurrent.exe": "1" * 64, "Qt6Core.dll": "2" * 64}
 base = {"schema": 1, "product": "SoundCurrent", "version": "1.3.0", "sourceCommit": "a" * 40, "commonPayload": common}
-cable = {**base, "audioRoute": "Cable", "installer": "cable.exe", "installerSha256": "3" * 64, "routePayload": {"cable.zip": "5" * 64}}
+standard = {**base, "audioRoute": "Standard", "installer": "standard.exe", "installerSha256": "3" * 64, "routePayload": {}}
 native = {**base, "audioRoute": "Native", "installer": "native.exe", "installerSha256": "4" * 64, "routePayload": {"driver.sys": "6" * 64}}
-assert module.verify(cable, native)["commonPayloadFiles"] == 2
+assert module.verify(standard, native)["commonPayloadFiles"] == 2
 
 for field in ("version", "sourceCommit", "commonPayload"):
     changed = dict(native)
     changed[field] = "wrong" if field != "commonPayload" else {"soundcurrent.exe": "5" * 64}
     try:
-        module.verify(cable, changed)
+        module.verify(standard, changed)
     except SystemExit:
         pass
     else:
         raise AssertionError(f"mismatched {field} was accepted")
 
-colliding = dict(native); colliding["installer"] = cable["installer"]
+colliding = dict(native); colliding["installer"] = standard["installer"]
 try:
-    module.verify(cable, colliding)
+    module.verify(standard, colliding)
 except SystemExit:
     pass
 else:
     raise AssertionError("colliding variant names were accepted")
 
-print("PASS: Windows cable/native version, source, payload and distinct-name parity")
+print("PASS: Windows standard/native version, source, payload and distinct-name parity")

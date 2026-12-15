@@ -47,7 +47,7 @@ for variant in ("cable", "native"):
 
 build = text("scripts/build-windows.ps1")
 for contract in (
-    "[ValidateSet('Cable','Native')]",
+    "[ValidateSet('Standard','Native','Cable')]",
     "soundcurrent-driver-manager.exe",
     "Get-AuthenticodeSignature",
     "& $SignedDriverManager --verify $SignedDriverPackage",

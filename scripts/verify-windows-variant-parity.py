@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify that cable/native installers came from one app payload and source revision."""
+"""Verify that standard/native installers came from one app payload and source revision."""
 from __future__ import annotations
 
 import argparse
@@ -21,9 +21,9 @@ def load(path: pathlib.Path) -> dict:
         raise SystemExit(f"{path}: common payload is empty")
     if not isinstance(value["routePayload"], dict):
         raise SystemExit(f"{path}: route payload is not an object")
-    # The cable installer ships nothing beyond the common payload; the native one
+    # The standard installer ships nothing beyond the common payload; the native one
     # must carry its driver package.
-    if value["audioRoute"] != "Cable" and not value["routePayload"]:
+    if value["audioRoute"] != "Standard" and not value["routePayload"]:
         raise SystemExit(f"{path}: route payload is empty")
     for name, digest in {**value["commonPayload"], **value["routePayload"]}.items():
         if pathlib.PurePosixPath(name).is_absolute() or ".." in pathlib.PurePosixPath(name).parts:
@@ -33,31 +33,31 @@ def load(path: pathlib.Path) -> dict:
     return value
 
 
-def verify(cable: dict, native: dict) -> dict:
-    if cable["audioRoute"] != "Cable" or native["audioRoute"] != "Native":
-        raise SystemExit("expected one Cable and one Native manifest")
+def verify(standard: dict, native: dict) -> dict:
+    if standard["audioRoute"] != "Standard" or native["audioRoute"] != "Native":
+        raise SystemExit("expected one Standard and one Native manifest")
     for field in ("product", "version", "sourceCommit", "commonPayload"):
-        if cable[field] != native[field]:
+        if standard[field] != native[field]:
             raise SystemExit(f"variant parity failed: {field} differs")
-    if cable["installer"] == native["installer"]:
+    if standard["installer"] == native["installer"]:
         raise SystemExit("variant parity failed: installer filenames collide")
     return {
-        "schema": 1, "product": cable["product"], "version": cable["version"],
-        "sourceCommit": cable["sourceCommit"],
-        "cable": {"installer": cable["installer"], "sha256": cable["installerSha256"]},
+        "schema": 1, "product": standard["product"], "version": standard["version"],
+        "sourceCommit": standard["sourceCommit"],
+        "standard": {"installer": standard["installer"], "sha256": standard["installerSha256"]},
         "native": {"installer": native["installer"], "sha256": native["installerSha256"]},
-        "commonPayloadFiles": len(cable["commonPayload"]),
-        "routePayloadFiles": {"Cable": len(cable["routePayload"]), "Native": len(native["routePayload"])},
+        "commonPayloadFiles": len(standard["commonPayload"]),
+        "routePayloadFiles": {"Standard": len(standard["routePayload"]), "Native": len(native["routePayload"])},
     }
 
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--cable", type=pathlib.Path, required=True)
+    parser.add_argument("--standard", "--cable", dest="standard", type=pathlib.Path, required=True)  # --cable is deprecated
     parser.add_argument("--native", type=pathlib.Path, required=True)
     parser.add_argument("--output", type=pathlib.Path)
     args = parser.parse_args()
-    rendered = json.dumps(verify(load(args.cable), load(args.native)), indent=2, sort_keys=True) + "\n"
+    rendered = json.dumps(verify(load(args.standard), load(args.native)), indent=2, sort_keys=True) + "\n"
     if args.output:
         args.output.write_text(rendered, encoding="utf-8")
     else:
