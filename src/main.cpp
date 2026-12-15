@@ -3125,6 +3125,11 @@ public:
         connect(&calibration_, qOverload<int, QProcess::ExitStatus>(&QProcess::finished), this,
                 [this](int code, QProcess::ExitStatus status) { finishCalibration(code, status); });
         connect(outputCombo_, &QComboBox::currentIndexChanged, this, [this] { outputChanged(); });
+        // Choosing Automatic while a pinned device is unplugged does not change
+        // the index, so clear the pin on any explicit choice.
+        connect(outputCombo_, &QComboBox::activated, this, [this] {
+            QSettings().setValue(kPinnedOutputKey, outputCombo_->currentData().toString());
+        });
         connect(presetCombo_, &QComboBox::currentIndexChanged, this, [this] { presetChanged(); });
         connect(speakerCombo_, &QComboBox::currentIndexChanged, this, [this] {
             const auto savedProfile = speakerCombo_->currentData(Qt::UserRole + 2).toByteArray();
