@@ -34,7 +34,14 @@ for variant in ("cable", "native"):
     version = re.search(r'!define APP_VERSION "([0-9]+\.[0-9]+\.[0-9]+)"', source)
     if not version or version.group(1) != project_version:
         fail(f"{variant} installer version must equal project version {project_version}")
-    for contract in ("RequestExecutionLevel user", "StrCpy $InstallDriver 0"):
+    required = ["RequestExecutionLevel user"]
+    if variant == "native":
+        required.append("StrCpy $InstallDriver 0")
+    # Neither installer may carry, fetch or run a third-party virtual-cable package.
+    for banned in ('File "/oname=VBCABLE', "CABLE_ZIP", "native-fetch-vbcable", "VBCABLE_Setup", 'cable-setup.ps1" -'):
+        if banned in source:
+            fail(f"{variant} installer must not ship a third-party cable package: {banned}")
+    for contract in required:
         if contract not in source:
             fail(f"{variant} installer lost contract: {contract}")
 
@@ -44,11 +51,12 @@ for contract in (
     "soundcurrent-driver-manager.exe",
     "Get-AuthenticodeSignature",
     "& $SignedDriverManager --verify $SignedDriverPackage",
-    "VBCABLE_Driver_Pack45.zip",
-    "b950e39f01af1d04ea623c8f6d8eb9b6ea5c477c637295fabf20631c85116bfb",
 ):
     if contract not in build:
         fail(f"Windows build lost variant/signing contract: {contract}")
+for banned in ("VBCABLE", "vb-audio.com"):
+    if banned in build:
+        fail(f"Windows build must not download or package a third-party cable: {banned}")
 for contract in ("windows-x64$installerSuffix-setup.exe", "variantManifest", "commonPayload", "routePayload", "sourceCommit"):
     if contract not in build:
         fail(f"Windows build lost same-source variant manifest contract: {contract}")

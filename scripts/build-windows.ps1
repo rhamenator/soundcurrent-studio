@@ -3,7 +3,6 @@
 #Requires -Version 7
 param([Parameter(Mandatory=$true)][string]$QtPrefix,
       [ValidateSet('Cable','Native')][string]$AudioRoute = 'Cable',
-      [string]$CablePackage,
       [string]$SignedDriverPackage,
       [string]$SignedDriverManager,
       [switch]$UnofficialTestMode,
@@ -34,16 +33,6 @@ try {
     if ($LASTEXITCODE -ne 0) { throw 'The driver package is incomplete or its signature cannot be verified.' }
     }
     }
-    if ($AudioRoute -ne 'Native') {
-        if (!$CablePackage) { $CablePackage = Join-Path $root '.cache\windows-package\VBCABLE_Driver_Pack45.zip' }
-        if (!(Test-Path -LiteralPath $CablePackage)) {
-            New-Item -ItemType Directory -Force (Split-Path $CablePackage -Parent) | Out-Null
-            & curl.exe --fail --silent --show-error --location --connect-timeout 15 --max-time 90 --output $CablePackage 'https://download.vb-audio.com/Download_CABLE/VBCABLE_Driver_Pack45.zip'
-            if ($LASTEXITCODE -ne 0) { throw 'Official VB-CABLE package download failed' }
-        }
-        $CablePackage = (Resolve-Path -LiteralPath $CablePackage).Path
-        if ((Get-FileHash -LiteralPath $CablePackage -Algorithm SHA256).Hash.ToLowerInvariant() -ne 'b950e39f01af1d04ea623c8f6d8eb9b6ea5c477c637295fabf20631c85116bfb') { throw 'VB-CABLE package checksum mismatch' }
-    }
     $version = [regex]::Match((Get-Content CMakeLists.txt -Raw), '(?m)^project\(soundcurrent-studio VERSION ([0-9.]+)').Groups[1].Value
     $stage = Join-Path $root 'build-windows-native\package'
     $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
@@ -67,7 +56,6 @@ try {
     Copy-Item build-windows-native\Release\soundcurrent-route-guardian.exe $stage
     # This must be the signed manager built from this release source.
     if ($AudioRoute -eq 'Native') { Copy-Item -LiteralPath $SignedDriverManager -Destination "$stage\soundcurrent-driver-manager.exe" }
-    Copy-Item build-windows-native\Release\soundcurrent-cable-setup-guard.exe $stage
     & "$QtPrefix\bin\windeployqt.exe" --release --no-translations --no-opengl-sw --no-compiler-runtime "$stage\soundcurrent-studio.exe"
     if ($LASTEXITCODE -ne 0) { throw 'Qt runtime deployment failed' }
     Copy-Item "$QtPrefix\plugins\platforms\qoffscreen.dll" "$stage\platforms"
@@ -257,7 +245,7 @@ try {
         # Show the test-mode warning on the license page (a file, not new localized UI text).
         ((Get-Content -Raw -LiteralPath 'packaging\windows\unofficial-test-driver\README-TEST-MODE.txt') + "`r`n`r`n" + '=' * 70 + "`r`n`r`n" + (Get-Content -Raw -LiteralPath 'LICENSE')) | Set-Content -Encoding utf8 $unofficialLicense
     }
-    [string[]]$audioOptions = if ($AudioRoute -eq 'Native') { @("/DDRIVER_DIR=$SignedDriverPackage") + $(if ($UnofficialTestMode) { @("/DUNOFFICIAL_TESTMODE=$root\packaging\windows\unofficial-test-driver", "/DLICENSE_PAGE_FILE=$unofficialLicense", "/DAUDIO_SETUP_SCRIPT=$unofficialSetup") } else { @() }) } else { @("/DCABLE_ZIP=$CablePackage") }
+    [string[]]$audioOptions = if ($AudioRoute -eq 'Native') { @("/DDRIVER_DIR=$SignedDriverPackage") + $(if ($UnofficialTestMode) { @("/DUNOFFICIAL_TESTMODE=$root\packaging\windows\unofficial-test-driver", "/DLICENSE_PAGE_FILE=$unofficialLicense", "/DAUDIO_SETUP_SCRIPT=$unofficialSetup") } else { @() }) } else { @() }
     $installerScript = if ($AudioRoute -eq 'Native') { 'packaging\windows\soundcurrent-studio-native.nsi' } else { 'packaging\windows\soundcurrent-studio.nsi' }
     & python tests/installer_language_activation.py
     if ($LASTEXITCODE -ne 0) { throw 'Installer language activation regression failed' }
@@ -286,8 +274,6 @@ try {
         foreach ($member in @('soundcurrentvad.inf','soundcurrentvad.sys','soundcurrentvad.cat')) {
             $routePayload["audio-driver/$member"] = (Get-FileHash -LiteralPath (Join-Path $SignedDriverPackage $member) -Algorithm SHA256).Hash.ToLowerInvariant()
         }
-    } else {
-        $routePayload['VBCABLE_Driver_Pack45.zip'] = (Get-FileHash -LiteralPath $CablePackage -Algorithm SHA256).Hash.ToLowerInvariant()
     }
     $variantManifest = [ordered]@{
         schema = 1; product = 'SoundCurrent Studio'; version = $version; audioRoute = $AudioRoute

@@ -20,16 +20,11 @@ Unicode true
 !ifndef UNINSTALL_PAYLOAD
   !error "Pass /DUNINSTALL_PAYLOAD=exact-payload-deletion-manifest"
 !endif
-!ifndef CABLE_ZIP
-  !error "Pass /DCABLE_ZIP=path-to-original-VBCABLE_Driver_Pack45.zip"
-!endif
 
 !ifndef APP_VERSION
-  !define APP_VERSION "1.3.20"
+  !define APP_VERSION "1.3.21"
 !endif
 
-Var DriverCheck
-Var InstallDriver
 Var StageRoot
 Var MoveFailed
 
@@ -48,7 +43,7 @@ UninstallIcon "${SOURCE_ROOT}\data\soundcurrent-studio.ico"
 !insertmacro MUI_PAGE_WELCOME
 !insertmacro MUI_PAGE_LICENSE "${SOURCE_ROOT}\LICENSE"
 !insertmacro MUI_PAGE_DIRECTORY
-Page custom AudioPage AudioPageLeave
+Page custom AudioPage
 !insertmacro MUI_PAGE_INSTFILES
 !define MUI_FINISHPAGE_REBOOTLATER_DEFAULT
 !define MUI_FINISHPAGE_RUN "$INSTDIR\soundcurrent-studio.exe"
@@ -58,15 +53,9 @@ Page custom AudioPage AudioPageLeave
 !insertmacro MUI_LANGUAGE "English"
 LangString SCQuitBeforeUpdate ${LANG_ENGLISH} "Quit SoundCurrent Studio before updating. Closing the window keeps it running. No uninstall is needed."
 LangString SCQuitBeforeUninstall ${LANG_ENGLISH} "Quit SoundCurrent Studio before uninstalling it."
-LangString SCCableSetupProgress ${LANG_ENGLISH} "Opening VB-CABLE setup..."
-LangString SCSetupRetryProgress ${LANG_ENGLISH} "VB-CABLE setup did not finish. Retry using the Start menu shortcut."
-LangString SCCableRemovalFailed ${LANG_ENGLISH} "VB-CABLE removal did not finish. This app was kept so you can retry."
-LangString SCSetupFailedAppInstalled ${LANG_ENGLISH} "VB-CABLE setup did not finish. SoundCurrent Studio itself is installed. Use Audio driver setup in the Start menu to retry; see setup details for the reason."
 LangString SCWelcome ${LANG_ENGLISH} "Install or update SoundCurrent Studio. You do not need to uninstall an older version. Your settings, presets and equipment profiles will be kept.$\r$\n$\r$\nSave your work and quit the running app before continuing. Closing its window keeps it running in the background."
 LangString SCConnectAudio ${LANG_ENGLISH} "Connect your audio"
 LangString SCCableRouting ${LANG_ENGLISH} "SoundCurrent needs a virtual audio endpoint to route your playback, and it does not install one. Install a virtual-audio driver from the website of its maker, then restart Windows."
-LangString SCCablePresent ${LANG_ENGLISH} "VB-CABLE is already present. It will be reused. SoundCurrent restores your normal output when switched off or when you use Quit app."
-LangString SCCableRestart ${LANG_ENGLISH} "VB-CABLE setup requires a Windows restart. Restart before using the equalizer or opening VB-CABLE settings."
 LangString SCSetupAudio ${LANG_ENGLISH} "SoundCurrent Studio"
 
 Function .onInit
@@ -76,24 +65,6 @@ Function .onInit
     ${GetParent} $1 $2
     IfFileExists "$2\soundcurrent-studio.exe" 0 +2
       StrCpy $INSTDIR $2
-  ${EndIf}
-  StrCpy $InstallDriver 0 ; Silent app updates never install/elevate a driver.
-  InitPluginsDir
-  SetOutPath "$PLUGINSDIR"
-  ; Readiness detection needs the helper and its runtime before installation.
-  File "${DLL_DIR}\setup-localization.ps1"
-  File "${DLL_DIR}\setup-translations.json"
-  File "${DLL_DIR}\soundcurrent-cable-setup-guard.exe"
-  File "${DLL_DIR}\Qt6Core.dll"
-  File "${DLL_DIR}\msvcp140*.dll"
-  File "${DLL_DIR}\vcruntime140*.dll"
-  File "${DLL_DIR}\concrt140.dll"
-  File "/oname=audio-setup.ps1" "${SOURCE_ROOT}\packaging\windows\cable-setup.ps1"
-  nsExec::ExecToStack /TIMEOUT=20000 '"$SYSDIR\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -NonInteractive -ExecutionPolicy RemoteSigned -File "$PLUGINSDIR\audio-setup.ps1" -Check'
-  Pop $DriverCheck
-  Pop $0
-  ${If} $DriverCheck == 3010
-    SetRebootFlag true
   ${EndIf}
 FunctionEnd
 
@@ -107,17 +78,7 @@ Function AudioPage
   ; Setup never installs or repairs a third-party audio driver; this page only explains that.
   ${NSD_CreateLabel} 0 0 100% 40u "$(SCCableRouting)"
   Pop $0
-  ${If} $DriverCheck == 0
-    ${NSD_CreateLabel} 0 50u 100% 35u "$(SCCablePresent)"
-    Pop $0
-  ${ElseIf} $DriverCheck == 3010
-    ${NSD_CreateLabel} 0 50u 100% 35u "$(SCCableRestart)"
-    Pop $0
-  ${EndIf}
   nsDialogs::Show
-FunctionEnd
-Function AudioPageLeave
-  StrCpy $InstallDriver 0
 FunctionEnd
 
 Section "SoundCurrent Studio" main
@@ -140,11 +101,7 @@ Section "SoundCurrent Studio" main
   File "${SOURCE_ROOT}\LICENSE"
   File "${SOURCE_ROOT}\COPYRIGHT"
   File "${SOURCE_ROOT}\README.md"
-  File "/oname=audio-setup.ps1" "${SOURCE_ROOT}\packaging\windows\cable-setup.ps1"
   File "${SOURCE_ROOT}\THIRD-PARTY-NOTICES.md"
-  File "/oname=cable-setup.ps1" "${SOURCE_ROOT}\packaging\windows\cable-setup.ps1"
-  File "/oname=VBCABLE_Driver_Pack45.zip" "${CABLE_ZIP}"
-  File "${SOURCE_ROOT}\packaging\windows\VB-CABLE-NOTICE.txt"
   WriteUninstaller "$StageRoot\uninstall.exe"
   StrCpy $MoveFailed ""
   ; A running app keeps its program file open. Find that out before anything is
@@ -186,7 +143,14 @@ Section "SoundCurrent Studio" main
   CreateShortcut "$SMPROGRAMS\SoundCurrent Studio\Uninstall.lnk" "$INSTDIR\uninstall.exe"
   ; Older setups created an "Audio driver setup" shortcut; setup no longer installs a driver.
   Delete "$SMPROGRAMS\SoundCurrent Studio\Audio driver setup.lnk"
-  CreateShortcut "$SMPROGRAMS\SoundCurrent Studio\VB-CABLE settings.lnk" "$SYSDIR\WindowsPowerShell\v1.0\powershell.exe" '-NoProfile -ExecutionPolicy RemoteSigned -File "$INSTDIR\cable-setup.ps1" -Settings'
+  ; Older setups shipped a third-party virtual cable package and its helpers.
+  Delete "$SMPROGRAMS\SoundCurrent Studio\Install VB-CABLE.lnk"
+  Delete "$SMPROGRAMS\SoundCurrent Studio\VB-CABLE settings.lnk"
+  Delete "$INSTDIR\cable-setup.ps1"
+  Delete "$INSTDIR\soundcurrent-cable-setup-guard.exe"
+  Delete "$INSTDIR\VBCABLE_Driver_Pack45.zip"
+  Delete "$INSTDIR\VB-CABLE-NOTICE.txt"
+  Delete "$INSTDIR\audio-setup.ps1"
   CreateShortcut "$DESKTOP\SoundCurrent Studio.lnk" "$INSTDIR\soundcurrent-studio.exe"
   WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\SoundCurrentStudio" "DisplayName" "SoundCurrent Studio"
   WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\SoundCurrentStudio" "UninstallString" '"$INSTDIR\uninstall.exe"'
@@ -222,47 +186,6 @@ Section "SoundCurrent Studio" main
   WriteRegDWORD HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\SoundCurrentStudio" "NoModify" 1
   repair_copy_done:
   WriteRegDWORD HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\SoundCurrentStudio" "NoRepair" 1
-  ${If} $InstallDriver == ${BST_CHECKED}
-    DetailPrint "$(SCCableSetupProgress)"
-    BringToFront
-    nsExec::ExecToStack '"$SYSDIR\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -ExecutionPolicy RemoteSigned -File "$INSTDIR\audio-setup.ps1" -Install -Quiet'
-    Pop $0
-    Pop $1
-    SetDetailsPrint listonly
-    DetailPrint $1
-    SetDetailsPrint both
-    Goto volume_status
-  ${EndIf}
-  ; Reconcile shared volume configuration on EVERY app install/update, even
-  ; when the driver checkbox is unchecked or the installer runs silently.
-  IfSilent volume_silent volume_interactive
-  volume_silent:
-    nsExec::ExecToStack '"$SYSDIR\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -ExecutionPolicy RemoteSigned -File "$INSTDIR\audio-setup.ps1" -ConfigureVolume -Quiet -Silent'
-    Goto volume_result
-  volume_interactive:
-    nsExec::ExecToStack '"$SYSDIR\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -ExecutionPolicy RemoteSigned -File "$INSTDIR\audio-setup.ps1" -ConfigureVolume -Quiet'
-  volume_result:
-  Pop $0
-  Pop $1
-  SetDetailsPrint listonly
-  DetailPrint $1
-  SetDetailsPrint both
-  volume_status:
-  ${If} $0 == "error"
-  ${OrIf} $0 == "timeout"
-    StrCpy $0 31
-  ${EndIf}
-  ; Persistent result is available even for unattended app-only updates.
-  WriteRegDWORD HKCU "Software\SoundCurrent\VBCable" "VolumeConfigurationResult" $0
-  ${If} $0 == 3010
-    SetRebootFlag true
-    MessageBox MB_OK|MB_ICONINFORMATION "$(SCCableRestart)" /SD IDOK
-  ${ElseIf} $0 != 0
-    ; Stay on this page: the message points at the setup details.
-    SetAutoClose false
-    DetailPrint "$(SCSetupRetryProgress)"
-    MessageBox MB_OK|MB_ICONINFORMATION "$(SCSetupFailedAppInstalled)" /SD IDOK
-  ${EndIf}
 SectionEnd
 
 Section "Uninstall"
@@ -274,23 +197,6 @@ Section "Uninstall"
   ReadRegStr $1 HKCU "Software\Microsoft\Windows\CurrentVersion\Run" "SoundCurrent"
   StrCmp $1 '"$INSTDIR\soundcurrent-studio.exe" --background' 0 +2
     DeleteRegValue HKCU "Software\Microsoft\Windows\CurrentVersion\Run" "SoundCurrent"
-  ; Interactive removal offers the official shared cable remover. Silent app
-  ; updates/uninstalls keep the cable; they never display UAC or vendor dialogs.
-  IfSilent cable_keep cable_remove
-  cable_remove:
-  nsExec::ExecToStack '"$SYSDIR\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -ExecutionPolicy RemoteSigned -File "$INSTDIR\audio-setup.ps1" -Remove -Quiet'
-  Pop $0
-  Pop $1
-  SetDetailsPrint listonly
-  DetailPrint $1
-  SetDetailsPrint both
-  ${If} $0 == 3010
-    SetRebootFlag true
-  ${ElseIf} $0 != 0
-    MessageBox MB_ICONEXCLAMATION "$(SCCableRemovalFailed)$\r$\n$1"
-    Abort
-  ${EndIf}
-  cable_keep:
   Delete "$DESKTOP\SoundCurrent Studio.lnk"
   Delete "$SMPROGRAMS\SoundCurrent Studio\SoundCurrent Studio.lnk"
   Delete "$SMPROGRAMS\SoundCurrent Studio\Uninstall.lnk"
@@ -308,6 +214,7 @@ Section "Uninstall"
   Delete "$INSTDIR\README.md"
   Delete "$INSTDIR\audio-setup.ps1"
   Delete "$INSTDIR\cable-setup.ps1"
+  Delete "$INSTDIR\soundcurrent-cable-setup-guard.exe"
   Delete "$INSTDIR\audio-driver\soundcurrentvad.inf"
   Delete "$INSTDIR\audio-driver\soundcurrentvad.sys"
   Delete "$INSTDIR\audio-driver\soundcurrentvad.cat"
@@ -376,7 +283,7 @@ Function .onInstFailed
 FunctionEnd
 
 ; The language prompt can leave the setup window minimized or behind other
-; windows, which also sends the VB-CABLE administrator prompt to the taskbar.
+; windows.
 Function SCShowSetupWindow
   ShowWindow $HWNDPARENT ${SW_RESTORE}
   BringToFront

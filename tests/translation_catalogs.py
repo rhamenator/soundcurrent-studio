@@ -174,12 +174,15 @@ class CatalogTests(unittest.TestCase):
         for installer in sorted((root / 'packaging/windows').glob('*.nsi')):
             code = installer.read_text(encoding='utf-8')
             driver = 'SoundCurrent Audio' if 'native' in installer.stem else 'VB-CABLE'
+            if 'native' not in installer.stem:
+                self.assertNotIn('SCSetupFailedAppInstalled', code)
+                self.assertNotRegex(code, r'CreateShortcut "[^"]+Audio driver setup\.lnk"')  # setup never installs a driver
+                continue
             self.assertIn('MessageBox MB_OK|MB_ICONINFORMATION "$(SCSetupFailedAppInstalled)"', code)
             self.assertNotIn('SoundCurrent Audio was not installed.', code)
             expected = exporter.format_values(source, (driver, product, 'Audio driver setup'))
             self.assertEqual(re.findall(r'^LangString SCSetupFailedAppInstalled \$\{LANG_ENGLISH\} "([^"]+)"$', code, re.M), [expected])
-            if 'native' in installer.stem: self.assertRegex(code, r'CreateShortcut "[^"]+Audio driver setup\.lnk"')
-            else: self.assertNotRegex(code, r'CreateShortcut "[^"]+Audio driver setup\.lnk"')  # setup never installs a driver
+            self.assertRegex(code, r'CreateShortcut "[^"]+Audio driver setup\.lnk"')
         for row in json.loads((catalog.DATA / 'catalogs.json').read_text(encoding='utf-8')):
             message = catalog.entries(catalog.DATA / ('soundcurrent_' + row['tag'] + '.ts'))[source]
             self.assertTrue(catalog.finished(message), row['tag'])
@@ -204,12 +207,7 @@ class CatalogTests(unittest.TestCase):
         source = 'VB-CABLE setup requires a Windows restart. Restart before using the equalizer or opening VB-CABLE settings.'
         for installer in sorted((root / 'packaging/windows').glob('*.nsi')):
             code = installer.read_text(encoding='utf-8')
-            if 'native' in installer.stem:
-                self.assertNotIn('MessageBox MB_OK|MB_ICONINFORMATION "$(SCCableRestart)"', code)
-            else:
-                self.assertIn('MessageBox MB_OK|MB_ICONINFORMATION "$(SCCableRestart)" /SD IDOK', code)
-                self.assertRegex(code, r'\$\{If\} \$0 == 3010\s+SetRebootFlag true')
-                self.assertEqual(re.findall(r'^LangString SCCableRestart \$\{LANG_ENGLISH\} "([^"]+)"$', code, re.M), [source])
+            self.assertNotIn('SCCableRestart', code)
         for row in json.loads((catalog.DATA / 'catalogs.json').read_text(encoding='utf-8')):
             message = catalog.entries(catalog.DATA / ('soundcurrent_' + row['tag'] + '.ts'))[source]
             self.assertTrue(catalog.finished(message), row['tag'])
@@ -230,11 +228,7 @@ class CatalogTests(unittest.TestCase):
         audit.check_backlog(found, json.loads((catalog.DATA / 'nsis-text-backlog.json').read_text(encoding='utf-8')))
         for installer in sorted((root / 'packaging/windows').glob('*.nsi')):
             code = installer.read_text(encoding='utf-8')
-            if 'native' in installer.stem:
-                self.assertNotIn('SCCableRemovalFailed', code)
-            else:
-                self.assertIn('MessageBox MB_ICONEXCLAMATION "'+reference+'"\n    Abort', code)
-                self.assertEqual(re.findall(r'^LangString SCCableRemovalFailed \$\{LANG_ENGLISH\} "([^"]+)"$', code, re.M), [source])
+            self.assertNotIn('SCCableRemovalFailed', code)
         for row in json.loads((catalog.DATA / 'catalogs.json').read_text(encoding='utf-8')):
             message = catalog.entries(catalog.DATA / ('soundcurrent_' + row['tag'] + '.ts'))[source]
             self.assertTrue(catalog.finished(message), row['tag'])
@@ -289,11 +283,14 @@ class CatalogTests(unittest.TestCase):
             code = installer.read_text(encoding='utf-8')
             native = 'native' in installer.stem
             driver = 'SoundCurrent Audio' if native else 'VB-CABLE'
-            selected = ('SCNativeSetupProgress', 'SCSetupRetryProgress') if native else ('SCCableSetupProgress', 'SCSetupRetryProgress')
-            for key in selected:
+            if not native:
+                for key in ('SCCableSetupProgress', 'SCSetupRetryProgress', 'SCNativeSetupProgress'):
+                    self.assertNotIn(key, code)
+                continue
+            for key in ('SCNativeSetupProgress', 'SCSetupRetryProgress'):
                 self.assertIn('DetailPrint "$('+key+')"', code)
                 self.assertEqual(re.findall(r'^LangString '+key+r' \$\{LANG_ENGLISH\} "([^"]+)"$', code, re.M), [sources[key].replace('%1',driver)])
-            self.assertNotIn('SCCableSetupProgress' if native else 'SCNativeSetupProgress', code)
+            self.assertNotIn('SCCableSetupProgress', code)
         for row in json.loads((catalog.DATA / 'catalogs.json').read_text(encoding='utf-8')):
             messages = catalog.entries(catalog.DATA / ('soundcurrent_' + row['tag'] + '.ts'))
             for source in sources.values():
@@ -369,11 +366,7 @@ class CatalogTests(unittest.TestCase):
         source = 'VB-CABLE is already present. It will be reused. SoundCurrent restores your normal output when switched off or when you use %1.'
         for installer in sorted((root / 'packaging/windows').glob('*.nsi')):
             code = installer.read_text(encoding='utf-8')
-            if 'native' in installer.stem:
-                self.assertNotIn('SCCablePresent', code)
-            else:
-                self.assertRegex(code, r'\$\{NSD_CreateLabel\}[^\n]+"\$\(SCCablePresent\)"')
-                self.assertEqual(re.findall(r'^LangString SCCablePresent \$\{LANG_ENGLISH\} "([^"]+)"$', code, re.M), [source.replace('%1','Quit app')])
+            self.assertNotIn('SCCablePresent', code)
         for row in json.loads((catalog.DATA / 'catalogs.json').read_text(encoding='utf-8')):
             messages = catalog.entries(catalog.DATA / ('soundcurrent_' + row['tag'] + '.ts'))
             self.assertTrue(catalog.finished(messages[source]), row['tag'])
@@ -493,11 +486,7 @@ class CatalogTests(unittest.TestCase):
         source = 'VB-CABLE setup requires a Windows restart. Restart before using the equalizer or opening VB-CABLE settings.'
         for installer in sorted((root / 'packaging/windows').glob('*.nsi')):
             code = installer.read_text(encoding='utf-8')
-            if 'native' in installer.stem:
-                self.assertNotIn('SCCableRestart', code)
-            else:
-                self.assertRegex(code, r'\$\{NSD_CreateLabel\}[^\n]+"\$\(SCCableRestart\)"')
-                self.assertEqual(re.findall(r'^LangString SCCableRestart \$\{LANG_ENGLISH\} "([^"]+)"$', code, re.M), [source])
+            self.assertNotIn('SCCableRestart', code)
         for row in json.loads((catalog.DATA / 'catalogs.json').read_text(encoding='utf-8')):
             message = catalog.entries(catalog.DATA / ('soundcurrent_' + row['tag'] + '.ts'))[source]
             self.assertTrue(catalog.finished(message), row['tag'])
@@ -589,7 +578,7 @@ class CatalogTests(unittest.TestCase):
             for variants in result['languages'].values():
                 self.assertEqual(set(variants), {'cable', 'native'})
                 for routeName, route in variants.items():
-                    self.assertEqual(set(route['captions']), {'SCConnectAudio', 'SCSetupAudio', 'SCQuitBeforeUpdate', 'SCQuitBeforeUninstall', 'SCSetupRetryProgress', 'SCSetupFailedAppInstalled', 'SCWelcome'} | ({'SCCableRestart', 'SCCablePresent', 'SCCableRouting', 'SCCableSetupProgress', 'SCCableRemovalFailed'} if routeName == 'cable' else {'SCInstallDriver', 'SCDriverCheckFailed', 'SCSharedDriverNotice', 'SCNativeApproval', 'SCNativePresent', 'SCNativeRouting', 'SCNativeSetupProgress', 'SCNativeRemovalFailed', 'SCRemoveCable'}))
+                    self.assertEqual(set(route['captions']), {'SCConnectAudio', 'SCSetupAudio', 'SCQuitBeforeUpdate', 'SCQuitBeforeUninstall', 'SCWelcome'} | ({'SCCableRouting'} if routeName == 'cable' else {'SCSetupRetryProgress', 'SCSetupFailedAppInstalled', 'SCInstallDriver', 'SCDriverCheckFailed', 'SCSharedDriverNotice', 'SCNativeApproval', 'SCNativePresent', 'SCNativeRouting', 'SCNativeSetupProgress', 'SCNativeRemovalFailed'}))
                     self.assertEqual(set(route['nsisEscaped']), set(route['captions']))
 
     def test_installer_checkbox_catalog_sources_and_names(self):
