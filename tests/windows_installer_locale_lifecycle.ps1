@@ -109,6 +109,8 @@ try {
   $candidate=if($steps.Count -eq 0 -and $InitialInstallerPath){$InitialInstallerPath}else{$InstallerPath}
   # Plant an older setup's leftovers; the update below has to remove them.
   if($steps.Count -eq 1){ foreach($old in $legacyFiles){ 'legacy' | Set-Content (Join-Path $directory $old) } }
+  # An older initial installer legitimately carries the cable files; only the current one must not.
+  $olderSetup=$steps.Count -eq 0 -and [bool]$InitialInstallerPath
   Execute $candidate '/S'
   Assert (Test-Path $uninstallKey) 'Product registration missing after install/update'
   $directory=Split-Path (Get-ItemProperty $uninstallKey).DisplayIcon -Parent
@@ -118,12 +120,13 @@ try {
   # Verify cable route before any uninstaller can run. Native ownership release is excluded.
   Assert (!(Test-Path (Join-Path $directory 'soundcurrent-driver-manager.exe'))) 'This lifecycle test requires the cable variant'
   # No third-party cable package or helper ships, and an update removes what older setups left.
-  foreach($old in $legacyFiles){ Assert (!(Test-Path (Join-Path $directory $old))) ('Third-party cable file present: '+$old) }
+  if(!$olderSetup){ foreach($old in $legacyFiles){ Assert (!(Test-Path (Join-Path $directory $old))) ('Third-party cable file present: '+$old) } }
   Assert ((Get-ItemPropertyValue $preferenceKey InstallerLocale) -ceq $expected.tag) 'Installer catalog tag was not persisted'
   Assert ((Get-ItemPropertyValue $preferenceKey InstallerLanguage) -eq [string]$expected.id) 'Numeric installer language was not persisted'
   # Setup creates no audio-setup or cable shortcuts (it only cleans old ones up), so they are owned but never current.
   $current=@($expected.captions.PSObject.Properties | Where-Object {$_.Name -notin @('SCShortcutSetup','SCShortcutCableSettings')} | ForEach-Object {$_.Value})
-  foreach($caption in $owned){
+  $checked=if($olderSetup){@($current)}else{$owned} # the older setup may own extra shortcuts
+  foreach($caption in $checked){
    $link=Join-Path $shortcutFolder ($caption+'.lnk')
    Assert ((Test-Path -LiteralPath $link) -eq ($current -contains $caption)) 'Missing current or stale localized shortcut'
   }
