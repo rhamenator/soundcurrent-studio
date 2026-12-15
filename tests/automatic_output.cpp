@@ -23,6 +23,12 @@ int main() {
     const std::vector<Device> onlyVirtual{{"first", 0, true}, {"default", 100, true}};
     require(automaticEligible(onlyVirtual, onlyVirtual[0]), "no output left when all are virtual");
     require(best(onlyVirtual) == "default", "priority ignored among virtual outputs");
+    using soundcurrent::mostRecentOutput;
+    const std::vector<Device> connected{{"built-in", 0, false}, {"first usb", 0, false}, {"virtual", 0, true}};
+    const auto recent = [&](const std::vector<std::string> &names) { return mostRecentOutput<Device>(connected, names).name; };
+    require(recent({"unplugged", "first usb", "built-in"}) == "first usb", "did not return to the last used device");
+    require(recent({"virtual", "built-in"}) == "built-in", "fell back to a virtual device");
+    require(recent({"unplugged"}).empty() && recent({}).empty(), "invented a device with no history");
     if (!failures) std::cout << "PASS: automatic output prefers hardware over virtual devices\n";
     return failures ? 1 : 0;
 }
