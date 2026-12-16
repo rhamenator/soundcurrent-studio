@@ -2667,6 +2667,10 @@ Do you want to delete it anyway?</source>
       <translation>هیچ دستگاه خروجی متصل نیست.</translation>
     </message>
     <message>
+      <source>No playback source was chosen, so %1 is being used. You can change it under Playback source.</source>
+      <translation>هیچ منبع پخشی انتخاب نشده بود، بنابراین %1 استفاده می‌شود. می‌توانید آن را در «منبع پخش» تغییر دهید.</translation>
+    </message>
+    <message>
       <source>No to All</source>
       <translation>خیر به همه</translation>
     </message>

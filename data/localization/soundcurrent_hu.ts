@@ -2667,6 +2667,10 @@ Mindenképp törölni szeretné?</translation>
       <translation>Nincs csatlakoztatott kimeneti eszköz.</translation>
     </message>
     <message>
+      <source>No playback source was chosen, so %1 is being used. You can change it under Playback source.</source>
+      <translation>Nem volt kiválasztva lejátszási forrás, ezért a következő van használatban: %1. A Lejátszási forrás alatt módosíthatja.</translation>
+    </message>
+    <message>
       <source>No to All</source>
       <translation>Mindegyikre nem</translation>
     </message>

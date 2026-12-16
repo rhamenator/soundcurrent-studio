@@ -2667,6 +2667,10 @@ Přesto chcete soubor smazat?</translation>
       <translation>Není připojeno žádné výstupní zařízení.</translation>
     </message>
     <message>
+      <source>No playback source was chosen, so %1 is being used. You can change it under Playback source.</source>
+      <translation>Nebyl vybrán zdroj přehrávání, proto se používá %1. Změnit jej můžete v položce Zdroj přehrávání.</translation>
+    </message>
+    <message>
       <source>No to All</source>
       <translation>Ne pro vše</translation>
     </message>

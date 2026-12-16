@@ -2667,6 +2667,10 @@ Do you want to delete it anyway?</source>
       <translation>出力デバイスが接続されていません。</translation>
     </message>
     <message>
+      <source>No playback source was chosen, so %1 is being used. You can change it under Playback source.</source>
+      <translation>再生ソースが選択されていないため、%1 を使用しています。「再生ソース」で変更できます。</translation>
+    </message>
+    <message>
       <source>No to All</source>
       <translation>すべていいえ</translation>
     </message>

@@ -2667,6 +2667,10 @@ Möchten Sie die Datei trotzdem löschen?</translation>
       <translation>Kein Ausgabegerät angeschlossen.</translation>
     </message>
     <message>
+      <source>No playback source was chosen, so %1 is being used. You can change it under Playback source.</source>
+      <translation>Es wurde keine Wiedergabequelle gewählt, daher wird %1 verwendet. Sie können dies unter Wiedergabequelle ändern.</translation>
+    </message>
+    <message>
       <source>No to All</source>
       <translation>Nein zu allen</translation>
     </message>

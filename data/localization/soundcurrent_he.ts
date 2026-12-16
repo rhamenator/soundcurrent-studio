@@ -2667,6 +2667,10 @@ Do you want to delete it anyway?</source>
       <translation>אין מכשיר יציאה מחובר.</translation>
     </message>
     <message>
+      <source>No playback source was chosen, so %1 is being used. You can change it under Playback source.</source>
+      <translation>לא נבחר מקור הפעלה, ולכן נעשה שימוש ב-%1. אפשר לשנות זאת תחת מקור הפעלה.</translation>
+    </message>
+    <message>
       <source>No to All</source>
       <translation>לא לכול</translation>
     </message>

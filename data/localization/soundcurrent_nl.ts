@@ -2667,6 +2667,10 @@ Wilt u het toch verwijderen?</translation>
       <translation>Geen uitgangsapparaat aangesloten.</translation>
     </message>
     <message>
+      <source>No playback source was chosen, so %1 is being used. You can change it under Playback source.</source>
+      <translation>Er was geen afspeelbron gekozen, dus %1 wordt gebruikt. U kunt dit wijzigen bij Afspeelbron.</translation>
+    </message>
+    <message>
       <source>No to All</source>
       <translation>Nee op alles</translation>
     </message>

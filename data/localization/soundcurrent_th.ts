@@ -2667,6 +2667,10 @@ Do you want to delete it anyway?</source>
       <translation>ไม่ได้เชื่อมต่ออุปกรณ์เอาต์พุต</translation>
     </message>
     <message>
+      <source>No playback source was chosen, so %1 is being used. You can change it under Playback source.</source>
+      <translation>ไม่ได้เลือกแหล่งเล่นเสียงไว้ จึงใช้ %1 คุณเปลี่ยนได้ที่แหล่งเล่นเสียง</translation>
+    </message>
+    <message>
       <source>No to All</source>
       <translation>ไม่ทั้งหมด</translation>
     </message>

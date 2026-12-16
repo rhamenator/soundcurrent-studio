@@ -2667,6 +2667,10 @@ Doriți să îl ștergeți totuși?</translation>
       <translation>Niciun dispozitiv de ieșire nu este conectat.</translation>
     </message>
     <message>
+      <source>No playback source was chosen, so %1 is being used. You can change it under Playback source.</source>
+      <translation>Nu a fost aleasă o sursă de redare, așa că se folosește %1. O puteți schimba la Sursă de redare.</translation>
+    </message>
+    <message>
       <source>No to All</source>
       <translation>Nu pentru toate</translation>
     </message>

@@ -2667,6 +2667,10 @@ Pretende eliminá-lo mesmo assim?</translation>
       <translation>Nenhum dispositivo de saída ligado.</translation>
     </message>
     <message>
+      <source>No playback source was chosen, so %1 is being used. You can change it under Playback source.</source>
+      <translation>Não foi escolhida uma origem de reprodução, pelo que está a ser utilizado %1. Pode alterá-la em Origem de reprodução.</translation>
+    </message>
+    <message>
       <source>No to All</source>
       <translation>Não a tudo</translation>
     </message>

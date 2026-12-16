@@ -2667,6 +2667,10 @@ Unataka kuifuta hata hivyo?</translation>
       <translation>Hakuna kifaa cha tokeo kilichounganishwa.</translation>
     </message>
     <message>
+      <source>No playback source was chosen, so %1 is being used. You can change it under Playback source.</source>
+      <translation>Hakuna chanzo cha uchezaji kilichochaguliwa, kwa hivyo %1 kinatumika. Unaweza kukibadilisha kwenye Chanzo cha uchezaji.</translation>
+    </message>
+    <message>
       <source>No to All</source>
       <translation>Hapana kwa yote</translation>
     </message>

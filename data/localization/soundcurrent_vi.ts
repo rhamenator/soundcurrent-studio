@@ -2667,6 +2667,10 @@ Bạn vẫn muốn xóa không?</translation>
       <translation>Không có thiết bị đầu ra được kết nối.</translation>
     </message>
     <message>
+      <source>No playback source was chosen, so %1 is being used. You can change it under Playback source.</source>
+      <translation>Chưa chọn nguồn phát nên đang dùng %1. Bạn có thể đổi trong mục Nguồn phát.</translation>
+    </message>
+    <message>
       <source>No to All</source>
       <translation>Không cho tất cả</translation>
     </message>

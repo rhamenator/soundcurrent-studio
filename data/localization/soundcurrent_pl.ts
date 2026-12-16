@@ -2667,6 +2667,10 @@ Czy na pewno chcesz go usunąć?</translation>
       <translation>Nie podłączono urządzenia wyjściowego.</translation>
     </message>
     <message>
+      <source>No playback source was chosen, so %1 is being used. You can change it under Playback source.</source>
+      <translation>Nie wybrano źródła odtwarzania, więc używane jest %1. Można to zmienić w polu Źródło odtwarzania.</translation>
+    </message>
+    <message>
       <source>No to All</source>
       <translation>Nie na wszystko</translation>
     </message>

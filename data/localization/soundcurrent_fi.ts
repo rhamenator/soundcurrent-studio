@@ -2667,6 +2667,10 @@ Haluatko silti poistaa sen?</translation>
       <translation>Lähtölaitetta ei ole liitetty.</translation>
     </message>
     <message>
+      <source>No playback source was chosen, so %1 is being used. You can change it under Playback source.</source>
+      <translation>Toistolähdettä ei ollut valittu, joten käytössä on %1. Voit vaihtaa sen kohdassa Toistolähde.</translation>
+    </message>
+    <message>
       <source>No to All</source>
       <translation>Ei kaikkiin</translation>
     </message>

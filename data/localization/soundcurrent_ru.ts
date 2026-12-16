@@ -2667,6 +2667,10 @@ Do you want to delete it anyway?</source>
       <translation>Выходное устройство не подключено.</translation>
     </message>
     <message>
+      <source>No playback source was chosen, so %1 is being used. You can change it under Playback source.</source>
+      <translation>Источник воспроизведения не был выбран, поэтому используется %1. Изменить его можно в поле «Источник воспроизведения».</translation>
+    </message>
+    <message>
       <source>No to All</source>
       <translation>Нет для всех</translation>
     </message>

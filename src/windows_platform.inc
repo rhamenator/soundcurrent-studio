@@ -34,14 +34,6 @@ std::vector<soundcurrent::AudioEndpoint> loopbackSourceCandidates() {
     });
     return all;
 }
-// The chosen loopback source while it is still present; empty otherwise.
-QString customLoopbackSource() {
-    const auto id = QSettings().value(kLoopbackSourceKey).toString().toStdWString();
-    if (id.empty()) return {};
-    for (const auto &d : loopbackSourceCandidates())
-        if (d.id == id) return QString::fromStdWString(d.id);
-    return {};
-}
 // What the Automatic playback source resolves to on this PC.
 enum class AutomaticRoute { None, SoundCurrent, Cable };
 bool vbCableInstalled() {
@@ -53,6 +45,39 @@ bool vbCableInstalled() {
 AutomaticRoute automaticRoute() {
     if (!soundCurrentOutput().isEmpty()) return AutomaticRoute::SoundCurrent;
     return vbCableInstalled() ? AutomaticRoute::Cable : AutomaticRoute::None;
+}
+// The saved source while it is still present. Without one, and with no built-in route, an
+// installed virtual-audio driver is used rather than asking for one to be chosen: the one
+// Windows is already playing into if there is one. Real outputs are never picked this way.
+QString fallbackLoopbackSource;
+QString customLoopbackSource() {
+    const auto candidates = loopbackSourceCandidates();
+    const auto id = QSettings().value(kLoopbackSourceKey).toString().toStdWString();
+    for (const auto &d : candidates)
+        if (d.id == id) { fallbackLoopbackSource.clear(); return QString::fromStdWString(d.id); }
+    QStringList drivers;
+    if (automaticRoute() == AutomaticRoute::None)
+        for (const auto &d : candidates)
+            if (d.softwareDevice) drivers.append(QString::fromStdWString(d.id));
+    // Keep the same pick while it is present, so it does not move when the default does.
+    if (!drivers.contains(fallbackLoopbackSource)) {
+        fallbackLoopbackSource = drivers.value(0);
+        // Asking for the default throws on a PC with no output, so ask only to break a tie.
+        if (drivers.size() > 1) {
+            try {
+                const auto current = QString::fromStdWString(soundcurrent::windowsDefaultOutputId());
+                if (drivers.contains(current)) fallbackLoopbackSource = current;
+            } catch (const std::exception &) {}
+        }
+    }
+    return fallbackLoopbackSource;
+}
+// The name of the source picked that way; empty when the user chose one or a built-in route applies.
+QString fallbackLoopbackSourceName() {
+    if (customLoopbackSource().isEmpty() || fallbackLoopbackSource.isEmpty()) return {};
+    for (const auto &d : loopbackSourceCandidates())
+        if (QString::fromStdWString(d.id) == fallbackLoopbackSource) return QString::fromStdWString(d.name);
+    return {};
 }
 QString standardCable(bool capture) {
     if (!capture) {
@@ -138,13 +163,13 @@ public:
             unsigned capacity=0;
             for(const auto &device:soundcurrent::windowsAudioEndpoints(false))if(device.id==target_.name.toStdWString())capacity=device.channels;
             if(s.engine.channels.size()>capacity)
-                throw std::runtime_error(SC_TR("This Studio layout has more channels than the output device. Use offline editing or select a compatible device.").toStdString());
+                throw SetupRejected(SC_TR("This Studio layout has more channels than the output device. Use offline editing or select a compatible device."));
             const auto device=target_;const auto bands=bands_;const auto gain=gain_;const auto balance=balance_;
             soundcurrent::replaceLiveSession(session_,s,[]{},[this]{stop();},[&]{start(device,bands,gain,balance);});
             return;
         }
         auto filters=nativeBands(bands_);
-        if(!bridge_.setStudio(s.effective(filters,gain_,balance_),s.routing))throw std::runtime_error(SC_TR("Invalid Studio settings").toStdString());
+        if(!bridge_.setStudio(s.effective(filters,gain_,balance_),s.routing))throw SetupRejected(SC_TR("Invalid Studio settings"));
         session_=s;
     }
     std::vector<float> levels() { return bridge_.channelLevels(); }
@@ -164,7 +189,7 @@ public:
         // (VB-CABLE or a chosen loopback source) get fill-level control.
         const bool fillControl = !loopback || !custom.isEmpty();
         for(const auto &d:soundcurrent::windowsAudioEndpoints(false))if(d.id==device.name.toStdWString()&&session_.engine.channels.size()>d.channels)
-            throw std::runtime_error(SC_TR("This Studio layout has more channels than the output device. Use offline editing or select a compatible device.").toStdString());
+            throw SetupRejected(SC_TR("This Studio layout has more channels than the output device. Use offline editing or select a compatible device."));
         update(bands, gain, balance);
         try {
             route_ = std::make_unique<ManagedWindowsRoute>(false, render.toStdWString(),
@@ -179,7 +204,7 @@ public:
     void update(const Bands &bands, double gain = 0, int balance = 0) {
         auto filters = nativeBands(bands);
         if (!bridge_.setStudio(session_.effective(filters,gain,balance),session_.routing))
-            throw std::runtime_error(SC_TR("Invalid equalizer settings").toStdString());
+            throw SetupRejected(SC_TR("Invalid equalizer settings"));
         bands_ = bands;
         gain_=gain;balance_=balance;
     }

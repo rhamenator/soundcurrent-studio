@@ -2667,6 +2667,10 @@ Yine de silmek istiyor musunuz?</translation>
       <translation>Çıkış cihazı bağlı değil.</translation>
     </message>
     <message>
+      <source>No playback source was chosen, so %1 is being used. You can change it under Playback source.</source>
+      <translation>Oynatma kaynağı seçilmediği için %1 kullanılıyor. Oynatma kaynağı bölümünden değiştirebilirsiniz.</translation>
+    </message>
+    <message>
       <source>No to All</source>
       <translation>Tümüne hayır</translation>
     </message>
