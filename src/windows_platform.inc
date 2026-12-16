@@ -61,8 +61,14 @@ QString customLoopbackSource() {
             if (d.softwareDevice) drivers.append(QString::fromStdWString(d.id));
     // Keep the same pick while it is present, so it does not move when the default does.
     if (!drivers.contains(fallbackLoopbackSource)) {
-        const auto current = QString::fromStdWString(soundcurrent::windowsDefaultOutputId());
-        fallbackLoopbackSource = drivers.contains(current) ? current : drivers.value(0);
+        fallbackLoopbackSource = drivers.value(0);
+        // Asking for the default throws on a PC with no output, so ask only to break a tie.
+        if (drivers.size() > 1) {
+            try {
+                const auto current = QString::fromStdWString(soundcurrent::windowsDefaultOutputId());
+                if (drivers.contains(current)) fallbackLoopbackSource = current;
+            } catch (const std::exception &) {}
+        }
     }
     return fallbackLoopbackSource;
 }
