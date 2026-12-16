@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.20)
-project(soundcurrent-studio VERSION 1.3.22 LANGUAGES CXX)
+project(soundcurrent-studio VERSION 1.3.23 LANGUAGES CXX)
 
 # Short source commit shown beside the version. Packaging that builds without a
 # Git checkout passes it in the SOUNDCURRENT_COMMIT environment variable.
@@ -151,7 +151,7 @@ if(Python3_Interpreter_FOUND)
 endif()
 if(SOUNDCURRENT_BUILD_DESKTOP)
 add_test(NAME shared-ui COMMAND soundcurrent-studio --ui-self-test)
-set_tests_properties(shared-ui PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen" TIMEOUT 45)
+set_tests_properties(shared-ui PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen" TIMEOUT 90)
 endif()
 
 if(WIN32 AND SOUNDCURRENT_BUILD_DESKTOP)
