@@ -2667,6 +2667,10 @@ Do you want to delete it anyway?</source>
       <translation>未连接输出设备。</translation>
     </message>
     <message>
+      <source>No playback source was chosen, so %1 is being used. You can change it under Playback source.</source>
+      <translation>未选择播放源，因此正在使用 %1。您可以在“播放源”中更改。</translation>
+    </message>
+    <message>
       <source>No to All</source>
       <translation>全部否</translation>
     </message>

@@ -2667,6 +2667,10 @@ Vil du slette den likevel?</translation>
       <translation>Ingen utgangsenhet er tilkoblet.</translation>
     </message>
     <message>
+      <source>No playback source was chosen, so %1 is being used. You can change it under Playback source.</source>
+      <translation>Ingen avspillingskilde var valgt, så %1 brukes. Du kan endre den under Avspillingskilde.</translation>
+    </message>
+    <message>
       <source>No to All</source>
       <translation>Nei til alle</translation>
     </message>

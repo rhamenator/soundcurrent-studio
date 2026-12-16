@@ -2667,6 +2667,10 @@ Do you want to delete it anyway?</source>
       <translation>कोई आउटपुट उपकरण कनेक्ट नहीं है।</translation>
     </message>
     <message>
+      <source>No playback source was chosen, so %1 is being used. You can change it under Playback source.</source>
+      <translation>कोई प्लेबैक स्रोत नहीं चुना गया था, इसलिए %1 का उपयोग हो रहा है। आप इसे प्लेबैक स्रोत में बदल सकते हैं।</translation>
+    </message>
+    <message>
       <source>No to All</source>
       <translation>सभी के लिए नहीं</translation>
     </message>

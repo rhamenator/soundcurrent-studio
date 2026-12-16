@@ -2667,6 +2667,10 @@ Chcete ho aj tak zmazať?</translation>
       <translation>Nie je pripojené žiadne výstupné zariadenie.</translation>
     </message>
     <message>
+      <source>No playback source was chosen, so %1 is being used. You can change it under Playback source.</source>
+      <translation>Nebol vybratý zdroj prehrávania, preto sa používa %1. Zmeniť ho môžete v položke Zdroj prehrávania.</translation>
+    </message>
+    <message>
       <source>No to All</source>
       <translation>Nie pre všetko</translation>
     </message>

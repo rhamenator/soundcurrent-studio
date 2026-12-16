@@ -2667,6 +2667,10 @@ Do you want to delete it anyway?</source>
       <translation>Δεν υπάρχει συνδεδεμένη συσκευή εξόδου.</translation>
     </message>
     <message>
+      <source>No playback source was chosen, so %1 is being used. You can change it under Playback source.</source>
+      <translation>Δεν επιλέχθηκε πηγή αναπαραγωγής, επομένως χρησιμοποιείται το %1. Μπορείτε να την αλλάξετε στην Πηγή αναπαραγωγής.</translation>
+    </message>
+    <message>
       <source>No to All</source>
       <translation>Όχι σε όλα</translation>
     </message>

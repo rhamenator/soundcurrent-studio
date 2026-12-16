@@ -2667,6 +2667,10 @@ Vil du likevel sletta ho?</translation>
       <translation>Ingen utgangseining er tilkopla.</translation>
     </message>
     <message>
+      <source>No playback source was chosen, so %1 is being used. You can change it under Playback source.</source>
+      <translation>Inga avspelingskjelde var vald, så %1 vert brukt. Du kan endre henne under Avspelingskjelde.</translation>
+    </message>
+    <message>
       <source>No to All</source>
       <translation>Nei til alle</translation>
     </message>

@@ -2667,6 +2667,10 @@ Do you want to delete it anyway?</source>
       <translation>Вихідний пристрій не під’єднано.</translation>
     </message>
     <message>
+      <source>No playback source was chosen, so %1 is being used. You can change it under Playback source.</source>
+      <translation>Джерело відтворення не було вибрано, тому використовується %1. Змінити його можна в полі «Джерело відтворення».</translation>
+    </message>
+    <message>
       <source>No to All</source>
       <translation>Ні для всіх</translation>
     </message>

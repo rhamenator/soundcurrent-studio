@@ -2667,6 +2667,10 @@ Vill du ta bort den ändå?</translation>
       <translation>Ingen utmatningsenhet är ansluten.</translation>
     </message>
     <message>
+      <source>No playback source was chosen, so %1 is being used. You can change it under Playback source.</source>
+      <translation>Ingen uppspelningskälla var vald, så %1 används. Du kan ändra den under Uppspelningskälla.</translation>
+    </message>
+    <message>
       <source>No to All</source>
       <translation>Nej till alla</translation>
     </message>

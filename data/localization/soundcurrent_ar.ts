@@ -2667,6 +2667,10 @@ Do you want to delete it anyway?</source>
       <translation>لا يوجد جهاز إخراج متصل.</translation>
     </message>
     <message>
+      <source>No playback source was chosen, so %1 is being used. You can change it under Playback source.</source>
+      <translation>لم يتم اختيار مصدر تشغيل، لذا يُستخدم %1. يمكنك تغييره من «مصدر التشغيل».</translation>
+    </message>
+    <message>
       <source>No to All</source>
       <translation>لا للكل</translation>
     </message>

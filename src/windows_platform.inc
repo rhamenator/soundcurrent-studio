@@ -34,14 +34,6 @@ std::vector<soundcurrent::AudioEndpoint> loopbackSourceCandidates() {
     });
     return all;
 }
-// The chosen loopback source while it is still present; empty otherwise.
-QString customLoopbackSource() {
-    const auto id = QSettings().value(kLoopbackSourceKey).toString().toStdWString();
-    if (id.empty()) return {};
-    for (const auto &d : loopbackSourceCandidates())
-        if (d.id == id) return QString::fromStdWString(d.id);
-    return {};
-}
 // What the Automatic playback source resolves to on this PC.
 enum class AutomaticRoute { None, SoundCurrent, Cable };
 bool vbCableInstalled() {
@@ -53,6 +45,33 @@ bool vbCableInstalled() {
 AutomaticRoute automaticRoute() {
     if (!soundCurrentOutput().isEmpty()) return AutomaticRoute::SoundCurrent;
     return vbCableInstalled() ? AutomaticRoute::Cable : AutomaticRoute::None;
+}
+// The saved source while it is still present. Without one, and with no built-in route, an
+// installed virtual-audio driver is used rather than asking for one to be chosen: the one
+// Windows is already playing into if there is one. Real outputs are never picked this way.
+QString fallbackLoopbackSource;
+QString customLoopbackSource() {
+    const auto candidates = loopbackSourceCandidates();
+    const auto id = QSettings().value(kLoopbackSourceKey).toString().toStdWString();
+    for (const auto &d : candidates)
+        if (d.id == id) { fallbackLoopbackSource.clear(); return QString::fromStdWString(d.id); }
+    QStringList drivers;
+    if (automaticRoute() == AutomaticRoute::None)
+        for (const auto &d : candidates)
+            if (d.softwareDevice) drivers.append(QString::fromStdWString(d.id));
+    // Keep the same pick while it is present, so it does not move when the default does.
+    if (!drivers.contains(fallbackLoopbackSource)) {
+        const auto current = QString::fromStdWString(soundcurrent::windowsDefaultOutputId());
+        fallbackLoopbackSource = drivers.contains(current) ? current : drivers.value(0);
+    }
+    return fallbackLoopbackSource;
+}
+// The name of the source picked that way; empty when the user chose one or a built-in route applies.
+QString fallbackLoopbackSourceName() {
+    if (customLoopbackSource().isEmpty() || fallbackLoopbackSource.isEmpty()) return {};
+    for (const auto &d : loopbackSourceCandidates())
+        if (QString::fromStdWString(d.id) == fallbackLoopbackSource) return QString::fromStdWString(d.name);
+    return {};
 }
 QString standardCable(bool capture) {
     if (!capture) {

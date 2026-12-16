@@ -2667,6 +2667,10 @@ Vil du slette den alligevel?</translation>
       <translation>Ingen outputenhed er tilsluttet.</translation>
     </message>
     <message>
+      <source>No playback source was chosen, so %1 is being used. You can change it under Playback source.</source>
+      <translation>Der blev ikke valgt en afspilningskilde, så %1 bruges. Du kan ændre den under Afspilningskilde.</translation>
+    </message>
+    <message>
       <source>No to All</source>
       <translation>Nej til alle</translation>
     </message>

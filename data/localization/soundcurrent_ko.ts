@@ -2667,6 +2667,10 @@ Do you want to delete it anyway?</source>
       <translation>연결된 출력 장치가 없습니다.</translation>
     </message>
     <message>
+      <source>No playback source was chosen, so %1 is being used. You can change it under Playback source.</source>
+      <translation>선택한 재생 소스가 없어 %1을(를) 사용합니다. 재생 소스에서 변경할 수 있습니다.</translation>
+    </message>
+    <message>
       <source>No to All</source>
       <translation>모두 아니요</translation>
     </message>

@@ -2667,6 +2667,10 @@ Do you want to delete it anyway?</translation>
       <translation>No output device is connected.</translation>
     </message>
     <message>
+      <source>No playback source was chosen, so %1 is being used. You can change it under Playback source.</source>
+      <translation>No playback source was chosen, so %1 is being used. You can change it under Playback source.</translation>
+    </message>
+    <message>
       <source>No to All</source>
       <translation>No to All</translation>
     </message>

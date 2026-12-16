@@ -2667,6 +2667,10 @@ Apakah Anda tetap ingin menghapusnya?</translation>
       <translation>Tidak ada perangkat keluaran terhubung.</translation>
     </message>
     <message>
+      <source>No playback source was chosen, so %1 is being used. You can change it under Playback source.</source>
+      <translation>Tidak ada sumber pemutaran yang dipilih, jadi %1 digunakan. Anda dapat mengubahnya di Sumber pemutaran.</translation>
+    </message>
+    <message>
       <source>No to All</source>
       <translation>Tidak untuk Semua</translation>
     </message>

@@ -2667,6 +2667,10 @@ Voulez-vous quand même le supprimer ?</translation>
       <translation>Aucun appareil de sortie n’est connecté.</translation>
     </message>
     <message>
+      <source>No playback source was chosen, so %1 is being used. You can change it under Playback source.</source>
+      <translation>Aucune source de lecture n'était choisie ; %1 est donc utilisé. Vous pouvez la changer sous Source de lecture.</translation>
+    </message>
+    <message>
       <source>No to All</source>
       <translation>Non à tout</translation>
     </message>
