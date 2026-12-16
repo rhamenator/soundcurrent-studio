@@ -738,6 +738,12 @@ QString gainControls(double outputGainDb, int balancePercent) {
              QString::number(postGain * factors[1], 'f', 8));
 }
 
+// The Studio setup itself cannot play, as opposed to the audio route failing. Only this
+// sends the Studio page to offline editing.
+struct SetupRejected : std::runtime_error {
+    explicit SetupRejected(const QString &message) : std::runtime_error(message.toStdString()) {}
+};
+
 #ifndef Q_OS_WIN
 // A --preview session never starts processing or changes audio routing; enforced here, where playback and microphone processing begin.
 inline bool previewSession() { return QCoreApplication::arguments().contains("--preview"); }
@@ -755,7 +761,7 @@ public:
             for(const auto &value:pactlList("sinks"))if(value.toObject().value("name").toString()==target_.name)
                 capacity=value.toObject().value("channel_map").toString().split(',',Qt::SkipEmptyParts).size();
             if(s.engine.channels.size()>std::size_t(std::min(64,capacity)))
-                throw std::runtime_error(SC_TR("This Studio layout has more channels than the output device. Use offline editing or select a compatible device.").toStdString());
+                throw SetupRejected(SC_TR("This Studio layout has more channels than the output device. Use offline editing or select a compatible device."));
             const auto device=target_;const auto bands=bands_;const auto gain=gain_;const auto balance=balance_;
             soundcurrent::replaceLiveSession(session_,s,[]{},[this]{stop();},[&]{start(device,bands,gain,balance);});
             return;
@@ -779,7 +785,7 @@ public:
         int deviceChannels=2;
         for(const auto &value:pactlList("sinks"))if(value.toObject().value("name").toString()==device.name)
             deviceChannels=value.toObject().value("channel_map").toString().split(',',Qt::SkipEmptyParts).size();
-        if(int(session_.engine.channels.size())>deviceChannels)throw std::runtime_error(SC_TR("This Studio layout has more channels than the output device. Use offline editing or select a compatible device.").toStdString());
+        if(int(session_.engine.channels.size())>deviceChannels)throw SetupRejected(SC_TR("This Studio layout has more channels than the output device. Use offline editing or select a compatible device."));
         std::vector<soundcurrent::EqBand> filters;for(const auto &b:bands)filters.push_back({b.frequency,b.gain,b.q,b.type});
         bands_=bands;gain_=outputGainDb;balance_=balancePercent;
         bridge_.start(device.name.toStdString(),kSink,kOutput,session_.effective(filters,outputGainDb,balancePercent),session_.routing,soundcurrent::buffering::requestedMs());
@@ -5341,7 +5347,8 @@ private:
             } catch (const std::exception &error) {
                 power_->setChecked(false);
                 showError(error.what());
-                studio_->liveStatus(soundcurrent::i18n::audioErrorText(QString::fromUtf8(error.what())),true);
+                studio_->liveStatus(soundcurrent::i18n::audioErrorText(QString::fromUtf8(error.what())),
+                                    dynamic_cast<const SetupRejected *>(&error) != nullptr);
             }
         } else {
             meter_.stop();
